@@ -35,6 +35,7 @@ The **standalone frontend** of the Family-Tree Management System, built with Nex
 | `/group` | Main workspace: family-tree editor, event calendar, info/settings drawers |
 | `/user/profile` | User profile & biography |
 | `/user/secure` | Account security & auth methods |
+| `/user/groups` | List all groups the user belongs to |
 | `/user/invite` | Accept a group invite via token link |
 | `/admin` | Admin dashboard |
 | `/admin/users` | User management |
@@ -87,6 +88,12 @@ Redux Toolkit slices for client-side state. See: [`src/store/`](./src/store/)
 | API Client | Typed endpoint clients | [`src/lib/api/api-client.lib.ts`](./src/lib/api/api-client.lib.ts) |
 | Auth Utils | Server-side auth utilities | [`src/lib/middleware/auth.lib.ts`](./src/lib/middleware/auth.lib.ts) |
 | Env Config | Zod-validated environment | [`src/lib/env/env-config.lib.ts`](./src/lib/env/env-config.lib.ts) |
+| react-day-picker | Calendar component for events | `react-day-picker` |
+| sonner | Toast notifications | `sonner` |
+| framer-motion | UI animations | `framer-motion` |
+| next-intl | Internationalization (Vietnamese) | `next-intl` |
+| cmdk | Command palette component | `cmdk` |
+| vaul | Drawer component | `vaul` |
 
 ## Tree Visualization
 
