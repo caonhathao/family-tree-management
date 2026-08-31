@@ -130,7 +130,7 @@ const HomeSections = () => {
               >
                 <div
                   className={
-                    "w-10 h-10 rounded-full bg-primary-container/30 flex items-center justify-center text-primary flex-shrink-0"
+                    "w-10 h-10 rounded-full bg-primary-container/30 flex items-center justify-center text-primary shrink-0"
                   }
                 >
                   <stat.icon size={20} />

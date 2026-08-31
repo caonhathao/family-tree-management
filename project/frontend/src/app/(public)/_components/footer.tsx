@@ -18,7 +18,7 @@ const Footer = () => {
     >
       <div
         className={
-          "w-full py-12 px-container-padding-mobile md:px-container-padding-desktop max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6"
+          "w-full py-12 px-container-padding-mobile md:px-container-padding-desktop max-w-360 mx-auto flex flex-col md:flex-row justify-between items-center gap-6"
         }
       >
         <div className={"flex flex-col items-center md:items-start gap-2"}>

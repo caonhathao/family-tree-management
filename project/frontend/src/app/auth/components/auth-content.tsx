@@ -1,12 +1,14 @@
 "use client";
-import { Button } from "@/components/ui/button";
 import { IoIosArrowBack, IoIosInformationCircleOutline } from "react-icons/io";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import background from "../../../../public/img/background.jpg";
 import { LoginForm } from "@/app/auth/components/login-form";
 import { SignupForm } from "@/app/auth/components/signup-form";
 import { useRouter, useSearchParams } from "next/navigation";
 
 import { navigateTo } from "@/lib/utils/navigate.utils";
+import { cn } from "@/lib/utils";
 import {
   fadeInUpVariants,
   staggerContainerVariants,
@@ -22,86 +24,133 @@ const AuthContent = () => {
   const router = useRouter();
 
   return (
-    <div className={"w-full h-full flex flex-col justify-between items-center"}>
-      {/* header with back and features buttons */}
-      <div
-        className={"w-full h-20 flex flex-row justify-between items-center p-2"}
+    <div
+      className={
+        "relative min-h-full w-full flex flex-col bg-surface-container-low text-on-surface"
+      }
+    >
+      {/* TopAppBar for contextual back action */}
+      <header
+        className={
+          "w-full top-0 left-0 absolute bg-transparent flex justify-between items-center px-container-padding-mobile md:px-container-padding-desktop py-4 z-50"
+        }
       >
-        <Button
-          variant={"outline"}
-          size={"default"}
+        <button
+          type={"button"}
           className={
-            "flex flex-row gap-2 text-sm hover:cursor-pointer hover:shadow-sm active:scale-[0.98] sm:text-base"
+            "flex items-center gap-2 px-4 py-2 rounded-full border border-outline-variant bg-surface hover:bg-surface-container-high transition-colors shadow-[0_4px_20px_-2px_rgba(21,66,18,0.04)]"
           }
           onClick={() =>
             navigateTo({
               router: router,
-              action: () => router.push("/"),
+              url: "/",
             })
           }
         >
-          <IoIosArrowBack />
-          Quay lại
-        </Button>
-        <Button
-          variant={"outline"}
-          size={"icon"}
+          <IoIosArrowBack size={20} className={"text-on-surface-variant"} />
+          <span className={"text-label-md text-on-surface-variant"}>
+            Quay lại
+          </span>
+        </button>
+        <button
+          type={"button"}
           className={
-            "hover:cursor-pointer border hover:shadow-md active:scale-[0.98]"
+            "w-10 h-10 rounded-full border border-outline-variant bg-surface flex items-center justify-center hover:bg-surface-container-high transition-colors shadow-[0_4px_20px_-2px_rgba(21,66,18,0.04)]"
           }
+          aria-label={"Thông tin"}
         >
-          <IoIosInformationCircleOutline />
-        </Button>
-      </div>
-      <div className={"w-full h-full flex justify-center items-center"}>
-        {/* main container */}
+          <IoIosInformationCircleOutline
+            size={20}
+            className={"text-on-surface-variant"}
+          />
+        </button>
+      </header>
+
+      <main
+        className={
+          "w-full flex-1 flex items-center justify-center p-4 pt-20 pb-4 md:pt-16 md:pb-16 relative z-10"
+        }
+      >
         <motion.div
-          className={`flex min-h-125 w-full md:w-[60%] lg:w-[50%] shadow-2xl border rounded-none md:rounded-lg ${isLogin ? "border-primary/30" : "border-secondary/30"}`}
+          className={cn(
+            "w-full max-w-4xl flex flex-col rounded-2xl overflow-hidden shadow-[0_4px_20px_-2px_rgba(21,66,18,0.04)] border",
+            isLogin ? "border-primary/30" : "border-secondary/30",
+          )}
           variants={staggerContainerVariants}
           initial={"offscreen"}
           whileInView={"onscreen"}
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
+          viewport={{ once: true, amount: 0.2 }}
         >
           <motion.div
+            className={cn(
+              "w-full flex flex-col md:flex-row",
+              isLogin ? "md:flex-row-reverse" : "md:flex-row",
+            )}
             variants={fadeInUpVariants}
-            className={`w-full flex ${isLogin ? "flex-col lg:flex-row-reverse" : "flex-col lg:flex-row"} justify-center items-center gap-3`}
           >
-            {/* show greeting */}
+            {/* Greeting panel - swaps side on login/register toggle */}
             <motion.div
               layout
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className={`flex w-full h-full flex-col items-center justify-center rounded-none 
-                ${
-                  isLogin
-                    ? "bg-primary text-primary-foreground p-10 md:rounded-t-lg lg:rounded-tl-none lg:rounded-tr-lg lg:rounded-br-lg"
-                    : "bg-secondary text-secondary-foreground p-10 md:rounded-t-lg lg:rounded-tr-none lg:rounded-bl-lg"
-                }`}
-            >
-              <h2 className={"text-2xl font-bold"}>Chào bạn!</h2>
-              <p className={"text-center mt-2"}>
-                {isLogin
-                  ? "Nhập thông tin để tiếp tục"
-                  : "Bắt đầu hành trình mới cùng chúng tôi"}
-              </p>
-            </motion.div>
-            {/* show forms */}
-            <motion.div
-              className={"w-full"}
-              layout
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            >
-              {isLogin ? (
-                <LoginForm callback={callBack} />
-              ) : (
-                <SignupForm callback={callBack} />
+              className={cn(
+                "flex w-full md:w-[45%] relative overflow-hidden flex-col items-center justify-center md:p-10 text-center",
+                isLogin
+                  ? "bg-primary text-on-primary"
+                  : "bg-secondary text-on-secondary",
+                isLogin
+                  ? "md:rounded-l-none md:rounded-r-2xl"
+                  : "md:rounded-r-none md:rounded-l-2xl",
               )}
+            >
+              {/* desktop background image (hidden on mobile) */}
+              <div className={"absolute inset-0 hidden md:block"}>
+                <Image
+                  src={background}
+                  alt={"Nền gia phả"}
+                  fill
+                  sizes={"45vw"}
+                  priority
+                  className={"object-cover object-center"}
+                />
+                <div
+                  className={cn(
+                    "absolute inset-0",
+                    isLogin
+                      ? "bg-linear-to-t from-primary via-primary/40 to-transparent"
+                      : "bg-linear-to-t from-secondary via-secondary/40 to-transparent",
+                  )}
+                />
+              </div>
+            </motion.div>
+
+            {/* Form panel */}
+            <motion.div
+              layout
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className={
+                "w-full md:w-[55%] bg-surface p-6 md:p-12 flex flex-col justify-center"
+              }
+            >
+              <AnimatePresence mode={"wait"}>
+                <motion.div
+                  key={isLogin ? "login" : "register"}
+                  variants={fadeInUpVariants}
+                  initial={"offscreen"}
+                  animate={"onscreen"}
+                  exit={"offscreen"}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                >
+                  {isLogin ? (
+                    <LoginForm callback={callBack} className={"h-150"} />
+                  ) : (
+                    <SignupForm callback={callBack} className={"h-150"} />
+                  )}
+                </motion.div>
+              </AnimatePresence>
             </motion.div>
           </motion.div>
         </motion.div>
-      </div>
+      </main>
     </div>
   );
 };

@@ -2,7 +2,6 @@ import { Navigation } from "./navigation-menu";
 import { UserMenu } from "./user-menu";
 import { IUserSession } from "@/types/auth.types";
 import { ApiResponse } from "@/types/api.types";
-import { MdOutlineSearch } from "react-icons/md";
 import { IoPersonOutline } from "react-icons/io5";
 import Link from "next/link";
 
@@ -21,7 +20,7 @@ const HeaderClient = ({
     >
       <div
         className={
-          "flex justify-between items-center px-container-padding-mobile md:px-container-padding-desktop max-w-[1440px] mx-auto h-20"
+          "flex justify-between items-center px-container-padding-mobile md:px-container-padding-desktop max-w-360 mx-auto h-20"
         }
       >
         <Navigation />

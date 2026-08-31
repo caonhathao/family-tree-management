@@ -1,14 +1,7 @@
 "use client";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Field, FieldDescription, FieldGroup } from "@/components/ui/field";
+import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
@@ -83,137 +76,164 @@ export function LoginForm({ className, callback, ...props }: LoginFormProps) {
     });
   };
   return (
-    <div className={cn("flex flex-col gap-6", className)} {...props}>
-      <Card className={"border-0 shadow-none"}>
-        <CardHeader>
-          <CardTitle>Đăng nhập vào tài khoản</CardTitle>
-          <CardDescription>
-            Điền thông tin dăng nhập vào bên dưới để tiếp tục
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)}>
-            <FieldGroup>
-              <Field>
-                <Input
-                  id={"email"}
-                  type={"email"}
-                  placeholder={"Email của bạn"}
-                  autoComplete={"email"}
-                  required
-                  {...register("email")}
-                />
-                {errors.email && (
-                  <span className={"text-xs text-red-500"}>
-                    {errors.email.message}
-                  </span>
+    <div
+      className={cn(
+        "flex flex-col gap-6 justify-center items-center",
+        className,
+      )}
+      {...props}
+    >
+      <div className={"space-y-2 text-center md:text-left"}>
+        <h1 className={"text-headline-lg text-on-surface font-semibold"}>
+          Đăng nhập vào tài khoản
+        </h1>
+        <p className={"text-body-md text-on-surface-variant"}>
+          Điền thông tin đăng nhập vào bên dưới để tiếp tục
+        </p>
+      </div>
+      <form onSubmit={handleSubmit(onSubmit)} className={"w-full mt-2"}>
+        <FieldGroup>
+          <Field>
+            <Input
+              id={"email"}
+              type={"email"}
+              placeholder={"Email của bạn"}
+              autoComplete={"email"}
+              required
+              className={
+                "h-auto rounded-lg border-outline-variant bg-surface px-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary"
+              }
+              {...register("email")}
+            />
+            {errors.email && (
+              <span className={"text-xs text-red-500"}>
+                {errors.email.message}
+              </span>
+            )}
+          </Field>
+          <Field>
+            <div className={"flex flex-row gap-1"}>
+              <Input
+                id={"password"}
+                type={isPasswordVisible ? "text" : "password"}
+                placeholder={"Mật khẩu của bạn"}
+                required
+                className={
+                  "h-auto rounded-l-lg border-outline-variant border-r-0 bg-surface px-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary"
+                }
+                {...register("password")}
+              />
+              <ShowHideButton
+                isPasswordVisible={isPasswordVisible}
+                setIsPasswordVisible={setIsPasswordVisible}
+                className={
+                  "h-auto w-12 self-stretch rounded-l-none rounded-r-lg border-l-0"
+                }
+              />
+            </div>
+            {errors.password && (
+              <span className={"text-xs text-red-500"}>
+                {errors.password.message}
+              </span>
+            )}
+            <div className={"flex items-center"}>
+              <a
+                href={"#"}
+                className={
+                  "ml-auto inline-block text-label-md text-on-surface hover:text-primary transition-colors"
+                }
+              >
+                Quên mật khẩu?
+              </a>
+            </div>
+          </Field>
+          <Field>
+            <div className={"space-y-3 pt-1"}>
+              <Button
+                type={"submit"}
+                disabled={isPending}
+                className={`h-auto w-full rounded-lg bg-primary-container text-on-primary py-3 text-label-md hover:bg-primary hover:text-on-primary transition-all duration-300 shadow-[0_4px_20px_-2px_rgba(21,66,18,0.04)] hover:shadow-lg ${isPending ? "disabled:opacity-50" : ""}`}
+              >
+                {isPending ? (
+                  <>
+                    <LoaderModule scale={0.4} className={"w-1 h-1"} /> Đang đăng
+                    nhập
+                  </>
+                ) : (
+                  "Đăng nhập"
                 )}
-              </Field>
-              <Field>
-                <div className={"flex flex-row gap-1"}>
-                  <Input
-                    id={"password"}
-                    type={isPasswordVisible ? "text" : "password"}
-                    placeholder={"Mật khẩu của bạn"}
-                    required
-                    {...register("password")}
-                  />
-                  <ShowHideButton
-                    isPasswordVisible={isPasswordVisible}
-                    setIsPasswordVisible={setIsPasswordVisible}
-                  />
-                </div>
-                {errors.password && (
-                  <span className={"text-xs text-red-500"}>
-                    {errors.password.message}
-                  </span>
-                )}
-                <div className={"flex items-center"}>
-                  <a
-                    href={"#"}
-                    className={
-                      "ml-auto inline-block text-sm underline-offset-4 hover:underline"
-                    }
-                  >
-                    Quên mật khẩu?
-                  </a>
-                </div>
-              </Field>
-              <Field>
-                <Button
-                  type={"submit"}
-                  className={`hover:cursor-pointer border border-primary/20 text-sm hover:shadow-md active:scale-[0.98] sm:text-base ${isPending ? "disabled" : ""}`}
-                >
-                  {isPending ? (
-                    <>
-                      <LoaderModule scale={0.4} className={"w-1 h-1"} /> Đang
-                      đăng nhập
-                    </>
-                  ) : (
-                    "Đăng nhập"
-                  )}
-                </Button>
+              </Button>
 
-                <GoogleOAuthProvider clientId={EnvConfig.googleClientId}>
-                  <GoogleLogin
-                    onSuccess={(credentialResponse) => {
-                      startTransition(async () => {
-                        const res = await loginGoogleAction(
-                          {
-                            token: credentialResponse.credential!,
+              <GoogleOAuthProvider
+                clientId={EnvConfig.googleClientId}
+                locale={"vi"}
+              >
+                <GoogleLogin
+                  text={"continue_with"}
+                  shape={"pill"}
+                  onSuccess={(credentialResponse) => {
+                    startTransition(async () => {
+                      const res = await loginGoogleAction(
+                        {
+                          token: credentialResponse.credential!,
+                        },
+                        callback,
+                      );
+                      if (res && "errors" in res) {
+                        Toaster({
+                          title: "Đăng nhập thất bại",
+                          description: res.message,
+                          type: "error",
+                          cancel: {
+                            label: "OK",
+                            onClick: () => {},
                           },
-                          callback,
-                        );
-                        if (res && "errors" in res) {
-                          Toaster({
-                            title: "Đăng nhập thất bại",
-                            description: res.message,
-                            type: "error",
-                            cancel: {
-                              label: "OK",
-                              onClick: () => {},
-                            },
-                          });
-                        }
-                      });
-                    }}
-                    onError={() =>
-                      Toaster({
-                        title: "Đăng nhập thất bại",
-                        description: "Đăng nhập Google thất bại",
-                        type: "error",
-                        cancel: { label: "OK", onClick: () => {} },
-                      })
-                    }
-                  />
-                </GoogleOAuthProvider>
+                        });
+                      }
+                    });
+                  }}
+                  onError={() =>
+                    Toaster({
+                      title: "Đăng nhập thất bại",
+                      description: "Đăng nhập Google thất bại",
+                      type: "error",
+                      cancel: { label: "OK", onClick: () => {} },
+                    })
+                  }
+                />
+              </GoogleOAuthProvider>
+            </div>
 
-                <FieldDescription className={"text-center"}>
-                  Không có tài khoản?
-                  <Button
-                    type={"button"}
-                    variant={"link"}
-                    className={"hover:cursor-pointer p-1 text-sm sm:text-base"}
-                    onClick={() =>
-                      navigateTo({
-                        router: router,
-                        action: () =>
-                          router.push(
-                            callback
-                              ? `/auth?mode=register&callbackUrl=${encodeURIComponent(callback)}`
-                              : "/auth?mode=register",
-                          ),
-                      })
-                    }
-                  >
-                    Đăng kí ngay
-                  </Button>
-                </FieldDescription>
-              </Field>
-            </FieldGroup>
-          </form>
-        </CardContent>
-      </Card>
+            <p
+              className={
+                "text-center pt-4 text-body-md text-on-surface-variant"
+              }
+            >
+              Không có tài khoản?{" "}
+              <Button
+                type={"button"}
+                variant={"link"}
+                className={
+                  "h-auto p-0 text-label-md text-primary font-semibold hover:underline"
+                }
+                onClick={() =>
+                  navigateTo({
+                    router: router,
+                    action: () =>
+                      router.push(
+                        callback
+                          ? `/auth?mode=register&callbackUrl=${encodeURIComponent(callback)}`
+                          : "/auth?mode=register",
+                      ),
+                  })
+                }
+              >
+                Đăng kí ngay
+              </Button>
+            </p>
+          </Field>
+        </FieldGroup>
+      </form>
     </div>
   );
 }
