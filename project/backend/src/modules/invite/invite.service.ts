@@ -5,7 +5,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { PrismaService } from '../../../prisma/prisma.service';
+import { PrismaService } from '../../prisma/prisma.service';
 import { CreateInviteDto } from './dto/create-invite.dto';
 import { Exception } from 'src/common/messages/messages.response';
 import { isUUID } from 'class-validator';

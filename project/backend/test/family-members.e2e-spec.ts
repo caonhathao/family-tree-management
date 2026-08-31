@@ -4,7 +4,7 @@ import * as path from 'path';
 import * as fs from 'fs';
 import { TestApi } from './api.client';
 import { createTestApp } from './test-app';
-import { PrismaService } from '../prisma/prisma.service';
+import { PrismaService } from '../src/prisma/prisma.service';
 import { ApiDataResponse } from 'src/common/constants/api';
 import { AuthResponse } from 'src/modules/auth/types/auth-response.type';
 import { RegisterDto } from 'src/modules/auth/dto/register.dto';

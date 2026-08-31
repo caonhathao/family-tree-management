@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { TestApi } from './api.client';
 import { createTestApp } from './test-app';
-import { PrismaService } from '../prisma/prisma.service';
+import { PrismaService } from '../src/prisma/prisma.service';
 import {
   RegisteredUser,
   createTestUser as createRegisteredUser,

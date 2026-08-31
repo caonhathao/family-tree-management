@@ -7,7 +7,7 @@ import {
   EVENT_INSTANCE_STATUS,
   EVENT_TYPE,
 } from '@prisma/client';
-import { PrismaService } from '../../../prisma/prisma.service';
+import { PrismaService } from '../../prisma/prisma.service';
 import { ResendService } from 'src/common/config/resend/resend.service';
 import { EnvConfigService } from 'src/common/config/env/env-config.service';
 

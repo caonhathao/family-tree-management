@@ -2,7 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { addDays } from 'date-fns';
 import { EVENT_INSTANCE_STATUS } from '@prisma/client';
-import { PrismaService } from '../../prisma/prisma.service';
+import { PrismaService } from '../prisma/prisma.service';
 import { RecurrenceService } from '../modules/events/recurrence.service';
 import { EventEmailService } from '../modules/notifications/event-email.service';
 

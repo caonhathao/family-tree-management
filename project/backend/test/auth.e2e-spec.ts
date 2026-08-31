@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { TestApi } from './api.client';
 import { createTestApp } from './test-app';
-import { PrismaService } from '../prisma/prisma.service';
+import { PrismaService } from '../src/prisma/prisma.service';
 import { AuthResponse } from 'src/modules/auth/types/auth-response.type';
 
 /**

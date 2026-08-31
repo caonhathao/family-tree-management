@@ -1,5 +1,5 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
-import { PrismaService } from '../../../prisma/prisma.service';
+import { PrismaService } from '../../prisma/prisma.service';
 import { Exception } from 'src/common/messages/messages.response';
 import { CloudinaryService } from 'src/common/config/cloudinary/cloudinary.service';
 import { EnvConfigService } from 'src/common/config/env/env-config.service';
