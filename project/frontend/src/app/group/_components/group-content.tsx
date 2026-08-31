@@ -23,6 +23,14 @@ import { EventCalendar } from "./event-calendar";
 import { DayEventsDialog } from "./day-events-dialog";
 import { MEMBER_ROLE, GENDER } from "@/types/enums";
 import { Toaster } from "@/components/shared/toast";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+import {
+  MdOutlineViewSidebar,
+  MdPersonAdd,
+  MdCalendarToday,
+  MdInfoOutline,
+  MdSettings,
+} from "react-icons/md";
 
 const PanelEditor = dynamic(
   () => import("./menu-editor/panel-editor").then((m) => m.PanelEditor),
@@ -467,87 +475,131 @@ export const GroupContentPage = ({
         (m.role === MEMBER_ROLE.OWNER || m.role === MEMBER_ROLE.EDITOR),
     );
 
+    const memberCount = draft.members.length;
+    const generationCount =
+      draft.members.length > 0
+        ? Math.max(...draft.members.map((m) => m.generation ?? 0)) + 1
+        : 0;
+    const groupName = group.name;
+
     return (
-      <div
-        ref={constrainRef}
-        className={"relative h-[calc(100vh-3.5rem)] w-full overflow-hidden"}
-      >
-        <PanelEditor
-          constraintsRef={constrainRef}
-          setOpenFamilyForm={setOpenFamilyForm}
-          setOpenFamilyMemberForm={setOpenFamilyMemberForm}
-          setOpenRelationshipForm={setOpenRelationForm}
-          showGrid={showGrid}
-          setShowGrid={setShowGrid}
-          onLayout={onLayout}
-          nodesDraggable={nodesDraggable}
-          setNodesDraggable={setNodesDraggable}
-          groupId={group.id}
-        />
-        {/* this section is for settings, info and other actions related to the family tree. It is fixed on the top right corner of the screen and contains drawers for family info and settings. */}
-        <div className={"w-fit fixed top-20 right-5 z-50 flex flex-col gap-3"}>
-          <EventCalendar
-            groupId={group.id}
-            onSelectDay={(date) => {
-              setSelectedDay(date);
-              setOpenDayDialog(true);
-            }}
-          />
-          <FamilyInfoDrawer data={group} />
-          <FamilySettingDrawer data={group} />
-        </div>
+      <div className={"flex h-full w-full flex-col"}>
+        {/* Top Header */}
+        <header
+          className={
+            "flex h-14 shrink-0 items-center justify-between border-b border-outline-variant/30 bg-surface px-6 shadow-[0_1px_2px_rgba(0,0,0,0.02)] z-10"
+          }
+        >
+          <div className={"flex items-center gap-2"}>
+            <SidebarTrigger className={"md:hidden hover:cursor-pointer"} />
+            <MdOutlineViewSidebar
+              size={20}
+              className={"text-on-surface-variant hidden md:block"}
+            />
+            <h1 className={"text-label-md text-on-surface"}>Quản lý gia phả</h1>
+          </div>
+          <div className={"flex items-center gap-4"}>
+            <span className={"text-label-sm text-on-surface-variant"}>
+              {generationCount} thế hệ • {memberCount} thành viên
+            </span>
+            <span className={"h-4 w-px bg-outline-variant/50"} />
+            <button
+              type={"button"}
+              onClick={() => setOpenFamilyMemberForm(true)}
+              className={
+                "inline-flex items-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-1.5 rounded-md hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors text-label-sm hover:cursor-pointer"
+              }
+            >
+              <MdPersonAdd size={16} />
+              Thêm thành viên
+            </button>
+          </div>
+        </header>
 
-        {selectedDay && (
-          <DayEventsDialog
-            groupId={group.id}
-            canManage={canManage}
-            date={selectedDay}
-            openState={openDayDialog}
-            setOpenState={setOpenDayDialog}
-          />
-        )}
-
-        {openFamilyMemberForm && (
-          <NewFamilyMemberForm
-            currentData={editingMember}
-            setCurrentData={setEditingMember}
-            openState={openFamilyMemberForm}
-            setOpenState={setOpenFamilyMemberForm}
-            groupId={group.id}
-            pinnedMemberId={pinnedMemberId}
-            setPinnedMemberId={setPinnedMemberId}
-          />
-        )}
-        {openFamilyForm && (
-          <NewFamilyForm
-            openState={openFamilyForm}
-            setOpenState={setOpenFamilyForm}
-          />
-        )}
-        {openRelationForm && (
-          <RelationshipForm
-            openState={openRelationForm}
-            setOpenState={setOpenRelationForm}
-            setCurrentData={setEditingRelation}
-            currentData={editingRelation}
-            prefillMemberIds={prefillRelation}
-            memberNameMap={memberNameMap}
-          />
-        )}
-        <div className={"w-full h-full border bg-slate-50"}>
-          <FlowCanvas
-            nodes={nodes}
-            edges={edges}
-            layoutVersion={layoutVersion}
-            nodesDraggable={nodesDraggable}
+        <div
+          ref={constrainRef}
+          className={"relative flex-1 w-full overflow-hidden"}
+        >
+          <PanelEditor
+            constraintsRef={constrainRef}
+            setOpenFamilyForm={setOpenFamilyForm}
+            setOpenFamilyMemberForm={setOpenFamilyMemberForm}
+            setOpenRelationshipForm={setOpenRelationForm}
             showGrid={showGrid}
-            onNodesChange={onNodesChange}
-            onEdgesChange={onEdgesChange}
-            onConnect={onConnect}
-            onNodeDoubleClick={onNodeDoubleClick}
-            onEdgeClick={onEdgeClick}
-            onNodeDragStop={onNodeDragStop}
+            setShowGrid={setShowGrid}
+            onLayout={onLayout}
+            nodesDraggable={nodesDraggable}
+            setNodesDraggable={setNodesDraggable}
+            groupId={group.id}
           />
+          {/* this section is for settings, info and other actions related to the family tree. It is fixed on the top right corner of the screen and contains drawers for family info and settings. */}
+          <div className={"absolute top-4 right-4 z-20 flex flex-col gap-2"}>
+            <EventCalendar
+              groupId={group.id}
+              onSelectDay={(date) => {
+                setSelectedDay(date);
+                setOpenDayDialog(true);
+              }}
+            />
+            <FamilyInfoDrawer data={group} />
+            <FamilySettingDrawer data={group} />
+          </div>
+
+          {selectedDay && (
+            <DayEventsDialog
+              groupId={group.id}
+              canManage={canManage}
+              date={selectedDay}
+              openState={openDayDialog}
+              setOpenState={setOpenDayDialog}
+            />
+          )}
+
+          {openFamilyMemberForm && (
+            <NewFamilyMemberForm
+              currentData={editingMember}
+              setCurrentData={setEditingMember}
+              openState={openFamilyMemberForm}
+              setOpenState={setOpenFamilyMemberForm}
+              groupId={group.id}
+              pinnedMemberId={pinnedMemberId}
+              setPinnedMemberId={setPinnedMemberId}
+            />
+          )}
+
+          {openFamilyForm && (
+            <NewFamilyForm
+              openState={openFamilyForm}
+              setOpenState={setOpenFamilyForm}
+            />
+          )}
+
+          {openRelationForm && (
+            <RelationshipForm
+              openState={openRelationForm}
+              setOpenState={setOpenRelationForm}
+              setCurrentData={setEditingRelation}
+              currentData={editingRelation}
+              prefillMemberIds={prefillRelation}
+              memberNameMap={memberNameMap}
+            />
+          )}
+
+          <div className={"w-full h-full border bg-slate-50"}>
+            <FlowCanvas
+              nodes={nodes}
+              edges={edges}
+              layoutVersion={layoutVersion}
+              nodesDraggable={nodesDraggable}
+              showGrid={showGrid}
+              onNodesChange={onNodesChange}
+              onEdgesChange={onEdgesChange}
+              onConnect={onConnect}
+              onNodeDoubleClick={onNodeDoubleClick}
+              onEdgeClick={onEdgeClick}
+              onNodeDragStop={onNodeDragStop}
+            />
+          </div>
         </div>
       </div>
     );

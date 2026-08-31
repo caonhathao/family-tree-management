@@ -249,6 +249,13 @@
   background: var(--glass);
   border: 1px solid var(--glass-border);
 }
+.dot-grid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--outline-variant) 60%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 32px 32px;
+}
 .section-1 {
   background: var(--bg-section-1);
 }

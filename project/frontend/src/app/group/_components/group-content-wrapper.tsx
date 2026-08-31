@@ -6,17 +6,6 @@ import { ApiResponse } from "@/types/api.types";
 import { IDraftFamilyData } from "@/types/draft.types";
 
 export async function GroupContentWrapper({ groupId }: { groupId: string }) {
-  if (!groupId)
-    return (
-      <div
-        className={
-          "w-full h-screen flex justify-center items-center text-sm text-muted-foreground sm:text-base lg:text-lg"
-        }
-      >
-        Vui lòng chọn một gia đình.
-      </div>
-    );
-
   const dataGroup:
     | IResponseGroupFamilyDetailDto
     | ApiResponse<IResponseGroupFamilyDetailDto> =
