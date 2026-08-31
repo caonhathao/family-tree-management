@@ -6,15 +6,10 @@ const nextConfig: NextConfig = {
       "react-icons",
       "@hugeicons/core-free-icons",
       "@hugeicons/react",
+      "lucide-react",
+      "framer-motion",
+      "@xyflow/react",
     ],
-  },
-  turbopack: {
-    rules: {
-      "*.svg": {
-        loaders: ["@svgr/webpack"],
-        as: "*.js",
-      },
-    },
   },
 
   async headers() {
