@@ -1,31 +1,19 @@
 "use client";
+import dynamic from "next/dynamic";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { IResponseGroupFamilyDetailDto } from "@/modules/group-family/group-family.dto";
 import { FamilyInfoDrawer } from "./family-info-drawer";
-import { PanelEditor } from "./menu-editor/panel-editor";
-import { useEffect, useMemo, useRef, useState } from "react";
 import NewFamilyMemberForm from "./forms/family-member-form";
 import { IDraftFamilyData } from "@/types/draft.types";
 import NewFamilyForm from "./forms/new-family-form";
 import { mapDraftToFlow, computeLabels } from "@/lib/utils";
-import {
-  ReactFlow,
-  Background,
-  Controls,
-  Node,
-  Edge,
-  Connection,
-  BackgroundVariant,
-  useNodesState,
-  useEdgesState,
-  ReactFlowProvider,
-  useReactFlow,
-} from "@xyflow/react";
-import "@xyflow/react/dist/style.css";
-import { FamilyMemberNode } from "./react-flow/family-member-node";
+import { useEdgesState, useNodesState } from "@xyflow/react";
+import type { Node, Edge, Connection } from "@xyflow/react";
+import { LoaderModule } from "@/components/shared/loader-module";
 import { IFamilyMemberDto } from "@/modules/family-member/family-member.dto";
 import RelationshipForm from "./forms/relationship-form";
 import { IRelationshipDto } from "@/modules/relationships/relationship.dto";
-import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/store";
 import { setDraft, setOrigin } from "@/store/family/familySlice";
 import isEqual from "lodash.isequal";
@@ -36,26 +24,25 @@ import { DayEventsDialog } from "./day-events-dialog";
 import { MEMBER_ROLE, GENDER } from "@/types/enums";
 import { Toaster } from "@/components/shared/toast";
 
-const nodeTypes = {
-  familyNode: FamilyMemberNode,
-};
+const PanelEditor = dynamic(
+  () => import("./menu-editor/panel-editor").then((m) => m.PanelEditor),
+  {
+    ssr: false,
+    loading: () => null,
+  },
+);
 
-const FlowFitView = ({
-  layoutVersion,
-  nodes,
-}: {
-  layoutVersion: number;
-  nodes: Node[];
-}) => {
-  const { fitView } = useReactFlow();
-  useEffect(() => {
-    if (layoutVersion > 0 && nodes.length > 0) {
-      fitView({ padding: 0.2, duration: 400 });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [layoutVersion]);
-  return null;
-};
+const FlowCanvas = dynamic(
+  () => import("./react-flow/flow-canvas").then((m) => m.FlowCanvas),
+  {
+    ssr: false,
+    loading: () => (
+      <div className={"w-full h-full flex items-center justify-center"}>
+        <LoaderModule />
+      </div>
+    ),
+  },
+);
 
 export const GroupContentPage = ({
   group,
@@ -548,28 +535,19 @@ export const GroupContentPage = ({
           />
         )}
         <div className={"w-full h-full border bg-slate-50"}>
-          <ReactFlowProvider>
-            <FlowFitView layoutVersion={layoutVersion} nodes={nodes} />
-            <ReactFlow
-              nodes={nodes}
-              edges={edges}
-              onNodesChange={onNodesChange}
-              onEdgesChange={onEdgesChange}
-              onConnect={onConnect}
-              connectionRadius={60}
-              nodeTypes={nodeTypes}
-              fitView
-              onNodeDoubleClick={onNodeDoubleClick}
-              onEdgeClick={onEdgeClick}
-              nodesDraggable={nodesDraggable}
-              onNodeDragStop={onNodeDragStop}
-            >
-              {showGrid && (
-                <Background variant={BackgroundVariant.Dots} gap={20} />
-              )}{" "}
-              <Controls />
-            </ReactFlow>
-          </ReactFlowProvider>
+          <FlowCanvas
+            nodes={nodes}
+            edges={edges}
+            layoutVersion={layoutVersion}
+            nodesDraggable={nodesDraggable}
+            showGrid={showGrid}
+            onNodesChange={onNodesChange}
+            onEdgesChange={onEdgesChange}
+            onConnect={onConnect}
+            onNodeDoubleClick={onNodeDoubleClick}
+            onEdgeClick={onEdgeClick}
+            onNodeDragStop={onNodeDragStop}
+          />
         </div>
       </div>
     );

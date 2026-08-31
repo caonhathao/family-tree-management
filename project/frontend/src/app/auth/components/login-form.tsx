@@ -112,23 +112,22 @@ export function LoginForm({ className, callback, ...props }: LoginFormProps) {
             )}
           </Field>
           <Field>
-            <div className={"flex flex-row gap-1"}>
+            <div className={"flex flex-row gap-2 "}>
               <Input
                 id={"password"}
                 type={isPasswordVisible ? "text" : "password"}
                 placeholder={"Mật khẩu của bạn"}
                 required
-                className={
-                  "h-auto rounded-l-lg border-outline-variant border-r-0 bg-surface px-4 py-3 text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary"
-                }
+                className={cn(
+                  "w-full h-auto rounded-l-lg border-outline-variant bg-surface px-4 py-3 text-body-md text-on-surface placeholder:text-outline",
+                  "focus:border-primary focus:ring-1 focus:ring-primary",
+                )}
                 {...register("password")}
               />
               <ShowHideButton
                 isPasswordVisible={isPasswordVisible}
                 setIsPasswordVisible={setIsPasswordVisible}
-                className={
-                  "h-auto w-12 self-stretch rounded-l-none rounded-r-lg border-l-0"
-                }
+                className={"h-auto w-12 self-stretch rounded-lg"}
               />
             </div>
             {errors.password && (
