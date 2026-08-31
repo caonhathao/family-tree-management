@@ -1,129 +1,77 @@
 "use client";
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
 import Image from "next/image";
 import logo from "../../../../public/img/family-tree-logo.webp";
-import { useRouter } from "next/navigation";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { useState } from "react";
-import { MdOutlineKeyboardArrowDown } from "react-icons/md";
-import { Button } from "@/components/ui/button";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
+
+export const navItems = [
+  { label: "Trang chủ", href: "/", match: "/" },
+  { label: "Gia phả", href: "/group", match: "/group" },
+  { label: "Thành viên", href: "#", match: "thanh-vien" },
+  { label: "Kỷ niệm", href: "#", match: "ky-niem" },
+  { label: "Dòng thời gian", href: "#", match: "dong-thoi-gian" },
+] as const;
+
 export const Navigation = () => {
   const router = useRouter();
-  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const pathname = usePathname();
+
   return (
-    <div className={"w-fit flex flex-fow justify-center items-center gap-2"}>
-      <div
-        className={
-          "relative w-12 h-12 overflow-hidden rounded-full border hover:cursor-pointer"
-        }
+    <div className={"flex items-center gap-3"}>
+      <button
+        type={"button"}
+        className={"flex items-center gap-2 hover:cursor-pointer"}
         onClick={() => router.push("/")}
+        aria-label={"Trang chủ"}
       >
-        <Image
-          src={logo}
-          fill
-          sizes={"48px"}
-          alt={"logo"}
-          className={"object-cover object-center"}
-        />
-      </div>
-      <h2
-        className={cn(
-          "text-2xl font-bold bg-linear-to-r from-primary to-secondary bg-clip-text text-transparent",
-          "hidden md:block",
-        )}
+        <div
+          className={
+            "relative h-10 w-10 overflow-hidden rounded-full border border-outline-variant/50"
+          }
+        >
+          <Image
+            src={logo}
+            fill
+            sizes={"40px"}
+            alt={"logo"}
+            className={"object-cover object-center"}
+          />
+        </div>
+        <span className={"text-headline-md font-bold text-primary"}>
+          MY FAMILY
+        </span>
+      </button>
+
+      {/* desktop nav */}
+      <nav
+        className={"hidden md:flex items-center gap-8 ml-10"}
+        aria-label={"navigate menu"}
       >
-        MYFA
-      </h2>
-
-      {/* display on desktop devices */}
-      <div className={"hidden md:block"}>
-        <NavigationMenu aria-label={"navigate menu"}>
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <NavigationMenuLink
-                className={navigationMenuTriggerStyle()}
-                href={"/features"}
-              >
-                Tính năng
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuLink
-                className={navigationMenuTriggerStyle()}
-                href={"/tutorials"}
-              >
-                Hướng dẫn
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuLink
-                className={navigationMenuTriggerStyle()}
-                href={"/faq"}
-              >
-                FAQ
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </NavigationMenu>
-      </div>
-
-      {/* display on mobile */}
-      <div className={"relative md:hidden"}>
-        <DropdownMenu onOpenChange={(open) => setIsOpen(open)}>
-          <DropdownMenuTrigger
-            id={"navigate-dropdown-menu"}
-            className={"md:hidden"}
-            aria-label={"navigate menu"}
-            asChild
-          >
-            <Button
-              size={"icon-lg"}
-              variant={"outline"}
-              className={"border hover:shadow-md active:scale-[0.98]"}
+        {navItems.map((item) => {
+          const isActive =
+            item.match === "/"
+              ? pathname === "/"
+              : pathname?.startsWith(item.match);
+          return (
+            <button
+              key={item.label}
+              type={"button"}
+              onClick={() => item.href !== "#" && router.push(item.href)}
+              className={cn(
+                "text-label-md hover:cursor-pointer transition-colors",
+                isActive
+                  ? cn("text-primary font-bold border-b-2 border-primary pb-1")
+                  : cn(
+                      "text-on-surface-variant hover:text-primary",
+                      item.href === "#" && "cursor-not-allowed opacity-60",
+                    ),
+              )}
             >
-              <MdOutlineKeyboardArrowDown
-                size={20}
-                className={`inline-block ${isOpen ? "animate-rotate-up" : "animate-rotate-down"}`}
-              />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent className={"w-40 z-999"} align={"start"}>
-            <DropdownMenuGroup className={"flex flex-col"}>
-              <DropdownMenuItem
-                className={""}
-                onClick={() => router.push("/features")}
-              >
-                Tính năng
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                className={""}
-                onClick={() => router.push("/features")}
-              >
-                Hướng dẫn
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                className={""}
-                onClick={() => router.push("/features")}
-              >
-                FAQ
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
+              {item.label}
+            </button>
+          );
+        })}
+      </nav>
     </div>
   );
 };

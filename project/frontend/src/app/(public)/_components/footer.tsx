@@ -1,23 +1,70 @@
-import { Button } from "@/components/ui/button";
+import Image from "next/image";
+import Link from "next/link";
+import logo from "../../../../public/img/family-tree-logo.webp";
+
+const footerLinks = [
+  { label: "Về chúng tôi", href: "#" },
+  { label: "Điều khoản", href: "#" },
+  { label: "Bảo mật", href: "#" },
+  { label: "Liên hệ", href: "mailto:caonhathao2372004@gmail.com" },
+];
 
 const Footer = () => {
   return (
-    <div
+    <footer
       className={
-        "w-full lg:w-4/5 lg:mx-auto h-fit bg-footer border p-5 flex flex-col justify-start items-start text-xs font-semibold text-muted-foreground"
+        "bg-surface-container-highest dark:bg-surface-container-low border-t border-outline-variant"
       }
     >
-      <p>@Copyright MYFA Project 2026</p>
-      <div>
-        Contact:
-        <Button
-          variant={"link"}
-          className={"hover:cursor-pointer text-sm sm:text-base"}
-        >
-          caonhathao2372004@gmail.com
-        </Button>
+      <div
+        className={
+          "w-full py-12 px-container-padding-mobile md:px-container-padding-desktop max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6"
+        }
+      >
+        <div className={"flex flex-col items-center md:items-start gap-2"}>
+          <div className={"flex items-center gap-2"}>
+            <div
+              className={
+                "relative h-10 w-10 overflow-hidden rounded-full border border-outline-variant/50"
+              }
+            >
+              <Image
+                src={logo}
+                fill
+                sizes={"40px"}
+                alt={"logo"}
+                className={"object-cover object-center"}
+              />
+            </div>
+            <span className={"text-headline-md font-bold text-primary"}>
+              MY FAMILY
+            </span>
+          </div>
+          <p
+            className={
+              "text-label-sm text-on-surface-variant text-center md:text-left"
+            }
+          >
+            © 2024 MY FAMILY. <br />
+            Kết nối yêu thương qua các thế hệ.
+          </p>
+        </div>
+
+        <nav className={"flex gap-6"} aria-label={"footer"}>
+          {footerLinks.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              className={
+                "text-label-sm text-on-surface-variant hover:text-primary hover:underline"
+              }
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
       </div>
-    </div>
+    </footer>
   );
 };
 export default Footer;
