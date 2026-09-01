@@ -31,6 +31,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState, useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { ApiResponse } from "@/types/api.types";
+import { cn } from "@/lib/utils";
 
 const NewGroupForm = ({ className }: { className?: string }) => {
   const {
@@ -89,7 +90,13 @@ const NewGroupForm = ({ className }: { className?: string }) => {
         <div className={"w-full flex justify-center items-center"}>
           <Button
             variant={"default"}
-            className={`hover:cursor-pointer w-fit ${className} text-sm sm:text-base lg:text-base p-5 rounded-md border border-primary/30 shadow-sm hover:bg-primary/90 hover:shadow-md active:scale-[0.98]`}
+            className={cn(
+              "hover:cursor-pointer w-fit",
+              className,
+              "text-sm sm:text-base lg:text-base",
+              "p-5 rounded-full shadow-sm hover:bg-primary/90 hover:shadow-md hover:text-on-primary active:scale-[0.98]",
+              "bg-on-primary-container",
+            )}
           >
             Tạo nhóm
           </Button>

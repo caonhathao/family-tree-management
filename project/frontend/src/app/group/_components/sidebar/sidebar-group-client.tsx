@@ -22,7 +22,6 @@ import {
   MdImage,
   MdMoreVert,
 } from "react-icons/md";
-import NewGroupForm from "../forms/new-group-form";
 import { cn } from "@/lib/utils";
 import { useMemo } from "react";
 
@@ -54,9 +53,16 @@ const SidebarGroupClient = ({
   const firstChar = activeName.charAt(0).toUpperCase();
 
   return (
-    <Sidebar collapsible={"icon"} className={"bg-surface border-r border-outline-variant/30"}>
+    <Sidebar
+      collapsible={"icon"}
+      className={"bg-surface border-r border-outline-variant/30"}
+    >
       {/* Sidebar Header */}
-      <SidebarHeader className={"flex flex-row items-center gap-2 px-6 bg-surface border-b border-outline-variant/30 h-14 w-full"}>
+      <SidebarHeader
+        className={
+          "flex flex-row items-center gap-2 px-6 bg-surface border-b border-outline-variant/30 h-14 w-full"
+        }
+      >
         <Image
           src={logo.src}
           width={32}
@@ -75,7 +81,9 @@ const SidebarGroupClient = ({
 
       {/* Sidebar Content - feature nav */}
       <SidebarGroup className={"group-data-[collapsible=icon]:hidden"}>
-        <SidebarContent className={"flex flex-col gap-2 py-6 px-4 overflow-y-auto"}>
+        <SidebarContent
+          className={"flex flex-col gap-2 py-6 px-4 overflow-y-auto"}
+        >
           <SidebarMenu className={"flex flex-col gap-1"}>
             {navItems.map((item) => {
               const isActive = item.match === "group";
@@ -100,7 +108,6 @@ const SidebarGroupClient = ({
               );
             })}
           </SidebarMenu>
-          <NewGroupForm />
         </SidebarContent>
       </SidebarGroup>
 
@@ -123,7 +130,9 @@ const SidebarGroupClient = ({
               "flex flex-1 flex-col min-w-0 group-data-[collapsible=icon]:hidden"
             }
           >
-            <span className={"text-label-md font-semibold text-on-surface truncate"}>
+            <span
+              className={"text-label-md font-semibold text-on-surface truncate"}
+            >
               {activeName}
             </span>
             <span className={"text-label-sm text-on-surface-variant"}>
@@ -132,7 +141,9 @@ const SidebarGroupClient = ({
           </div>
           <MdMoreVert
             size={20}
-            className={"text-on-surface-variant group-data-[collapsible=icon]:hidden"}
+            className={
+              "text-on-surface-variant group-data-[collapsible=icon]:hidden"
+            }
           />
         </div>
       </SidebarFooter>

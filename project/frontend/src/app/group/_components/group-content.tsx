@@ -24,13 +24,8 @@ import { DayEventsDialog } from "./day-events-dialog";
 import { MEMBER_ROLE, GENDER } from "@/types/enums";
 import { Toaster } from "@/components/shared/toast";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import {
-  MdOutlineViewSidebar,
-  MdPersonAdd,
-  MdCalendarToday,
-  MdInfoOutline,
-  MdSettings,
-} from "react-icons/md";
+import { MdOutlineViewSidebar, MdPersonAdd } from "react-icons/md";
+import NewGroupForm from "./forms/new-group-form";
 
 const PanelEditor = dynamic(
   () => import("./menu-editor/panel-editor").then((m) => m.PanelEditor),
@@ -478,9 +473,8 @@ export const GroupContentPage = ({
     const memberCount = draft.members.length;
     const generationCount =
       draft.members.length > 0
-        ? Math.max(...draft.members.map((m) => m.generation ?? 0)) + 1
+        ? Math.max(...draft.members.map((m) => m.generation ?? 0))
         : 0;
-    const groupName = group.name;
 
     return (
       <div className={"flex h-full w-full flex-col"}>
@@ -503,16 +497,7 @@ export const GroupContentPage = ({
               {generationCount} thế hệ • {memberCount} thành viên
             </span>
             <span className={"h-4 w-px bg-outline-variant/50"} />
-            <button
-              type={"button"}
-              onClick={() => setOpenFamilyMemberForm(true)}
-              className={
-                "inline-flex items-center gap-1.5 bg-primary-container text-on-primary-container px-3 py-1.5 rounded-md hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors text-label-sm hover:cursor-pointer"
-              }
-            >
-              <MdPersonAdd size={16} />
-              Thêm thành viên
-            </button>
+            <NewGroupForm />
           </div>
         </header>
 
