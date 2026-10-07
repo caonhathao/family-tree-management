@@ -69,27 +69,24 @@
                   <button class="btn" id="create">Tạo link</button>
                 </div>
                 <div class="hidden flex items-center gap-2" id="after-create"></div>
-              </div>
-            </div>
-
-            <div class="card hidden" id="new-link-card">
-              <div class="card-header">
-                <h3 class="card-title">Link vừa tạo</h3>
-                <p class="card-description">Gửi ở đâu cũng được, ai có link đều xem được</p>
-              </div>
-              <div class="card-content flex flex-col gap-3">
-                <div class="codebox" id="new-url"></div>
-                <div class="flex gap-2">
-                  <button class="btn" data-variant="outline" data-size="sm" id="copy">Sao chép</button>
-                  <a class="btn" data-variant="outline" data-size="sm" href="s15-share-readonly.html" id="try">Mở thử</a>
+                <div class="card hidden" id="new-link-card">
+                  <div class="card-header">
+                    <h3 class="card-title">Link vừa tạo</h3>
+                    <p class="card-description">Gửi ở đâu cũng được, ai có link đều xem được</p>
+                  </div>
+                  <div class="card-content flex flex-col gap-3">
+                    <div class="codebox" id="new-url"></div>
+                    <div class="flex gap-2">
+                      <button class="btn" data-variant="outline" data-size="sm" id="copy">Sao chép</button>
+                      <a class="btn" data-variant="outline" data-size="sm" href="s15-share-readonly.html" id="try">Mở thử</a>
+                    </div>
+                    <div class="mini-list">
+                      <div class="mini-row"><span class="muted">Người xem thấy</span><span>cây · ảnh công khai trong album · sự kiện</span></div>
+                      <div class="mini-row"><span class="muted">Người xem không thấy</span><span>ảnh đã ẩn · thùng rác · lịch sử thay đổi</span></div>
+                      <div class="mini-row"><span class="muted">Người xem không làm được</span><span>thêm · sửa · xoá · lưu · kéo thả</span></div>
+                    </div>
+                  </div>
                 </div>
-                <div class="mini-list">
-                  <div class="mini-row"><span class="muted">Người xem thấy</span><span>cây · ảnh công khai trong album · sự kiện</span></div>
-                  <div class="mini-row"><span class="muted">Người xem không thấy</span><span>ảnh đã ẩn · thùng rác · lịch sử thay đổi</span></div>
-                  <div class="mini-row"><span class="muted">Người xem không làm được</span><span>thêm · sửa · xoá · lưu · kéo thả</span></div>
-                </div>
-              </div>
-            </div>
 
             <div class="card" style="padding: 0; gap: 0; overflow: hidden">
               <div class="table-wrap">
@@ -192,8 +189,6 @@
             revoked: false,
             createdAt: new Date().toISOString()
           });
-          qs("#new-link-card").classList.remove("hidden");
-          qs("#new-url").textContent = "/share/" + token;
           var after = qs("#after-create");
           after.innerHTML = '<span class="text-sm muted">Link còn hiệu lực</span>' +
             '<button class="btn" data-variant="outline" data-size="sm" data-copy="' + token + '">Sao chép</button>' +

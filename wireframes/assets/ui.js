@@ -35,7 +35,6 @@
     "nodePhoto.assign": ["owner", "editor"],
     "history.viewAll":  ["owner", "editor"],
     "history.viewMedia":["owner", "editor", "viewer"],
-    "trash.tree":       ["owner", "editor"],
     "trash.media":      ["owner", "editor", "viewer"],
     "media.upload":     ["owner", "editor", "viewer"],
     "media.editOwn":    ["owner", "editor", "viewer"],

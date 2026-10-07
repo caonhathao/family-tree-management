@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Thùng rác — Nhà họ Nguyễn – Trần</title>
+    <title>Thùng rác ảnh — Nhà họ Nguyễn – Trần</title>
     <link rel="stylesheet" href="assets/ui.css" />
   </head>
   <body>
@@ -38,46 +38,17 @@
         <header class="app-header">
           <button class="btn" data-variant="ghost" data-size="icon" id="sb-trigger" aria-label="Bật hoặc tắt thanh bên">☰</button>
           <div class="sep-v"></div>
-          <h2>Thùng rác</h2>
+          <h2>Thùng rác ảnh</h2>
         </header>
 
         <main class="app-main">
           <div class="page">
             <div class="page-head">
-              <h1 class="page-title">Thùng rác</h1>
-              <p class="page-desc">Mọi thứ bị xoá đều vào đây và tự biến mất sau 30 ngày.</p>
+              <h1 class="page-title">Thùng rác ảnh</h1>
+              <p class="page-desc">Chỉ ảnh bạn tự xoá mới nằm ở đây, và tự biến mất sau 30 ngày.</p>
             </div>
 
-            <div class="tabs-list" data-tabs="trash" role="tablist">
-              <button class="tabs-trigger" data-key="tree" data-state="active" role="tab">Thùng rác cây</button>
-              <button class="tabs-trigger" data-key="media" data-state="inactive" role="tab">Thùng rác ảnh</button>
-            </div>
-
-            <div class="tabs-panel flex flex-col gap-4" data-tabs="trash" data-key="tree" data-state="active" role="tabpanel">
-              <div class="banner hidden" data-tone="danger" id="tree-gate">
-                <span class="ico">⊘</span>
-                <span>Bạn đang là <span data-role-label></span> nên không khôi phục được thành viên hay quan hệ. Chỉ Chủ nhóm và Biên tập viên mới làm được.</span>
-              </div>
-
-              <div class="card" id="tree-card" style="padding: 0; gap: 0; overflow: hidden">
-                <div class="table-wrap">
-                  <table class="table">
-                    <thead>
-                      <tr>
-                        <th>Đã xoá</th>
-                        <th>Chi tiết</th>
-                        <th style="width: 12rem">Ai xoá, lúc nào</th>
-                        <th style="width: 8rem">Còn</th>
-                        <th style="width: 15rem"></th>
-                      </tr>
-                    </thead>
-                    <tbody id="tree-rows"></tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-
-            <div class="tabs-panel flex flex-col gap-4 hidden" data-tabs="trash" data-key="media" data-state="inactive" role="tabpanel">
+            <div class="flex flex-col gap-4">
               <div class="banner">
                 <span class="ico">◑</span>
                 <span id="who-ami">Thùng rác ảnh là của riêng bạn.</span>
@@ -85,6 +56,10 @@
               <div class="banner" data-tone="warn">
                 <span class="ico">⚠</span>
                 <span>Chủ nhóm nhìn thấy thùng rác của bạn, nhưng không khôi phục thay bạn được. Người khác hoàn toàn không thấy.</span>
+              </div>
+              <div class="banner">
+                <span class="ico">⌥</span>
+                <span>Thành viên và quan hệ trong cây không có thùng rác. Xoá là mất hẳn — chỉ còn cách nhập lại từ tệp JSON đã xuất trước đó.</span>
               </div>
               <div class="card" id="media-card" style="padding: 0; gap: 0; overflow: hidden">
                 <div class="table-wrap">
@@ -117,7 +92,7 @@
         <div class="dialog-body flex flex-col gap-3">
           <div class="banner">
             <span class="ico">↺</span>
-            <span id="restore-note">Các quan hệ đã xoá cùng lúc cũng được khôi phục.</span>
+            <span id="restore-note">Ảnh trở lại album và hiện với mọi người như cũ.</span>
           </div>
         </div>
         <div class="dialog-footer">
@@ -153,32 +128,9 @@
         var qs = WF.qs, esc = WF.esc;
         var pending = null;
 
-        WF.wireTabs("[data-tabs=trash]");
-
         function left30(row) {
           var d = MOCK.daysLeft(row.deletedAt);
           return d <= 0 ? "hết hạn" : "còn " + d + " ngày";
-        }
-
-        function renderTree() {
-          var allowed = WF.can("trash.tree");
-          qs("#tree-gate").classList.toggle("hidden", allowed);
-          qs("#tree-card").classList.toggle("hidden", !allowed);
-          if (!allowed) return;
-          qs("#tree-rows").innerHTML = MOCK.trash.tree.map(function (t) {
-            var u = MOCK.userById(t.deletedById);
-            var kind = t.kind === "MEMBER" ? "Thành viên" : "Quan hệ";
-            return "<tr>" +
-              '<td><span class="badge" data-tone="muted">' + kind + "</span>" +
-              '<div class="font-semibold mt-1">' + esc(t.name) + "</div></td>" +
-              '<td class="muted">' + esc(t.detail) + "</td>" +
-              '<td class="muted">' + esc(u.fullName) + '<div class="text-xs">' + WF.formatDate(t.deletedAt) + "</div></td>" +
-              '<td class="muted">' + left30(t) + "</td>" +
-              '<td class="flex gap-2" style="justify-content:flex-end">' +
-              '<button class="btn" data-variant="outline" data-size="sm" data-restore="' + t.id + '" data-kind="tree">Khôi phục</button>' +
-              '<button class="btn" data-variant="ghost" data-size="sm" data-forever="' + t.id + '" data-kind="tree">Xoá vĩnh viễn</button>' +
-              "</td></tr>";
-          }).join("");
         }
 
         function renderMedia() {
@@ -203,8 +155,8 @@
               '<td class="muted">' + esc(u.fullName) + '<div class="text-xs">' + WF.formatDate(m.deletedAt) + "</div></td>" +
               '<td class="muted">' + left30(m) + "</td>" +
               '<td class="flex gap-2" style="justify-content:flex-end">' +
-              '<button class="btn" data-variant="outline" data-size="sm" data-restore="' + m.id + '" data-kind="media">Khôi phục</button>' +
-              '<button class="btn" data-variant="ghost" data-size="sm" data-forever="' + m.id + '" data-kind="media">Xoá vĩnh viễn</button>' +
+              '<button class="btn" data-variant="outline" data-size="sm" data-restore="' + m.id + '">Khôi phục</button>' +
+              '<button class="btn" data-variant="ghost" data-size="sm" data-forever="' + m.id + '">Xoá vĩnh viễn</button>' +
               "</td></tr>";
           }).join("");
         }
@@ -213,13 +165,8 @@
           Array.prototype.forEach.call(document.querySelectorAll("[data-restore]"), function (b) {
             b.addEventListener("click", function () {
               pending = b.getAttribute("data-restore");
-              var kind = b.getAttribute("data-kind");
-              var src = kind === "tree" ? MOCK.trash.tree : MOCK.trash.media;
-              var row = src.filter(function (r) { return r.id === pending; })[0];
+              var row = MOCK.trash.media.filter(function (r) { return r.id === pending; })[0];
               qs("#restore-what").textContent = row.name;
-              qs("#restore-note").textContent = kind === "tree"
-                ? "Các quan hệ đã xoá cùng lúc cũng được khôi phục."
-                : "Ảnh trở lại album và hiện với mọi người như cũ.";
               WF.openDialog("restore");
             });
           });
@@ -230,8 +177,8 @@
 
         qs("#do-restore").addEventListener("click", function () {
           WF.closeDialog("restore");
-          WF.toast("Đã khôi phục", "Các quan hệ liên quan cũng đã trở lại.", "success");
-          renderTree(); renderMedia(); wire();
+          WF.toast("Đã khôi phục", "Ảnh trở lại album và hiện với mọi người như cũ.", "success");
+          renderMedia(); wire();
         });
         qs("#do-forever").addEventListener("click", function () {
           WF.closeDialog("forever");
@@ -242,8 +189,8 @@
           sb.setAttribute("data-narrow", sb.getAttribute("data-narrow") === "true" ? "false" : "true");
         });
 
-        window.wfOnRole = function () { renderTree(); renderMedia(); wire(); };
-        renderTree(); renderMedia(); wire();
+        window.wfOnRole = function () { renderMedia(); wire(); };
+        renderMedia(); wire();
       })();
     </script>
   </body>

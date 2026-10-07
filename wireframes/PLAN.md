@@ -26,7 +26,7 @@ Mỗi chặng là một màn hình riêng — **không gộp** hai chặng vào 
 | | Thêm / sửa thành viên | `s08-member-form.html` |
 | | Mâu thuẫn 409 khi lưu | `s09-save-conflict.html` |
 | | Lịch sử thay đổi | `s10-activity.html` |
-| | Thùng rác (cây + ảnh) | `s11-trash.html` |
+| | Thùng rác ảnh | `s11-trash.html` |
 | | Album ảnh | `s12-albums.html` |
 | | Sự kiện | `s13-events.html` |
 | | Quản lý link chia sẻ | `s14-share-manage.html` |
@@ -156,7 +156,23 @@ Mỗi mục = mọi dòng từng nằm trong ghi chú của màn đó. Giữ đ�
 
 - Thực tế là **hộp thoại** bật từ `PanelEditor`, không phải trang riêng.
   *(Căn cứ: `06-workflow-user.md` §3.1–3.2)*
-- Quan hệ gửi một chiều: chọn **cha/mẹ** (đọc hai chiều khi xem).
+- **Một form cho cả thêm và sửa**, không có tab bấm tay. Chế độ do data quyết
+  định: không có thành viên đang sửa thì Thêm, có thì Sửa — cùng cách app thật
+  quyết (`family-member-form.tsx` → `const isUpdate = !!currentData`). Nút chính
+  đổi nhãn theo: **Thêm** khi form trống, **Cập nhật** khi đã có dữ liệu.
+- Khối chỉ có khi sửa: dòng tóm tắt người đang sửa (avatar + nhãn *ảnh đã
+  ghim*), ô **Ghi chú**, cảnh báo xoá hẳn và nút **Xoá thành viên này**.
+- **Cây không có thùng rác.** Xoá thành viên là xoá hẳn, nên bấm nút xoá mở
+  hộp thoại riêng: bắt gõ đúng tên (hoa thường không quan trọng, dấu thì phải
+  đúng), nêu rõ kéo theo cây con và **số thành viên sẽ mất**. Số người FE tự đếm
+  trên cây đang có trong bộ nhớ — không cần endpoint tiếng viện. Đường khôi phục
+  duy nhất là nhập lại từ tệp JSON đã xuất.
+- Footer của hộp thoại **bám đáy, không cuộn theo form** (`position: sticky`),
+  chứa đúng 2 nút: **Huỷ** và **Thêm / Cập nhật**. `.dialog` là vùng cuộn duy
+  nhất.
+- Quan hệ gửi một chiều: chọn **cha/mẹ** (đọc hai chiều khi xem). Ô này sẽ là
+  **Combobox searchable** (`Command` của shadcn) khi áp wireframe vào app thật —
+  wireframe hiện chỉ vẽ select + gợi ý "Gõ tên để tìm".
 - Nút ghim ảnh ghi rõ **"Gắn ảnh của tôi vào node này"**, không phải "đổi ảnh".
 - Gắn ảnh người khác cần quyền sửa cây; ảnh của tôi thì ai trong nhóm cũng không
   chặn được việc mình ghim.
@@ -182,12 +198,14 @@ Mỗi mục = mọi dòng từng nằm trong ghi chú của màn đó. Giữ đ�
 - Người xem (viewer) lọc album/ảnh/sự kiện: thấy mục nhưng bấm vào trả 403.
 - Danh sách này là nguồn dựng hộp thoại 409 (`s09`).
 
-### `s11-trash.html` — Thùng rác
+### `s11-trash.html` — Thùng rác ảnh
 
-- Thùng rác tách 2 theo luật: **cây–vai trò** và **ảnh–người xoá**. *(Căn cứ:
-  `03-pham-vi-them.md` §2 · `06-workflow-user.md` Trục 2)*
-- Khôi phục thành viên kéo theo quan hệ — làm ở máy chủ.
-- Người xem mất mọi nút khôi phục (chỉ còn mục ảnh của mình).
+- **Chỉ có ảnh, không có cây.** *(Căn cứ: `03-pham-vi-them.md` §2, §2b · `README.md`
+  quyết định D12)* — dữ liệu cây tách biệt hoàn toàn với tài khoản nên không có
+  khái niệm "chủ" để mà lập "thùng rác của tôi".
+- Thùng rác theo **người xoá**: chỉ trả về ảnh của `:me`; Chủ nhóm xem được thùng
+  rác của người khác nhưng không khôi phục thay được.
+- Trang không có tab — chỉ còn một bảng.
 - Xoá vĩnh viễn **không hoàn tác**, kể cả với Chủ nhóm.
 - Đã bỏ 4 mục chết khỏi sidebar: Danh sách nhóm / Lời mời / Kho lưu trữ / Hỗ trợ–Phản hồi.
 

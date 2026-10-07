@@ -485,12 +485,44 @@ ul, ol {
 .dialog-title { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
 .dialog-description { font-size: 0.875rem; color: var(--muted-foreground); }
 .dialog-footer { display: flex; flex-direction: column-reverse; gap: 8px; }
+/* Footer bám đáy: .dialog là vùng cuộn duy nhất nên footer sticky. Đáy .dialog
+   nhường padding cho footer, footer tự tràn ngang + tự có padding đáy — như vậy
+   footer dán sát viền dù đang cuộn giữa form hay form ngắn. */
+.dialog:has(.dialog-footer) { padding-bottom: 0; }
+.dialog-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: 0 -1.5rem;
+  padding: 0.75rem 1.5rem 2.25rem;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+}
 @media (min-width: 640px) {
   .dialog-footer { flex-direction: row; justify-content: flex-end; }
 }
 /* Three or four actions side by side cannot fit a phone. */
 .dialog-footer > * { min-width: 0; }
-@media (max-width: 480px) { .dialog-footer { flex-direction: column; } }
+@media (max-width: 480px) {
+  .dialog-footer { flex-direction: column; }
+  /* margin-left:auto trên wrapper làm nó không tràn hết bề ngang khi footer xếp
+     dọc, nên phải ép stretch rồi mới chia đều được. */
+  .dialog-footer > .flex { align-self: stretch; }
+  .dialog-footer > .flex > .btn { flex: 1 1 0; min-width: 0; }
+}
+
+/* Select có gợi ý tìm nhanh. Khi áp wireframe vào app thật sẽ thay bằng
+   Combobox + Command của shadcn, không phải select gốc. */
+.select-search { position: relative; }
+.select-search > .ico {
+  position: absolute;
+  left: 0.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+.select-search > .select { padding-left: 2rem; }
 
 /* ===== Sonner-style toast (components/shared/toast.tsx) ==================== */
 .toaster {

@@ -49,82 +49,78 @@
           <p class="dialog-description">Chưa lưu gì cho tới khi bấm Lưu trên cây</p>
         </div>
         <div class="dialog-body flex flex-col gap-5">
-          <div class="tabs-list" data-tabs="m" role="tablist">
-            <button class="tabs-trigger" data-key="new" data-state="active" role="tab">Thêm mới</button>
-            <button class="tabs-trigger" data-key="edit" data-state="inactive" role="tab">Đang sửa</button>
+          <div class="flex items-center gap-3 hidden" data-edit-only>
+            <span class="thumb" style="background: #dfe6dd"></span>
+            <div class="min-w-0">
+              <div class="font-semibold truncate" id="ed-name">—</div>
+              <div class="text-sm muted" id="ed-sub">—</div>
+            </div>
+            <span class="badge" data-tone="primary" id="ed-pinned" style="margin-left: auto">ảnh đã ghim</span>
           </div>
 
-          <div class="tabs-panel flex flex-col gap-5" data-tabs="m" data-key="new" data-state="active" role="tabpanel">
-            <div class="two-even">
-              <div class="field-group">
-                <label class="field-label" for="fname">Họ và tên</label>
-                <input class="input" id="fname" value="Nguyễn Minh Châu" />
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="fgender">Giới tính</label>
-                <select class="select" id="fgender">
-                  <option>Nam</option>
-                  <option selected>Nữ</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="two-even">
-              <div class="field-group">
-                <label class="field-label" for="fbirth">Ngày sinh</label>
-                <input class="input" id="fbirth" type="date" value="1998-04-12" />
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="fdeath">Ngày mất</label>
-                <input class="input" id="fdeath" type="date" />
-                <p class="field-desc">Để trống nếu người này còn sống.</p>
-              </div>
-            </div>
-
+          <div class="two-even">
             <div class="field-group">
-              <label class="field-label" for="fparent">Cha / Mẹ</label>
-              <select class="select" id="fparent">
-                <option value="">— Chọn người —</option>
+              <label class="field-label" for="fname">Họ và tên</label>
+              <input class="input" id="fname" value="Nguyễn Minh Châu" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="fgender">Giới tính</label>
+              <select class="select" id="fgender">
+                <option>Nam</option>
+                <option selected>Nữ</option>
               </select>
-              <p class="field-desc">Chọn một người. Quan hệ được gửi một chiều nhưng đọc ra hai chiều, nên con hiển thị dưới cả cha lẫn mẹ.</p>
-            </div>
-
-            <div class="field-group">
-              <span class="field-label">Ảnh trên node</span>
-              <div class="flex flex-col gap-2">
-                <div class="flex items-center gap-3">
-                  <span class="thumb" id="node-photo" data-empty="true" aria-hidden="true"></span>
-                  <div class="flex-1">
-                    <div class="text-sm" id="photo-state">Chưa có ảnh</div>
-                    <div class="text-xs muted" id="photo-id">—</div>
-                  </div>
-                  <button class="btn" data-variant="outline" data-size="sm" id="pick">Gắn ảnh có sẵn</button>
-                </div>
-                <button class="btn" id="pin" data-needs-perm="nodePhoto.pinSelf">
-                  <span class="ico">◉</span>
-                  <span id="pin-label">Gắn ảnh của tôi vào node này</span>
-                </button>
-                <p class="field-desc" id="pin-desc">
-                  Lấy đúng ảnh hồ sơ của bạn tại thời điểm này và chụp lại. Sau này bạn đổi ảnh hồ sơ thì ảnh trên node này không đổi theo.
-                </p>
-              </div>
-            </div>
-
-            <div class="banner" data-tone="warn">
-              <span class="ico">⚠</span>
-              <span>Trong cây đang có hai người tên <strong>Nguyễn Văn Cường</strong>. Có thể trùng tên, hệ thống không tự gộp và cũng không cảnh báo.</span>
             </div>
           </div>
 
-          <div class="tabs-panel hidden flex flex-col gap-5" data-tabs="m" data-key="edit" data-state="inactive" role="tabpanel">
-            <div class="flex items-center gap-3">
-              <span class="thumb" style="background: #dfe6dd"></span>
-              <div>
-                <div class="font-semibold" id="ed-name">Nguyễn Thanh Hà</div>
-                <div class="text-sm muted" id="ed-sub">Nữ · sinh 12/04/1975</div>
-              </div>
-              <span class="badge" data-tone="primary" style="margin-left: auto">ảnh đã ghim</span>
+          <div class="two-even">
+            <div class="field-group">
+              <label class="field-label" for="fbirth">Ngày sinh</label>
+              <input class="input" id="fbirth" type="date" value="1998-04-12" />
             </div>
+            <div class="field-group">
+              <label class="field-label" for="fdeath">Ngày mất <span class="muted font-normal">(Tùy chọn)</span></label>
+              <input class="input" id="fdeath" type="date" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="fparent">Cha / Mẹ</label>
+            <div class="select-search">
+              <span class="ico" aria-hidden="true">⌕</span>
+              <select class="select" id="fparent">
+                <option value="">— Gõ tên để tìm —</option>
+              </select>
+            </div>
+            <p class="field-desc">Chọn một người. Quan hệ được gửi một chiều nhưng đọc ra hai chiều, nên con hiển thị dưới cả cha lẫn mẹ.</p>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Ảnh trên node</span>
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center gap-3">
+                <span class="thumb" id="node-photo" data-empty="true" aria-hidden="true"></span>
+                <div class="flex-1">
+                  <div class="text-sm" id="photo-state">Chưa có ảnh</div>
+                  <div class="text-xs muted" id="photo-id">—</div>
+                </div>
+                <button class="btn" data-variant="outline" data-size="sm" id="pick">Gắn ảnh có sẵn</button>
+              </div>
+              <button class="btn" id="pin" data-needs-perm="nodePhoto.pinSelf" data-hide-when="deny">
+                <span class="ico">◉</span>
+                <span id="pin-label">Gắn ảnh của tôi vào node này</span>
+              </button>
+              <p class="field-desc" id="pin-desc">
+                Lấy đúng ảnh hồ sơ của bạn tại thời điểm này và chụp lại. Sau này bạn đổi ảnh hồ sơ thì ảnh trên node này không đổi theo.
+              </p>
+            </div>
+          </div>
+
+          <div class="banner" data-tone="warn">
+            <span class="ico">⚠</span>
+            <span>Trong cây đang có hai người tên <strong>Nguyễn Văn Cường</strong>. Có thể trùng tên, hệ thống không tự gộp và cũng không cảnh báo.</span>
+          </div>
+
+          <div class="hidden flex flex-col gap-5" data-edit-only>
             <div class="field-group">
               <label class="field-label" for="ed-note">Ghi chú</label>
               <textarea class="textarea" id="ed-note" rows="3">Kỹ sư cầu đường, từng làm ở Hà Nội.</textarea>
@@ -132,16 +128,16 @@
             </div>
             <div class="banner" data-tone="danger">
               <span class="ico">⊘</span>
-              <span>Xoá thành viên là xoá mềm — vào thùng rác và có thể khôi phục trong 30 ngày.</span>
+              <span>Xoá thành viên là xoá hẳn — không có thùng rác, và xoá kéo theo cả nhánh con.</span>
             </div>
-            <button class="btn" data-variant="destructive" data-needs-perm="member.delete" id="del">Xoá thành viên này</button>
+            <button class="btn" data-variant="destructive" data-needs-perm="member.delete" data-hide-when="deny" id="del">Xoá thành viên này</button>
           </div>
         </div>
         <div class="dialog-footer">
           <span class="text-sm muted" id="dirty-hint">Chưa có thay đổi nào được ghi</span>
           <div class="flex gap-2" style="margin-left: auto">
             <button class="btn" data-variant="ghost" data-size="sm" data-close-dialog="member">Huỷ</button>
-            <button class="btn" data-size="sm" data-needs-perm="tree.edit" id="apply">Thêm vào bản nháp</button>
+            <button class="btn" data-size="sm" data-needs-perm="tree.edit" data-hide-when="deny" id="apply">Thêm</button>
           </div>
         </div>
       </div>
@@ -162,26 +158,79 @@
       </div>
     </div>
 
+    <!-- Xoá thành viên: xoá hẳn, không có thùng rác -> phải gõ đúng tên -->
+    <div class="overlay hidden" id="del-overlay">
+      <div class="dialog">
+        <div class="dialog-header">
+          <h3 class="dialog-title">Xoá <span id="del-name">thành viên này</span>?</h3>
+          <p class="dialog-description">Xoá là mất hẳn. Cây không có thùng rác.</p>
+        </div>
+        <div class="dialog-body flex flex-col gap-4">
+          <div class="banner" data-tone="danger">
+            <span class="ico">⊘</span>
+            <span>Mọi quan hệ cha – mẹ và vợ – chồng của <strong id="del-name2">thành viên này</strong> cũng bị xoá theo.</span>
+          </div>
+          <div class="banner hidden" data-tone="warn" id="del-kids-wrap">
+            <span class="ico">⚠</span>
+            <span>Còn <strong id="del-kids-n">0</strong> người trong cây nằm dưới nhánh này: <span id="del-kids-list"></span>. Cả nhánh mất luôn, không ai khôi phục được.</span>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="del-confirm">Gõ đúng tên để xác nhận</label>
+            <input class="input" id="del-confirm" autocomplete="off" placeholder="" />
+            <p class="field-desc">Chữ hoa chữ thường không quan trọng, dấu thì phải đúng.</p>
+          </div>
+        </div>
+        <div class="dialog-footer">
+          <span class="text-sm muted" id="del-status"></span>
+          <div class="flex gap-2" style="margin-left: auto">
+            <button class="btn" data-variant="ghost" data-size="sm" data-close-dialog="del">Huỷ</button>
+            <button class="btn" data-variant="destructive" data-size="sm" id="del-ok" disabled>Xoá hẳn</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script src="assets/mock-data.js"></script>
     <script src="assets/ui.js"></script>
     <script>
       (function () {
-        var qs = WF.qs, esc = WF.esc;
+        var qs = WF.qs, qsa = WF.qsa, esc = WF.esc;
         var photo = null;
 
-        WF.wireTabs("[data-tabs=m]", function (key) {
-          qs("#title").textContent = key === "new" ? "Thêm thành viên" : "Sửa thành viên";
-          qs("#apply").textContent = key === "new" ? "Thêm vào bản nháp" : "Cập nhật bản nháp";
-        });
+        /* Chế độ do data quyết định, không có tab bấm tay: có sẵn người đang sửa
+           (?member=m6) thì là Sửa, còn lại là Thêm. Cùng cách app thật quyết:
+           family-member-form.tsx -> const isUpdate = !!currentData */
+        var current = MOCK.memberById(new URLSearchParams(location.search).get("member"));
+        var editing = !!current;
+
+        function genderOf(m) {
+          return m.gender === "FEMALE" ? "Nữ" : "Nam";
+        }
+
+        function parentOf(id) {
+          for (var i = 0; i < MOCK.relations.length; i++) {
+            var r = MOCK.relations[i];
+            if (r.type === "PARENT" && r.toMemberId === id) return r.fromMemberId;
+          }
+          return null;
+        }
+
+        function applyMode() {
+          qs("#title").textContent = editing ? "Sửa thành viên" : "Thêm thành viên";
+          qs("#apply").textContent = editing ? "Cập nhật" : "Thêm";
+          qsa("[data-edit-only]").forEach(function (el) {
+            el.classList.toggle("hidden", !editing);
+          });
+        }
 
         var sel = qs("#fparent");
-        MOCK.members.filter(function (m) { return m.id !== "m6"; }).forEach(function (m) {
+        MOCK.members.filter(function (m) { return !current || m.id !== current.id; }).forEach(function (m) {
           var o = document.createElement("option");
           o.value = m.id;
           o.textContent = m.fullName + " · đời " + (m.generation + 1);
           sel.appendChild(o);
         });
-        sel.value = "m3";
+        sel.value = editing ? parentOf(current.id) || "" : "m3";
 
         qs("#picker").innerHTML = MOCK.photos.map(function (p) {
           return '<button class="thumb" data-ph="' + p.id + '" style="background:' + p.tint + '" title="' + esc(p.fileName) + '"></button>';
@@ -219,12 +268,77 @@
         });
 
         qs("#pick").addEventListener("click", function () { WF.openDialog("pick"); });
+
+        if (editing) {
+          qs("#fname").value = current.fullName;
+          qs("#fgender").value = genderOf(current);
+          qs("#fbirth").value = current.birthDate || "";
+          qs("#fdeath").value = current.deathDate || "";
+          qs("#ed-name").textContent = current.fullName;
+          qs("#ed-sub").textContent = genderOf(current) + " · sinh " + WF.formatDate(current.birthDate);
+          qs("#ed-note").value = current.note || "";
+          if (current.photoId) setPhoto(current.photoId, "ghim sẵn trên node");
+          else qs("#ed-pinned").classList.add("hidden");
+        }
+        applyMode();
+
         qs("#apply").addEventListener("click", function () {
-          qs("#dirty-hint").textContent = "Đã thêm vào bản nháp — bấm Lưu trên cây mới ghi";
-          WF.toast("Đã thêm vào bản nháp", "Chưa ghi gì lên máy chủ.", "success");
+          qs("#dirty-hint").textContent = editing
+            ? "Đã cập nhật bản nháp — bấm Lưu trên cây mới ghi"
+            : "Đã thêm vào bản nháp — bấm Lưu trên cây mới ghi";
+          WF.toast(editing ? "Đã cập nhật bản nháp" : "Đã thêm vào bản nháp", "Chưa ghi gì lên máy chủ.", "success");
         });
+        /* Cây không có thùng rác: xoá là xoá hẳn, nên phải gõ đúng tên.
+           Số người bị kéo theo do FE tự đếm trên cây đang có trong bộ nhớ —
+           không cần endpoint tiếng viện. */
+        function descendantsOf(id) {
+          var out = [], seen = {}, queue = [id];
+          seen[id] = true;
+          while (queue.length) {
+            var cur = queue.shift();
+            for (var i = 0; i < MOCK.relations.length; i++) {
+              var r = MOCK.relations[i];
+              if (r.type !== "PARENT" || r.fromMemberId !== cur) continue;
+              if (seen[r.toMemberId]) continue;
+              seen[r.toMemberId] = true;
+              out.push(r.toMemberId);
+              queue.push(r.toMemberId);
+            }
+          }
+          return out;
+        }
+
+        /* trim + không phân biệt hoa thường, giữ nguyên dấu: chuẩn hoá dấu thì
+           "Nguyen" cũng khớp "Nguyễn", ô xác nhận mất hết ý nghĩa. */
+        function norm(s) { return s.trim().toLowerCase(); }
+
         qs("#del").addEventListener("click", function () {
-          WF.toast("Vào thùng rác", "Khôi phục được trong 30 ngày.", "destructive");
+          if (!current) return;
+          var kids = descendantsOf(current.id);
+          qs("#del-name").textContent = current.fullName;
+          qs("#del-name2").textContent = current.fullName;
+          qs("#del-kids-wrap").classList.toggle("hidden", kids.length === 0);
+          qs("#del-kids-n").textContent = kids.length;
+          qs("#del-kids-list").textContent = kids.map(function (id) {
+            var m = MOCK.memberById(id);
+            return m ? m.fullName : id;
+          }).join(", ");
+          qs("#del-confirm").value = "";
+          qs("#del-confirm").placeholder = current.fullName;
+          qs("#del-ok").setAttribute("disabled", "true");
+          qs("#del-status").textContent = "";
+          WF.openDialog("del");
+        });
+        qs("#del-confirm").addEventListener("input", function () {
+          var ok = norm(qs("#del-confirm").value) === norm(current.fullName);
+          qs("#del-ok").toggleAttribute("disabled", !ok);
+          qs("#del-status").textContent = ok
+            ? "Khớp tên — được xoá."
+            : "Chưa khớp tên.";
+        });
+        qs("#del-ok").addEventListener("click", function () {
+          WF.closeDialog("del");
+          WF.toast("Đã xoá " + current.fullName, "Mất hẳn khỏi cây. Chỉ còn cách nhập lại từ tệp JSON đã xuất trước đó.", "destructive");
         });
         qs("#sb-trigger").addEventListener("click", function () {
           var sb = qs("#sidebar");

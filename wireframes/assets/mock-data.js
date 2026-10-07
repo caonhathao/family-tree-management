@@ -132,12 +132,9 @@
     { id: "ac22", at: "2026-09-10T07:48:00Z", byUserId: "u1", action: "MEMBER_ADDED",        targetType: "MEMBER", summary: "Nguyễn Thanh Hà" }
   ];
 
-  /* Thùng rác: cây thì dùng chung, media thì mỗi người một thùng. */
+  /* Thùng rác chỉ có ảnh: mỗi người một thùng, theo người xoá.
+     Cây không có thùng rác — xoá thành viên là xoá hẳn. */
   var trash = {
-    tree: [
-      { id: "t1", kind: "MEMBER", name: "Phạm Thị Dung", detail: "Sinh 11/02/1949", deletedById: "u1", deletedAt: "2026-09-26T20:11:00Z" },
-      { id: "t2", kind: "RELATIONSHIP", name: "Trần Quốc Bảo → Nguyễn Minh Khôi", detail: "Quan hệ cha – con", deletedById: "u1", deletedAt: "2026-09-25T10:04:00Z" }
-    ],
     media: [
       { id: "t3", kind: "PHOTO", name: "ba-ngoai-01.jpg", detail: "Album Ảnh gia đình", tint: "#d8e4d0", deletedById: "u2", deletedAt: "2026-09-26T19:40:00Z" },
       { id: "t4", kind: "PHOTO", name: "scan-trang-04.jpg", detail: "Album Ảnh gia đình", tint: "#e6ded2", deletedById: "u4", deletedAt: "2026-09-20T16:22:00Z" }

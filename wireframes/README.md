@@ -39,7 +39,7 @@ Quyết định sản phẩm theo màn nằm ở [`PLAN.md`](PLAN.md). Wireframe
 | `s08-member-form.html` | Hộp thoại thêm / sửa thành viên | `/group` | `06-workflow-user.md` §3.1–3.2 |
 | `s09-save-conflict.html` | Mâu thuẫn 409 khi lưu | `/group` | `02-pham-vi-sua.md` §3 · `03-pham-vi-them.md` §12 · `06-workflow-user.md` §6 |
 | `s10-activity.html` | Lịch sử thay đổi | `/group` (tab) | `03-pham-vi-them.md` §1 · `06-workflow-user.md` §7 |
-| `s11-trash.html` | Thùng rác — cây và ảnh | `/group` (tab) | `03-pham-vi-them.md` §2 · `06-workflow-user.md` Trục 2 |
+| `s11-trash.html` | Thùng rác ảnh | `/group` (tab) | `03-pham-vi-them.md` §2, §2b |
 | `s12-albums.html` | Album ảnh | `/group` (tab) | `03-pham-vi-them.md` §8 · `06-workflow-user.md` §8.2 |
 | `s13-events.html` | Sự kiện | `/group` (tab) | `03-pham-vi-them.md` §9 |
 | `s14-share-manage.html` | Quản lý link chia sẻ | `/group` (tab) | `03-pham-vi-them.md` §6 |
@@ -72,7 +72,6 @@ Bảng này dùng chung cho mọi màn hình, không lặp lại trên từng fi
 | Xem lịch sử album, ảnh, sự kiện | ✓ | ✓ | ✓ | — |
 | Tải ảnh lên | ✓ | ✓ | ✓ | — |
 | Sửa / xoá ảnh của mình | ✓ | ✓ | ✓ | — |
-| Khôi phục thành viên, quan hệ | ✓ | ✓ | — | — |
 | Khôi phục ảnh của mình | ✓ | ✓ | ✓ | — |
 | Sửa album của mình | ✓ | ✓ | ✓ | — |
 | Đổi vai trò người khác | ✓ | — | — | — |
@@ -91,7 +90,7 @@ Hai trục quyền, không phải một (`02-pham-vi-sua.md` §15, `06-workflow-
 Đây là lý do cột "Người xem" vẫn có ✓ ở phần media nhưng "—" ở phần cây, và vì sao
 `media.editOwn` không dính gì tới việc nâng vai trò lên Biên tập viên.
 
-Danh sách máy đọc được đầy đủ 28 khoá nằm ở `assets/ui.js` → `WF.PERM`. Bảng trên bỏ
+Danh sách máy đọc được đầy đủ 26 khoá nằm ở `assets/ui.js` → `WF.PERM`. Bảng trên bỏ
 `member.add`, `member.delete`, `member.deleteOther`, `relation.add`, `media.hide`,
 `event.edit` vì chúng gộp trong các dòng đã có.
 

@@ -191,7 +191,7 @@
     <div class="dialog hidden" id="dlg-del">
       <div class="dialog-header">
         <div class="dialog-title">Xoá toàn bộ sơ đồ?</div>
-        <div class="dialog-description">Có thể khôi phục trong 30 ngày. Album và ảnh không nằm trong sơ đồ này sẽ giữ nguyên.</div>
+        <div class="dialog-description">Xoá hẳn, không khôi phục được. Nếu cần thì xuất JSON trước; album và ảnh không nằm trong sơ đồ này sẽ giữ nguyên.</div>
       </div>
       <div class="dialog-footer">
         <button class="btn" data-variant="outline" data-close-dialog="dlg-del">Huỷ</button>
@@ -365,7 +365,7 @@
         });
         qs("#del-ok").addEventListener("click", function () {
           WF.closeDialog("dlg-del");
-          WF.toast("Đã xoá", "Vào Thùng rác, khôi phục được trong 30 ngày.", "success");
+          WF.toast("Đã xoá", "Xoá hẳn, không khôi phục được.", "success");
         });
 
         /* ---- zoom / fit ---- */
