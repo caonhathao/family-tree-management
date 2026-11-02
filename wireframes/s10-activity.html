@@ -10,23 +10,28 @@
     <div class="shell">
       <aside class="sidebar" id="sidebar" data-narrow="false">
         <div class="sidebar-header">
-          <button class="sidebar-menu-button" data-size="lg" id="hello">
-            <span class="sidebar-avatar-wrap">
-              <span class="sidebar-avatar" data-size="lg" data-color="--primary">N</span>
-            </span>
+          <a class="sidebar-menu-button" data-size="lg" href="s17-profile.html">
+            <span class="sidebar-avatar-wrap"><span class="sidebar-avatar" data-size="lg" data-color="--primary">N</span></span>
             <span class="text-sm font-bold hide-narrow">Xin chào</span>
             <span class="ico hide-narrow" style="margin-left: auto">›</span>
-          </button>
+          </a>
         </div>
         <div class="sidebar-content">
           <div class="sidebar-group">
-            <div class="sidebar-group-label">Danh sách</div>
-            <button class="sidebar-menu-button" data-size="lg">
-              <span class="sidebar-avatar-wrap">
-                <span class="sidebar-avatar" data-size="lg" data-color="--primary">N</span>
-              </span>
-              <span class="truncate hide-narrow">Nhà họ Nguyễn – Trần</span>
-            </button>
+            <div class="sidebar-group-label">Chung</div>
+            <a class="sidebar-menu-button" href="s17-profile.html"><span class="ico">◉</span><span class="hide-narrow">Thông tin cá nhân</span></a>
+            <a class="sidebar-menu-button" href="s04-forgot-reset.html"><span class="ico">⚿</span><span class="hide-narrow">Bảo mật</span></a>
+          </div>
+          <div class="sidebar-group">
+            <div class="sidebar-group-label">Cây</div>
+            <a class="sidebar-menu-button" href="s07-tree.html"><span class="ico">⌥</span><span class="hide-narrow">Cây gia phả</span></a>
+            <a class="sidebar-menu-button" href="s12-albums.html"><span class="ico">▣</span><span class="hide-narrow">Ảnh</span></a>
+            <a class="sidebar-menu-button" href="s13-events.html"><span class="ico">◷</span><span class="hide-narrow">Sự kiện</span></a>
+            <a class="sidebar-menu-button" data-active="true" href="s10-activity.html"><span class="ico">≡</span><span class="hide-narrow">Lịch sử thay đổi</span></a>
+          </div>
+          <div class="sidebar-group">
+            <div class="sidebar-group-label">Lưu trữ</div>
+            <a class="sidebar-menu-button" href="s11-trash.html"><span class="ico">⊘</span><span class="hide-narrow">Thùng rác</span></a>
           </div>
         </div>
       </aside>
@@ -36,9 +41,6 @@
           <button class="btn" data-variant="ghost" data-size="icon" id="sb-trigger" aria-label="Bật hoặc tắt thanh bên">☰</button>
           <div class="sep-v"></div>
           <h2>Lịch sử thay đổi</h2>
-          <div class="ml-auto flex items-center gap-2">
-            <a class="btn" data-variant="outline" data-size="sm" href="s07-tree.html">← Về cây</a>
-          </div>
         </header>
 
         <main class="app-main">
@@ -206,7 +208,6 @@
           var sb = qs("#sidebar");
           sb.setAttribute("data-narrow", sb.getAttribute("data-narrow") === "true" ? "false" : "true");
         });
-        qs("#hello").addEventListener("click", function () { location.href = "index.html"; });
         window.wfOnRole = render;
         render();
       })();

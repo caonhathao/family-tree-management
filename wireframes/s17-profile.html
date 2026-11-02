@@ -10,11 +10,11 @@
     <div class="shell">
       <aside class="sidebar" id="sidebar" data-narrow="false">
         <div class="sidebar-header">
-          <button class="sidebar-menu-button" data-size="lg" id="hello">
+          <a class="sidebar-menu-button" data-size="lg" href="s17-profile.html">
             <span class="sidebar-avatar-wrap"><span class="sidebar-avatar" data-size="lg" data-color="--primary">N</span></span>
             <span class="text-sm font-bold hide-narrow">Xin chào</span>
             <span class="ico hide-narrow" style="margin-left: auto">›</span>
-          </button>
+          </a>
         </div>
         <div class="sidebar-content">
           <div class="sidebar-group">
@@ -24,18 +24,14 @@
           </div>
           <div class="sidebar-group">
             <div class="sidebar-group-label">Cây</div>
-            <a class="sidebar-menu-button" href="s07-tree.html"><span class="ico">⌥</span><span class="hide-narrow">Về cây</span></a>
-            <a class="sidebar-menu-button" href="s10-activity.html"><span class="ico">≡</span><span class="hide-narrow">Lịch sử thay đổi</span></a>
+            <a class="sidebar-menu-button" href="s07-tree.html"><span class="ico">⌥</span><span class="hide-narrow">Cây gia phả</span></a>
+            <a class="sidebar-menu-button" href="s12-albums.html"><span class="ico">▣</span><span class="hide-narrow">Ảnh</span></a>
             <a class="sidebar-menu-button" href="s13-events.html"><span class="ico">◷</span><span class="hide-narrow">Sự kiện</span></a>
+            <a class="sidebar-menu-button" href="s10-activity.html"><span class="ico">≡</span><span class="hide-narrow">Lịch sử thay đổi</span></a>
           </div>
           <div class="sidebar-group">
             <div class="sidebar-group-label">Lưu trữ</div>
             <a class="sidebar-menu-button" href="s11-trash.html"><span class="ico">⊘</span><span class="hide-narrow">Thùng rác</span></a>
-          </div>
-        </div>
-        <div class="sidebar-footer">
-          <div class="text-xs muted" style="padding: 0 0.5rem">
-            Bỏ 5 mục chết: Danh sách nhóm, Lời mời, Kho lưu trữ, Hỗ trợ, Phản hồi.
           </div>
         </div>
       </aside>
@@ -320,7 +316,6 @@
         qs("#copy-inv").addEventListener("click", function () {
           WF.toast("Đã sao chép", "/invite/inv_9c41f2", "success");
         });
-        qs("#hello").addEventListener("click", function () { location.href = "index.html"; });
         qs("#sb-trigger").addEventListener("click", function () {
           var sb = qs("#sidebar");
           sb.setAttribute("data-narrow", sb.getAttribute("data-narrow") === "true" ? "false" : "true");
