@@ -1,8 +1,9 @@
 # Kế hoạch refactor frontend → từ SaaS sang app cá nhân
 
-> Trạng thái: **đề xuất, chưa ai code**.
+> Trạng thái: **đã chốt wireframe, bắt đầu frontend mock-first; backend audit API sau**.
 > Ngày khảo sát: 2026-09-27 · Phạm vi: `project/frontend/` (kế hoạch song song với [bộ khảo sát backend](../planing-refactor-be/README.md)).
 > Nhánh: `refactor/individual-ui`.
+> Plan triển khai frontend dùng mock data và ghi hợp đồng response cho backend audit: [2026-11-14-frontend-mock-first-implementation.md](../plans/2026-11-14-frontend-mock-first-implementation.md).
 
 ## Mục tiêu
 
