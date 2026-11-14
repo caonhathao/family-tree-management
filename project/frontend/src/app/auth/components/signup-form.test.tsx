@@ -35,8 +35,8 @@ import { SignupForm } from "./signup-form";
 const VALID = {
   fullName: "Nguyễn Văn A",
   email: "a@example.com",
-  password: "matkhau12345",
-  confirmPassword: "matkhau12345",
+  password: "MatkhauMoi123!",
+  confirmPassword: "MatkhauMoi123!",
 };
 
 describe("SignupForm", () => {

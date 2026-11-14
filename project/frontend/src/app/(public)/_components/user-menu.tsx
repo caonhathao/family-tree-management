@@ -114,7 +114,7 @@ export const UserMenu = ({
               className={"hover:cursor-pointer text-sm sm:text-base"}
               onClick={() => router.push("/auth?mode=register")}
             >
-              Đăng kí
+              Đăng ký
             </DropdownMenuItem>
           </DropdownMenuContent>
         )}

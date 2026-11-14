@@ -102,7 +102,7 @@ describe("LoginForm", () => {
       target: { value: "khong-ton-tai@example.com" },
     });
     fireEvent.change(screen.getByLabelText("Mật khẩu"), {
-      target: { value: "matkhau12345" },
+      target: { value: "MatkhauMoi123!" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Đăng nhập" }));
 
@@ -127,7 +127,7 @@ describe("LoginForm", () => {
       target: { value: "a@example.com" },
     });
     fireEvent.change(screen.getByLabelText("Mật khẩu"), {
-      target: { value: "matkhau12345" },
+      target: { value: "MatkhauMoi123!" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Đăng nhập" }));
 

@@ -65,8 +65,8 @@ describe("ResetPasswordPage", () => {
     render(<ResetPasswordPage />);
     const password = screen.getByLabelText("Mật khẩu mới");
     const confirm = screen.getByLabelText("Nhập lại mật khẩu mới");
-    fireEvent.change(password, { target: { value: "matkhau123" } });
-    fireEvent.change(confirm, { target: { value: "matkhau123" } });
+    fireEvent.change(password, { target: { value: "MatkhauMoi123!" } });
+    fireEvent.change(confirm, { target: { value: "MatkhauMoi123!" } });
     const submit = screen.getByRole("button", { name: "Đặt mật khẩu mới" });
     // ack unchecked → still disabled
     expect(submit).toBeDisabled();
@@ -79,7 +79,7 @@ describe("ResetPasswordPage", () => {
   it("shows mismatch error", async () => {
     render(<ResetPasswordPage />);
     fireEvent.change(screen.getByLabelText("Mật khẩu mới"), {
-      target: { value: "matkhau123" },
+      target: { value: "MatkhauMoi123!" },
     });
     fireEvent.change(screen.getByLabelText("Nhập lại mật khẩu mới"), {
       target: { value: "different1" },
@@ -94,10 +94,10 @@ describe("ResetPasswordPage", () => {
   it("successful reset toasts and shows login link", async () => {
     render(<ResetPasswordPage />);
     fireEvent.change(screen.getByLabelText("Mật khẩu mới"), {
-      target: { value: "matkhau123" },
+      target: { value: "MatkhauMoi123!" },
     });
     fireEvent.change(screen.getByLabelText("Nhập lại mật khẩu mới"), {
-      target: { value: "matkhau123" },
+      target: { value: "MatkhauMoi123!" },
     });
     fireEvent.click(screen.getByRole("checkbox"));
     await waitFor(() =>
@@ -108,7 +108,7 @@ describe("ResetPasswordPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Đặt mật khẩu mới" }));
     await waitFor(() =>
       expect(resetPasswordAction).toHaveBeenCalledWith({
-        password: "matkhau123",
+        password: "MatkhauMoi123!",
         token: "valid-token",
       }),
     );
@@ -135,10 +135,10 @@ describe("ResetPasswordPage", () => {
     } as never);
     render(<ResetPasswordPage />);
     fireEvent.change(screen.getByLabelText("Mật khẩu mới"), {
-      target: { value: "matkhau123" },
+      target: { value: "MatkhauMoi123!" },
     });
     fireEvent.change(screen.getByLabelText("Nhập lại mật khẩu mới"), {
-      target: { value: "matkhau123" },
+      target: { value: "MatkhauMoi123!" },
     });
     fireEvent.click(screen.getByRole("checkbox"));
     await waitFor(() =>

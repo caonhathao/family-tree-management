@@ -26,7 +26,7 @@ describe("ForgotPasswordSentPage", () => {
     vi.clearAllMocks();
     vi.mocked(useRouter).mockReturnValue({ push } as never);
     vi.mocked(useSearchParams).mockReturnValue(
-      new URLSearchParams("email=ha.nguyen%40example.com") as never,
+      new URLSearchParams("email=tester%40example.com") as never,
     );
     vi.mocked(forgotPasswordAction).mockResolvedValue({} as never);
   });
@@ -40,7 +40,7 @@ describe("ForgotPasswordSentPage", () => {
       "Nếu email này đã đăng ký, bạn sẽ nhận được link đặt lại mật khẩu trong vài phút. Câu trả lời này giống nhau dù email có tồn tại hay không.",
     );
     expect(screen.getByText("Email vừa dùng")).toBeInTheDocument();
-    expect(screen.getByText("ha.nguyen@example.com")).toBeInTheDocument();
+    expect(screen.getByText("tester@example.com")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Gửi lại" })).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Về đăng nhập" }),
@@ -52,7 +52,7 @@ describe("ForgotPasswordSentPage", () => {
     fireEvent.click(screen.getByRole("button", { name: "Gửi lại" }));
     await waitFor(() =>
       expect(forgotPasswordAction).toHaveBeenCalledWith({
-        email: "ha.nguyen@example.com",
+        email: "tester@example.com",
       }),
     );
     await waitFor(() =>
