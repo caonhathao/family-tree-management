@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export function LandingGuide() {
   return (
@@ -30,9 +31,9 @@ export function LandingGuide() {
           </div>
         </div>
         <div className={"mt-4"}>
-          <Link href={"/#huong-dan"} className={"underline"}>
-            Xem hướng dẫn từng bước
-          </Link>
+          <Button size={"lg"} asChild>
+            <Link href={"/auth?mode=register"}>Xem hướng dẫn từng bước</Link>
+          </Button>
         </div>
       </div>
     </section>

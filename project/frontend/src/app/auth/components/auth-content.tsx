@@ -13,7 +13,7 @@ const AuthContent = () => {
   const token = searchParams.get("token") || undefined;
   const isLogin = mode === "login";
 
-  const backHref = callbackUrl === "/" ? "/" : callbackUrl;
+  const backHref = callbackUrl;
 
   return (
     <AuthShell mode={isLogin ? "login" : "signup"} backHref={backHref}>

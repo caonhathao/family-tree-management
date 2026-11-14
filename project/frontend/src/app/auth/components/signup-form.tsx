@@ -13,12 +13,12 @@ import { Field, FieldDescription, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState, useTransition, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { IRegisterDto } from "@/modules/auth/auth.dto";
 import { RegisterSchema } from "@/modules/auth/auth.client-schemas";
-import { registerAction } from "@/modules/auth/auth.actions";
+import { registerAction, getInviteInfo } from "@/modules/auth/auth.actions";
 import { Toaster } from "@/components/shared/toast";
 import { EnvConfig } from "@/lib/env/env-config.lib";
 import { AuthBanner } from "@/components/auth/auth-banner";
@@ -44,6 +44,7 @@ export function SignupForm({
   const [expired, setExpired] = useState(false);
   const [success, setSuccess] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [groupName, setGroupName] = useState<string | null>(null);
 
   const {
     register,
@@ -59,6 +60,26 @@ export function SignupForm({
       confirmPassword: "",
     },
   });
+
+  useEffect(() => {
+    if (!token) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = (await getInviteInfo(token)) as
+          | { success?: boolean; data?: { groupName?: string } }
+          | undefined;
+        if (!cancelled && res && res.success && res.data?.groupName) {
+          setGroupName(res.data.groupName);
+        }
+      } catch {
+        // keep generic copy
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [token]);
 
   const submitLabel = token ? "Tạo tài khoản và tham gia" : "Tạo tài khoản";
 
@@ -100,12 +121,21 @@ export function SignupForm({
           return;
         }
         if (r.success === true) {
-          Toaster({
-            title: "Đã tạo tài khoản",
-            description: "Tiếp theo, tạo cây gia phả của riêng bạn.",
-            type: "success",
-            cancel: { label: "OK", onClick: () => {} },
-          });
+          if (token) {
+            Toaster({
+              title: "Đã vào nhóm",
+              description: `Bạn là Người xem trong nhóm “${groupName ?? "của người mời"}”.`,
+              type: "success",
+              cancel: { label: "OK", onClick: () => {} },
+            });
+          } else {
+            Toaster({
+              title: "Đã tạo tài khoản",
+              description: "Tiếp theo, tạo cây gia phả của riêng bạn.",
+              type: "success",
+              cancel: { label: "OK", onClick: () => {} },
+            });
+          }
           setSuccess(true);
         }
       } catch (e) {
@@ -143,8 +173,9 @@ export function SignupForm({
             <FieldGroup>
               {token ? (
                 <AuthBanner tone={"info"}>
-                  Sau khi tạo tài khoản, bạn sẽ vào thẳng nhóm của người mời với
-                  quyền Người xem.
+                  {groupName
+                    ? `Sau khi tạo tài khoản, bạn sẽ vào thẳng nhóm “${groupName}” với quyền Người xem.`
+                    : "Sau khi tạo tài khoản, bạn sẽ vào thẳng nhóm của người mời với quyền Người xem."}
                 </AuthBanner>
               ) : null}
               {expired ? (
@@ -203,6 +234,7 @@ export function SignupForm({
                     type={"button"}
                     variant={"outline"}
                     size={"icon"}
+                    aria-label={"Hi?n m?t kh?u"}
                     onClick={() => setIsPasswordVisible((v) => !v)}
                   >
                     {isPasswordVisible ? (
@@ -282,8 +314,11 @@ export function SignupForm({
 
                 {success ? (
                   <FieldDescription className={"text-center"}>
-                    <Link href={"/invite"} className={"underline"}>
-                      Tạo cây gia phả
+                    <Link
+                      href={token ? "/group" : "/invite"}
+                      className={"underline"}
+                    >
+                      {token ? "Vào cây gia phả của nhóm" : "Tạo cây gia phả"}
                     </Link>
                   </FieldDescription>
                 ) : null}

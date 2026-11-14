@@ -91,6 +91,17 @@ export async function registerAction(data: IRegisterDto, token?: string) {
   }
 }
 
+export async function getInviteInfo(token: string) {
+  try {
+    const res = await apiRequest(apiClient.invite.getInviteInfo.url(token), {
+      method: apiClient.invite.getInviteInfo.method,
+    });
+    return res;
+  } catch (err: unknown) {
+    return ResponseFactory.handleError(err);
+  }
+}
+
 export async function forgotPasswordAction(data: IForgotPasswordDto) {
   try {
     const res = await apiRequest(apiClient.auth.forgotPassword.url, {

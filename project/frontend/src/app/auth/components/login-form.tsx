@@ -119,6 +119,7 @@ export function LoginForm({
                     type={"button"}
                     variant={"outline"}
                     size={"icon"}
+                    aria-label={"Hiện mật khẩu"}
                     onClick={() => setIsPasswordVisible((v) => !v)}
                   >
                     {isPasswordVisible ? (
