@@ -199,13 +199,12 @@ export const GroupContentPage = ({
       }) as Parameters<typeof layoutTree>[0],
       (draft.relationships as unknown[]).map((r: unknown) => {
         const rr = r as Record<string, unknown>;
+        const isChild = rr.type === "CHILD";
         return {
           id: rr.localId,
-          fromId: rr.fromMemberId,
-          toId: rr.toMemberId,
-          kind: (rr.type === "CHILD" ? "PARENT" : rr.type) as
-            | "PARENT"
-            | "SPOUSE",
+          fromId: isChild ? rr.toMemberId : rr.fromMemberId,
+          toId: isChild ? rr.fromMemberId : rr.toMemberId,
+          kind: (isChild ? "PARENT" : rr.type) as "PARENT" | "SPOUSE",
         };
       }) as Parameters<typeof layoutTree>[1],
     );

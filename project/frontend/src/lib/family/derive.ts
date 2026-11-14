@@ -339,6 +339,8 @@ function toArray<T>(v: unknown): T[] {
 
 function toMapEntries(v: unknown): Array<[string, unknown]> {
   if (v instanceof Map) return Array.from(v.entries());
+  if (v instanceof Set)
+    return Array.from(v).map((item, i) => [String(i), item]);
   if (Array.isArray(v)) return v.map((item, i) => [String(i), item]);
   if (v && typeof v === "object")
     return Object.entries(v as Record<string, unknown>);
@@ -370,29 +372,9 @@ export function buildOperations(
   }
 
   // created relations
-  const createdRels: unknown[] = Array.isArray(dirty.createdRelations)
-    ? dirty.createdRelations
-    : dirty.createdRelations instanceof Set
-      ? Array.from(dirty.createdRelations)
-      : dirty.createdRelations instanceof Map
-        ? Array.from(dirty.createdRelations.values())
-        : [];
-  // If createdRelations is a Map keyed by clientRef with value possibly scalar, handle entries:
-  if (
-    dirty.createdRelations instanceof Map &&
-    createdRels.length === dirty.createdRelations.size &&
-    createdRels.every((x) => typeof x === "object" && x !== null)
-  ) {
-    // ok
-  } else if (dirty.createdRelations instanceof Map) {
-    // fallback already values
-  }
   for (const [key, value] of toMapEntries(dirty.createdRelations)) {
-    // skip if we already pushed via array path? Guard: only process if not already
-    void key;
     const rel = toDirtyRelation(value, key);
     if (!rel) continue;
-    // avoid duplicate when createdRelations was array handled above? We iterate map/array uniformly via toMapEntries; for arrays it maps index->item, fine.
     ops.push({
       type: "RELATION_CREATE",
       clientRef: rel.clientRef,
@@ -401,7 +383,6 @@ export function buildOperations(
       kind: rel.kind,
     });
   }
-  // If createdRelations was an array, toMapEntries converts to index->item, good. But we also ran loop above? We used createdRels unused; remove duplicate by clearing? We already only one loop. Good.
 
   // updated members
   for (const [key, value] of toMapEntries(dirty.updated)) {
@@ -440,13 +421,23 @@ export function applyIdMap(
   idMap: Record<string, string>,
 ): ITreeData {
   const mapId = (id: string) => (id in idMap ? idMap[id] : id);
+  const newPositions: Record<string, { x: number; y: number }> = {};
+  for (const [key, val] of Object.entries(tree.positions)) {
+    newPositions[mapId(key)] = val;
+  }
   return {
     ...tree,
-    members: tree.members.map((m) => ({ ...m, id: mapId(m.id) })),
+    members: tree.members.map((m) => ({
+      ...m,
+      id: mapId(m.id),
+      parentId: m.parentId ? mapId(m.parentId) : m.parentId,
+      spouseId: m.spouseId ? mapId(m.spouseId) : m.spouseId,
+    })),
     relationships: tree.relationships.map((r) => ({
       ...r,
       fromId: mapId(r.fromId),
       toId: mapId(r.toId),
     })),
+    positions: newPositions,
   };
 }
