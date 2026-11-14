@@ -1,3 +1,12 @@
+import {
+  Network,
+  Save,
+  Images,
+  CalendarHeart,
+  Link2,
+  History,
+} from "lucide-react";
+
 export function LandingFeatures() {
   return (
     <section className={"mx-auto max-w-6xl px-4 py-8"}>
@@ -12,16 +21,22 @@ export function LandingFeatures() {
           </p>
           <div className={"mt-3 flex flex-col gap-3"}>
             <div>
-              <h3 className={"text-sm font-semibold"}>Vẽ cây tự động</h3>
+              <div className={"flex items-center gap-2"}>
+                <Network className={"h-4 w-4"} />
+                <h3 className={"text-sm font-semibold"}>Vẽ cây tự động</h3>
+              </div>
               <p className={"text-xs text-muted-foreground"}>
                 Cha mẹ – con cái, vợ – chồng được nối tự động; kéo thả để bày
                 theo ý cả nhà.
               </p>
             </div>
             <div>
-              <h3 className={"text-sm font-semibold"}>
-                Một nút Lưu cho cả nhóm
-              </h3>
+              <div className={"flex items-center gap-2"}>
+                <Save className={"h-4 w-4"} />
+                <h3 className={"text-sm font-semibold"}>
+                  Một nút Lưu cho cả nhóm
+                </h3>
+              </div>
               <p className={"text-xs text-muted-foreground"}>
                 Mọi sửa đổi lưu thành một phiên bản — cả nhà cùng thấy một cây
                 duy nhất.
@@ -36,15 +51,21 @@ export function LandingFeatures() {
           </p>
           <div className={"mt-3 flex flex-col gap-3"}>
             <div>
-              <h3 className={"text-sm font-semibold"}>
-                Ảnh gắn theo từng người
-              </h3>
+              <div className={"flex items-center gap-2"}>
+                <Images className={"h-4 w-4"} />
+                <h3 className={"text-sm font-semibold"}>
+                  Ảnh gắn theo từng người
+                </h3>
+              </div>
               <p className={"text-xs text-muted-foreground"}>
                 Ảnh hồ sơ và album nằm ngay trên cây, gắn với đúng thành viên.
               </p>
             </div>
             <div>
-              <h3 className={"text-sm font-semibold"}>Sự kiện gia đình</h3>
+              <div className={"flex items-center gap-2"}>
+                <CalendarHeart className={"h-4 w-4"} />
+                <h3 className={"text-sm font-semibold"}>Sự kiện gia đình</h3>
+              </div>
               <p className={"text-xs text-muted-foreground"}>
                 Giỗ, sinh nhật, ngày kỷ niệm gắn với người — xem theo lịch của
                 cây.
@@ -59,14 +80,24 @@ export function LandingFeatures() {
           </p>
           <div className={"mt-3 flex flex-col gap-3"}>
             <div>
-              <h3 className={"text-sm font-semibold"}>Mời bằng link có hạn</h3>
+              <div className={"flex items-center gap-2"}>
+                <Link2 className={"h-4 w-4"} />
+                <h3 className={"text-sm font-semibold"}>
+                  Mời bằng link có hạn
+                </h3>
+              </div>
               <p className={"text-xs text-muted-foreground"}>
                 Link mời hết hạn và thu hồi được; khách vào chỉ xem, không sửa
                 được.
               </p>
             </div>
             <div>
-              <h3 className={"text-sm font-semibold"}>Lịch sử mọi thay đổi</h3>
+              <div className={"flex items-center gap-2"}>
+                <History className={"h-4 w-4"} />
+                <h3 className={"text-sm font-semibold"}>
+                  Lịch sử mọi thay đổi
+                </h3>
+              </div>
               <p className={"text-xs text-muted-foreground"}>
                 Ai sửa gì đều được ghi lại; ảnh bạn xoá nhầm còn khôi phục được
                 trong 30 ngày.

@@ -27,12 +27,12 @@ export function LandingGuide() {
           </div>
           <div className={"flex items-center gap-3"}>
             <span className={"font-bold"}>4</span>
-            <span className={"font-semibold"}>Mời người thân cùng dùng</span>
+            <span className={"font-semibold"}>Mời người thân cùng dựng</span>
           </div>
         </div>
         <div className={"mt-4"}>
           <Button size={"lg"} asChild>
-            <Link href={"/auth?mode=register"}>Xem hướng dẫn từng bước</Link>
+            <Link href={"/#huong-dan"}>Xem hướng dẫn từng bước</Link>
           </Button>
         </div>
       </div>
