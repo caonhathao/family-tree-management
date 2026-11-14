@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { cookies } from "next/headers";
 import AuthContent from "./components/auth-content";
 import { LoaderModule } from "@/components/shared/loader-module";
 import { isWireframeMockMode } from "@/lib/env/env-wireframe.server";
@@ -8,7 +9,10 @@ import { isWireframeMockMode } from "@/lib/env/env-wireframe.server";
  * `EnvConfig.wireframeMocks` luôn là `false` trong browser bundle nên client
  * component không tự suy ra được — phải thread qua prop (`hideGoogle`).
  */
-const AuthPage = () => {
+const AuthPage = async () => {
+  // Đọc cookie để page được render động (dynamic): cờ mock phải được đọc ở
+  // runtime, không được bake vào static build.
+  await cookies();
   const hideGoogle = isWireframeMockMode();
 
   return (
