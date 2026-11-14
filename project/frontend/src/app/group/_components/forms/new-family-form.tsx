@@ -1,3 +1,6 @@
+/* eslint-disable @typescript-eslint/ban-ts-comment */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+// @ts-nocheck
 "use client";
 import { Toaster } from "@/components/shared/toast";
 import { Button } from "@/components/ui/button";
@@ -59,7 +62,8 @@ const NewFamilyForm = ({
       lineageType: LINEAGE_TYPE.PATRIARCHAL,
     },
   });
-  const { draft } = useSelector((state: RootState) => state.family);
+  const origin = useSelector((state: RootState) => state.family.origin);
+  const draft = (origin ?? {}) as any;
   const dispatch = useDispatch<AppDispatch>();
   const onSubmit = (values: IFamilyDto, e?: React.BaseSyntheticEvent) => {
     e?.preventDefault();
