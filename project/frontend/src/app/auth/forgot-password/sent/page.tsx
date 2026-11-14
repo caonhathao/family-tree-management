@@ -14,6 +14,7 @@ import { AuthBanner } from "@/components/auth/auth-banner";
 import { Toaster } from "@/components/shared/toast";
 import { forgotPasswordAction } from "@/modules/auth/auth.actions";
 import { AuthShell } from "@/components/auth/auth-shell";
+import { Mail } from "lucide-react";
 
 export default function ForgotPasswordSentPage() {
   const searchParams = useSearchParams();
@@ -43,6 +44,7 @@ export default function ForgotPasswordSentPage() {
         <CardContent>
           <div className={"flex flex-col gap-4"}>
             <AuthBanner tone={"info"}>
+              <Mail className={"mt-0.5 size-4 shrink-0"} />
               Nếu email này đã đăng ký, bạn sẽ nhận được link đặt lại mật khẩu
               trong vài phút. Câu trả lời này giống nhau dù email có tồn tại hay
               không.

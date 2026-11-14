@@ -22,6 +22,7 @@ import { resetPasswordAction } from "@/modules/auth/auth.actions";
 import { Toaster } from "@/components/shared/toast";
 import { AuthBanner } from "@/components/auth/auth-banner";
 import { AuthShell } from "@/components/auth/auth-shell";
+import { AlertTriangle } from "lucide-react";
 
 export default function ResetPasswordPage() {
   const searchParams = useSearchParams();
@@ -167,6 +168,7 @@ export default function ResetPasswordPage() {
           <form onSubmit={handleSubmit(onSubmit)}>
             <FieldGroup>
               <AuthBanner tone={"warn"}>
+                <AlertTriangle className={"mt-0.5 size-4 shrink-0"} />
                 Đổi mật khẩu sẽ khiến bạn bị đăng xuất khỏi mọi thiết bị, kể cả
                 những thiết bị đang dùng cây này.
               </AuthBanner>
