@@ -13,3 +13,9 @@ Mock file: `src/mocks/wireframe/auth.mock.ts`, `src/mocks/wireframe/invite.mock.
 | Reset password | s04-forgot-reset | success / invalid token | POST | `/api/auth/reset` | Public | `{ password, token }` | `null` | 400 `errors.token: ["RESET_TOKEN_INVALID"]` | Existing |
 | Logout | app shell | — | POST | `/api/auth/logout` | Cookie | — | `null` | — | Existing |
 | Invite info | s05-invite | valid / expired stop | GET | `/api/invite/:token` | Public | path `token` | `{ token, status: "valid", groupName, inviterName, role: "VIEWER", expiresAt, groupId }` | 404 `{ message: "Link mời không còn hiệu lực", errors: { token: ["INVITE_EXPIRED"] } }` | Existing (GET /invite/:token) — audit response shape (needed by FE Task 6 banner) |
+
+## Real backend notes (Task 4)
+
+- **Forgot password** (`POST /api/auth/forgot-password`, body `{ email }`): backend always returns `200 { success: true, code: 200, message: "OK", data: null }` for both known and unknown emails (no email enumeration). Any email format validation happens client-side. The reset link is delivered out-of-band; the frontend never receives a token from this endpoint.
+- **Reset password** (`POST /api/auth/reset`, body `{ password, token }`): consumes the reset token (single-use). On success the backend revokes **all** existing sessions for the account, so the frontend must clear `access_token` / `refresh_token` cookies (handled by `resetPasswordAction`). Invalid/expired token → `400 { errors: { token: ["RESET_TOKEN_INVALID"] } }`.
+- **Register token passthrough**: when an invite token is present it is forwarded as `?token=` query param (not in the body). Backend joins the new user to the invite's group as `VIEWER` when the token is valid; expired/unknown tokens return `404 { errors: { token: ["INVITE_EXPIRED"] } }`.

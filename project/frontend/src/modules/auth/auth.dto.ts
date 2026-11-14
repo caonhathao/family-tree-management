@@ -24,6 +24,16 @@ export interface IRegisterDto {
   password: string;
   confirmPassword: string;
   fullName: string;
+  token?: string;
+}
+
+export interface IForgotPasswordDto {
+  email: string;
+}
+
+export interface IResetPasswordDto {
+  password: string;
+  token?: string;
 }
 
 export interface ILoginBaseDto {

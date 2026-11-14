@@ -3,6 +3,8 @@
 import { redirect } from "next/navigation";
 import {
   IRegisterDto,
+  IForgotPasswordDto,
+  IResetPasswordDto,
   ILoginBaseDto,
   IAuthResponseDto,
   IGoogleLoginDto,
@@ -48,7 +50,7 @@ const setAuthCookies = async (tokens: {
   });
 };
 
-export async function registerAction(data: IRegisterDto) {
+export async function registerAction(data: IRegisterDto, token?: string) {
   try {
     let tokens:
       | {
@@ -59,11 +61,14 @@ export async function registerAction(data: IRegisterDto) {
         }
       | undefined;
 
+    const inviteToken = token ?? data.token;
+
     const res = await apiRequest<IAuthResponseDto>(
       apiClient.auth.register.url,
       {
         method: apiClient.auth.register.method,
         body: data,
+        query: inviteToken ? { token: inviteToken } : undefined,
       },
     );
 
@@ -78,6 +83,35 @@ export async function registerAction(data: IRegisterDto) {
         } as ISuccessResponse;
       }
     }
+  } catch (err: unknown) {
+    return ResponseFactory.handleError(err);
+  }
+}
+
+export async function forgotPasswordAction(data: IForgotPasswordDto) {
+  try {
+    const res = await apiRequest(apiClient.auth.forgotPassword.url, {
+      method: apiClient.auth.forgotPassword.method,
+      body: data,
+    });
+    return res;
+  } catch (err: unknown) {
+    return ResponseFactory.handleError(err);
+  }
+}
+
+export async function resetPasswordAction(data: IResetPasswordDto) {
+  try {
+    const res = await apiRequest(apiClient.auth.resetPassword.url, {
+      method: apiClient.auth.resetPassword.method,
+      body: data,
+    });
+
+    const cookieStore = await cookies();
+    cookieStore.delete("access_token");
+    cookieStore.delete("refresh_token");
+
+    return res;
   } catch (err: unknown) {
     return ResponseFactory.handleError(err);
   }
