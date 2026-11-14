@@ -234,7 +234,7 @@ export function SignupForm({
                     type={"button"}
                     variant={"outline"}
                     size={"icon"}
-                    aria-label={"Hi?n m?t kh?u"}
+                    aria-label={"Hiện mật khẩu"}
                     onClick={() => setIsPasswordVisible((v) => !v)}
                   >
                     {isPasswordVisible ? (
