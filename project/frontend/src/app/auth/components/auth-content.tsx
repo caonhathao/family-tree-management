@@ -5,7 +5,7 @@ import { LoginForm } from "@/app/auth/components/login-form";
 import { SignupForm } from "@/app/auth/components/signup-form";
 import { useSearchParams } from "next/navigation";
 
-const AuthContent = () => {
+const AuthContent = ({ hideGoogle = false }: { hideGoogle?: boolean }) => {
   const searchParams = useSearchParams();
 
   const mode = searchParams.get("mode") || "login";
@@ -18,9 +18,17 @@ const AuthContent = () => {
   return (
     <AuthShell mode={isLogin ? "login" : "signup"} backHref={backHref}>
       {isLogin ? (
-        <LoginForm callback={callbackUrl} token={token} />
+        <LoginForm
+          callback={callbackUrl}
+          token={token}
+          hideGoogle={hideGoogle}
+        />
       ) : (
-        <SignupForm callback={callbackUrl} token={token} />
+        <SignupForm
+          callback={callbackUrl}
+          token={token}
+          hideGoogle={hideGoogle}
+        />
       )}
     </AuthShell>
   );

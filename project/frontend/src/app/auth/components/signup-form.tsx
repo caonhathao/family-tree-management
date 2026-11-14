@@ -18,7 +18,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { IRegisterDto } from "@/modules/auth/auth.dto";
 import { RegisterSchema } from "@/modules/auth/auth.client-schemas";
-import { registerAction, getInviteInfo } from "@/modules/auth/auth.actions";
+import { registerAction } from "@/modules/auth/auth.actions";
+import { getInviteGroupInfoAction } from "@/modules/group-family/group-family.actions";
 import { Toaster } from "@/components/shared/toast";
 import { EnvConfig } from "@/lib/env/env-config.lib";
 import { AuthBanner } from "@/components/auth/auth-banner";
@@ -30,12 +31,19 @@ import Link from "next/link";
 interface SignupFormProps extends React.ComponentProps<"div"> {
   callback?: string;
   token?: string;
+  /**
+   * `true` khi chạy wireframe mock mode → ẩn nút Google (không có OAuth thật).
+   * Prop này được server component (`src/app/auth/page.tsx`) tính và truyền
+   * xuống, vì `EnvConfig.wireframeMocks` luôn `false` trong browser bundle.
+   */
+  hideGoogle?: boolean;
 }
 
 export function SignupForm({
   className,
   callback,
   token,
+  hideGoogle = false,
   ...props
 }: SignupFormProps) {
   const router = useRouter();
@@ -43,8 +51,8 @@ export function SignupForm({
   const [isPending, startTransition] = useTransition();
   const [expired, setExpired] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [groupName, setGroupName] = useState<string | null>(null);
+  const [joinedGroupId, setJoinedGroupId] = useState<string | null>(null);
 
   const {
     register,
@@ -66,11 +74,13 @@ export function SignupForm({
     let cancelled = false;
     (async () => {
       try {
-        const res = (await getInviteInfo(token)) as
-          | { success?: boolean; data?: { groupName?: string } }
+        const res = (await getInviteGroupInfoAction(token)) as
+          | { groupName?: string; name?: string }
+          | null
           | undefined;
-        if (!cancelled && res && res.success && res.data?.groupName) {
-          setGroupName(res.data.groupName);
+        const name = res?.groupName ?? res?.name;
+        if (!cancelled && name) {
+          setGroupName(name);
         }
       } catch {
         // keep generic copy
@@ -85,7 +95,6 @@ export function SignupForm({
 
   const onSubmit = (values: IRegisterDto) => {
     if (expired) return;
-    setFieldErrors({});
     startTransition(async () => {
       try {
         const result = await registerAction(values, token);
@@ -94,6 +103,7 @@ export function SignupForm({
               success?: boolean;
               code?: number;
               message?: string;
+              groupId?: string;
               errors?: Record<string, string[]>;
             }
           | undefined;
@@ -122,6 +132,7 @@ export function SignupForm({
         }
         if (r.success === true) {
           if (token) {
+            setJoinedGroupId(r.groupId ?? null);
             Toaster({
               title: "Đã vào nhóm",
               description: `Bạn là Người xem trong nhóm “${groupName ?? "của người mời"}”.`,
@@ -213,11 +224,6 @@ export function SignupForm({
                     {errors.email.message}
                   </span>
                 )}
-                {fieldErrors.email && (
-                  <span className={"text-xs text-red-500"}>
-                    {fieldErrors.email}
-                  </span>
-                )}
               </Field>
               <Field>
                 <Label htmlFor={"password"}>Mật khẩu</Label>
@@ -281,7 +287,7 @@ export function SignupForm({
                   {isPending ? "Đang tạo tài khoản" : submitLabel}
                 </Button>
 
-                {!EnvConfig.wireframeMocks && (
+                {!hideGoogle && (
                   <GoogleOAuthProvider clientId={EnvConfig.googleClientId}>
                     <GoogleLogin
                       onSuccess={(credentialResponse) => {
@@ -315,7 +321,11 @@ export function SignupForm({
                 {success ? (
                   <FieldDescription className={"text-center"}>
                     <Link
-                      href={token ? "/group" : "/invite"}
+                      href={
+                        token
+                          ? `/group?groupId=${joinedGroupId ?? ""}`
+                          : "/invite"
+                      }
                       className={"underline"}
                     >
                       {token ? "Vào cây gia phả của nhóm" : "Tạo cây gia phả"}

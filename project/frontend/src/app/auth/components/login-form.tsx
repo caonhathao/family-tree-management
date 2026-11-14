@@ -29,12 +29,19 @@ import { loginGoogleAction } from "@/modules/auth/auth.actions";
 interface LoginFormProps extends React.ComponentProps<"div"> {
   callback?: string;
   token?: string;
+  /**
+   * `true` khi chạy wireframe mock mode → ẩn nút Google (không có OAuth thật).
+   * Prop này được server component (`src/app/auth/page.tsx`) tính và truyền
+   * xuống, vì `EnvConfig.wireframeMocks` luôn `false` trong browser bundle.
+   */
+  hideGoogle?: boolean;
 }
 
 export function LoginForm({
   className,
   callback,
   token,
+  hideGoogle = false,
   ...props
 }: LoginFormProps) {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
@@ -156,7 +163,7 @@ export function LoginForm({
                   {isPending ? "Đang đăng nhập" : "Đăng nhập"}
                 </Button>
 
-                {!EnvConfig.wireframeMocks && (
+                {!hideGoogle && (
                   <GoogleOAuthProvider clientId={EnvConfig.googleClientId}>
                     <GoogleLogin
                       onSuccess={(credentialResponse) => {
