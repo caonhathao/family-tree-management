@@ -8,6 +8,7 @@ import { EnvConfig } from "@/lib/env/env-config.lib";
 import { mockUserIdFromToken } from "@/mocks/wireframe/db";
 import { getInviteGroupInfoAction } from "@/modules/group-family/group-family.actions";
 import { JoinCard } from "./components/join-card";
+import InviteContentPage from "./invite-content-page";
 
 type SearchParams = { token?: string } | Promise<{ token?: string }>;
 
@@ -36,8 +37,8 @@ export default async function InvitePage({
     : !!accessToken;
 
   if (!token) {
-    // Task 9 handles the no-token creation flow.
-    return null;
+    // Legacy no-token creation flow; Task 9 will replace this branch.
+    return <InviteContentPage />;
   }
 
   const info = (await getInviteGroupInfoAction(token)) as {

@@ -1,0 +1,143 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi, beforeEach } from "vitest";
+
+vi.mock("next/headers", () => ({
+  cookies: vi.fn(),
+  headers: vi.fn(async () => ({ get: vi.fn(() => null) })),
+}));
+
+vi.mock("@/lib/env/env-config.lib", () => ({
+  EnvConfig: { backendApiUrl: "http://localhost:3001", wireframeMocks: true },
+}));
+
+vi.mock("@/modules/group-family/group-family.actions", () => ({
+  getInviteGroupInfoAction: vi.fn(),
+  joinGroupAction: vi.fn(),
+}));
+
+vi.mock("next/navigation", () => ({
+  useRouter: vi.fn(),
+  useSearchParams: vi.fn(),
+}));
+
+import { cookies } from "next/headers";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  getInviteGroupInfoAction,
+  joinGroupAction,
+} from "@/modules/group-family/group-family.actions";
+import InvitePage from "./page";
+
+const TOKEN = "inv_9c41f2";
+const EXPIRES_AT = "2026-11-21T12:00:00.000Z";
+
+describe("InvitePage", () => {
+  const push = vi.fn();
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(useRouter).mockReturnValue({ push } as never);
+    vi.mocked(useSearchParams).mockReturnValue(new URLSearchParams() as never);
+    vi.mocked(cookies).mockResolvedValue({
+      get: vi.fn(() => undefined),
+    } as never);
+    vi.mocked(getInviteGroupInfoAction).mockResolvedValue({
+      inviterName: "Nguyễn Thanh Hà",
+      groupName: "Nhà họ Nguyễn – Trần",
+      role: "VIEWER",
+      expiresAt: EXPIRES_AT,
+      groupId: "grp_demo",
+    } as never);
+    vi.mocked(joinGroupAction).mockResolvedValue({
+      groupId: "grp_demo",
+    } as never);
+  });
+
+  it("renders valid invite for logged-out user from response data", async () => {
+    const ui = await InvitePage({ searchParams: { token: TOKEN } });
+    render(ui as never);
+
+    expect(
+      screen.getByText("Nguyễn Thanh Hà mời bạn vào nhóm"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Nhà họ Nguyễn – Trần")).toBeInTheDocument();
+    expect(screen.getByText("Vai trò khi vào")).toBeInTheDocument();
+    expect(screen.getByText("Người xem")).toBeInTheDocument();
+    expect(screen.getByText("không sửa được cây")).toBeInTheDocument();
+    expect(
+      screen.getByText("Bạn có muốn tham gia nhóm này không?"),
+    ).toBeInTheDocument();
+
+    const loginLink = screen.getByRole("link", {
+      name: "Đăng nhập và tham gia",
+    });
+    expect(loginLink).toHaveAttribute(
+      "href",
+      `/auth?mode=login&token=${TOKEN}`,
+    );
+
+    const registerLink = screen.getByRole("link", {
+      name: "Đăng ký và tham gia",
+    });
+    expect(registerLink).toHaveAttribute(
+      "href",
+      `/auth?mode=register&token=${TOKEN}`,
+    );
+
+    expect(
+      screen.getByText(new RegExp(`Link hết hạn: \\d{2}/\\d{2}/\\d{4}`)),
+    ).toBeInTheDocument();
+  });
+
+  it("renders expired stop screen with no register/tree links", async () => {
+    vi.mocked(getInviteGroupInfoAction).mockResolvedValue(null as never);
+
+    const ui = await InvitePage({ searchParams: { token: "inv_old" } });
+    render(ui as never);
+
+    expect(screen.getByText("Link mời không còn hiệu lực")).toBeInTheDocument();
+    const bodyPara = screen.getByText((_, element) => {
+      return (
+        element?.tagName === "P" &&
+        /Link này đã/.test(element.textContent || "")
+      );
+    });
+    expect(bodyPara.textContent?.replace(/\\s+/g, " ").trim()).toBe(
+      "Link này đã hết hạn hoặc không tồn tại (bị thu hồi). Nhờ chủ nhóm tạo link mới để vào nhóm.",
+    );
+    const homeLink = screen.getByRole("link", { name: "Về trang chủ" });
+    expect(homeLink).toHaveAttribute("href", "/");
+
+    const links = screen.getAllByRole("link");
+    for (const link of links) {
+      const href = link.getAttribute("href") || "";
+      expect(href).not.toMatch(/\/auth/);
+      expect(href).not.toMatch(/\/invite/);
+    }
+  });
+
+  it("renders real join CTA for logged-in mock session", async () => {
+    vi.mocked(cookies).mockResolvedValue({
+      get: vi.fn((name: string) =>
+        name === "access_token" ? { value: "mock.u1" } : undefined,
+      ),
+    } as never);
+
+    const ui = await InvitePage({ searchParams: { token: TOKEN } });
+    render(ui as never);
+
+    const joinButton = screen.getByRole("button", { name: "Tham gia" });
+    fireEvent.click(joinButton);
+
+    await waitFor(() => expect(joinGroupAction).toHaveBeenCalledWith(TOKEN));
+    await waitFor(() =>
+      expect(push).toHaveBeenCalledWith("/group?groupId=grp_demo"),
+    );
+  });
+
+  it("falls back to legacy no-token creation screen", async () => {
+    const ui = await InvitePage({ searchParams: {} });
+    render(ui as never);
+    expect(screen.getByText("Lời mời không hợp lệ")).toBeInTheDocument();
+  });
+});
