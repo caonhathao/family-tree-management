@@ -21,7 +21,6 @@ import {
   forgotPasswordAction,
   resetPasswordAction,
   registerAction,
-  getInviteInfo,
 } from "./auth.actions";
 
 describe("auth actions guest flows", () => {
@@ -128,22 +127,6 @@ describe("auth actions guest flows", () => {
           fullName: "A",
         },
         query: { token: "tok2" },
-      }),
-    );
-  });
-
-  it("getInviteInfo calls invite url", async () => {
-    vi.mocked(apiRequest).mockResolvedValue({
-      success: true,
-      code: 200,
-      message: "OK",
-      data: { groupName: "Nhà họ Nguyễn – Trần" },
-    } as never);
-    await getInviteInfo("tok");
-    expect(apiRequest).toHaveBeenCalledWith(
-      apiClient.invite.getInviteInfo.url("tok"),
-      expect.objectContaining({
-        method: apiClient.invite.getInviteInfo.method,
       }),
     );
   });

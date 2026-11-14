@@ -50,7 +50,15 @@ const setAuthCookies = async (tokens: {
   });
 };
 
-export async function registerAction(data: IRegisterDto, token?: string) {
+export interface IRegisterActionResult extends ISuccessResponse {
+  /** Id của nhóm vừa được join (khi đăng ký bằng link mời hợp lệ). */
+  groupId?: string;
+}
+
+export async function registerAction(
+  data: IRegisterDto,
+  token?: string,
+): Promise<IRegisterActionResult | ApiResponse<never, unknown> | undefined> {
   try {
     let tokens:
       | {
@@ -66,14 +74,13 @@ export async function registerAction(data: IRegisterDto, token?: string) {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { token: _inviteToken, ...body } = data;
 
-    const res = await apiRequest<IAuthResponseDto>(
-      apiClient.auth.register.url,
-      {
-        method: apiClient.auth.register.method,
-        body,
-        query: inviteToken ? { token: inviteToken } : undefined,
-      },
-    );
+    const res = await apiRequest<
+      IAuthResponseDto & { group?: { id?: string; name?: string } }
+    >(apiClient.auth.register.url, {
+      method: apiClient.auth.register.method,
+      body,
+      query: inviteToken ? { token: inviteToken } : undefined,
+    });
 
     if (res && "data" in res && res.data != undefined) {
       tokens = res.data.tokens;
@@ -83,20 +90,10 @@ export async function registerAction(data: IRegisterDto, token?: string) {
         return {
           success: true,
           message: "Register successfully",
-        } as ISuccessResponse;
+          groupId: res.data.group?.id,
+        } as IRegisterActionResult;
       }
     }
-  } catch (err: unknown) {
-    return ResponseFactory.handleError(err);
-  }
-}
-
-export async function getInviteInfo(token: string) {
-  try {
-    const res = await apiRequest(apiClient.invite.getInviteInfo.url(token), {
-      method: apiClient.invite.getInviteInfo.method,
-    });
-    return res;
   } catch (err: unknown) {
     return ResponseFactory.handleError(err);
   }
