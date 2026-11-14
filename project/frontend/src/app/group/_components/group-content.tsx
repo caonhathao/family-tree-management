@@ -32,7 +32,12 @@ import { IRelationshipDto } from "@/modules/relationships/relationship.dto";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/store";
 import { layoutMoved, treeLoaded } from "@/store/family/familySlice";
-import { selectBuildTree, selectRole } from "@/store/family/familySelectors";
+import {
+  selectBuildTree,
+  selectRole,
+  selectSaveState,
+} from "@/store/family/familySelectors";
+import { TreeConflictDialog } from "./tree-conflict-dialog";
 import isEqual from "lodash.isequal";
 import FamilySettingDrawer from "./family-setting-drawer";
 import { ApiResponse } from "@/types/api.types";
@@ -103,6 +108,7 @@ export const GroupContentPage = ({
   const [pinnedMemberId, setPinnedMemberId] = useState<string | null>(null);
 
   const origin = useSelector((state: RootState) => state.family.origin);
+  const saveState = useSelector((state: RootState) => selectSaveState(state));
   const draft = (origin ?? {}) as any;
   const { profile } = useSelector((state: RootState) => state.user);
 
@@ -377,6 +383,11 @@ export const GroupContentPage = ({
             </ReactFlow>
           </ReactFlowProvider>
         </div>
+        {saveState === "conflict" ? (
+          <TreeConflictDialog
+            groupId={group && "id" in group ? group.id : undefined}
+          />
+        ) : null}
       </div>
     );
   }
