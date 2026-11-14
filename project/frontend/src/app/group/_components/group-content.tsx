@@ -7,6 +7,7 @@ import NewFamilyMemberForm from "./forms/family-member-form";
 import { IDraftFamilyData } from "@/types/draft.types";
 import NewFamilyForm from "./forms/new-family-form";
 import { mapDraftToFlow, computeLabels } from "@/lib/utils";
+import { layoutTree } from "@/lib/family/derive";
 import {
   ReactFlow,
   Background,
@@ -180,220 +181,41 @@ export const GroupContentPage = ({
     setOpenRelationForm(true);
   };
 
-  const getLayoutedElements = (nodes: Node[], edges: Edge[]) => {
-    const NODE_WIDTH = 150;
-    const NODE_HEIGHT = 50;
-    const SPOUSE_GAP = 24;
-    const SIBLING_GAP = 40;
-    const RANK_SEP = 160;
-
-    const memberMap = new Map(
-      draft.members.map((m) => [m.localId, m] as const),
+  const onLayout = () => {
+    const positions = layoutTree(
+      (draft.members as unknown[]).map((m: unknown) => {
+        const mm = m as Record<string, unknown>;
+        return {
+          id: mm.localId,
+          fullName: mm.fullName,
+          gender: mm.gender,
+          dateOfBirth: mm.dateOfBirth,
+          dateOfDeath: mm.dateOfDeath,
+          isAlive: mm.isAlive,
+          biography: mm.biography,
+          avatarUrl: mm.avatarUrl,
+          status: "ACTIVE",
+        };
+      }) as Parameters<typeof layoutTree>[0],
+      (draft.relationships as unknown[]).map((r: unknown) => {
+        const rr = r as Record<string, unknown>;
+        return {
+          id: rr.localId,
+          fromId: rr.fromMemberId,
+          toId: rr.toMemberId,
+          kind: (rr.type === "CHILD" ? "PARENT" : rr.type) as
+            | "PARENT"
+            | "SPOUSE",
+        };
+      }) as Parameters<typeof layoutTree>[1],
     );
 
-    const getSpouseOf = (id: string): string | null => {
-      for (const r of draft.relationships) {
-        if (r.type === "SPOUSE") {
-          if (r.fromMemberId === id) return r.toMemberId;
-          if (r.toMemberId === id) return r.fromMemberId;
-        }
-      }
-      return null;
-    };
-
-    const getChildrenOf = (id: string): string[] => {
-      const children: string[] = [];
-      for (const r of draft.relationships) {
-        if (r.type === "PARENT" && r.fromMemberId === id) {
-          children.push(r.toMemberId);
-        }
-        if (r.type === "CHILD" && r.toMemberId === id) {
-          children.push(r.fromMemberId);
-        }
-      }
-      return children;
-    };
-
-    const isMale = (id: string): boolean =>
-      memberMap.get(id)?.gender === GENDER.MALE;
-
-    const sortChildren = (ids: string[]): string[] => {
-      return [...ids].sort((a, b) => {
-        const ma = memberMap.get(a);
-        const mb = memberMap.get(b);
-        if (ma?.dateOfBirth && mb?.dateOfBirth) {
-          return (
-            new Date(ma.dateOfBirth).getTime() -
-            new Date(mb.dateOfBirth).getTime()
-          );
-        }
-        const genCompare = (Number(isMale(a)) - Number(isMale(b))) * -1;
-        if (genCompare !== 0) return genCompare;
-        return (ma?.fullName ?? "").localeCompare(mb?.fullName ?? "");
-      });
-    };
-
-    // Bề rộng ngang (px) của nhánh cây gốc tại node này (tính cả con cháu)
-    const measureSubtree = (id: string, visited: Set<string>): number => {
-      if (visited.has(id)) return NODE_WIDTH;
-      visited.add(id);
-      const spouse = getSpouseOf(id);
-
-      const ownKids = getChildrenOf(id);
-      if (spouse) {
-        getChildrenOf(spouse).forEach((c) => {
-          if (!ownKids.includes(c)) ownKids.push(c);
-        });
-      }
-      const kids = sortChildren(
-        ownKids.filter((c) => c !== spouse && !visited.has(c)),
-      );
-
-      if (kids.length === 0) {
-        return spouse ? NODE_WIDTH * 2 + SPOUSE_GAP : NODE_WIDTH;
-      }
-
-      const childWidths = kids.map((c) => measureSubtree(c, visited));
-      const childrenTotal =
-        childWidths.reduce((a, b) => a + b, 0) +
-        SIBLING_GAP * (childWidths.length - 1);
-      const selfWidth = spouse ? NODE_WIDTH * 2 + SPOUSE_GAP : NODE_WIDTH;
-      return Math.max(childrenTotal, selfWidth);
-    };
-
-    const positions = new Map<string, { x: number; y: number }>();
-
-    // Xếp đệ quy một cụm (cặp vợ chồng + con cháu) với cha đặt tại trục x = cx
-    const layoutSubtree = (
-      id: string,
-      cx: number,
-      visited: Set<string>,
-    ): number => {
-      if (visited.has(id)) return 0;
-      visited.add(id);
-
-      const member = memberMap.get(id);
-      const gen = member?.generation ?? 0;
-      const y = gen * RANK_SEP;
-
-      const spouse = getSpouseOf(id);
-
-      // 1. Đặt cặp vợ chồng căn giữa quanh trục cx
-      if (spouse && !visited.has(spouse)) {
-        visited.add(spouse);
-        positions.set(id, {
-          x: cx - (NODE_WIDTH + SPOUSE_GAP) / 2,
-          y,
-        });
-        positions.set(spouse, {
-          x: cx + (NODE_WIDTH + SPOUSE_GAP) / 2,
-          y,
-        });
-      } else {
-        positions.set(id, { x: cx, y });
-      }
-
-      // 2. Tập hợp con của cặp
-      const ownKids = getChildrenOf(id);
-      if (spouse) {
-        getChildrenOf(spouse).forEach((c) => {
-          if (!ownKids.includes(c)) ownKids.push(c);
-        });
-      }
-      const kids = sortChildren(
-        ownKids.filter((c) => c !== id && c !== spouse && !visited.has(c)),
-      );
-
-      if (kids.length === 0) return NODE_HEIGHT;
-
-      // 3. Đo bề rộng từng nhánh con
-      const subs = kids.map((k) => {
-        const w = measureSubtree(k, new Set());
-        return { id: k, width: w };
-      });
-      const total =
-        subs.reduce((a, s) => a + s.width, 0) + SIBLING_GAP * (subs.length - 1);
-
-      // 4. Căn giữa hàng con theo trục cha (cx)
-      let cursor = cx - total / 2;
-      for (const s of subs) {
-        const childCx = cursor + s.width / 2;
-        layoutSubtree(s.id, childCx, visited);
-        cursor += s.width + SIBLING_GAP;
-      }
-
-      return NODE_HEIGHT;
-    };
-
-    // Root = node không phải con của ai (không có PARENT tới / CHILD từ)
-    const hasParent = (id: string): boolean => {
-      for (const r of draft.relationships) {
-        if (r.type === "PARENT" && r.toMemberId === id) return true;
-        if (r.type === "CHILD" && r.fromMemberId === id) return true;
-      }
-      return false;
-    };
-
-    const allIds = nodes.map((n) => n.id);
-    const roots = allIds.filter((id) => !hasParent(id));
-
-    // Căn giữa toàn bộ các cụm root
-    const rootWidths = roots.map((r) => {
-      const w = measureSubtree(r, new Set());
-      return { id: r, width: w };
-    });
-    const rootsTotal =
-      rootWidths.reduce((a, s) => a + s.width, 0) +
-      SIBLING_GAP * Math.max(0, rootWidths.length - 1);
-
-    let rootCursor = -rootsTotal / 2;
-    const visitedGlobal = new Set<string>();
-    const rootList =
-      rootWidths.length > 0
-        ? rootWidths
-        : allIds.map((id) => ({ id, width: NODE_WIDTH * 2 }));
-
-    for (const r of rootList) {
-      const cx = rootCursor + r.width / 2;
-      rootCursor += r.width + SIBLING_GAP;
-      layoutSubtree(r.id, cx, visitedGlobal);
-    }
-
-    const layoutedNodes = nodes.map((node) => {
-      const pos = positions.get(node.id);
-      if (!pos) {
-        const m = memberMap.get(node.id);
-        return {
-          ...node,
-          position: {
-            x: node.position.x ?? 0,
-            y: node.position.y ?? (m?.generation ?? 0) * RANK_SEP,
-          },
-        };
-      }
-      return {
-        ...node,
-        position: {
-          x: pos.x - NODE_WIDTH / 2,
-          y: pos.y - NODE_HEIGHT / 2,
-        },
-      };
-    });
-
-    return { nodes: layoutedNodes, edges };
-  };
-
-  const onLayout = () => {
-    const { nodes: layoutedNodes } = getLayoutedElements(nodes, edges);
-
     const updatedMembers = draft.members.map((m) => {
-      // Tìm node tương ứng đã được Dagre tính toán vị trí
-      const layoutedNode = layoutedNodes.find((n) => n.id === m.localId);
+      const pos = positions[m.localId as string];
       return {
         ...m,
-        // Cập nhật tọa độ mới vào member (bạn cần thêm trường x, y vào ICreateFamilyMemberDto)
-        positionX: layoutedNode?.position.x,
-        positionY: layoutedNode?.position.y,
+        positionX: pos?.x,
+        positionY: pos?.y,
       };
     });
     dispatch(setDraft({ ...draft, members: updatedMembers }));
