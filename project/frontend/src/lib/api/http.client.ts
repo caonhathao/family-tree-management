@@ -1,5 +1,6 @@
 import { cookies, headers } from "next/headers";
 import { EnvConfig } from "@/lib/env/env-config.lib";
+import { matchMockRequest } from "@/mocks/wireframe/registry";
 import { ServiceError } from "@/lib/res/service-error";
 import { ApiResponse, HttpStatus, StatusCode } from "@/types/api.types";
 
@@ -94,6 +95,31 @@ export async function apiRequest<T = unknown>(
     if (forwardedFor) requestHeaders["x-forwarded-for"] = forwardedFor;
   } catch {
     // Edge runtime (middleware) — skip forwarding
+  }
+
+  if (EnvConfig.wireframeMocks) {
+    const mocked = await matchMockRequest(
+      method,
+      url.toString(),
+      body,
+      requestHeaders,
+    );
+    if (mocked) {
+      if (!isApiResponse(mocked)) {
+        throw new ServiceError(
+          "Backend trả về response không đúng chuẩn ApiResponse",
+          HttpStatus.INTERNAL_SERVER_ERROR,
+        );
+      }
+      if (mocked.success === false) {
+        throw new ServiceError(
+          mocked.message || "Request failed",
+          mocked.code || HttpStatus.INTERNAL_SERVER_ERROR,
+          mocked.errors,
+        );
+      }
+      return mocked as ApiResponse<T>;
+    }
   }
 
   let response: Response;

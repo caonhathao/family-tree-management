@@ -13,6 +13,7 @@ const serverSchema = z.object({
   NEXT_PUBLIC_GOOGLE_CLIENT_ID: z
     .string()
     .nonempty({ message: "NEXT_PUBLIC_GOOGLE_CLIENT_ID is required" }),
+  FEATURE_WIREFRAME_MOCKS: z.enum(["0", "1"]).default("0"),
 });
 
 // Khởi tạo object dữ liệu mặc định rỗng
@@ -52,4 +53,6 @@ export const EnvConfig = {
   googleClientId:
     process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ||
     envData.NEXT_PUBLIC_GOOGLE_CLIENT_ID,
+  wireframeMocks:
+    typeof window === "undefined" && envData?.FEATURE_WIREFRAME_MOCKS === "1",
 } as const;
