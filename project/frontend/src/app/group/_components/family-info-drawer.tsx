@@ -41,7 +41,9 @@ export const FamilyInfoDrawer = ({
 }) => {
   const { profile } = useSelector((state: RootState) => state.user);
   const amILeader = data.groupMembers.some(
-    (m) => m.member.userProfile.userId === profile.id && m.isLeader,
+    (m) =>
+      m.member.userProfile.userId === profile.id &&
+      m.role === MEMBER_ROLE.OWNER,
   );
   const canManage = data.groupMembers.some(
     (m) =>
@@ -168,7 +170,11 @@ export const FamilyInfoDrawer = ({
                       ) : (
                         ""
                       )}
-                      {item.isLeader ? <IoMdKey color={"yellow"} /> : ""}
+                      {item.role === MEMBER_ROLE.OWNER ? (
+                        <IoMdKey color={"yellow"} />
+                      ) : (
+                        ""
+                      )}
                     </div>
                     <div className={"col-span-1"}>
                       <DropdownMenu>
@@ -186,7 +192,7 @@ export const FamilyInfoDrawer = ({
                         <DropdownMenuGroup>
                           <DropdownMenuContent>
                             {/* dont show this option for leader */}
-                            {amILeader && !item.isLeader ? (
+                            {amILeader && item.role !== MEMBER_ROLE.OWNER ? (
                               <DropdownMenuItem
                                 className={
                                   "hover:cursor-pointer text-sm sm:text-base"
@@ -209,7 +215,7 @@ export const FamilyInfoDrawer = ({
                               <MdOutlineInfo />
                               Thông tin
                             </DropdownMenuItem>
-                            {!item.isLeader ? (
+                            {item.role !== MEMBER_ROLE.OWNER ? (
                               <DropdownMenuItem
                                 disabled={
                                   item.member.userProfile.userId === profile.id

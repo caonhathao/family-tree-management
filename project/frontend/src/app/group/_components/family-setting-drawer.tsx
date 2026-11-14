@@ -28,6 +28,7 @@ import {
   quitGroupAction,
 } from "@/modules/group-family/group-family.actions";
 import { IResponseGroupFamilyDetailDto } from "@/modules/group-family/group-family.dto";
+import { MEMBER_ROLE } from "@/types/enums";
 import { CreateInviteLinkAction } from "@/modules/invite/invite.actions";
 import {
   ICreateInviteDto,
@@ -47,7 +48,9 @@ const FamilySettingDrawer = ({
   const { profile } = useSelector((state: RootState) => state.user);
 
   const amILeader = data.groupMembers.some(
-    (m) => m.member.userProfile.userId === profile.id && m.isLeader,
+    (m) =>
+      m.member.userProfile.userId === profile.id &&
+      m.role === MEMBER_ROLE.OWNER,
   );
   const handleCreateInviteLink = async () => {
     const payload: ICreateInviteDto = {
