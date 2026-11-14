@@ -83,9 +83,11 @@ export function TreeConflictDialog(props: TreeConflictDialogProps) {
   const handleReload = async () => {
     if (groupId) {
       const tree = await getFamilyTreeAction(groupId);
-      if (tree) dispatch(conflictReloaded(tree));
+      if (tree) {
+        dispatch(conflictReloaded(tree));
+        setOpen(false);
+      }
     }
-    setOpen(false);
   };
 
   const handleContinue = () => {
