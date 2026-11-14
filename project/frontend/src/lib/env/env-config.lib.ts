@@ -56,3 +56,21 @@ export const EnvConfig = {
   wireframeMocks:
     typeof window === "undefined" && envData?.FEATURE_WIREFRAME_MOCKS === "1",
 } as const;
+
+/**
+ * Đọc cờ mock wireframe ở **runtime** (server-side).
+ *
+ * `EnvConfig.wireframeMocks` được evaluate lúc module load và luôn là `false`
+ * trong browser bundle (vì `envData` chỉ được parse ở server branch) — vì vậy
+ * component client không thể tự biết mình đang ở mock mode hay không. Nếu
+ * không, nút Google vẫn hiện ra trong mock mode.
+ *
+ * Hàm này đọc `process.env.FEATURE_WIREFRAME_MOCKS` **trực tiếp** (theo ràng
+ * buộc của plan: chỉ `env-config.lib.ts` được đọc literal `process.env`) và
+ * đọc lại mỗi lần gọi — nên cờ không bị "đóng băng" vào static build.
+ *
+ * Chỉ dùng ở server component; client component phải nhận giá trị qua prop.
+ */
+export function getWireframeMockMode(): boolean {
+  return process.env.FEATURE_WIREFRAME_MOCKS === "1";
+}

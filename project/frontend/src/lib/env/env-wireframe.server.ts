@@ -9,10 +9,8 @@
  * Cách đúng: server component gọi helper này rồi truyền kết quả xuống client
  * component qua prop. File này KHÔNG được import từ client component.
  *
- * Đọc `process.env.FEATURE_WIREFRAME_MOCKS` trực tiếp (không qua
- * `EnvConfig`) vì `EnvConfig` đã bị đóng băng theo môi trường lúc module load
- * và không phân biệt được server/client trong cùng một bundle.
+ * Việc đọc literal `process.env.FEATURE_WIREFRAME_MOCKS` nằm trong
+ * `env-config.lib.ts` (ràng buộc của plan: chỉ file đó được đọc literal
+ * `process.env`) — file này chỉ re-export lại.
  */
-export function isWireframeMockMode(): boolean {
-  return process.env.FEATURE_WIREFRAME_MOCKS === "1";
-}
+export { getWireframeMockMode as isWireframeMockMode } from "./env-config.lib";
