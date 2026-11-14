@@ -51,21 +51,45 @@ export function CreateGroup() {
         })) as {
           id?: string;
           groupId?: string;
-          data?: { id?: string; groupId?: string };
+          code?: number;
+          message?: string;
+          data?: {
+            id?: string;
+            groupId?: string;
+            existingGroupId?: string;
+            existingGroupName?: string;
+          };
+          errors?: Record<string, string[]>;
         } | null;
         const groupId =
           result?.id ??
           result?.groupId ??
           result?.data?.id ??
           result?.data?.groupId;
+
         if (!groupId) {
-          const r = result as {
-            message?: string;
-            errors?: Record<string, string[]>;
-          } | null;
+          // 409 ONE_TREE_PER_ACCOUNT → tài khoản đã có cây: đưa thẳng vào
+          // cây hiện có thay vì chỉ báo lỗi chung chung (Review Focus 3).
+          const existingGroupId =
+            result?.data?.existingGroupId ?? result?.groupId;
+          if (
+            existingGroupId &&
+            (result?.code === 409 ||
+              result?.errors?.group?.includes("ONE_TREE_PER_ACCOUNT"))
+          ) {
+            Toaster({
+              title: "Tài khoản đã có cây gia phả",
+              description: result?.data?.existingGroupName
+                ? `Đang vào cây “${result.data.existingGroupName}”…`
+                : "Đang vào cây hiện có của bạn...",
+              type: "info",
+            });
+            router.push(`/group?groupId=${existingGroupId}`);
+            return;
+          }
           Toaster({
             title: "Tạo nhóm thất bại",
-            description: r?.message || "Tạo nhóm thất bại",
+            description: result?.message || "Tạo nhóm thất bại",
             type: "error",
             cancel: { label: "OK", onClick: () => {} },
           });

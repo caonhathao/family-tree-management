@@ -323,7 +323,9 @@ export function SignupForm({
                     <Link
                       href={
                         token
-                          ? `/group?groupId=${joinedGroupId ?? ""}`
+                          ? joinedGroupId
+                            ? `/group?groupId=${joinedGroupId}`
+                            : "/group"
                           : "/invite"
                       }
                       className={"underline"}

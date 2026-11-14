@@ -126,6 +126,7 @@ export async function apiRequest<T = unknown>(
           mocked.message || "Request failed",
           mocked.code || HttpStatus.INTERNAL_SERVER_ERROR,
           mocked.errors,
+          mocked.data,
         );
       }
       return mocked as ApiResponse<T>;
@@ -171,6 +172,7 @@ export async function apiRequest<T = unknown>(
         (response.status as StatusCode) ||
         HttpStatus.INTERNAL_SERVER_ERROR,
       payload.errors,
+      payload.data,
     );
   }
 

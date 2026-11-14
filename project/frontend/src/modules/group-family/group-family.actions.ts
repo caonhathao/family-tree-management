@@ -15,6 +15,14 @@ import { ApiResponse } from "@/types/api.types";
 import { apiRequest } from "@/lib/api/http.client";
 import { apiClient } from "@/lib/api/api-client.lib";
 
+/**
+ * Tạo nhóm mới.
+ *
+ * Trả về `res.data` khi thành công. Khi backend trả `409 ONE_TREE_PER_ACCOUNT`
+ * (tài khoản đã có cây), `ResponseFactory.handleError` giữ lại `data` của
+ * envelope lỗi (chứa `existingGroupId` / `existingGroupName`) để frontend dựng
+ * được màn conflict "Bạn đã có một cây rồi".
+ */
 export async function createGroupFamilyAction(data: ICreateGroupFamilyDto) {
   try {
     const res = await apiRequest(apiClient.groupFamily.createGroup.url, {
