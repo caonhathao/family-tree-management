@@ -18,10 +18,11 @@ vi.mock("@/modules/group-family/group-family.actions", () => ({
 vi.mock("next/navigation", () => ({
   useRouter: vi.fn(),
   useSearchParams: vi.fn(),
+  redirect: vi.fn(),
 }));
 
 import { cookies } from "next/headers";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams, redirect } from "next/navigation";
 import {
   getInviteGroupInfoAction,
   joinGroupAction,
@@ -135,9 +136,10 @@ describe("InvitePage", () => {
     );
   });
 
-  it("falls back to legacy no-token creation screen", async () => {
-    const ui = await InvitePage({ searchParams: {} });
-    render(ui as never);
-    expect(screen.getByText("Lời mời không hợp lệ")).toBeInTheDocument();
+  it("redirects anonymous no-token visitor to register", async () => {
+    await InvitePage({ searchParams: {} });
+    expect(redirect).toHaveBeenCalledWith(
+      "/auth?mode=register&callbackUrl=/invite",
+    );
   });
 });

@@ -1,14 +1,17 @@
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Hourglass } from "lucide-react";
 import { format, parseISO } from "date-fns";
 
 import { Card, CardContent } from "@/components/ui/card";
+import { AuthBanner } from "@/components/auth/auth-banner";
 import { EnvConfig } from "@/lib/env/env-config.lib";
-import { mockUserIdFromToken } from "@/mocks/wireframe/db";
+import { mockDb, mockUserIdFromToken } from "@/mocks/wireframe/db";
 import { getInviteGroupInfoAction } from "@/modules/group-family/group-family.actions";
 import { JoinCard } from "./components/join-card";
-import InviteContentPage from "./invite-content-page";
+import { CreateGroup } from "./components/create-group";
+import { EnterExistingButton } from "./components/enter-existing-button";
 
 type SearchParams = { token?: string } | Promise<{ token?: string }>;
 
@@ -32,13 +35,46 @@ export default async function InvitePage({
 
   const cookieStore = await cookies();
   const accessToken = cookieStore.get("access_token")?.value;
-  const isLoggedIn = EnvConfig.wireframeMocks
-    ? !!mockUserIdFromToken(accessToken)
-    : !!accessToken;
+  const userId = EnvConfig.wireframeMocks
+    ? mockUserIdFromToken(accessToken)
+    : null;
+  const isLoggedIn = EnvConfig.wireframeMocks ? !!userId : !!accessToken;
 
   if (!token) {
-    // Legacy no-token creation flow; Task 9 will replace this branch.
-    return <InviteContentPage />;
+    if (!isLoggedIn) {
+      redirect("/auth?mode=register&callbackUrl=/invite");
+    }
+
+    const user = userId
+      ? (mockDb.users.find((u) => u.id === userId) ?? null)
+      : null;
+    const existingGroupId = user?.groupId ?? null;
+    const existingGroup = existingGroupId
+      ? (mockDb.groups.find((g) => g.id === existingGroupId) ?? null)
+      : null;
+
+    if (existingGroupId && existingGroup) {
+      return (
+        <div
+          className={"w-full min-h-screen flex justify-center items-center p-4"}
+        >
+          <Card className={"w-full max-w-[34rem]"}>
+            <CardContent className={"flex flex-col gap-4 p-6"}>
+              <h3 className={"text-lg font-semibold"}>Bạn đã có một cây rồi</h3>
+              <p className={"text-sm text-muted-foreground"}>
+                Một tài khoản chỉ quản lý được một cây gia phả.
+              </p>
+              <AuthBanner tone={"warn"}>
+                {user?.email} đã là chủ của cây “{existingGroup.name}”.
+              </AuthBanner>
+              <EnterExistingButton groupId={existingGroupId} />
+            </CardContent>
+          </Card>
+        </div>
+      );
+    }
+
+    return <CreateGroup />;
   }
 
   const info = (await getInviteGroupInfoAction(token)) as {

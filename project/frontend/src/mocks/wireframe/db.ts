@@ -53,9 +53,9 @@ export function resetMockDb(): void {
     // mock-seed
     {
       id: "u1",
-      email: "demo@family.local",
-      fullName: "Người dùng demo",
-      groupId: null,
+      email: "owner_demo@example.com",
+      fullName: "Nguyễn Thanh Hà",
+      groupId: "grp_demo",
     },
     // mock-seed
     {
@@ -64,6 +64,20 @@ export function resetMockDb(): void {
       fullName: "Nguyễn Thanh Hà",
       groupId: "grp_demo",
     },
+    // mock-seed
+    {
+      id: "u2",
+      email: "demo@family.local",
+      fullName: "Người dùng demo",
+      groupId: null,
+    },
+    // mock-seed
+    {
+      id: "demo",
+      email: "demo@family.local",
+      fullName: "Người dùng demo",
+      groupId: null,
+    },
   ];
   mockDb.groups = [
     // mock-seed
@@ -71,7 +85,7 @@ export function resetMockDb(): void {
       id: "grp_demo",
       name: "Nhà họ Nguyễn – Trần",
       ownerId: "owner_demo",
-      members: { owner_demo: "OWNER" },
+      members: { owner_demo: "OWNER", u1: "OWNER" },
     },
   ];
   mockDb.invites = [

@@ -24,7 +24,7 @@ export async function createGroupFamilyAction(data: ICreateGroupFamilyDto) {
 
     if (res && "data" in res && res.data != undefined) {
       revalidatePath(`/group`);
-      return { success: true, message: res.message } as ISuccessResponse;
+      return res.data;
     }
   } catch (err: unknown) {
     return ResponseFactory.handleError(err);

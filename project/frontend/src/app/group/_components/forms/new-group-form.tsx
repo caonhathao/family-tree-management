@@ -25,12 +25,11 @@ import {
 } from "@/components/ui/select";
 import { createGroupFamilyAction } from "@/modules/group-family/group-family.actions";
 import { ICreateGroupFamilyDto } from "@/modules/group-family/group-family.dto";
-import { ISuccessResponse } from "@/types/base.types";
+
 import { CreateGroupFamilySchema } from "@/modules/group-family/group-family.client-schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState, useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { ApiResponse } from "@/types/api.types";
 
 const NewGroupForm = ({ className }: { className?: string }) => {
   const {
@@ -58,14 +57,14 @@ const NewGroupForm = ({ className }: { className?: string }) => {
     e?.preventDefault();
 
     startTransition(async () => {
-      const result: ISuccessResponse | ApiResponse<never, unknown> | undefined =
-        await createGroupFamilyAction(values);
+      const result: unknown = await createGroupFamilyAction(values);
       // console.log(result);
 
-      if (result && "errors" in result) {
+      const r = result as { errors?: unknown; message?: string } | null;
+      if (r && r.errors) {
         Toaster({
           title: "Khởi tạo thất bại",
-          description: result.message,
+          description: r.message || "Khởi tạo thất bại",
           type: "error",
         });
         return;
