@@ -72,11 +72,6 @@ export const apiClient = {
       url: (groupId: string) => `${API_PREFIX}/family/${groupId}`,
       method: "PUT" as HttpMethod,
     },
-    deleteFamily: {
-      url: (familyId: string, groupId: string) =>
-        `${API_PREFIX}/family/${groupId}/${familyId}`,
-      method: "DELETE" as HttpMethod,
-    },
     applyChanges: {
       url: (groupId: string) => `${API_PREFIX}/family/${groupId}/changes`,
       method: "POST" as HttpMethod,

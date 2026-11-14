@@ -14,7 +14,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { AppDispatch, RootState } from "@/store";
-import { saveStarted } from "@/store/family/familySlice";
+import {
+  saveStarted,
+  saveCompleted,
+  saveConflict,
+  saveFailed,
+} from "@/store/family/familySlice";
+import { selectDirty } from "@/store/family/familySelectors";
 import { motion, useDragControls } from "framer-motion";
 import isEqual from "lodash.isequal";
 import {
@@ -30,8 +36,10 @@ import { IoCreateOutline, IoLink } from "react-icons/io5";
 import { LuLayoutPanelTop, LuGripVertical, LuEraser } from "react-icons/lu";
 import { MdOutlineGrid4X4 } from "react-icons/md";
 import { RiDragMoveFill } from "react-icons/ri";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector, useStore } from "react-redux";
 import { useRouter } from "next/navigation";
+import { buildOperations } from "@/lib/family/derive";
+import { applyChangesAction } from "@/modules/family/tree.actions";
 import { IDraftFamilyData } from "@/types/draft.types";
 export interface IPanelEditorProps {
   groupId: string;
@@ -65,6 +73,34 @@ export const handleOpenFamilyMemberForm = ({
   }
 };
 
+export async function handleSaveTree(
+  dispatch: AppDispatch,
+  getState: () => RootState,
+  groupId: string,
+): Promise<unknown> {
+  const state = getState();
+  const origin = state.family.origin;
+  if (!origin) return null;
+  const dirty = selectDirty(state);
+  const ops = buildOperations(origin, dirty);
+  dispatch(saveStarted());
+  const result = await applyChangesAction(groupId, {
+    familyId: origin.familyId,
+    baseGeneration: origin.generation,
+    operations: ops,
+  });
+  if (result && (result as { ok?: boolean }).ok) {
+    dispatch(saveCompleted((result as { tree: any }).tree));
+  } else if (result && (result as { kind?: string }).kind === "conflict") {
+    dispatch(
+      saveConflict((result as { currentGeneration: number }).currentGeneration),
+    );
+  } else {
+    dispatch(saveFailed((result as { message?: string })?.message));
+  }
+  return result;
+}
+
 export const PanelEditor = ({
   groupId,
   constraintsRef,
@@ -81,6 +117,8 @@ export const PanelEditor = ({
   const controls = useDragControls();
   const isDragging = useRef(false);
   const dispatch = useDispatch<AppDispatch>();
+  const store = useStore();
+  const router = useRouter();
   const { origin, status } = useSelector((state: RootState) => state.family);
   const draft = (origin ?? {}) as any;
   const isDirty = status === "dirty";
@@ -169,7 +207,32 @@ export const PanelEditor = ({
               Hiển thị
             </DropdownMenuLabel>
             <DropdownMenuItem
-              onClick={() => dispatch(saveStarted())}
+              onClick={() =>
+                startTransition(async () => {
+                  dispatch(saveStarted());
+                  try {
+                    const res = await applyChangesAction(groupId, {
+                      familyId: origin?.familyId ?? "",
+                      baseGeneration: origin?.generation ?? 1,
+                      operations: [
+                        { type: "LAYOUT_SAVE", positions: [] } as any,
+                      ],
+                    });
+                    if (res.ok) dispatch(saveCompleted(res.tree));
+                    else if (res.kind === "conflict")
+                      dispatch(saveConflict(res.currentGeneration));
+                    else dispatch(saveFailed(res.message));
+                  } catch {
+                    router.push(
+                      `/auth?mode=login&callbackUrl=${encodeURIComponent(
+                        typeof window !== "undefined"
+                          ? window.location.pathname
+                          : "/group",
+                      )}`,
+                    );
+                  }
+                })
+              }
               className={
                 "hover:cursor-pointer text-sm sm:text-base lg:text-base"
               }
@@ -216,7 +279,25 @@ export const PanelEditor = ({
                 "hover:cursor-pointer text-sm sm:text-base lg:text-base"
               }
               disabled={!isDirty}
-              onClick={() => dispatch(saveStarted())}
+              onClick={() =>
+                startTransition(async () => {
+                  try {
+                    await handleSaveTree(
+                      dispatch,
+                      () => store.getState() as RootState,
+                      groupId,
+                    );
+                  } catch {
+                    router.push(
+                      `/auth?mode=login&callbackUrl=${encodeURIComponent(
+                        typeof window !== "undefined"
+                          ? window.location.pathname
+                          : "/group",
+                      )}`,
+                    );
+                  }
+                })
+              }
             >
               {isPending ? (
                 <LoaderModule className={"w-1 h-1"} />

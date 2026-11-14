@@ -1,6 +1,8 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { API_PREFIX } from "@/lib/api/api-client.lib";
 import { registerMock } from "./registry";
-import { mockDb, mockUserIdFromToken } from "./db";
+import { mockDb, mockUserIdFromToken, nextId } from "./db";
+import { layoutTree } from "@/lib/family/derive";
 import type { MockRequestCtx } from "./registry";
 
 function resolveUserId(ctx: MockRequestCtx): string | null {
@@ -136,6 +138,154 @@ export function registerFamilyMocks(): void {
             id: group.id,
             name: group.name,
             role,
+          },
+        },
+      };
+    },
+  );
+
+  // POST /api/family/:groupId/changes
+  registerMock(
+    "POST",
+    `${API_PREFIX}/family/:groupId/changes`,
+    (ctx: MockRequestCtx) => {
+      const groupId = ctx.params.groupId;
+      let tree = mockDb.families[groupId];
+      if (!tree) {
+        tree = emptyTree();
+        mockDb.families[groupId] = tree;
+      }
+
+      const body = (ctx.body ?? {}) as {
+        familyId?: string;
+        baseGeneration?: number;
+        operations?: any[];
+      };
+
+      if (body.baseGeneration !== tree.generation) {
+        return {
+          success: false,
+          code: 409,
+          message: "STALE_GENERATION",
+          data: { currentGeneration: tree.generation },
+          errors: { generation: ["STALE_GENERATION"] },
+        };
+      }
+
+      const ops = Array.isArray(body.operations) ? body.operations : [];
+      const idMap: Record<string, string> = {};
+
+      for (const op of ops) {
+        if (!op || typeof op !== "object") continue;
+        switch (op.type) {
+          case "MEMBER_CREATE": {
+            const clientRef = String(op.clientRef ?? "");
+            const newId = nextId("mem");
+            if (clientRef) idMap[clientRef] = newId;
+            const data = { ...(op.data ?? {}) };
+            if (typeof data.parentId === "string" && idMap[data.parentId]) {
+              data.parentId = idMap[data.parentId];
+            }
+            if (typeof data.spouseId === "string" && idMap[data.spouseId]) {
+              data.spouseId = idMap[data.spouseId];
+            }
+            const member: any = {
+              ...data,
+              id: newId,
+              status: data.status ?? "ACTIVE",
+            };
+            tree.members.push(member);
+            break;
+          }
+          case "MEMBER_UPDATE": {
+            let id = String(op.id ?? "");
+            if (idMap[id]) id = idMap[id];
+            const idx = tree.members.findIndex((m: any) => m.id === id);
+            if (idx >= 0) {
+              const data = { ...(op.data ?? {}) };
+              delete data.id;
+              delete data.clientRef;
+              delete data.localId;
+              delete data.generation;
+              tree.members[idx] = {
+                ...tree.members[idx],
+                ...data,
+                id: tree.members[idx].id,
+              };
+            }
+            break;
+          }
+          case "RELATION_CREATE": {
+            let fromId = String(op.fromId ?? "");
+            let toId = String(op.toId ?? "");
+            if (idMap[fromId]) fromId = idMap[fromId];
+            if (idMap[toId]) toId = idMap[toId];
+            const newRelId = nextId("rel");
+            tree.relationships.push({
+              id: newRelId,
+              fromId,
+              toId,
+              kind: op.kind,
+            });
+            break;
+          }
+          case "RELATION_DELETE": {
+            const id = String(op.id ?? "");
+            tree.relationships = tree.relationships.filter(
+              (r: any) => r.id !== id,
+            );
+            break;
+          }
+          case "LAYOUT_SAVE": {
+            const positions = Array.isArray(op.positions) ? op.positions : [];
+            if (positions.length === 0) {
+              tree.positions = layoutTree(tree.members, tree.relationships);
+            } else {
+              const posMap: Record<string, { x: number; y: number }> = {
+                ...(tree.positions ?? {}),
+              };
+              for (const p of positions) {
+                let memberId = String(p?.memberId ?? "");
+                if (idMap[memberId]) memberId = idMap[memberId];
+                posMap[memberId] = {
+                  x: Number(p?.x ?? 0),
+                  y: Number(p?.y ?? 0),
+                };
+              }
+              tree.positions = posMap;
+            }
+            break;
+          }
+          default:
+            break;
+        }
+      }
+
+      tree.generation += 1;
+
+      const group = mockDb.groups.find((g) => g.id === groupId);
+      const userId = resolveUserId(ctx);
+      const isOwner = !!userId && group?.ownerId === userId;
+      const memberRole = userId ? group?.members?.[userId] : undefined;
+      const role = isOwner ? "OWNER" : (memberRole ?? "OWNER");
+      const groupName = group?.name ?? "";
+
+      return {
+        success: true,
+        code: 200,
+        message: "OK",
+        data: {
+          generation: tree.generation,
+          idMap,
+          tree: {
+            id: `fam_${groupId}`,
+            groupId,
+            members: tree.members,
+            relationships: tree.relationships,
+            positions: tree.positions,
+            generation: tree.generation,
+            role,
+            groupName,
           },
         },
       };
