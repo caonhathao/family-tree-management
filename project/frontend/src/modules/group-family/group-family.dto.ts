@@ -51,12 +51,19 @@ export interface IResponseJoinGroupDto {
 }
 
 export interface IResponseInviteGroupInfoDto {
-  id: string;
-  name: string;
-  description: string | null;
-  memberCount: number;
-  sender: {
+  id?: string;
+  name?: string;
+  groupName?: string;
+  description?: string | null;
+  memberCount?: number;
+  sender?: {
     fullName: string;
     avatar: string | null;
   } | null;
+  inviterName?: string;
+  role?: string;
+  expiresAt?: string;
+  groupId?: string;
+  token?: string;
+  status?: string;
 }

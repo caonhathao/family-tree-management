@@ -33,4 +33,37 @@ export function registerInviteMocks(): void {
       },
     };
   });
+
+  registerMock(
+    "POST",
+    `${API_PREFIX}/group-family/join`,
+    (ctx: MockRequestCtx) => {
+      const token = ctx.query.get("token");
+      const invite = mockDb.invites.find(
+        (i) => i.token === token && i.status === "valid",
+      );
+      if (!invite) {
+        return {
+          success: false,
+          code: 404,
+          message: "Link mời không còn hiệu lực",
+          data: null,
+          errors: { token: ["INVITE_EXPIRED"] },
+        };
+      }
+      const userId = ctx.headers?.["x-user-id"] ?? null;
+      return {
+        success: true,
+        code: 200,
+        message: "OK",
+        data: {
+          id: `join_${invite.token}`,
+          groupId: invite.groupId,
+          memberId: userId ?? "u1",
+          role: "VIEWER",
+          isLeader: false,
+        },
+      };
+    },
+  );
 }
