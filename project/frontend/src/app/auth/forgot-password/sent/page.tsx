@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { useTransition, Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -14,9 +14,10 @@ import { AuthBanner } from "@/components/auth/auth-banner";
 import { Toaster } from "@/components/shared/toast";
 import { forgotPasswordAction } from "@/modules/auth/auth.actions";
 import { AuthShell } from "@/components/auth/auth-shell";
+import { LoaderModule } from "@/components/shared/loader-module";
 import { Mail } from "lucide-react";
 
-export default function ForgotPasswordSentPage() {
+function ForgotPasswordSentPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -78,5 +79,19 @@ export default function ForgotPasswordSentPage() {
         </CardContent>
       </Card>
     </AuthShell>
+  );
+}
+
+export default function Page() {
+  return (
+    <Suspense
+      fallback={
+        <div className={"h-screen w-full flex items-center justify-center"}>
+          <LoaderModule />
+        </div>
+      }
+    >
+      <ForgotPasswordSentPage />
+    </Suspense>
   );
 }

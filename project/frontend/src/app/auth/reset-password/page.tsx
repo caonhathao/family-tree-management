@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState, useTransition, Suspense } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
@@ -23,8 +23,9 @@ import { Toaster } from "@/components/shared/toast";
 import { AuthBanner } from "@/components/auth/auth-banner";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { AlertTriangle } from "lucide-react";
+import { LoaderModule } from "@/components/shared/loader-module";
 
-export default function ResetPasswordPage() {
+function ResetPasswordPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const token = searchParams.get("token") || "";
@@ -236,5 +237,19 @@ export default function ResetPasswordPage() {
         </CardContent>
       </Card>
     </AuthShell>
+  );
+}
+
+export default function Page() {
+  return (
+    <Suspense
+      fallback={
+        <div className={"h-screen w-full flex items-center justify-center"}>
+          <LoaderModule />
+        </div>
+      }
+    >
+      <ResetPasswordPage />
+    </Suspense>
   );
 }
