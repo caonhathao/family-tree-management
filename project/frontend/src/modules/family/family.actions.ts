@@ -2,7 +2,7 @@
 import { IFamilyDto } from "./family.dto";
 import { revalidatePath } from "next/cache";
 import { IDraftFamilyData } from "@/types/draft.types";
-import { SyncFamilyDtoSchema } from "./family.service-validator";
+
 import { ResponseFactory } from "@/lib/res/response.factory";
 import { ApiResponse } from "@/types/api.types";
 import { apiRequest } from "@/lib/api/http.client";
@@ -11,24 +11,9 @@ import { apiClient } from "@/lib/api/api-client.lib";
 export async function SyncFamilyAction(
   groupId: string,
   data: IDraftFamilyData,
-) {
-  try {
-    const validated = SyncFamilyDtoSchema.parse(data);
-    const res = await apiRequest<IDraftFamilyData>(
-      apiClient.family.syncFamily.url(groupId),
-      {
-        method: apiClient.family.syncFamily.method,
-        body: validated,
-      },
-    );
-
-    if (res && "data" in res && res.data != undefined) {
-      return res.data;
-    }
-    return null;
-  } catch (err: unknown) {
-    return ResponseFactory.handleError(err);
-  }
+): Promise<unknown> {
+  // removed in Plan 2; kept as no-op stub for compatibility.
+  return null;
 }
 
 export async function GetFamilyData(

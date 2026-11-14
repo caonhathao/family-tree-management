@@ -64,10 +64,6 @@ export const apiClient = {
     },
   },
   family: {
-    syncFamily: {
-      url: (groupId: string) => `${API_PREFIX}/family/sync-data/${groupId}`,
-      method: "POST" as HttpMethod,
-    },
     getFamily: {
       url: (groupId: string) => `${API_PREFIX}/family/${groupId}`,
       method: "GET" as HttpMethod,
@@ -80,6 +76,19 @@ export const apiClient = {
       url: (familyId: string, groupId: string) =>
         `${API_PREFIX}/family/${groupId}/${familyId}`,
       method: "DELETE" as HttpMethod,
+    },
+    applyChanges: {
+      url: (groupId: string) => `${API_PREFIX}/family/${groupId}/changes`,
+      method: "POST" as HttpMethod,
+    },
+    searchMembers: {
+      url: (groupId: string) => `${API_PREFIX}/family/${groupId}/members`,
+      method: "GET" as HttpMethod,
+    },
+    assignPhoto: {
+      url: (groupId: string, memberId: string) =>
+        `${API_PREFIX}/family/${groupId}/members/${memberId}/photo`,
+      method: "PATCH" as HttpMethod,
     },
   },
   groupFamily: {

@@ -1,3 +1,6 @@
+import type { ITreeMember, ITreeRelationship } from "@/types/tree.types";
+import { layoutTree } from "@/lib/family/derive";
+
 // In-memory mock database for wireframe mock handlers.
 // Seed entries are marked with `// mock-seed`.
 
@@ -26,16 +29,25 @@ export interface MockGroup {
   members: Record<string, "OWNER" | "EDITOR" | "VIEWER">;
 }
 
+export interface MockFamilyTree {
+  members: ITreeMember[];
+  relationships: ITreeRelationship[];
+  positions: Record<string, { x: number; y: number }>;
+  generation: number;
+}
+
 export const mockDb: {
   users: MockUser[];
   invites: MockInvite[];
   groups: MockGroup[];
   resetTokens: string[];
+  families: Record<string, MockFamilyTree>;
 } = {
   users: [],
   invites: [],
   groups: [],
   resetTokens: [],
+  families: {},
 };
 
 const counters: Record<string, number> = {};
@@ -85,7 +97,7 @@ export function resetMockDb(): void {
       id: "grp_demo",
       name: "Nhà họ Nguyễn – Trần",
       ownerId: "owner_demo",
-      members: { owner_demo: "OWNER", u1: "OWNER" },
+      members: { owner_demo: "OWNER", u1: "OWNER", demo: "VIEWER" },
     },
   ];
   mockDb.invites = [
@@ -111,6 +123,83 @@ export function resetMockDb(): void {
     },
   ];
   mockDb.resetTokens = ["rst_valid"]; // mock-seed
+
+  // Seed family tree for grp_demo (7 members, 2 generations).
+  const familyMembers: ITreeMember[] = [
+    {
+      id: "m1",
+      fullName: "Nguyễn Văn Minh",
+      gender: "MALE",
+      dateOfBirth: "1925-03-02",
+      isAlive: false,
+      status: "ACTIVE",
+    },
+    {
+      id: "m2",
+      fullName: "Trần Thị Hồng",
+      gender: "FEMALE",
+      dateOfBirth: "1930-07-19",
+      isAlive: false,
+      status: "ACTIVE",
+    },
+    {
+      id: "m3",
+      fullName: "Nguyễn Văn Cường",
+      gender: "MALE",
+      dateOfBirth: "1948-11-05",
+      status: "ACTIVE",
+    },
+    {
+      id: "m4",
+      fullName: "Lê Thị Lan",
+      gender: "FEMALE",
+      dateOfBirth: "1952-01-30",
+      status: "ACTIVE",
+    },
+    {
+      id: "m5",
+      fullName: "Trần Thị Mai",
+      gender: "FEMALE",
+      dateOfBirth: "1955-09-12",
+      status: "ACTIVE",
+    },
+    {
+      id: "m6",
+      fullName: "Nguyễn Thanh Hà",
+      gender: "FEMALE",
+      dateOfBirth: "1975-06-21",
+      status: "ACTIVE",
+    },
+    {
+      id: "m7",
+      fullName: "Nguyễn Văn Tuấn",
+      gender: "MALE",
+      dateOfBirth: "1972-02-14",
+      status: "ACTIVE",
+    },
+  ];
+
+  const familyRelationships: ITreeRelationship[] = [
+    { id: "r1", fromId: "m1", toId: "m2", kind: "SPOUSE" },
+    { id: "r2", fromId: "m3", toId: "m4", kind: "SPOUSE" },
+    { id: "r3", fromId: "m1", toId: "m3", kind: "PARENT" },
+    { id: "r4", fromId: "m2", toId: "m3", kind: "PARENT" },
+    { id: "r5", fromId: "m1", toId: "m5", kind: "PARENT" },
+    { id: "r6", fromId: "m2", toId: "m5", kind: "PARENT" },
+    { id: "r7", fromId: "m3", toId: "m6", kind: "PARENT" },
+    { id: "r8", fromId: "m4", toId: "m6", kind: "PARENT" },
+    { id: "r9", fromId: "m3", toId: "m7", kind: "PARENT" },
+    { id: "r10", fromId: "m4", toId: "m7", kind: "PARENT" },
+  ];
+
+  mockDb.families = {
+    grp_demo: {
+      members: familyMembers,
+      relationships: familyRelationships,
+      positions: layoutTree(familyMembers, familyRelationships),
+      generation: 1,
+    },
+  };
 }
 
 // Initialize on module load

@@ -1,0 +1,72 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { API_PREFIX } from "@/lib/api/api-client.lib";
+import { clearMocks, matchMockRequest } from "./registry";
+import { resetMockDb } from "./db";
+import { installWireframeMocks } from "./index";
+
+type Envelope = {
+  success: boolean;
+  code: number;
+  message?: string;
+  data?: any;
+  errors?: Record<string, string[]>;
+};
+
+describe("family mock handlers", () => {
+  beforeEach(() => {
+    clearMocks();
+    resetMockDb();
+    installWireframeMocks();
+  });
+  afterEach(() => clearMocks());
+
+  it("reads family with generation 1 and ACTIVE members without localId", async () => {
+    const res = (await matchMockRequest(
+      "GET",
+      `${API_PREFIX}/family/grp_demo?__mockToken=mock.u1`,
+      null,
+    )) as Envelope;
+    expect(res.success).toBe(true);
+    expect(res.code).toBe(200);
+    const data = res.data;
+    expect(data.generation).toBe(1);
+    expect(Array.isArray(data.members)).toBe(true);
+    expect(data.members.length).toBe(7);
+    for (const m of data.members) {
+      expect(m.status).toBe("ACTIVE");
+      expect(m.localId).toBeUndefined();
+    }
+    expect(data.positions).toBeTruthy();
+  });
+
+  it("group-family returns OWNER for u1", async () => {
+    const res = (await matchMockRequest(
+      "GET",
+      `${API_PREFIX}/group-family/grp_demo?__mockToken=mock.u1`,
+      null,
+    )) as Envelope;
+    expect(res.success).toBe(true);
+    expect(res.data.group.role).toBe("OWNER");
+  });
+
+  it("group-family returns VIEWER for demo", async () => {
+    const res = (await matchMockRequest(
+      "GET",
+      `${API_PREFIX}/group-family/grp_demo?__mockToken=mock.demo`,
+      null,
+    )) as Envelope;
+    expect(res.success).toBe(true);
+    expect(res.data.group.role).toBe("VIEWER");
+  });
+
+  it("group-family returns 403 for outsider", async () => {
+    const res = (await matchMockRequest(
+      "GET",
+      `${API_PREFIX}/group-family/grp_demo?__mockToken=mock.u2`,
+      null,
+    )) as Envelope;
+    expect(res.success).toBe(false);
+    expect(res.code).toBe(403);
+  });
+});

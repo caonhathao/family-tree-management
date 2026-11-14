@@ -16,7 +16,8 @@ export const saveFamilyDraft = createAsyncThunk(
 
     const result = await SyncFamilyAction(groupId, draft);
 
-    if (result === null || ("success" in result && result.success === false)) {
+    const r = result as { success?: boolean } | null;
+    if (r === null || r?.success === false) {
       return rejectWithValue(
         result ?? { message: "Không thể lưu bản nháp.", code: 500 },
       );
