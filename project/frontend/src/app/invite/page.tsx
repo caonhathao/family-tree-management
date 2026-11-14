@@ -6,8 +6,7 @@ import { format, parseISO } from "date-fns";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { AuthBanner } from "@/components/auth/auth-banner";
-import { EnvConfig } from "@/lib/env/env-config.lib";
-import { mockDb, mockUserIdFromToken } from "@/mocks/wireframe/db";
+import { getCurrentUserAction } from "@/modules/auth/auth.actions";
 import { getInviteGroupInfoAction } from "@/modules/group-family/group-family.actions";
 import { JoinCard } from "./components/join-card";
 import { CreateGroup } from "./components/create-group";
@@ -35,25 +34,22 @@ export default async function InvitePage({
 
   const cookieStore = await cookies();
   const accessToken = cookieStore.get("access_token")?.value;
-  const userId = EnvConfig.wireframeMocks
-    ? mockUserIdFromToken(accessToken)
-    : null;
-  const isLoggedIn = EnvConfig.wireframeMocks ? !!userId : !!accessToken;
+  // Resolve user hiện tại qua `apiRequest` seam — chạy được cho cả mock mode
+  // lẫn real mode. Page-level code KHÔNG được import `@/mocks` (chỉ seam
+  // `http.client` và nhánh mock của `proxy.ts` được).
+  const me = accessToken ? await getCurrentUserAction() : null;
+  const currentUser = me?.user ?? null;
+  const isLoggedIn = !!currentUser;
 
   if (!token) {
     if (!isLoggedIn) {
       redirect("/auth?mode=register&callbackUrl=/invite");
     }
 
-    const user = userId
-      ? (mockDb.users.find((u) => u.id === userId) ?? null)
-      : null;
-    const existingGroupId = user?.groupId ?? null;
-    const existingGroup = existingGroupId
-      ? (mockDb.groups.find((g) => g.id === existingGroupId) ?? null)
-      : null;
+    const existingGroupId = currentUser?.groupId ?? null;
+    const existingGroupName = currentUser?.groupName ?? null;
 
-    if (existingGroupId && existingGroup) {
+    if (existingGroupId) {
       return (
         <div
           className={"w-full min-h-screen flex justify-center items-center p-4"}
@@ -65,7 +61,8 @@ export default async function InvitePage({
                 Một tài khoản chỉ quản lý được một cây gia phả.
               </p>
               <AuthBanner tone={"warn"}>
-                {user?.email} đã là chủ của cây “{existingGroup.name}”.
+                {currentUser?.email ?? "Tài khoản của bạn"} đã là chủ của cây “
+                {existingGroupName ?? "cây gia phả hiện có"}”.
               </AuthBanner>
               <EnterExistingButton groupId={existingGroupId} />
             </CardContent>
@@ -167,7 +164,9 @@ export default async function InvitePage({
           ) : (
             <>
               <Link
-                href={`/auth?mode=login&token=${encodeURIComponent(token)}`}
+                href={`/auth?mode=login&callbackUrl=${encodeURIComponent(
+                  `/invite?token=${token}`,
+                )}&token=${encodeURIComponent(token)}`}
                 className={
                   "inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"
                 }
@@ -177,7 +176,9 @@ export default async function InvitePage({
               <p className={"text-center text-sm text-muted-foreground"}>
                 Chưa có tài khoản?{" "}
                 <Link
-                  href={`/auth?mode=register&token=${encodeURIComponent(token)}`}
+                  href={`/auth?mode=register&callbackUrl=${encodeURIComponent(
+                    `/invite?token=${token}`,
+                  )}&token=${encodeURIComponent(token)}`}
                   className={"underline"}
                 >
                   Đăng ký và tham gia
