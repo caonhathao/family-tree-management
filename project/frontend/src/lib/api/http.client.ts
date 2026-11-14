@@ -1,6 +1,15 @@
 import { cookies, headers } from "next/headers";
 import { EnvConfig } from "@/lib/env/env-config.lib";
 import { matchMockRequest } from "@/mocks/wireframe/registry";
+
+let wireframeMocksInstalled = false;
+async function ensureWireframeMocks(): Promise<void> {
+  if (!wireframeMocksInstalled) {
+    const m = await import("@/mocks/wireframe");
+    m.installWireframeMocks();
+    wireframeMocksInstalled = true;
+  }
+}
 import { ServiceError } from "@/lib/res/service-error";
 import { ApiResponse, HttpStatus, StatusCode } from "@/types/api.types";
 
@@ -98,6 +107,7 @@ export async function apiRequest<T = unknown>(
   }
 
   if (EnvConfig.wireframeMocks) {
+    await ensureWireframeMocks();
     const mocked = await matchMockRequest(
       method,
       url.toString(),
