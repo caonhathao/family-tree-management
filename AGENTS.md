@@ -1,5 +1,20 @@
 # AGENTS.md
 
+## Ngôn ngữ bắt buộc
+
+- **Mọi phản hồi cho người dùng bằng tiếng Việt.** Mọi text hiển thị trong app cũng tiếng Việt (xem `docs/planing-refactor-fe`). Code, commit message, tên biến vẫn tiếng Anh như convention hiện tại.
+
+## Protocol thực thi refactor (subagent-driven)
+
+Áp dụng cho mọi task trong `docs/plans/`:
+
+1. Main agent (qwen) split task từ plan file, assign từng task cho subagent (model `opencode-go/beam-free`) kèm: plan file path, task số, interfaces block của task trước.
+2. Subagent implement theo **đúng TDD steps trong plan**, chạy gate `prettier --check → lint → typecheck → test` trong `project/frontend/`.
+3. Subagent **bắt buộc commit** sau khi task xong (`<type>(<scope>): <summary>`).
+4. Subagent **tự review commit của chính nó** bằng skill `caveman-review` (review diff vừa commit), finding bug → fix → commit lại.
+5. Main agent review lại toàn bộ task (đọc diff, đối chiếu acceptance criteria của plan) rồi mới sang task tiếp.
+6. Vi phạm bất biến F1–F7 (`docs/planing-refactor-fe/05-pham-vi-tiem-do.md`) = reject, không merge.
+
 Family-tree management system: **decoupled two-app repo, no root workspace.** There is no root `package.json` — every command must run inside `project/backend/` or `project/frontend/`. The two apps share no code; they talk over REST.
 
 - `project/backend/` — NestJS 11 + Prisma 7.2 + PostgreSQL (port 3001, global prefix `/api`)
