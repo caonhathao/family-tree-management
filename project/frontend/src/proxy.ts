@@ -3,7 +3,6 @@ import { IAuthResponseDto } from "./modules/auth/auth.dto";
 import { apiClient } from "./lib/api/api-client.lib";
 import { apiRequest } from "./lib/api/http.client";
 import { EnvConfig } from "@/lib/env/env-config.lib";
-import { mockUserIdFromToken } from "@/mocks/wireframe/db";
 
 export const publicRoutes = [
   "/",
@@ -77,6 +76,9 @@ export async function proxy(req: NextRequest) {
   const refreshToken = req.cookies.get("refresh_token")?.value;
 
   if (EnvConfig.wireframeMocks) {
+    // Dynamic import: giữ mock db KHÔNG nằm trong bundle middleware của
+    // production (chỉ được nạp khi thực sự bật wireframe mock mode).
+    const { mockUserIdFromToken } = await import("@/mocks/wireframe/db");
     const mockUserId = mockUserIdFromToken(accessToken);
     if (mockUserId) {
       if (pathname.startsWith("/auth")) {

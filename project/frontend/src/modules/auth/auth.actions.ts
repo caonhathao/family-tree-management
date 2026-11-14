@@ -17,6 +17,7 @@ import {
   IResponseLoginInfoDto,
   IDeleteAccountDto,
   IDeleteAccountResponseDto,
+  IMeDto,
 } from "./auth.dto";
 import { cookies, headers } from "next/headers";
 import { EnvConfig } from "@/lib/env/env-config.lib";
@@ -96,6 +97,31 @@ export async function registerAction(
     }
   } catch (err: unknown) {
     return ResponseFactory.handleError(err);
+  }
+}
+
+/**
+ * Đọc user hiện tại qua `apiRequest` seam.
+ *
+ * Seam này phục vụ cả 2 chế độ:
+ * - mock mode: `FEATURE_WIREFRAME_MOCKS=1` → `apiRequest` trả envelope mock
+ *   (`GET /api/auth/me` trong `src/mocks/wireframe/auth.mock.ts`).
+ * - real mode: gọi backend thật với Bearer token trong cookie `access_token`.
+ *
+ * Hàm trả `null` khi không đăng nhập (401) — không throw để page server
+ * component tự render nhánh anonymous.
+ */
+export async function getCurrentUserAction(): Promise<IMeDto | null> {
+  try {
+    const res = await apiRequest<IMeDto>(apiClient.auth.me.url, {
+      method: apiClient.auth.me.method,
+    });
+    if (res && "data" in res && res.data?.user) {
+      return res.data;
+    }
+    return null;
+  } catch {
+    return null;
   }
 }
 

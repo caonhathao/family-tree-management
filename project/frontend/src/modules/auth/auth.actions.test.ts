@@ -21,6 +21,7 @@ import {
   forgotPasswordAction,
   resetPasswordAction,
   registerAction,
+  getCurrentUserAction,
 } from "./auth.actions";
 
 describe("auth actions guest flows", () => {
@@ -129,5 +130,39 @@ describe("auth actions guest flows", () => {
         query: { token: "tok2" },
       }),
     );
+  });
+
+  it("getCurrentUserAction reads GET auth/me through the apiRequest seam", async () => {
+    vi.mocked(apiRequest).mockResolvedValue({
+      success: true,
+      code: 200,
+      message: "OK",
+      data: {
+        user: {
+          id: "u1",
+          email: "a@example.com",
+          hasGroup: true,
+          groupId: "grp_demo",
+          groupName: "Nhà họ Nguyễn – Trần",
+        },
+      },
+    } as never);
+
+    const me = await getCurrentUserAction();
+
+    expect(apiRequest).toHaveBeenCalledWith(
+      apiClient.auth.me.url,
+      expect.objectContaining({ method: apiClient.auth.me.method }),
+    );
+    expect(me?.user.hasGroup).toBe(true);
+    expect(me?.user.groupName).toBe("Nhà họ Nguyễn – Trần");
+  });
+
+  it("getCurrentUserAction returns null when the request fails", async () => {
+    vi.mocked(apiRequest).mockRejectedValue(new Error("401"));
+
+    const me = await getCurrentUserAction();
+
+    expect(me).toBeNull();
   });
 });

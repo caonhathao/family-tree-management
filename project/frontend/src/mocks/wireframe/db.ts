@@ -74,7 +74,7 @@ export function resetMockDb(): void {
     // mock-seed
     {
       id: "demo",
-      email: "demo@family.local",
+      email: "guest_demo@family.local",
       fullName: "Người dùng demo",
       groupId: null,
     },

@@ -168,6 +168,7 @@ export function registerAuthMocks(): void {
           email: user.email,
           hasGroup: !!user.groupId,
           groupId: user.groupId,
+          groupName: group?.name ?? null,
           groupRole,
         },
       },
