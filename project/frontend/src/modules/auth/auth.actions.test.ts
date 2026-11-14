@@ -165,4 +165,63 @@ describe("auth actions guest flows", () => {
 
     expect(me).toBeNull();
   });
+
+  it("getCurrentUserAction accepts the flat real-backend me shape { id, role }", async () => {
+    // Real backend `GET /api/auth/me` trả `{ id, role }` — phẳng, KHÔNG có
+    // wrapper `user` (auth.controller.ts → getMe()).
+    vi.mocked(apiRequest).mockResolvedValue({
+      success: true,
+      code: 200,
+      message: "OK",
+      data: { id: "u1", role: "USER" },
+    } as never);
+
+    const me = await getCurrentUserAction();
+
+    expect(me).not.toBeNull();
+    expect(me?.user.id).toBe("u1");
+    expect(me?.user.role).toBe("USER");
+    // `hasGroup` không có trong shape phẳng → mặc định false (chưa biết user
+    // đã có cây hay chưa) → màn "Tạo cây gia phả" hiện, 409 fallback lo.
+    expect(me?.user.hasGroup).toBe(false);
+    expect(me?.user.groupId).toBeNull();
+    expect(me?.user.groupName).toBeNull();
+    expect(me?.user.email).toBeNull();
+  });
+
+  it("getCurrentUserAction prefers nested fields when the flat shape carries them", async () => {
+    vi.mocked(apiRequest).mockResolvedValue({
+      success: true,
+      code: 200,
+      message: "OK",
+      data: {
+        id: "u1",
+        role: "USER",
+        email: "flat@example.com",
+        hasGroup: true,
+        groupId: "grp_flat",
+        groupName: "Cây phẳng",
+      },
+    } as never);
+
+    const me = await getCurrentUserAction();
+
+    expect(me?.user.hasGroup).toBe(true);
+    expect(me?.user.groupId).toBe("grp_flat");
+    expect(me?.user.groupName).toBe("Cây phẳng");
+    expect(me?.user.email).toBe("flat@example.com");
+  });
+
+  it("getCurrentUserAction returns null when the me payload has no id", async () => {
+    vi.mocked(apiRequest).mockResolvedValue({
+      success: true,
+      code: 200,
+      message: "OK",
+      data: { role: "USER" },
+    } as never);
+
+    const me = await getCurrentUserAction();
+
+    expect(me).toBeNull();
+  });
 });

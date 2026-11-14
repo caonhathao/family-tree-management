@@ -18,6 +18,7 @@ import {
   IDeleteAccountDto,
   IDeleteAccountResponseDto,
   IMeDto,
+  IMeFlatDto,
 } from "./auth.dto";
 import { cookies, headers } from "next/headers";
 import { EnvConfig } from "@/lib/env/env-config.lib";
@@ -110,15 +111,54 @@ export async function registerAction(
  *
  * Hàm trả `null` khi không đăng nhập (401) — không throw để page server
  * component tự render nhánh anonymous.
+ *
+ * **Hai shape được chấp nhận:**
+ * - Mock: `{ user: { id, fullName, email, hasGroup, groupId, groupName, groupRole } }`.
+ * - Real backend: `{ id, role }` — **phẳng, không có wrapper `user`**
+ *   (`auth.controller.ts` → `getMe()`). Shape phẳng **không** cho biết user
+ *   đã có cây hay chưa → `hasGroup` mặc định `false` → màn "Tạo cây gia phả"
+ *   hiện (đúng hành vi base). Nếu user thật sự đã có cây, `POST /api/group-family`
+ *   trả `409 ONE_TREE_PER_ACCOUNT` và `create-group.tsx` chuyển họ vào cây hiện có.
  */
 export async function getCurrentUserAction(): Promise<IMeDto | null> {
   try {
-    const res = await apiRequest<IMeDto>(apiClient.auth.me.url, {
+    const res = await apiRequest<IMeDto | IMeFlatDto>(apiClient.auth.me.url, {
       method: apiClient.auth.me.method,
     });
-    if (res && "data" in res && res.data?.user) {
-      return res.data;
+    const data = res && "data" in res ? (res.data as unknown) : undefined;
+    if (!data || typeof data !== "object") return null;
+
+    // Shape mock: có wrapper `user`.
+    const nested = (data as IMeDto).user;
+    if (nested && nested.id) {
+      return {
+        user: {
+          ...nested,
+          hasGroup: nested.hasGroup ?? false,
+          groupId: nested.groupId ?? null,
+          groupName: nested.groupName ?? null,
+          email: nested.email ?? null,
+        },
+      };
     }
+
+    // Shape real backend: phẳng `{ id, role }`.
+    const flat = data as IMeFlatDto;
+    if (flat.id) {
+      return {
+        user: {
+          id: flat.id,
+          role: flat.role,
+          fullName: flat.fullName,
+          email: flat.email ?? null,
+          hasGroup: flat.hasGroup ?? false,
+          groupId: flat.groupId ?? null,
+          groupName: flat.groupName ?? null,
+          groupRole: flat.groupRole ?? null,
+        },
+      };
+    }
+
     return null;
   } catch {
     return null;

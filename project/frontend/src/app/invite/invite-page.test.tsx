@@ -243,4 +243,61 @@ describe("InvitePage", () => {
       "/auth?mode=register&callbackUrl=/invite",
     );
   });
+
+  it("renders the create-group screen for a logged-in user with the flat real me shape", async () => {
+    // Real backend `GET /api/auth/me` trả `{ id, role }` — phẳng, không wrapper
+    // `user`, không `hasGroup`. `getCurrentUserAction` chuẩn hoá về shape lồng
+    // với `hasGroup: false` → user đã đăng nhập KHÔNG bị coi là anonymous.
+    vi.mocked(cookies).mockResolvedValue({
+      get: vi.fn((name: string) =>
+        name === "access_token" ? { value: "real-access-token" } : undefined,
+      ),
+    } as never);
+    vi.mocked(getCurrentUserAction).mockResolvedValue({
+      user: {
+        id: "real-u1",
+        role: "USER",
+        hasGroup: false,
+        groupId: null,
+        groupName: null,
+        email: null,
+      },
+    } as never);
+
+    const ui = await InvitePage({ searchParams: {} });
+    render(ui as never);
+
+    // KHÔNG redirect (user đã đăng nhập) → màn tạo cây hiện.
+    expect(redirect).not.toHaveBeenCalled();
+    expect(screen.getByText("Tạo cây gia phả của bạn")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Tạo nhóm và vào cây" }),
+    ).toBeInTheDocument();
+  });
+
+  it("renders the conflict screen for a logged-in flat-shape user that reports a group", async () => {
+    vi.mocked(cookies).mockResolvedValue({
+      get: vi.fn((name: string) =>
+        name === "access_token" ? { value: "real-access-token" } : undefined,
+      ),
+    } as never);
+    vi.mocked(getCurrentUserAction).mockResolvedValue({
+      user: {
+        id: "real-u1",
+        role: "USER",
+        hasGroup: true,
+        groupId: "grp_real",
+        groupName: "Nhà họ Thực",
+        email: "real@example.com",
+      },
+    } as never);
+
+    const ui = await InvitePage({ searchParams: {} });
+    render(ui as never);
+
+    expect(screen.getByText("Bạn đã có một cây rồi")).toBeInTheDocument();
+    expect(
+      screen.getByText(/real@example\.com đã là chủ của cây/),
+    ).toBeInTheDocument();
+  });
 });

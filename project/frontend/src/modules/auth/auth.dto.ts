@@ -95,19 +95,41 @@ export interface IResponseLoginInfoDto {
 /**
  * Shape của `GET /api/auth/me` — dùng cho màn "một tài khoản một cây".
  *
- * `groupName` là field **cần backend audit**: backend hiện chưa chắc đã
- * trả tên nhóm trong `me`. Xem `docs/contracts/auth.md`.
+ * Có **hai** shape được backend trả về:
+ * 1. **Mock** (`src/mocks/wireframe/auth.mock.ts`): `{ user: { id, fullName,
+ *    email, hasGroup, groupId, groupName, groupRole } }`.
+ * 2. **Real backend** (`auth.controller.ts` → `getMe()`): `{ id, role }` —
+ *    **phẳng, không có wrapper `user`**, và **không** có `hasGroup` /
+ *    `groupId` / `groupName` / `email`.
+ *
+ * `groupName` / `hasGroup` / `groupId` là field **cần backend audit**: backend
+ * thật hiện chưa trả chúng. Xem `docs/contracts/auth.md`.
  */
 export interface IMeUserDto {
   id: string;
   fullName?: string;
-  email?: string;
+  email?: string | null;
   hasGroup: boolean;
   groupId?: string | null;
   groupName?: string | null;
   groupRole?: "OWNER" | "EDITOR" | "VIEWER" | null;
+  /** Role của user — chỉ có ở shape phẳng của real backend. */
+  role?: string;
 }
 
 export interface IMeDto {
   user: IMeUserDto;
+}
+
+/** Shape phẳng của real backend: `data = { id, role }`. */
+export interface IMeFlatDto {
+  id: string;
+  role?: string;
+  user?: undefined;
+  fullName?: string;
+  email?: string | null;
+  hasGroup?: boolean;
+  groupId?: string | null;
+  groupName?: string | null;
+  groupRole?: "OWNER" | "EDITOR" | "VIEWER" | null;
 }
