@@ -63,11 +63,14 @@ export async function registerAction(data: IRegisterDto, token?: string) {
 
     const inviteToken = token ?? data.token;
 
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { token: _inviteToken, ...body } = data;
+
     const res = await apiRequest<IAuthResponseDto>(
       apiClient.auth.register.url,
       {
         method: apiClient.auth.register.method,
-        body: data,
+        body,
         query: inviteToken ? { token: inviteToken } : undefined,
       },
     );

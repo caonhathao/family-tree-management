@@ -119,7 +119,15 @@ describe("auth actions guest flows", () => {
     await registerAction(data as never);
     expect(apiRequest).toHaveBeenCalledWith(
       apiClient.auth.register.url,
-      expect.objectContaining({ query: { token: "tok2" } }),
+      expect.objectContaining({
+        body: {
+          email: "a@b.com",
+          password: "pw",
+          confirmPassword: "pw",
+          fullName: "A",
+        },
+        query: { token: "tok2" },
+      }),
     );
   });
 });
