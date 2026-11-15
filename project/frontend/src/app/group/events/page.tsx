@@ -3,6 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getCurrentUserAction } from "@/modules/auth/auth.actions";
+import { EventsPage } from "@/app/group/_components/events/events-page";
 
 type SearchParams = { groupId?: string } | Promise<{ groupId?: string }>;
 
@@ -32,15 +33,5 @@ export default async function GroupEventsPage({
     redirect("/invite");
   }
 
-  return (
-    <div
-      className={
-        "w-full h-full flex flex-col gap-2 p-4 text-sm sm:text-base lg:text-lg"
-      }
-    >
-      <h1 className={"text-lg font-semibold"}>Sự kiện</h1>
-      <p>Nhóm: {groupId}</p>
-      <p className={"text-muted-foreground"}>Đang phát triển...</p>
-    </div>
-  );
+  return <EventsPage groupId={groupId} />;
 }
