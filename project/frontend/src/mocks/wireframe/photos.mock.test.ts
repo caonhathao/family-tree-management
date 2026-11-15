@@ -83,6 +83,81 @@ describe("photo/album mock handlers", () => {
     expect(items.some((p: any) => p.id === "ph_1")).toBe(false);
   });
 
+  it("list trash shows soft-deleted photos with deleter info", async () => {
+    await matchMockRequest("DELETE", `${API_PREFIX}/photos/ph_1`, null, {
+      "x-user-id": "u1",
+    });
+    const trash = (await matchMockRequest(
+      "GET",
+      `${API_PREFIX}/groups/grp_demo/trash`,
+      null,
+      { "x-user-id": "u1" },
+    )) as any;
+    expect(trash.success).toBe(true);
+    const items = trash.data.items ?? trash.data;
+    expect(Array.isArray(items)).toBe(true);
+    const item = items.find((p: any) => p.id === "ph_1");
+    expect(item).toBeDefined();
+    expect(item.deletedBy).toBe("u1");
+    expect(item.deleterName).toBeTruthy();
+  });
+
+  it("non-owner cannot restore others' deletions", async () => {
+    await matchMockRequest("DELETE", `${API_PREFIX}/photos/ph_1`, null, {
+      "x-user-id": "u1",
+    });
+    const res = (await matchMockRequest(
+      "POST",
+      `${API_PREFIX}/photos/ph_1/restore`,
+      null,
+      { "x-user-id": "demo" },
+    )) as any;
+    expect(res.success).toBe(false);
+    expect(res.code).toBe(403);
+  });
+
+  it("group owner cannot restore others' deletions", async () => {
+    await matchMockRequest("DELETE", `${API_PREFIX}/photos/ph_1`, null, {
+      "x-user-id": "u1",
+    });
+    const res = (await matchMockRequest(
+      "POST",
+      `${API_PREFIX}/photos/ph_1/restore`,
+      null,
+      { "x-user-id": "owner_demo" },
+    )) as any;
+    expect(res.success).toBe(false);
+    expect(res.code).toBe(403);
+  });
+
+  it("permanent delete removes from db", async () => {
+    await matchMockRequest("DELETE", `${API_PREFIX}/photos/ph_1`, null, {
+      "x-user-id": "u1",
+    });
+    const res = (await matchMockRequest(
+      "DELETE",
+      `${API_PREFIX}/trash/ph_1`,
+      null,
+      { "x-user-id": "u1" },
+    )) as any;
+    expect(res.success).toBe(true);
+    expect(mockDb.photos.find((p: any) => p.id === "ph_1")).toBeUndefined();
+  });
+
+  it("non-owner non-deleter cannot permanent delete", async () => {
+    await matchMockRequest("DELETE", `${API_PREFIX}/photos/ph_1`, null, {
+      "x-user-id": "u1",
+    });
+    const res = (await matchMockRequest(
+      "DELETE",
+      `${API_PREFIX}/trash/ph_1`,
+      null,
+      { "x-user-id": "demo" },
+    )) as any;
+    expect(res.success).toBe(false);
+    expect(res.code).toBe(403);
+  });
+
   it("assign photo sets pinnedMemberId on tree member", async () => {
     const res = (await matchMockRequest(
       "PATCH",

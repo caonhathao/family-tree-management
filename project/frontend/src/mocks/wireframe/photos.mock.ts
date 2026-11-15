@@ -173,7 +173,7 @@ export function registerPhotoMocks(): void {
     return ok(photo);
   });
 
-  // POST /api/photos/:id/restore
+  // POST /api/photos/:id/restore (only the deleter may restore)
   registerMock(
     "POST",
     `${API_PREFIX}/photos/:id/restore`,
@@ -181,11 +181,38 @@ export function registerPhotoMocks(): void {
       const id = ctx.params.id;
       const photo = mockDb.photos.find((p) => p.id === id);
       if (!photo) return fail(404, "Ảnh không tồn tại");
+      const caller = resolveUserId(ctx);
+      // Only the deleter may restore (group owner cannot restore others' deletions).
+      if (photo.deletedBy && caller !== photo.deletedBy) {
+        return fail(HttpStatus.FORBIDDEN, "Không có quyền khôi phục ảnh này");
+      }
+      if (
+        !photo.deletedBy &&
+        photo.deletedAt &&
+        caller &&
+        photo.ownerId &&
+        caller !== photo.ownerId
+      ) {
+        return fail(HttpStatus.FORBIDDEN, "Không có quyền khôi phục ảnh này");
+      }
       delete photo.deletedBy;
       delete photo.deletedAt;
       return ok(photo);
     },
   );
+
+  function isGroupOwner(caller: string | null, groupId: string): boolean {
+    if (!caller) return false;
+    const group = mockDb.groups.find((g) => g.id === groupId);
+    if (group && group.ownerId === caller) return true;
+    if (group && group.members && group.members[caller] === "OWNER")
+      return true;
+    const gm = mockDb.groupMembers.find(
+      (m) => m.groupId === groupId && m.userId === caller,
+    );
+    if (gm && gm.role === "OWNER") return true;
+    return false;
+  }
 
   // DELETE /api/photos/:id/permanent
   registerMock(
@@ -195,6 +222,18 @@ export function registerPhotoMocks(): void {
       const id = ctx.params.id;
       const idx = mockDb.photos.findIndex((p) => p.id === id);
       if (idx < 0) return fail(404, "Ảnh không tồn tại");
+      const photo = mockDb.photos[idx];
+      const caller = resolveUserId(ctx);
+      const allowed =
+        isGroupOwner(caller, photo.groupId) ||
+        caller === photo.deletedBy ||
+        caller === photo.ownerId;
+      if (!allowed) {
+        return fail(
+          HttpStatus.FORBIDDEN,
+          "Không có quyền xoá vĩnh viễn ảnh này",
+        );
+      }
       mockDb.photos.splice(idx, 1);
       for (const a of mockDb.albums) {
         a.photoIds = a.photoIds.filter((pid) => pid !== id);
@@ -322,11 +361,20 @@ export function registerPhotoMocks(): void {
     return ok(arr);
   });
 
-  // DELETE /api/trash/:photoId (permanent)
+  // DELETE /api/trash/:photoId (permanent) — owner or deleter
   registerMock("DELETE", `${API_PREFIX}/trash/:photoId`, (ctx) => {
     const id = ctx.params.photoId;
     const idx = mockDb.photos.findIndex((p) => p.id === id);
     if (idx < 0) return fail(404, "Ảnh không tồn tại");
+    const photo = mockDb.photos[idx];
+    const caller = resolveUserId(ctx);
+    const allowed =
+      isGroupOwner(caller, photo.groupId) ||
+      caller === photo.deletedBy ||
+      caller === photo.ownerId;
+    if (!allowed) {
+      return fail(HttpStatus.FORBIDDEN, "Không có quyền xoá vĩnh viễn ảnh này");
+    }
     mockDb.photos.splice(idx, 1);
     for (const a of mockDb.albums) {
       a.photoIds = a.photoIds.filter((pid) => pid !== id);
