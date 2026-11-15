@@ -4,10 +4,14 @@ import React from "react";
 import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
 import familyReducer, { treeLoaded } from "@/store/family/familySlice";
-import TreeProvider from "./tree-provider";
+import userReducer from "@/store/user/userSlice";
+import eventsReducer from "@/store/events/eventsSlice";
+import { GroupContentPage } from "./group-content";
 import { PanelEditor } from "./menu-editor/panel-editor";
 import { MemberFormSheet } from "./member-form-sheet";
 import type { ITreeData } from "@/types/tree.types";
+import type { IResponseGroupFamilyDetailDto } from "@/modules/group-family/group-family.dto";
+import type { IDraftFamilyData } from "@/types/draft.types";
 
 vi.mock("@/modules/family/tree.actions", () => ({
   getFamilyTreeAction: vi.fn(),
@@ -29,8 +33,25 @@ const tree = (role: "EDITOR" | "VIEWER"): ITreeData => ({
   groupName: "G",
 });
 
+const group: IResponseGroupFamilyDetailDto = {
+  id: "g1",
+  name: "G",
+  description: "",
+  createdAt: "",
+  updatedAt: "",
+  groupMembers: [],
+};
+
+const familyDraft = {
+  members: [],
+  relationships: [],
+  family: { id: "f1", groupId: "g1" },
+} as unknown as IDraftFamilyData;
+
 describe("group runtime", () => {
-  it("renders all member full names in canvas", () => {
+  it("renders all member full names in canvas", async () => {
+    const { getFamilyTreeAction } =
+      await import("@/modules/family/tree.actions");
     const activeTree: ITreeData = {
       ...tree("EDITOR"),
       members: [
@@ -39,37 +60,53 @@ describe("group runtime", () => {
       ],
       positions: { m1: { x: 0, y: 0 }, m3: { x: 10, y: 10 } },
     };
-    const store = configureStore({ reducer: { family: familyReducer } });
-    store.dispatch(treeLoaded(activeTree));
+    vi.mocked(getFamilyTreeAction).mockResolvedValue(activeTree);
+    const store = configureStore({
+      reducer: { family: familyReducer, user: userReducer, events: eventsReducer },
+    });
     render(
       <Provider store={store}>
-        <TreeProvider tree={activeTree} />
+        <GroupContentPage group={group} family={familyDraft} />
       </Provider>,
     );
-    expect(screen.getByText("An")).toBeInTheDocument();
-    expect(screen.getByText("Chi")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText("An")).toBeInTheDocument();
+      expect(screen.getByText("Chi")).toBeInTheDocument();
+    });
   });
 
-  it("role VIEWER -> nodesDraggable false (toggle still present)", () => {
-    const store = configureStore({ reducer: { family: familyReducer } });
-    store.dispatch(treeLoaded(tree("VIEWER")));
+  it("role VIEWER -> toggle present", async () => {
+    const { getFamilyTreeAction } =
+      await import("@/modules/family/tree.actions");
+    vi.mocked(getFamilyTreeAction).mockResolvedValue(tree("VIEWER"));
+    const store = configureStore({
+      reducer: { family: familyReducer, user: userReducer, events: eventsReducer },
+    });
     render(
       <Provider store={store}>
-        <TreeProvider tree={tree("VIEWER")} />
+        <GroupContentPage group={group} family={familyDraft} />
       </Provider>,
     );
-    expect(screen.getByText("Hiện lớp ẩn")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText("Hiện lớp ẩn")).toBeInTheDocument();
+    });
   });
 
   it("UNKNOWN member shows Chưa rõ by default and real name when toggle on", async () => {
-    const store = configureStore({ reducer: { family: familyReducer } });
-    store.dispatch(treeLoaded(tree("EDITOR")));
+    const { getFamilyTreeAction } =
+      await import("@/modules/family/tree.actions");
+    vi.mocked(getFamilyTreeAction).mockResolvedValue(tree("EDITOR"));
+    const store = configureStore({
+      reducer: { family: familyReducer, user: userReducer, events: eventsReducer },
+    });
     render(
       <Provider store={store}>
-        <TreeProvider tree={tree("EDITOR")} />
+        <GroupContentPage group={group} family={familyDraft} />
       </Provider>,
     );
-    expect(screen.getAllByText("Chưa rõ").length).toBeGreaterThan(0);
+    await waitFor(() => {
+      expect(screen.getAllByText("Chưa rõ").length).toBeGreaterThan(0);
+    });
     fireEvent.click(screen.getByText("Hiện lớp ẩn"));
     await waitFor(() => {
       expect(screen.getByText("Binh")).toBeInTheDocument();
@@ -109,7 +146,6 @@ describe("group runtime", () => {
       );
     }
     render(<Harness />);
-    // open dropdown? PanelEditor's "Thêm thành viên" is inside dropdown menu, but item is rendered in DOM even if menu closed? DropdownMenuContent renders only when open. Need open menu.
     const trigger = screen.getAllByRole("button")[0];
     fireEvent.pointerDown(trigger);
     fireEvent.click(trigger);
