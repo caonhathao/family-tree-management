@@ -87,6 +87,7 @@ export function resetMockDb(): void {
       email: "owner_demo@example.com",
       fullName: "Nguyễn Thanh Hà",
       groupId: "grp_demo",
+      password: "DemoPass!123",
     },
     // mock-seed
     {
@@ -94,6 +95,7 @@ export function resetMockDb(): void {
       email: "owner@family.local",
       fullName: "Nguyễn Thanh Hà",
       groupId: "grp_demo",
+      password: "DemoPass!123",
     },
     // mock-seed
     {
@@ -101,6 +103,7 @@ export function resetMockDb(): void {
       email: "demo@family.local",
       fullName: "Người dùng demo",
       groupId: null,
+      password: "DemoPass!123",
     },
     // mock-seed
     {
@@ -108,6 +111,7 @@ export function resetMockDb(): void {
       email: "guest_demo@family.local",
       fullName: "Người dùng demo",
       groupId: null,
+      password: "DemoPass!123",
     },
   ];
   mockDb.groups = [
