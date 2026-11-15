@@ -73,6 +73,47 @@ export interface MockActivity {
   cursor: string;
 }
 
+export interface MockEventInstance {
+  id: string;
+  eventId: string;
+  startTime: string;
+  endTime: string;
+  status: "SCHEDULED" | "ONGOING" | "COMPLETED" | "CANCELLED" | "SKIPPED";
+}
+
+export interface MockEventRecurrence {
+  id: string;
+  eventId: string;
+  freq: "DAILY" | "WEEKLY" | "MONTHLY";
+  interval: number;
+  endsAt: string | null;
+  count: number | null;
+}
+
+export interface MockEvent {
+  id: string;
+  groupId: string;
+  title: string;
+  description: string | null;
+  location: string | null;
+  startAt: string;
+  endAt: string | null;
+  allDay: boolean;
+  familyMemberId: string | null;
+  createdBy: string;
+  createdAt: string;
+  // Frontend/backend DTO aligned fields.
+  type: "DEATH_ANNIVERSARY" | "BIRTHDAY" | "WEDDING" | "OTHER";
+  startTime: string;
+  endTime: string;
+  isRecurring: boolean;
+  createBy: string;
+  updatedAt: string;
+  recurrence: MockEventRecurrence | null;
+  instances: MockEventInstance[];
+  group?: { id: string; name: string };
+}
+
 export interface MockFamilyTree {
   members: ITreeMember[];
   relationships: ITreeRelationship[];
@@ -90,6 +131,7 @@ export const mockDb: {
   albums: MockAlbum[];
   photos: MockPhoto[];
   activities: MockActivity[];
+  events: MockEvent[];
 } = {
   users: [],
   invites: [],
@@ -100,6 +142,7 @@ export const mockDb: {
   albums: [],
   photos: [],
   activities: [],
+  events: [],
 };
 
 const counters: Record<string, number> = {};
@@ -414,6 +457,160 @@ export function resetMockDb(): void {
       targetLabel: "Mo anh ph_2",
       createdAt: "2025-01-12T10:00:00.000Z",
       cursor: "2025-01-12T10:00:00.000Z|act_12",
+    },
+  ];
+
+  // Seed events for grp_demo (5 events).
+  mockDb.events = [
+    {
+      id: "evt_1",
+      groupId: "grp_demo",
+      title: "Giỗ tổ họ Nguyễn",
+      description: "Lễ giỗ tổ thường niên",
+      location: "Nhà thờ họ",
+      startAt: "2026-11-20T09:00:00.000Z",
+      endAt: "2026-11-20T11:00:00.000Z",
+      allDay: false,
+      familyMemberId: null,
+      createdBy: "owner_demo",
+      createdAt: "2026-11-01T08:00:00.000Z",
+      type: "DEATH_ANNIVERSARY",
+      startTime: "2026-11-20T09:00:00.000Z",
+      endTime: "2026-11-20T11:00:00.000Z",
+      isRecurring: false,
+      createBy: "owner_demo",
+      updatedAt: "2026-11-01T08:00:00.000Z",
+      recurrence: null,
+      instances: [
+        {
+          id: "inst_1",
+          eventId: "evt_1",
+          startTime: "2026-11-20T09:00:00.000Z",
+          endTime: "2026-11-20T11:00:00.000Z",
+          status: "SCHEDULED",
+        },
+      ],
+      group: { id: "grp_demo", name: "Nhà họ Nguyễn – Trần" },
+    },
+    {
+      id: "evt_2",
+      groupId: "grp_demo",
+      title: "Sinh nhật Nguyễn Thanh Hà",
+      description: null,
+      location: null,
+      startAt: "2026-11-22T18:00:00.000Z",
+      endAt: "2026-11-22T20:00:00.000Z",
+      allDay: false,
+      familyMemberId: "m6",
+      createdBy: "u1",
+      createdAt: "2026-11-02T08:00:00.000Z",
+      type: "BIRTHDAY",
+      startTime: "2026-11-22T18:00:00.000Z",
+      endTime: "2026-11-22T20:00:00.000Z",
+      isRecurring: false,
+      createBy: "u1",
+      updatedAt: "2026-11-02T08:00:00.000Z",
+      recurrence: null,
+      instances: [
+        {
+          id: "inst_2",
+          eventId: "evt_2",
+          startTime: "2026-11-22T18:00:00.000Z",
+          endTime: "2026-11-22T20:00:00.000Z",
+          status: "SCHEDULED",
+        },
+      ],
+      group: { id: "grp_demo", name: "Nhà họ Nguyễn – Trần" },
+    },
+    {
+      id: "evt_3",
+      groupId: "grp_demo",
+      title: "Họp mặt dòng họ",
+      description: "Họp mặt quý IV",
+      location: "Hội trường",
+      startAt: "2026-11-25T08:00:00.000Z",
+      endAt: "2026-11-25T12:00:00.000Z",
+      allDay: false,
+      familyMemberId: null,
+      createdBy: "owner_demo",
+      createdAt: "2026-11-03T08:00:00.000Z",
+      type: "OTHER",
+      startTime: "2026-11-25T08:00:00.000Z",
+      endTime: "2026-11-25T12:00:00.000Z",
+      isRecurring: false,
+      createBy: "owner_demo",
+      updatedAt: "2026-11-03T08:00:00.000Z",
+      recurrence: null,
+      instances: [
+        {
+          id: "inst_3",
+          eventId: "evt_3",
+          startTime: "2026-11-25T08:00:00.000Z",
+          endTime: "2026-11-25T12:00:00.000Z",
+          status: "SCHEDULED",
+        },
+      ],
+      group: { id: "grp_demo", name: "Nhà họ Nguyễn – Trần" },
+    },
+    {
+      id: "evt_4",
+      groupId: "grp_demo",
+      title: "Kỷ niệm cưới",
+      description: null,
+      location: null,
+      startAt: "2026-12-01T10:00:00.000Z",
+      endAt: "2026-12-01T12:00:00.000Z",
+      allDay: false,
+      familyMemberId: null,
+      createdBy: "u1",
+      createdAt: "2026-11-04T08:00:00.000Z",
+      type: "WEDDING",
+      startTime: "2026-12-01T10:00:00.000Z",
+      endTime: "2026-12-01T12:00:00.000Z",
+      isRecurring: false,
+      createBy: "u1",
+      updatedAt: "2026-11-04T08:00:00.000Z",
+      recurrence: null,
+      instances: [
+        {
+          id: "inst_4",
+          eventId: "evt_4",
+          startTime: "2026-12-01T10:00:00.000Z",
+          endTime: "2026-12-01T12:00:00.000Z",
+          status: "SCHEDULED",
+        },
+      ],
+      group: { id: "grp_demo", name: "Nhà họ Nguyễn – Trần" },
+    },
+    {
+      id: "evt_5",
+      groupId: "grp_demo",
+      title: "Tảo mộ",
+      description: "Tảo mộ đầu năm",
+      location: "Nghĩa trang",
+      startAt: "2026-11-28T06:00:00.000Z",
+      endAt: "2026-11-28T09:00:00.000Z",
+      allDay: false,
+      familyMemberId: null,
+      createdBy: "owner_demo",
+      createdAt: "2026-11-05T08:00:00.000Z",
+      type: "OTHER",
+      startTime: "2026-11-28T06:00:00.000Z",
+      endTime: "2026-11-28T09:00:00.000Z",
+      isRecurring: false,
+      createBy: "owner_demo",
+      updatedAt: "2026-11-05T08:00:00.000Z",
+      recurrence: null,
+      instances: [
+        {
+          id: "inst_5",
+          eventId: "evt_5",
+          startTime: "2026-11-28T06:00:00.000Z",
+          endTime: "2026-11-28T09:00:00.000Z",
+          status: "SCHEDULED",
+        },
+      ],
+      group: { id: "grp_demo", name: "Nhà họ Nguyễn – Trần" },
     },
   ];
 

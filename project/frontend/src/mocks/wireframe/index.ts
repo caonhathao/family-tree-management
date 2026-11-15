@@ -4,6 +4,7 @@ import { registerGroupMocks } from "./group.mock";
 import { registerFamilyMocks } from "./family.mock";
 import { registerPhotoMocks } from "./photos.mock";
 import { registerActivityMocks } from "./activity.mock";
+import { registerEventMocks } from "./events.mock";
 
 export function installWireframeMocks(): void {
   registerAuthMocks();
@@ -12,4 +13,5 @@ export function installWireframeMocks(): void {
   registerFamilyMocks();
   registerPhotoMocks();
   registerActivityMocks();
+  registerEventMocks();
 }
