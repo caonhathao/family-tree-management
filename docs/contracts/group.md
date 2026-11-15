@@ -6,6 +6,9 @@ Mock file: `src/mocks/wireframe/group.mock.ts`
 |---|---|---|---|---|---|---|---|---|---|
 | Create group | s06-create | success → redirect `/group?groupId=<id>` | POST | `/api/group-family` | Cookie `access_token` (Bearer `mock.<id>`) | `{ name, role }` | `{ id, name, role: "OWNER" }` | 409 `{ message: "Tài khoản đã có cây gia phả", data: { existingGroupId, existingGroupName }, errors: { group: ["ONE_TREE_PER_ACCOUNT"] } }` | Existing, needs conflict audit |
 
+| Update member role | s07 | OWNER only | PATCH | `/api/group-member/:membershipId` | Cookie | body `{ role }` (`EDITOR`/`VIEWER`; `OWNER` → 400) | `{ membershipId, role }` | 400 `OWNER_NOT_ALLOWED`; 403 caller not OWNER | Mock (Task 7) |
+| Transfer ownership | s07 | OWNER only | PATCH | `/api/group-family/:groupId/transfer-ownership` | Cookie | body `{ memberId }` | `{ groupId, ownerId }` | 403 caller not OWNER; 404 recipient missing | Mock (Task 7) |
+
 ## Ghi chú
 
 - **Request `role`**: frontend gửi kèm `role: "OWNER"` trong body `POST /api/group-family` (`ICreateGroupFamilyDto.role` = `MEMBER_ROLE.OWNER`). Đây là field **client chủ động gửi** — backend có thể bỏ qua và tự gán `OWNER` cho người tạo. Cần backend audit xác nhận body này được chấp nhận (nếu backend dùng `forbidNonWhitelisted` thì `role` sẽ bị reject → phải bỏ khỏi request).

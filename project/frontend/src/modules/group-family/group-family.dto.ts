@@ -27,7 +27,7 @@ export interface IResponseGroupFamilyDetailDto {
       };
     };
     role: MEMBER_ROLE;
-    isLeader: boolean;
+    membershipId: string;
     pinnedMemberId: string | null;
   }[];
 }
@@ -47,7 +47,6 @@ export interface IResponseJoinGroupDto {
   groupId: string;
   memberId: string;
   role: string;
-  isLeader: boolean;
 }
 
 export interface IResponseInviteGroupInfoDto {

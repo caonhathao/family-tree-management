@@ -25,7 +25,7 @@ import {
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import {
   destroyGroupAction,
-  quitGroupAction,
+  transferOwnershipAction,
 } from "@/modules/group-family/group-family.actions";
 import { IResponseGroupFamilyDetailDto } from "@/modules/group-family/group-family.dto";
 import { MEMBER_ROLE } from "@/types/enums";
@@ -36,6 +36,7 @@ import {
 } from "@/modules/invite/invite.dto";
 import { RootState } from "@/store";
 import { ApiResponse } from "@/types/api.types";
+import { useState } from "react";
 import { MdOutlineSettings } from "react-icons/md";
 import { useSelector } from "react-redux";
 
@@ -47,11 +48,14 @@ const FamilySettingDrawer = ({
   const handleCopy = useCopyToClipboard();
   const { profile } = useSelector((state: RootState) => state.user);
 
-  const amILeader = data.groupMembers.some(
+  const amIOwner = data.groupMembers.some(
     (m) =>
       m.member.userProfile.userId === profile.id &&
       m.role === MEMBER_ROLE.OWNER,
   );
+  const [transferOpen, setTransferOpen] = useState<boolean>(false);
+  const [transferTarget, setTransferTarget] = useState<string>("");
+
   const handleCreateInviteLink = async () => {
     const payload: ICreateInviteDto = {
       groupId: data.id,
@@ -78,18 +82,6 @@ const FamilySettingDrawer = ({
     }
   };
 
-  const handleQuitGroup = async () => {
-    const res: ApiResponse<never, unknown> | undefined = await quitGroupAction(
-      data.id,
-    );
-    if (res && "errors" in res) {
-      Toaster({
-        title: "Lỗi",
-        description: res.message,
-        type: "error",
-      });
-    }
-  };
   const handleDestroyGroup = async () => {
     const res: ApiResponse<never, unknown> | undefined =
       await destroyGroupAction(data.id);
@@ -145,7 +137,7 @@ const FamilySettingDrawer = ({
             >
               Tạo lời mời
             </Button>
-            {amILeader ? (
+            {amIOwner ? (
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <Button
@@ -186,18 +178,53 @@ const FamilySettingDrawer = ({
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
-            ) : (
-              <Button
-                type={"button"}
-                variant={"destructive"}
-                className={
-                  "hover:cursor-pointer border border-destructive/20 text-sm hover:shadow-md active:scale-[0.98] sm:text-base"
-                }
-                onClick={() => handleQuitGroup()}
-              >
-                Rời khỏi nhóm
-              </Button>
-            )}
+            ) : null}
+            {amIOwner ? (
+              <div className={"w-full flex flex-col gap-2"}>
+                <Button
+                  type={"button"}
+                  variant={"outline"}
+                  onClick={() => setTransferOpen((v) => !v)}
+                >
+                  Chuyển quyền sở hữu
+                </Button>
+                {transferOpen ? (
+                  <div
+                    className={"w-full flex flex-col gap-2 border rounded p-2"}
+                  >
+                    <p className={"text-sm"}>
+                      Bạn sẽ còn quyền Biên tập, không bị mất truy cập.
+                    </p>
+                    <select
+                      value={transferTarget}
+                      onChange={(e) => setTransferTarget(e.target.value)}
+                      className={
+                        "border rounded px-2 py-1 text-sm hover:cursor-pointer"
+                      }
+                    >
+                      <option value={""}>Chọn người nhận</option>
+                      {data.groupMembers
+                        .filter(
+                          (m) => m.member.userProfile.userId !== profile.id,
+                        )
+                        .map((m) => (
+                          <option key={m.membershipId} value={m.membershipId}>
+                            {m.member.userProfile.fullName}
+                          </option>
+                        ))}
+                    </select>
+                    <Button
+                      type={"button"}
+                      onClick={() =>
+                        transferOwnershipAction(data.id, transferTarget)
+                      }
+                    >
+                      Xác nhận
+                    </Button>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
             <DrawerClose asChild>
               <Button
                 variant={"outline"}

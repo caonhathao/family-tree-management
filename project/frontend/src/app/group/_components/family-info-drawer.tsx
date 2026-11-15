@@ -21,12 +21,16 @@ import {
 import { IResponseGroupFamilyDetailDto } from "@/modules/group-family/group-family.dto";
 import { MEMBER_ROLE } from "@/types/enums";
 import { RemoveFromGroupAction } from "@/modules/group-member/group-member.actions";
+import {
+  updateMemberRoleAction,
+  transferOwnershipAction,
+} from "@/modules/group-family/group-family.actions";
 import { RootState } from "@/store";
 import { useState } from "react";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { CiLogout } from "react-icons/ci";
 import { IoMdKey } from "react-icons/io";
-import { IoSwapVertical } from "react-icons/io5";
+
 import { MdOutlineInfo } from "react-icons/md";
 import { TbEdit } from "react-icons/tb";
 import { useSelector } from "react-redux";
@@ -40,7 +44,7 @@ export const FamilyInfoDrawer = ({
   data: IResponseGroupFamilyDetailDto;
 }) => {
   const { profile } = useSelector((state: RootState) => state.user);
-  const amILeader = data.groupMembers.some(
+  const amIOwner = data.groupMembers.some(
     (m) =>
       m.member.userProfile.userId === profile.id &&
       m.role === MEMBER_ROLE.OWNER,
@@ -53,6 +57,8 @@ export const FamilyInfoDrawer = ({
 
   const [isUpdateInfo, setIsUpdateInfo] = useState<boolean>(false);
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [transferOpen, setTransferOpen] = useState<boolean>(false);
+  const [transferTarget, setTransferTarget] = useState<string>("");
 
   const handleRemoveMember = async (memberId: string) => {
     const res: ApiResponse<never, unknown> | undefined =
@@ -97,7 +103,7 @@ export const FamilyInfoDrawer = ({
                 <DrawerTitle className={"text-base sm:text-lg lg:text-xl"}>
                   {data.name || "Nhóm gia đình"}
                 </DrawerTitle>
-                {amILeader ? (
+                {amIOwner ? (
                   <Button
                     type={"button"}
                     variant={"outline"}
@@ -137,6 +143,57 @@ export const FamilyInfoDrawer = ({
                 <p className={"text-sm font-semibold sm:text-base lg:text-lg"}>
                   Thành viên nhóm
                 </p>
+                {amIOwner ? (
+                  <div className={"w-full flex flex-col gap-2"}>
+                    <Button
+                      type={"button"}
+                      variant={"outline"}
+                      onClick={() => setTransferOpen((v) => !v)}
+                    >
+                      Chuyển quyền sở hữu
+                    </Button>
+                    {transferOpen ? (
+                      <div
+                        className={
+                          "w-full flex flex-col gap-2 border rounded p-2"
+                        }
+                      >
+                        <p className={"text-sm"}>
+                          Bạn sẽ còn quyền Biên tập, không bị mất truy cập.
+                        </p>
+                        <select
+                          value={transferTarget}
+                          onChange={(e) => setTransferTarget(e.target.value)}
+                          className={
+                            "border rounded px-2 py-1 text-sm hover:cursor-pointer"
+                          }
+                        >
+                          <option value={""}>Chọn người nhận</option>
+                          {data.groupMembers
+                            .filter(
+                              (m) => m.member.userProfile.userId !== profile.id,
+                            )
+                            .map((m) => (
+                              <option
+                                key={m.membershipId}
+                                value={m.membershipId}
+                              >
+                                {m.member.userProfile.fullName}
+                              </option>
+                            ))}
+                        </select>
+                        <Button
+                          type={"button"}
+                          onClick={() =>
+                            transferOwnershipAction(data.id, transferTarget)
+                          }
+                        >
+                          Xác nhận
+                        </Button>
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
                 {data.groupMembers.map((item, index) => (
                   <div
                     key={index}
@@ -175,6 +232,24 @@ export const FamilyInfoDrawer = ({
                       ) : (
                         ""
                       )}
+                      {amIOwner && item.role !== MEMBER_ROLE.OWNER ? (
+                        <select
+                          value={item.role}
+                          onChange={(e) =>
+                            updateMemberRoleAction(
+                              data.id,
+                              item.membershipId,
+                              e.target.value as "EDITOR" | "VIEWER",
+                            )
+                          }
+                          className={
+                            "border rounded px-2 py-1 text-sm hover:cursor-pointer"
+                          }
+                        >
+                          <option value={"EDITOR"}>Biên soạn</option>
+                          <option value={"VIEWER"}>Người xem</option>
+                        </select>
+                      ) : null}
                     </div>
                     <div className={"col-span-1"}>
                       <DropdownMenu>
@@ -192,7 +267,7 @@ export const FamilyInfoDrawer = ({
                         <DropdownMenuGroup>
                           <DropdownMenuContent>
                             {/* dont show this option for leader */}
-                            {amILeader && item.role !== MEMBER_ROLE.OWNER ? (
+                            {amIOwner && item.role !== MEMBER_ROLE.OWNER ? (
                               <DropdownMenuItem
                                 className={
                                   "hover:cursor-pointer text-sm sm:text-base"
@@ -215,19 +290,6 @@ export const FamilyInfoDrawer = ({
                               <MdOutlineInfo />
                               Thông tin
                             </DropdownMenuItem>
-                            {item.role !== MEMBER_ROLE.OWNER ? (
-                              <DropdownMenuItem
-                                disabled={
-                                  item.member.userProfile.userId === profile.id
-                                }
-                                className={
-                                  "hover:cursor-pointer text-sm sm:text-base"
-                                }
-                              >
-                                <IoSwapVertical />
-                                Đổi vai trò
-                              </DropdownMenuItem>
-                            ) : null}
                           </DropdownMenuContent>
                         </DropdownMenuGroup>
                       </DropdownMenu>

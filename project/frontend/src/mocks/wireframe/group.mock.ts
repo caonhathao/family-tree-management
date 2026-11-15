@@ -70,6 +70,16 @@ export function registerGroupMocks(): void {
     };
     mockDb.groups.push(group);
 
+    if (userId) {
+      mockDb.groupMembers.push({
+        membershipId: nextId("mem"),
+        userId,
+        name: user?.fullName ?? "",
+        role: "OWNER",
+        groupId: id,
+      });
+    }
+
     if (user) {
       user.groupId = id;
     }
@@ -81,4 +91,136 @@ export function registerGroupMocks(): void {
       data: { id, name, role: "OWNER" },
     };
   });
+
+  // PATCH /api/group-member/:membershipId  (change role)
+  registerMock(
+    "PATCH",
+    `${API_PREFIX}/group-member/:membershipId`,
+    (ctx: MockRequestCtx) => {
+      const membershipId = ctx.params.membershipId;
+      const gm = mockDb.groupMembers.find(
+        (m) => m.membershipId === membershipId,
+      );
+      if (!gm) {
+        return {
+          success: false,
+          code: 404,
+          message: "Thành viên không tồn tại",
+          data: null,
+        };
+      }
+      const group = mockDb.groups.find((g) => g.id === gm.groupId);
+      if (!group) {
+        return {
+          success: false,
+          code: 404,
+          message: "Nhóm không tồn tại",
+          data: null,
+        };
+      }
+      const caller = resolveUserId(ctx);
+      if (!caller || group.ownerId !== caller) {
+        return {
+          success: false,
+          code: 403,
+          message: "Không có quyền",
+          data: null,
+        };
+      }
+      const body = (ctx.body ?? {}) as { role?: string };
+      const role = body.role as "OWNER" | "EDITOR" | "VIEWER" | undefined;
+      if (role === "OWNER") {
+        return {
+          success: false,
+          code: 400,
+          message: "Không thể gán vai trò Chủ sở hữu",
+          data: null,
+          errors: { role: ["OWNER_NOT_ALLOWED"] },
+        };
+      }
+      if (role !== "EDITOR" && role !== "VIEWER") {
+        return {
+          success: false,
+          code: 400,
+          message: "Vai trò không hợp lệ",
+          data: null,
+        };
+      }
+      gm.role = role;
+      group.members[gm.userId] = role;
+      return {
+        success: true,
+        code: 200,
+        message: "OK",
+        data: { membershipId, role },
+      };
+    },
+  );
+
+  // PATCH /api/group-family/:groupId/transfer-ownership
+  registerMock(
+    "PATCH",
+    `${API_PREFIX}/group-family/:groupId/transfer-ownership`,
+    (ctx: MockRequestCtx) => {
+      const groupId = ctx.params.groupId;
+      const group = mockDb.groups.find((g) => g.id === groupId);
+      if (!group) {
+        return {
+          success: false,
+          code: 404,
+          message: "Nhóm không tồn tại",
+          data: null,
+        };
+      }
+      const caller = resolveUserId(ctx);
+      if (!caller || group.ownerId !== caller) {
+        return {
+          success: false,
+          code: 403,
+          message: "Không có quyền",
+          data: null,
+        };
+      }
+      const body = (ctx.body ?? {}) as { memberId?: string };
+      const memberId = body.memberId;
+      if (!memberId) {
+        return {
+          success: false,
+          code: 400,
+          message: "Thiếu người nhận",
+          data: null,
+        };
+      }
+      const recipient = mockDb.groupMembers.find(
+        (m) =>
+          m.groupId === groupId &&
+          (m.membershipId === memberId || m.userId === memberId),
+      );
+      if (!recipient) {
+        return {
+          success: false,
+          code: 404,
+          message: "Người nhận không tồn tại",
+          data: null,
+        };
+      }
+      const oldOwnerId = group.ownerId;
+      // old owner -> EDITOR
+      const oldGm = mockDb.groupMembers.find(
+        (m) => m.groupId === groupId && m.userId === oldOwnerId,
+      );
+      if (oldGm) oldGm.role = "EDITOR";
+      group.members[oldOwnerId] = "EDITOR";
+      // recipient -> OWNER
+      recipient.role = "OWNER";
+      group.members[recipient.userId] = "OWNER";
+      group.ownerId = recipient.userId;
+      return {
+        success: true,
+        code: 200,
+        message: "OK",
+        data: { groupId, ownerId: recipient.userId },
+      };
+    },
+  );
 }

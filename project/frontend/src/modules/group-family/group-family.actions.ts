@@ -152,42 +152,6 @@ export async function getDetailGroupAction(
   }
 }
 
-export async function quitGroupAction(groupId: string) {
-  let isSuccess = false;
-
-  try {
-    const res = await apiRequest(apiClient.groupFamily.quitGroup.url(groupId), {
-      method: apiClient.groupFamily.quitGroup.method,
-    });
-
-    if (res && "data" in res && res.data != undefined) {
-      isSuccess = true;
-    }
-  } catch (err: unknown) {
-    return ResponseFactory.handleError(err);
-  }
-
-  if (isSuccess) {
-    revalidatePath("/group");
-    redirect("/group");
-  }
-}
-
-export async function quitGroupFromListAction(groupId: string) {
-  try {
-    const res = await apiRequest(apiClient.groupFamily.quitGroup.url(groupId), {
-      method: apiClient.groupFamily.quitGroup.method,
-    });
-
-    if (res && "data" in res && res.data != undefined) {
-      revalidatePath("/user/groups");
-      return { success: true, message: res.message } as ISuccessResponse;
-    }
-  } catch (err: unknown) {
-    return ResponseFactory.handleError(err);
-  }
-}
-
 export async function destroyGroupAction(groupId: string) {
   let isSuccess = false;
 
@@ -209,6 +173,57 @@ export async function destroyGroupAction(groupId: string) {
   if (isSuccess) {
     revalidatePath("/group");
     redirect("/group");
+  }
+}
+
+export async function updateMemberRoleAction(
+  groupId: string,
+  membershipId: string,
+  role: "OWNER" | "EDITOR" | "VIEWER",
+) {
+  try {
+    const res = await apiRequest(
+      apiClient.groupMember.updateRole.url(membershipId),
+      {
+        method: apiClient.groupMember.updateRole.method,
+        body: { role },
+      },
+    );
+
+    if (res && "data" in res && res.data != undefined) {
+      revalidatePath(`/group/${groupId}`);
+      return { success: true, message: res.message } as ISuccessResponse;
+    }
+    return ResponseFactory.handleError(
+      new Error("Failed to update member role"),
+    );
+  } catch (err: unknown) {
+    return ResponseFactory.handleError(err);
+  }
+}
+
+export async function transferOwnershipAction(
+  groupId: string,
+  memberId: string,
+) {
+  try {
+    const res = await apiRequest(
+      apiClient.groupFamily.transferOwnership.url(groupId),
+      {
+        method: apiClient.groupFamily.transferOwnership.method,
+        body: { memberId },
+      },
+    );
+
+    if (res && "data" in res && res.data != undefined) {
+      revalidatePath(`/group/${groupId}`);
+      return { success: true, message: res.message } as ISuccessResponse;
+    }
+    return ResponseFactory.handleError(
+      new Error("Failed to transfer ownership"),
+    );
+  } catch (err: unknown) {
+    return ResponseFactory.handleError(err);
   }
 }
 

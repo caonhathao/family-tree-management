@@ -108,9 +108,10 @@ export const apiClient = {
       url: (groupId: string) => `${API_PREFIX}/group-family/${groupId}`,
       method: "DELETE" as HttpMethod,
     },
-    quitGroup: {
-      url: (groupId: string) => `${API_PREFIX}/group-family/${groupId}/quit`,
-      method: "DELETE" as HttpMethod,
+    transferOwnership: {
+      url: (groupId: string) =>
+        `${API_PREFIX}/group-family/${groupId}/transfer-ownership`,
+      method: "PATCH" as HttpMethod,
     },
     joinGroup: {
       url: (token: string) => `${API_PREFIX}/group-family/join?token=${token}`,
@@ -142,11 +143,8 @@ export const apiClient = {
   },
   groupMember: {
     updateRole: {
-      url: (groupId: string) => `${API_PREFIX}/group-member/${groupId}`,
-      method: "PATCH" as HttpMethod,
-    },
-    changeLeader: {
-      url: (groupId: string) => `${API_PREFIX}/group-member/leader/${groupId}`,
+      url: (membershipId: string) =>
+        `${API_PREFIX}/group-member/${membershipId}`,
       method: "PATCH" as HttpMethod,
     },
     deleteGroupMember: {

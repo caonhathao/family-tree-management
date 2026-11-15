@@ -20,6 +20,12 @@ type FamilyRead = {
 
 type GroupRead = {
   group?: { id: string; name: string; role: ITreeData["role"] };
+  groupMembers?: {
+    membershipId: string;
+    userId: string;
+    name: string;
+    role: ITreeData["role"];
+  }[];
 };
 
 export async function getFamilyTreeAction(
@@ -51,6 +57,17 @@ export async function getFamilyTreeAction(
         ? f.positions
         : layoutTree(members, relationships);
 
+    const rawGroupMembers =
+      groupRes && "data" in groupRes ? groupRes.data?.groupMembers : undefined;
+    const groupMembers = Array.isArray(rawGroupMembers)
+      ? rawGroupMembers.map((gm) => ({
+          membershipId: gm.membershipId,
+          userId: gm.userId,
+          name: gm.name,
+          role: gm.role,
+        }))
+      : undefined;
+
     return {
       familyId: f.id,
       groupId: f.groupId ?? groupId,
@@ -60,6 +77,7 @@ export async function getFamilyTreeAction(
       generation: f.generation ?? 1,
       role: group.role,
       groupName: group.name,
+      groupMembers,
     };
   } catch {
     return null;

@@ -14,6 +14,6 @@ Mock file: `src/mocks/wireframe/family.mock.ts`
 
 - **`generation`** là số phiên bản dữ liệu (D10), **không phải thế hệ** trong cây. Nguồn sự thật là server.
 - **`positions`** phải có trong đọc; server auto-arrange khi chưa từng `LAYOUT_SAVE`. FE mặc định `layoutTree(...)` khi `positions` rỗng.
-- **`role`** của người gọi lấy từ `GET /group-family/:groupId`, không đọc header `x-user-role` hay `isLeader` (F5).
+- **`role`** của người gọi lấy từ `GET /group-family/:groupId`, không đọc header `x-user-role` (F5).
 - **`status`** thành viên là `"ACTIVE"` hoặc `"UNKNOWN"` (soft tag, không xoá thành viên).
 - **Thành viên không có `localId`** trong payload đọc (F1). `clientRef` chỉ dùng ở đường ghi.

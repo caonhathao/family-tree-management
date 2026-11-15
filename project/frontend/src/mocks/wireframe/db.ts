@@ -29,6 +29,14 @@ export interface MockGroup {
   members: Record<string, "OWNER" | "EDITOR" | "VIEWER">;
 }
 
+export interface MockGroupMember {
+  membershipId: string;
+  userId: string;
+  name: string;
+  role: "OWNER" | "EDITOR" | "VIEWER";
+  groupId: string;
+}
+
 export interface MockFamilyTree {
   members: ITreeMember[];
   relationships: ITreeRelationship[];
@@ -40,12 +48,14 @@ export const mockDb: {
   users: MockUser[];
   invites: MockInvite[];
   groups: MockGroup[];
+  groupMembers: MockGroupMember[];
   resetTokens: string[];
   families: Record<string, MockFamilyTree>;
 } = {
   users: [],
   invites: [],
   groups: [],
+  groupMembers: [],
   resetTokens: [],
   families: {},
 };
@@ -98,6 +108,32 @@ export function resetMockDb(): void {
       name: "Nhà họ Nguyễn – Trần",
       ownerId: "owner_demo",
       members: { owner_demo: "OWNER", u1: "OWNER", demo: "VIEWER" },
+    },
+  ];
+  mockDb.groupMembers = [
+    // mock-seed
+    {
+      membershipId: "mem_owner_demo",
+      userId: "owner_demo",
+      name: "Nguyễn Thanh Hà",
+      role: "OWNER",
+      groupId: "grp_demo",
+    },
+    // mock-seed
+    {
+      membershipId: "mem_u1",
+      userId: "u1",
+      name: "Nguyễn Thanh Hà",
+      role: "OWNER",
+      groupId: "grp_demo",
+    },
+    // mock-seed
+    {
+      membershipId: "mem_demo",
+      userId: "demo",
+      name: "Người dùng demo",
+      role: "VIEWER",
+      groupId: "grp_demo",
     },
   ];
   mockDb.invites = [

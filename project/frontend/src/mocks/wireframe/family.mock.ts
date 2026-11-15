@@ -129,6 +129,22 @@ export function registerFamilyMocks(): void {
           data: null,
         };
       }
+      const groupMembers = mockDb.groupMembers
+        .filter((gm) => gm.groupId === groupId)
+        .map((gm) => ({
+          membershipId: gm.membershipId,
+          member: {
+            userProfile: {
+              id: gm.userId,
+              userId: gm.userId,
+              fullName: gm.name,
+              avatar: "",
+            },
+          },
+          role: gm.role,
+          pinnedMemberId: null,
+        }));
+
       return {
         success: true,
         code: 200,
@@ -139,6 +155,7 @@ export function registerFamilyMocks(): void {
             name: group.name,
             role,
           },
+          groupMembers,
         },
       };
     },

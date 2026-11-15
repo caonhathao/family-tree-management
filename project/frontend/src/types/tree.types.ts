@@ -23,6 +23,13 @@ export interface ITreeRelationship {
   kind: "PARENT" | "SPOUSE";
 }
 
+export interface IGroupMemberEntry {
+  membershipId: string;
+  userId: string;
+  name: string;
+  role: "OWNER" | "EDITOR" | "VIEWER";
+}
+
 export interface ITreeData {
   familyId: string;
   groupId: string;
@@ -32,6 +39,7 @@ export interface ITreeData {
   generation: number;
   role: "OWNER" | "EDITOR" | "VIEWER";
   groupName: string;
+  groupMembers?: IGroupMemberEntry[];
 }
 
 export type ChangeOperation =

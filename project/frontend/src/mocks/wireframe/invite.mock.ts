@@ -61,7 +61,6 @@ export function registerInviteMocks(): void {
           groupId: invite.groupId,
           memberId: userId ?? "u1",
           role: "VIEWER",
-          isLeader: false,
         },
       };
     },
