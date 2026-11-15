@@ -48,7 +48,7 @@ const FamilySettingDrawer = ({
   const handleCopy = useCopyToClipboard();
   const { profile } = useSelector((state: RootState) => state.user);
 
-  const amIOwner = data.groupMembers.some(
+  const amIOwner = (data.groupMembers ?? []).some(
     (m) =>
       m.member.userProfile.userId === profile.id &&
       m.role === MEMBER_ROLE.OWNER,
@@ -203,7 +203,7 @@ const FamilySettingDrawer = ({
                       }
                     >
                       <option value={""}>Chọn người nhận</option>
-                      {data.groupMembers
+                      {(data.groupMembers ?? [])
                         .filter(
                           (m) => m.member.userProfile.userId !== profile.id,
                         )

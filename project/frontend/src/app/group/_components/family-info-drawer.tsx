@@ -169,7 +169,7 @@ export const FamilyInfoDrawer = ({
                           }
                         >
                           <option value={""}>Chọn người nhận</option>
-                          {data.groupMembers
+                          {(data.groupMembers ?? [])
                             .filter(
                               (m) => m.member.userProfile.userId !== profile.id,
                             )
@@ -194,7 +194,7 @@ export const FamilyInfoDrawer = ({
                     ) : null}
                   </div>
                 ) : null}
-                {data.groupMembers.map((item, index) => (
+                {(data.groupMembers ?? []).map((item, index) => (
                   <div
                     key={index}
                     className={
