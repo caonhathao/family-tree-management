@@ -38,10 +38,26 @@ export interface MockGroupMember {
   linkedMemberId?: string | null;
 }
 
+export interface MockAlbum {
+  id: string;
+  groupId: string;
+  name: string;
+  description?: string;
+  createdBy: string;
+  createdAt: string;
+  photoIds: string[];
+}
+
 export interface MockPhoto {
   id: string;
+  groupId: string;
+  albumId?: string;
   url: string;
+  hidden: boolean;
   ownerId: string;
+  deletedBy?: string;
+  deletedAt?: string;
+  pinnedMemberId?: string | null;
 }
 
 export interface MockFamilyTree {
@@ -58,6 +74,7 @@ export const mockDb: {
   groupMembers: MockGroupMember[];
   resetTokens: string[];
   families: Record<string, MockFamilyTree>;
+  albums: MockAlbum[];
   photos: MockPhoto[];
 } = {
   users: [],
@@ -66,6 +83,7 @@ export const mockDb: {
   groupMembers: [],
   resetTokens: [],
   families: {},
+  albums: [],
   photos: [],
 };
 
@@ -177,11 +195,63 @@ export function resetMockDb(): void {
   mockDb.resetTokens = ["rst_valid"]; // mock-seed
 
   // mock-seed
+  mockDb.albums = [
+    {
+      id: "alb_1",
+      groupId: "grp_demo",
+      name: "Họp mặt dòng họ 2025",
+      description: "Ảnh họp mặt",
+      createdBy: "u1",
+      createdAt: "2025-01-15T10:00:00.000Z",
+      photoIds: ["ph_1", "ph_2"],
+    },
+    {
+      id: "alb_2",
+      groupId: "grp_demo",
+      name: "Ảnh gia đình",
+      createdBy: "u2",
+      createdAt: "2025-02-20T10:00:00.000Z",
+      photoIds: ["ph_3", "ph_4"],
+    },
+  ];
+  // mock-seed
   mockDb.photos = [
-    { id: "ph_1", url: "https://photos.mock/ph_1.png", ownerId: "u1" },
-    { id: "ph_2", url: "https://photos.mock/ph_2.png", ownerId: "u1" },
-    { id: "ph_3", url: "https://photos.mock/ph_3.png", ownerId: "demo" },
-    { id: "ph_4", url: "https://photos.mock/ph_4.png", ownerId: "u2" },
+    {
+      id: "ph_1",
+      groupId: "grp_demo",
+      albumId: "alb_1",
+      url: "https://photos.mock/ph_1.png",
+      hidden: false,
+      ownerId: "u1",
+      pinnedMemberId: null,
+    },
+    {
+      id: "ph_2",
+      groupId: "grp_demo",
+      albumId: "alb_1",
+      url: "https://photos.mock/ph_2.png",
+      hidden: false,
+      ownerId: "u1",
+      pinnedMemberId: "m6",
+    },
+    {
+      id: "ph_3",
+      groupId: "grp_demo",
+      albumId: "alb_2",
+      url: "https://photos.mock/ph_3.png",
+      hidden: false,
+      ownerId: "demo",
+      pinnedMemberId: null,
+    },
+    {
+      id: "ph_4",
+      groupId: "grp_demo",
+      albumId: "alb_2",
+      url: "https://photos.mock/ph_4.png",
+      hidden: true,
+      ownerId: "u2",
+      pinnedMemberId: null,
+    },
   ];
 
   // Seed family tree for grp_demo (7 members, 2 generations).
