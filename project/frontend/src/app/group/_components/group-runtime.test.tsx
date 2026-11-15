@@ -62,7 +62,11 @@ describe("group runtime", () => {
     };
     vi.mocked(getFamilyTreeAction).mockResolvedValue(activeTree);
     const store = configureStore({
-      reducer: { family: familyReducer, user: userReducer, events: eventsReducer },
+      reducer: {
+        family: familyReducer,
+        user: userReducer,
+        events: eventsReducer,
+      },
     });
     render(
       <Provider store={store}>
@@ -80,7 +84,11 @@ describe("group runtime", () => {
       await import("@/modules/family/tree.actions");
     vi.mocked(getFamilyTreeAction).mockResolvedValue(tree("VIEWER"));
     const store = configureStore({
-      reducer: { family: familyReducer, user: userReducer, events: eventsReducer },
+      reducer: {
+        family: familyReducer,
+        user: userReducer,
+        events: eventsReducer,
+      },
     });
     render(
       <Provider store={store}>
@@ -97,7 +105,11 @@ describe("group runtime", () => {
       await import("@/modules/family/tree.actions");
     vi.mocked(getFamilyTreeAction).mockResolvedValue(tree("EDITOR"));
     const store = configureStore({
-      reducer: { family: familyReducer, user: userReducer, events: eventsReducer },
+      reducer: {
+        family: familyReducer,
+        user: userReducer,
+        events: eventsReducer,
+      },
     });
     render(
       <Provider store={store}>
