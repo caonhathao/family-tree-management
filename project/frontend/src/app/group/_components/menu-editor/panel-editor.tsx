@@ -61,7 +61,7 @@ export const handleOpenFamilyMemberForm = ({
   draft: IDraftFamilyData;
   setOpenFamilyMemberForm: Dispatch<SetStateAction<boolean>>;
 }) => {
-  if (draft.family.localId === "") {
+  if (draft?.family && draft.family.localId === "") {
     Toaster({
       title: "Lỗi",
       description: "Vui lòng tạo sơ đồ trước khi thêm thành viên.",

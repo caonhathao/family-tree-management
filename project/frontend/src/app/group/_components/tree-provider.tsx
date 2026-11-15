@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useCallback, useState } from "react";
+import { useEffect, useCallback, useState, useMemo } from "react";
 import {
   ReactFlow,
   ReactFlowProvider,
@@ -11,13 +11,10 @@ import {
 import "@xyflow/react/dist/style.css";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/store";
-import {
-  treeLoaded,
-  layoutMoved,
-  saveStarted,
-} from "@/store/family/familySlice";
+import { treeLoaded, layoutMoved } from "@/store/family/familySlice";
 import { selectBuildTree, selectRole } from "@/store/family/familySelectors";
 import type { ITreeData } from "@/types/tree.types";
+import { FamilyMemberNode } from "./react-flow/family-member-node";
 
 export interface TreeProviderProps {
   tree: ITreeData;
@@ -33,8 +30,9 @@ export function TreeProvider({ tree, children }: TreeProviderProps) {
 
   const [showHidden, setShowHidden] = useState(false);
 
-  const built = useSelector((state: RootState) => selectBuildTree(state));
-  const role = useSelector((state: RootState) => selectRole(state));
+  const familyState = useSelector((state: RootState) => state.family);
+  const built = useMemo(() => selectBuildTree({ family: familyState }), [familyState]);
+  const role = selectRole({ family: familyState });
 
   const nodesDraggable = role !== "VIEWER";
 
@@ -42,6 +40,8 @@ export function TreeProvider({ tree, children }: TreeProviderProps) {
     ...n,
     data: { ...(n.data as Record<string, unknown>), showHidden },
   }));
+
+  const nodeTypes = { familyNode: FamilyMemberNode };
 
   const onNodeDragStop = useCallback(
     (
@@ -55,16 +55,6 @@ export function TreeProvider({ tree, children }: TreeProviderProps) {
 
   return (
     <div className={"relative h-full w-full"}>
-      {role !== "VIEWER" ? (
-        <div className={"absolute top-2 left-2 z-50 flex gap-2"}>
-          <button type={"button"} onClick={() => dispatch(saveStarted())}>
-            Lưu
-          </button>
-          <button type={"button"} onClick={() => dispatch(saveStarted())}>
-            Sắp xếp
-          </button>
-        </div>
-      ) : null}
       <div className={"absolute top-2 right-2 z-50"}>
         <button
           type={"button"}
@@ -78,6 +68,7 @@ export function TreeProvider({ tree, children }: TreeProviderProps) {
         <ReactFlow
           nodes={nodes as never}
           edges={built.edges as never}
+          nodeTypes={nodeTypes as never}
           nodesDraggable={nodesDraggable}
           onNodeDragStop={onNodeDragStop as never}
         >

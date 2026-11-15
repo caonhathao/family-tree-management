@@ -8,7 +8,10 @@ import { PanelEditor } from "./menu-editor/panel-editor";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { IDraftFamilyData } from "@/types/draft.types";
 import NewFamilyForm from "./forms/new-family-form";
-import { mapDraftToFlow, computeLabels } from "@/lib/utils";
+import { MemberFormSheet } from "./member-form-sheet";
+import { getFamilyTreeAction } from "@/modules/family/tree.actions";
+import { treeLoaded } from "@/store/family/familySlice";
+import { selectBuildTree, selectRole } from "@/store/family/familySelectors";
 import { layoutTree } from "@/lib/family/derive";
 import {
   ReactFlow,
@@ -91,20 +94,44 @@ export const GroupContentPage = ({
 
   const [selectedDay, setSelectedDay] = useState<Date | null>(null);
   const [openDayDialog, setOpenDayDialog] = useState<boolean>(false);
-  const [pinnedMemberId, setPinnedMemberId] = useState<string | null>(null);
+  const [openMemberForm, setOpenMemberForm] = useState<boolean>(false);
+  const [showHidden, setShowHidden] = useState<boolean>(false);
 
-  const origin = useSelector((state: RootState) => state.family.origin);
-  const saveState = useSelector((state: RootState) => selectSaveState(state));
+  const familyState = useSelector((state: RootState) => state.family);
+  const origin = familyState.origin;
+  const saveState = selectSaveState({ family: familyState });
+  const role = selectRole({ family: familyState });
+  const built = useMemo(() => selectBuildTree({ family: familyState }), [familyState]);
   const draft = (origin ?? {}) as any;
   const { profile } = useSelector((state: RootState) => state.user);
 
   const memberNameMap = useMemo(
-    () => new Map(draft.members.map((m) => [m.localId, m.fullName])),
+    () =>
+      new Map(
+        (draft.members ?? []).map((m: any) => [m.localId ?? m.id, m.fullName]),
+      ),
     [draft.members],
   );
 
   const [nodes, setNodes, onNodesChange] = useNodesState<Node>([]);
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
+
+  const flowNodes = useMemo(
+    () =>
+      (built.nodes as Node[]).map((n) => ({
+        ...n,
+        data: { ...n.data, showHidden },
+      })),
+    [built.nodes, showHidden],
+  );
+  const flowEdges = built.edges as Edge[];
+
+  useEffect(() => {
+    setNodes(flowNodes);
+  }, [flowNodes, setNodes]);
+  useEffect(() => {
+    setEdges(flowEdges);
+  }, [flowEdges, setEdges]);
 
   if (!openRelationForm && tempEdgeId !== null) {
     setEdges((eds) => eds.filter((e) => e.id !== tempEdgeId));
@@ -215,37 +242,13 @@ export const GroupContentPage = ({
     // no-op: tree is loaded via TreeProvider/server props in Task 3+
   }, [dispatch, family]);
 
-  const serverPinnedMemberId =
-    group && "id" in group
-      ? (group.groupMembers.find(
-          (m) => m.member.userProfile.userId === profile?.id,
-        )?.pinnedMemberId ?? null)
-      : null;
-
-  if (serverPinnedMemberId !== pinnedMemberId) {
-    setPinnedMemberId(serverPinnedMemberId);
-  }
-
-  const labels = useMemo(() => {
-    if (!pinnedMemberId) return new Map<string, string>();
-    return computeLabels(pinnedMemberId, draft);
-  }, [pinnedMemberId, draft]);
-
   useEffect(() => {
-    if (false && draft && draft.members) {
-      const { nodes: flowNodes, edges: flowEdges } = mapDraftToFlow(
-        draft,
-        "familyNode",
-        labels,
-      );
-      const nodesWithPinned = flowNodes.map((node) => ({
-        ...node,
-        data: { ...node.data, isPinned: node.id === pinnedMemberId },
-      }));
-      setNodes(nodesWithPinned);
-      setEdges(flowEdges);
+    if (group && "id" in group) {
+      getFamilyTreeAction(group.id).then((tree) => {
+        if (tree) dispatch(treeLoaded(tree));
+      });
     }
-  }, [draft, labels, pinnedMemberId, setNodes, setEdges]);
+  }, [dispatch, group]);
 
   useEffect(() => {
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
@@ -282,6 +285,7 @@ export const GroupContentPage = ({
         <PanelEditor
           constraintsRef={constrainRef}
           setOpenFamilyForm={setOpenFamilyForm}
+          setOpenFamilyMemberForm={setOpenMemberForm}
           setOpenRelationshipForm={setOpenRelationForm}
           showGrid={showGrid}
           setShowGrid={setShowGrid}
@@ -299,6 +303,13 @@ export const GroupContentPage = ({
               setOpenDayDialog(true);
             }}
           />
+          <button
+            type={"button"}
+            aria-pressed={showHidden}
+            onClick={() => setShowHidden((v) => !v)}
+          >
+            Hiện lớp ẩn
+          </button>
           <FamilyInfoDrawer data={group} />
           <FamilySettingDrawer data={group} />
         </div>
@@ -329,6 +340,11 @@ export const GroupContentPage = ({
             memberNameMap={memberNameMap}
           />
         )}
+        <MemberFormSheet
+          openState={openMemberForm}
+          setOpenState={setOpenMemberForm}
+          groupId={group && "id" in group ? group.id : undefined}
+        />
         <div className={"w-full h-full border bg-slate-50"}>
           <ReactFlowProvider>
             <FlowFitView layoutVersion={layoutVersion} nodes={nodes} />
@@ -343,7 +359,7 @@ export const GroupContentPage = ({
               fitView
               onNodeDoubleClick={onNodeDoubleClick}
               onEdgeClick={onEdgeClick}
-              nodesDraggable={nodesDraggable}
+              nodesDraggable={role !== "VIEWER" && nodesDraggable}
               onNodeDragStop={onNodeDragStop}
             >
               {showGrid && (

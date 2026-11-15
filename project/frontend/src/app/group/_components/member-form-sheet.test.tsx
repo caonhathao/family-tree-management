@@ -16,7 +16,12 @@ function makeStore() {
           familyId: "f1",
           groupId: "g1",
           members: [
-            { id: "m1", fullName: "Cha", gender: "MALE", status: "ACTIVE" as const },
+            {
+              id: "m1",
+              fullName: "Cha",
+              gender: "MALE",
+              status: "ACTIVE" as const,
+            },
           ],
           relationships: [],
           positions: {},
