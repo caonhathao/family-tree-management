@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useState } from "react";
 import {
   ReactFlow,
   ReactFlowProvider,
@@ -31,10 +31,17 @@ export function TreeProvider({ tree, children }: TreeProviderProps) {
     if (tree) dispatch(treeLoaded(tree));
   }, [dispatch, tree]);
 
+  const [showHidden, setShowHidden] = useState(false);
+
   const built = useSelector((state: RootState) => selectBuildTree(state));
   const role = useSelector((state: RootState) => selectRole(state));
 
   const nodesDraggable = role !== "VIEWER";
+
+  const nodes = (built.nodes as Array<Record<string, unknown>>).map((n) => ({
+    ...n,
+    data: { ...(n.data as Record<string, unknown>), showHidden },
+  }));
 
   const onNodeDragStop = useCallback(
     (
@@ -58,9 +65,18 @@ export function TreeProvider({ tree, children }: TreeProviderProps) {
           </button>
         </div>
       ) : null}
+      <div className={"absolute top-2 right-2 z-50"}>
+        <button
+          type={"button"}
+          aria-pressed={showHidden}
+          onClick={() => setShowHidden((v) => !v)}
+        >
+          Hiện lớp ẩn
+        </button>
+      </div>
       <ReactFlowProvider>
         <ReactFlow
-          nodes={built.nodes as never}
+          nodes={nodes as never}
           edges={built.edges as never}
           nodesDraggable={nodesDraggable}
           onNodeDragStop={onNodeDragStop as never}

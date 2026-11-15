@@ -44,7 +44,7 @@ import { IDraftFamilyData } from "@/types/draft.types";
 export interface IPanelEditorProps {
   groupId: string;
   constraintsRef: React.RefObject<HTMLDivElement | null>;
-  setOpenFamilyMemberForm: Dispatch<SetStateAction<boolean>>;
+  setOpenFamilyMemberForm?: Dispatch<SetStateAction<boolean>>;
   setOpenFamilyForm: Dispatch<SetStateAction<boolean>>;
   setOpenRelationshipForm: Dispatch<SetStateAction<boolean>>;
   showGrid: boolean;
@@ -104,7 +104,7 @@ export async function handleSaveTree(
 export const PanelEditor = ({
   groupId,
   constraintsRef,
-  setOpenFamilyMemberForm,
+  setOpenFamilyMemberForm = (() => {}) as Dispatch<SetStateAction<boolean>>,
   setOpenFamilyForm,
   setOpenRelationshipForm,
   showGrid,

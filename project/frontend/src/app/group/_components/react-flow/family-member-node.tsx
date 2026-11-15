@@ -1,16 +1,29 @@
-import { IFamilyMemberDto } from "@/modules/family-member/family-member.dto";
+import { ITreeMember } from "@/types/tree.types";
 import { Handle, Position } from "@xyflow/react";
 
 interface FamilyMemberNodeProps {
   id: string;
-  data: IFamilyMemberDto & {
+  data: ITreeMember & {
+    placeholder?: boolean;
+    showHidden?: boolean;
     relationshipLabel?: string | null;
     isPinned?: boolean;
   };
 }
 
 export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
-  const nameParts = data.fullName.trim().split(/\s+/);
+  const showHidden = Boolean(data.showHidden);
+  const isPlaceholder = Boolean(data.placeholder) && !showHidden;
+
+  const displayName = isPlaceholder
+    ? "Chưa rõ"
+    : data.placeholder && showHidden
+      ? data.fullName
+      : data.fullName;
+
+  const nameParts = (isPlaceholder ? "Chưa rõ" : data.fullName)
+    .trim()
+    .split(/\s+/);
   const lastName = nameParts[nameParts.length - 1];
   const tempAvatar = lastName ? lastName[0].toUpperCase() : "?";
 
@@ -34,13 +47,20 @@ export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
           {tempAvatar}
         </div>
         <div className={"ml-2"}>
-          <div className={"text-sm font-bold"}>{data.fullName}</div>
+          <div className={"text-sm font-bold"}>{displayName}</div>
+          {data.placeholder && showHidden && (
+            <div className={"text-xs font-semibold text-amber-600"}>
+              Chưa rõ
+            </div>
+          )}
           {data.relationshipLabel && (
             <div className={"text-xs font-semibold text-amber-600"}>
               {data.relationshipLabel}
             </div>
           )}
-          <div className={"text-gray-500 text-xs"}>{data.gender}</div>
+          {!isPlaceholder && (
+            <div className={"text-gray-500 text-xs"}>{data.gender}</div>
+          )}
         </div>
       </div>
 

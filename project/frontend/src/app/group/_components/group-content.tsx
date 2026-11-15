@@ -6,7 +6,6 @@ import { IResponseGroupFamilyDetailDto } from "@/modules/group-family/group-fami
 import { FamilyInfoDrawer } from "./family-info-drawer";
 import { PanelEditor } from "./menu-editor/panel-editor";
 import { useEffect, useMemo, useRef, useState } from "react";
-import NewFamilyMemberForm from "./forms/family-member-form";
 import { IDraftFamilyData } from "@/types/draft.types";
 import NewFamilyForm from "./forms/new-family-form";
 import { mapDraftToFlow, computeLabels } from "@/lib/utils";
@@ -26,24 +25,19 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { FamilyMemberNode } from "./react-flow/family-member-node";
-import { IFamilyMemberDto } from "@/modules/family-member/family-member.dto";
 import RelationshipForm from "./forms/relationship-form";
 import { IRelationshipDto } from "@/modules/relationships/relationship.dto";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/store";
-import { layoutMoved, treeLoaded } from "@/store/family/familySlice";
-import {
-  selectBuildTree,
-  selectRole,
-  selectSaveState,
-} from "@/store/family/familySelectors";
+import { layoutMoved } from "@/store/family/familySlice";
+import { selectSaveState } from "@/store/family/familySelectors";
 import { TreeConflictDialog } from "./tree-conflict-dialog";
 import isEqual from "lodash.isequal";
 import FamilySettingDrawer from "./family-setting-drawer";
 import { ApiResponse } from "@/types/api.types";
 import { EventCalendar } from "./event-calendar";
 import { DayEventsDialog } from "./day-events-dialog";
-import { MEMBER_ROLE, GENDER } from "@/types/enums";
+import { MEMBER_ROLE } from "@/types/enums";
 import { Toaster } from "@/components/shared/toast";
 
 const nodeTypes = {
@@ -81,16 +75,8 @@ export const GroupContentPage = ({
   const constrainRef = useRef<HTMLDivElement>(null);
   const [openFamilyForm, setOpenFamilyForm] = useState<boolean>(false);
   const [openRelationForm, setOpenRelationForm] = useState<boolean>(false);
-  const [openFamilyMemberForm, setOpenFamilyMemberForm] =
-    useState<boolean>(false);
   const [showGrid, setShowGrid] = useState(true);
   const [nodesDraggable, setNodesDraggable] = useState(true);
-  const [editingMember, setEditingMember] = useState<IFamilyMemberDto | null>(
-    null,
-  );
-
-  if (!openFamilyMemberForm && editingMember !== null) setEditingMember(null);
-
   const [editingRelation, setEditingRelation] =
     useState<IRelationshipDto | null>(null);
 
@@ -125,12 +111,8 @@ export const GroupContentPage = ({
     setTempEdgeId(null);
   }
 
-  const onNodeDoubleClick = (event: React.MouseEvent, node: Node) => {
-    const member = draft.members.find((m) => m.localId === node.id);
-    if (member) {
-      setEditingMember(member);
-      setOpenFamilyMemberForm(true); // Mở form
-    }
+  const onNodeDoubleClick = (_event: React.MouseEvent, _node: Node) => {
+    // Member editing now handled by MemberFormSheet in the tree screen.
   };
 
   const onEdgeClick = (event: React.MouseEvent, edge: Edge) => {
@@ -193,7 +175,7 @@ export const GroupContentPage = ({
   };
 
   const onLayout = () => {
-    const positions = layoutTree(
+    layoutTree(
       (draft.members as unknown[]).map((m: unknown) => {
         const mm = m as Record<string, unknown>;
         return {
@@ -300,7 +282,6 @@ export const GroupContentPage = ({
         <PanelEditor
           constraintsRef={constrainRef}
           setOpenFamilyForm={setOpenFamilyForm}
-          setOpenFamilyMemberForm={setOpenFamilyMemberForm}
           setOpenRelationshipForm={setOpenRelationForm}
           showGrid={showGrid}
           setShowGrid={setShowGrid}
@@ -332,17 +313,6 @@ export const GroupContentPage = ({
           />
         )}
 
-        {openFamilyMemberForm && (
-          <NewFamilyMemberForm
-            currentData={editingMember}
-            setCurrentData={setEditingMember}
-            openState={openFamilyMemberForm}
-            setOpenState={setOpenFamilyMemberForm}
-            groupId={group.id}
-            pinnedMemberId={pinnedMemberId}
-            setPinnedMemberId={setPinnedMemberId}
-          />
-        )}
         {openFamilyForm && (
           <NewFamilyForm
             openState={openFamilyForm}
