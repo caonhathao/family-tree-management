@@ -11,6 +11,7 @@ export interface ITreeMember {
   isAlive?: boolean;
   biography?: string;
   avatarUrl?: string;
+  photoId?: string;
   status: "ACTIVE" | "UNKNOWN";
   parentId?: string;
   spouseId?: string;
@@ -40,6 +41,7 @@ export interface ITreeData {
   role: "OWNER" | "EDITOR" | "VIEWER";
   groupName: string;
   groupMembers?: IGroupMemberEntry[];
+  photos?: { id: string; url: string }[];
 }
 
 export type ChangeOperation =

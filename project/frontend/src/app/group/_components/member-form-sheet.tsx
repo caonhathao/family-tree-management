@@ -30,14 +30,22 @@ import {
   memberUpserted,
   relationAdded,
   relationDeleted,
+  treeLoaded,
 } from "@/store/family/familySlice";
-import { selectDirty } from "@/store/family/familySelectors";
+import { selectDirty, selectRole } from "@/store/family/familySelectors";
 import type { ITreeData, ITreeMember } from "@/types/tree.types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { useDispatch, useSelector, useStore } from "react-redux";
 import { memberFormSchema } from "@/modules/family/family.client-schemas";
 import z from "zod";
+import {
+  assignPhotoAction,
+  getFamilyTreeAction,
+} from "@/modules/family/tree.actions";
+import { pinSelfAction } from "@/modules/group-family/group-family.actions";
+import { Toaster } from "@/components/shared/toast";
+import { mockDb } from "@/mocks/wireframe/db";
 
 export type MemberFormValues = z.infer<typeof memberFormSchema>;
 
@@ -105,6 +113,12 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
 
   const members = origin?.members ?? [];
   const p = editing ? parentsOf(editing.id, origin) : null;
+  const groupId = props.groupId;
+  const role = useSelector((state: RootState) => selectRole(state));
+  const photos = origin?.photos ?? mockDb.photos;
+  const [selectedPhoto, setSelectedPhoto] = React.useState<string>(
+    editing?.photoId ?? photos[0]?.id ?? "",
+  );
 
   const defaultValues: MemberFormValues = {
     fullName: editing?.fullName ?? "",
@@ -115,7 +129,7 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
     biography: editing?.biography ?? "",
     fatherId: p?.fatherId ?? "",
     motherId: p?.motherId ?? "",
-    photoId: editing?.avatarUrl ?? "",
+    photoId: editing?.photoId ?? "",
   };
 
   const {
@@ -154,6 +168,7 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
       isAlive: values.isAlive ?? true,
       biography: values.biography || undefined,
       avatarUrl: values.photoId || editing?.avatarUrl,
+      photoId: values.photoId || editing?.photoId,
       status: editing?.status ?? "ACTIVE",
     };
 
@@ -369,26 +384,119 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
           </div>
 
           <div className={"flex flex-col gap-1"}>
-            <Label htmlFor={"photoId"}>Ảnh</Label>
-            <Controller
-              name={"photoId"}
-              control={control}
-              render={({ field }) => (
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
-                  <SelectTrigger id={"photoId"} aria-label={"Ảnh"}>
-                    <SelectValue placeholder={"Chọn ảnh"} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      <SelectItem value={"none"}>Không có</SelectItem>
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              )}
-            />
+            <Label>Ảnh</Label>
+            {role === "OWNER" || role === "EDITOR" ? (
+              <div className={"grid grid-cols-4 gap-2"}>
+                {photos.map((ph) => (
+                  <button
+                    key={ph.id}
+                    type={"button"}
+                    onClick={() => {
+                      setSelectedPhoto(ph.id);
+                      setValue("photoId", ph.id);
+                      if (editing?.id && groupId) {
+                        void assignPhotoAction(groupId, editing.id, ph.id).then(
+                          (res) => {
+                            if (
+                              res &&
+                              (res as { success?: boolean }).success !== false
+                            ) {
+                              Toaster({
+                                title: "Thành công",
+                                description: "Đã gán ảnh",
+                                type: "success",
+                              });
+                            } else {
+                              Toaster({
+                                title: "Lỗi",
+                                description: "Không thể gán ảnh",
+                                type: "error",
+                              });
+                            }
+                          },
+                        );
+                      }
+                    }}
+                    className={
+                      "border rounded p-1 " +
+                      (selectedPhoto === ph.id ? "border-blue-500" : "")
+                    }
+                  >
+                    <img
+                      src={ph.url}
+                      alt={ph.id}
+                      className={"w-full h-12 object-cover"}
+                    />
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            <div className={"flex items-center gap-2 mt-2"}>
+              <Checkbox
+                id={"pinPhoto"}
+                checked={false}
+                onCheckedChange={(v) => {
+                  if (Boolean(v)) {
+                    void (async () => {
+                      const memberId = editing?.id ?? props.member?.id ?? null;
+                      if (!memberId || !groupId) {
+                        Toaster({
+                          title: "Lỗi",
+                          description: "Không thể gắn ảnh",
+                          type: "error",
+                        });
+                        return;
+                      }
+                      const res = await pinSelfAction(
+                        groupId,
+                        memberId,
+                        selectedPhoto || photos[0]?.id || "",
+                      );
+                      if (
+                        res &&
+                        (res as { success?: boolean }).success !== false
+                      ) {
+                        const reduxState = store.getState() as RootState;
+                        const dirty = selectDirty(reduxState);
+                        const hasDirty =
+                          (dirty.created?.size ?? 0) > 0 ||
+                          (dirty.updated?.size ?? 0) > 0 ||
+                          (dirty.createdRelations instanceof Map
+                            ? dirty.createdRelations.size
+                            : 0) > 0 ||
+                          (dirty.deletedRelations instanceof Set
+                            ? dirty.deletedRelations.size
+                            : 0) > 0;
+                        if (!hasDirty && groupId) {
+                          const tree = await getFamilyTreeAction(groupId);
+                          if (tree) dispatch(treeLoaded(tree));
+                        } else if (editing) {
+                          dispatch(
+                            memberUpserted({
+                              ...editing,
+                              photoId: selectedPhoto || photos[0]?.id,
+                            } as ITreeMember),
+                          );
+                        }
+                      } else {
+                        Toaster({
+                          title: "Lỗi",
+                          description: "Không thể gắn ảnh",
+                          type: "error",
+                        });
+                      }
+                    })();
+                  } else {
+                    Toaster({
+                      title: "Thông báo",
+                      description: "Đã bỏ gắn ảnh",
+                      type: "info",
+                    });
+                  }
+                }}
+              />
+              <Label htmlFor={"pinPhoto"}>Gắn ảnh của tôi vào node này</Label>
+            </div>
           </div>
 
           {editing && (

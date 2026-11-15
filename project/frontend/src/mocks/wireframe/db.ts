@@ -35,6 +35,13 @@ export interface MockGroupMember {
   name: string;
   role: "OWNER" | "EDITOR" | "VIEWER";
   groupId: string;
+  linkedMemberId?: string | null;
+}
+
+export interface MockPhoto {
+  id: string;
+  url: string;
+  ownerId: string;
 }
 
 export interface MockFamilyTree {
@@ -51,6 +58,7 @@ export const mockDb: {
   groupMembers: MockGroupMember[];
   resetTokens: string[];
   families: Record<string, MockFamilyTree>;
+  photos: MockPhoto[];
 } = {
   users: [],
   invites: [],
@@ -58,6 +66,7 @@ export const mockDb: {
   groupMembers: [],
   resetTokens: [],
   families: {},
+  photos: [],
 };
 
 const counters: Record<string, number> = {};
@@ -118,6 +127,7 @@ export function resetMockDb(): void {
       name: "Nguyễn Thanh Hà",
       role: "OWNER",
       groupId: "grp_demo",
+      linkedMemberId: "m6",
     },
     // mock-seed
     {
@@ -126,6 +136,7 @@ export function resetMockDb(): void {
       name: "Nguyễn Thanh Hà",
       role: "OWNER",
       groupId: "grp_demo",
+      linkedMemberId: "m6",
     },
     // mock-seed
     {
@@ -134,6 +145,7 @@ export function resetMockDb(): void {
       name: "Người dùng demo",
       role: "VIEWER",
       groupId: "grp_demo",
+      linkedMemberId: "m7",
     },
   ];
   mockDb.invites = [
@@ -159,6 +171,14 @@ export function resetMockDb(): void {
     },
   ];
   mockDb.resetTokens = ["rst_valid"]; // mock-seed
+
+  // mock-seed
+  mockDb.photos = [
+    { id: "ph_1", url: "https://photos.mock/ph_1.png", ownerId: "u1" },
+    { id: "ph_2", url: "https://photos.mock/ph_2.png", ownerId: "u1" },
+    { id: "ph_3", url: "https://photos.mock/ph_3.png", ownerId: "demo" },
+    { id: "ph_4", url: "https://photos.mock/ph_4.png", ownerId: "u2" },
+  ];
 
   // Seed family tree for grp_demo (7 members, 2 generations).
   const familyMembers: ITreeMember[] = [

@@ -157,6 +157,68 @@ export function registerGroupMocks(): void {
     },
   );
 
+  // PATCH /api/group-family/:groupId/pin
+  registerMock(
+    "PATCH",
+    `${API_PREFIX}/group-family/:groupId/pin`,
+    (ctx: MockRequestCtx) => {
+      const groupId = ctx.params.groupId;
+      const group = mockDb.groups.find((g) => g.id === groupId);
+      if (!group) {
+        return {
+          success: false,
+          code: 404,
+          message: "Nhóm không tồn tại",
+          data: null,
+        };
+      }
+      const caller = resolveUserId(ctx);
+      if (!caller) {
+        return {
+          success: false,
+          code: 403,
+          message: "Không có quyền",
+          data: null,
+        };
+      }
+      const callerGm = mockDb.groupMembers.find(
+        (gm) => gm.groupId === groupId && gm.userId === caller,
+      );
+      const body = (ctx.body ?? {}) as { memberId?: string; photoId?: string };
+      const memberId = body.memberId;
+      const photoId = body.photoId;
+      // self-only: caller may only pin their own linked member node
+      if (
+        !callerGm ||
+        !callerGm.linkedMemberId ||
+        callerGm.linkedMemberId !== memberId
+      ) {
+        return {
+          success: false,
+          code: 403,
+          message: "Chỉ được gắn ảnh cho node của chính mình",
+          data: null,
+        };
+      }
+      // role allowed for all (viewer self-pin is a viewer right); no role check
+      const tree = mockDb.families[groupId];
+      if (tree) {
+        const member = tree.members.find(
+          (m: { id: string }) => m.id === memberId,
+        );
+        if (member) {
+          (member as { photoId?: string }).photoId = photoId;
+        }
+      }
+      return {
+        success: true,
+        code: 200,
+        message: "OK",
+        data: { memberId, photoId },
+      };
+    },
+  );
+
   // PATCH /api/group-family/:groupId/transfer-ownership
   registerMock(
     "PATCH",

@@ -89,4 +89,32 @@ describe("family mock handlers", () => {
     expect(u1.member).toBeUndefined();
     expect(u1.pinnedMemberId).toBeNull();
   });
+
+  it("assigns photo to member for EDITOR/OWNER", async () => {
+    const res = (await matchMockRequest(
+      "PATCH",
+      `${API_PREFIX}/family/grp_demo/members/m1/photo`,
+      { photoId: "ph_2" },
+      { "x-user-id": "u1" },
+    )) as any;
+    expect(res.success).toBe(true);
+    const treeRes = (await matchMockRequest(
+      "GET",
+      `${API_PREFIX}/family/grp_demo?__mockToken=mock.u1`,
+      null,
+    )) as any;
+    const m1 = treeRes.data.members.find((m: any) => m.id === "m1");
+    expect(m1.photoId).toBe("ph_2");
+  });
+
+  it("assign photo returns 403 for VIEWER", async () => {
+    const res = (await matchMockRequest(
+      "PATCH",
+      `${API_PREFIX}/family/grp_demo/members/m1/photo`,
+      { photoId: "ph_2" },
+      { Authorization: "Bearer mock.demo" },
+    )) as any;
+    expect(res.success).toBe(false);
+    expect(res.code).toBe(403);
+  });
 });

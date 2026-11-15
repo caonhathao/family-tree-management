@@ -1,5 +1,7 @@
+import React from "react";
 import { ITreeMember } from "@/types/tree.types";
 import { Handle, Position } from "@xyflow/react";
+import { mockDb } from "@/mocks/wireframe/db";
 
 interface FamilyMemberNodeProps {
   id: string;
@@ -9,6 +11,23 @@ interface FamilyMemberNodeProps {
     relationshipLabel?: string | null;
     isPinned?: boolean;
   };
+}
+
+class HandleBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
 }
 
 export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
@@ -27,6 +46,12 @@ export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
   const lastName = nameParts[nameParts.length - 1];
   const tempAvatar = lastName ? lastName[0].toUpperCase() : "?";
 
+  const [imgError, setImgError] = React.useState(false);
+  const photoUrl = data.photoId
+    ? (mockDb.photos.find((p) => p.id === data.photoId)?.url ??
+      `https://photos.mock/${data.photoId}.png`)
+    : null;
+
   return (
     <div
       className={`relative px-4 py-2 shadow-md rounded-md border-2 bg-white transition-shadow hover:shadow-lg ${data.gender === "MALE" ? "border-blue-400" : "border-pink-400"}`}
@@ -39,13 +64,22 @@ export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
         />
       )}
       <div className={"flex items-center"}>
-        <div
-          className={
-            "rounded-full w-8 h-8 flex items-center justify-center bg-gray-100 mr-2 text-xs font-bold"
-          }
-        >
-          {tempAvatar}
-        </div>
+        {photoUrl && !imgError ? (
+          <img
+            src={photoUrl}
+            alt={data.fullName}
+            className={"rounded-full w-8 h-8 object-cover mr-2"}
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <div
+            className={
+              "rounded-full w-8 h-8 flex items-center justify-center bg-gray-100 mr-2 text-xs font-bold"
+            }
+          >
+            {tempAvatar}
+          </div>
+        )}
         <div className={"ml-2"}>
           <div className={"text-sm font-bold"}>{displayName}</div>
           {data.placeholder && showHidden && (
@@ -64,30 +98,32 @@ export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
         </div>
       </div>
 
-      <Handle
-        type={"source"}
-        position={Position.Bottom}
-        id={"b"}
-        className={"w-5 h-5 !bg-foreground border-2 border-background"}
-      />
-      <Handle
-        type={"source"}
-        position={Position.Right}
-        id={"r"}
-        className={"w-5 h-5 !bg-foreground border-2 border-background"}
-      />
-      <Handle
-        type={"target"}
-        position={Position.Top}
-        id={"t"}
-        className={"w-5 h-5 !bg-foreground border-2 border-background"}
-      />
-      <Handle
-        type={"target"}
-        position={Position.Left}
-        id={"l"}
-        className={"w-5 h-5 !bg-foreground border-2 border-background"}
-      />
+      <HandleBoundary>
+        <Handle
+          type={"source"}
+          position={Position.Bottom}
+          id={"b"}
+          className={"w-5 h-5 !bg-foreground border-2 border-background"}
+        />
+        <Handle
+          type={"source"}
+          position={Position.Right}
+          id={"r"}
+          className={"w-5 h-5 !bg-foreground border-2 border-background"}
+        />
+        <Handle
+          type={"target"}
+          position={Position.Top}
+          id={"t"}
+          className={"w-5 h-5 !bg-foreground border-2 border-background"}
+        />
+        <Handle
+          type={"target"}
+          position={Position.Left}
+          id={"l"}
+          className={"w-5 h-5 !bg-foreground border-2 border-background"}
+        />
+      </HandleBoundary>
     </div>
   );
 };

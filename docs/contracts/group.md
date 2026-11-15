@@ -8,6 +8,7 @@ Mock file: `src/mocks/wireframe/group.mock.ts`
 
 | Update member role | s07 | OWNER only | PATCH | `/api/group-member/:membershipId` | Cookie | body `{ role }` (`EDITOR`/`VIEWER`; `OWNER` → 400) | `{ membershipId, role }` | 400 `OWNER_NOT_ALLOWED`; 403 caller not OWNER | Mock (Task 7) |
 | Transfer ownership | s07 | OWNER only | PATCH | `/api/group-family/:groupId/transfer-ownership` | Cookie | body `{ memberId }` | `{ groupId, ownerId }` | 403 caller not OWNER; 404 recipient missing | Mock (Task 7) |
+| Pin member photo (self) | s07/s08 | member form | PATCH | `/api/group-family/:groupId/pin` | Cookie | body `{ memberId, photoId }` | `{ memberId, photoId }` | 403 caller not the owner of that member node (self-only); VIEWER allowed | Mock (Task 8) |
 
 ## Ghi chú
 

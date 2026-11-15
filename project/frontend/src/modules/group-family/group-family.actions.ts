@@ -248,3 +248,26 @@ export async function pinMemberAction(
     return ResponseFactory.handleError(err);
   }
 }
+
+export async function pinSelfAction(
+  groupId: string,
+  memberId: string,
+  photoId: string,
+) {
+  try {
+    const res = await apiRequest<{ memberId: string; photoId: string }>(
+      apiClient.groupFamily.pinMember.url(groupId),
+      {
+        method: apiClient.groupFamily.pinMember.method,
+        body: { memberId, photoId },
+      },
+    );
+
+    if (res && "data" in res && res.data != undefined) {
+      return { success: true, message: res.message, data: res.data } as const;
+    }
+    return null;
+  } catch (err: unknown) {
+    return ResponseFactory.handleError(err);
+  }
+}

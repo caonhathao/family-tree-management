@@ -16,6 +16,7 @@ type FamilyRead = {
   generation?: number;
   role?: ITreeData["role"];
   groupName?: string;
+  photos?: { id: string; url: string }[];
 };
 
 type GroupRead = {
@@ -109,6 +110,7 @@ export async function getFamilyTreeAction(
       role: group.role,
       groupName: group.name,
       groupMembers,
+      photos: f.photos,
     };
   } catch {
     return null;
@@ -202,5 +204,34 @@ export async function applyChangesAction(
       kind: "error",
       message: err instanceof Error ? err.message : "Unknown error",
     };
+  }
+}
+
+export async function assignPhotoAction(
+  groupId: string,
+  memberId: string,
+  photoId: string,
+) {
+  try {
+    const res = await apiRequest<{ memberId: string; photoId: string }>(
+      apiClient.family.assignPhoto.url(groupId, memberId),
+      {
+        method: apiClient.family.assignPhoto.method,
+        body: { photoId },
+      },
+    );
+
+    if (res && "data" in res && res.data != undefined) {
+      return { success: true, message: res.message, data: res.data } as const;
+    }
+    return null;
+  } catch (err: unknown) {
+    if (err instanceof ServiceError) {
+      return { success: false, message: err.message } as const;
+    }
+    return {
+      success: false,
+      message: err instanceof Error ? err.message : "Unknown error",
+    } as const;
   }
 }

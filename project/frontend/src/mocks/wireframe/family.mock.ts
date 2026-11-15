@@ -73,6 +73,7 @@ export function registerFamilyMocks(): void {
           relationships: tree.relationships,
           generation: tree.generation,
           positions: tree.positions,
+          photos: mockDb.photos,
         },
       };
     },
@@ -98,6 +99,59 @@ export function registerFamilyMocks(): void {
         code: 200,
         message: "OK",
         data: members,
+      };
+    },
+  );
+
+  // PATCH /api/family/:groupId/members/:memberId/photo
+  registerMock(
+    "PATCH",
+    `${API_PREFIX}/family/:groupId/members/:memberId/photo`,
+    (ctx: MockRequestCtx) => {
+      const groupId = ctx.params.groupId;
+      const memberId = ctx.params.memberId;
+      const group = mockDb.groups.find((g) => g.id === groupId);
+      if (!group) {
+        return {
+          success: false,
+          code: 404,
+          message: "Nhóm không tồn tại",
+          data: null,
+        };
+      }
+      const caller = resolveUserId(ctx);
+      if (!caller) {
+        return {
+          success: false,
+          code: 403,
+          message: "Không có quyền",
+          data: null,
+        };
+      }
+      const isOwner = group.ownerId === caller;
+      const memberRole = group.members?.[caller];
+      const role = isOwner ? "OWNER" : memberRole;
+      if (role !== "OWNER" && role !== "EDITOR") {
+        return {
+          success: false,
+          code: 403,
+          message: "Không có quyền",
+          data: null,
+        };
+      }
+      const tree = mockDb.families[groupId];
+      const body = (ctx.body ?? {}) as { photoId?: string };
+      if (tree) {
+        const member = tree.members.find((m: any) => m.id === memberId);
+        if (member) {
+          (member as any).photoId = body.photoId;
+        }
+      }
+      return {
+        success: true,
+        code: 200,
+        message: "OK",
+        data: { memberId, photoId: body.photoId },
       };
     },
   );
