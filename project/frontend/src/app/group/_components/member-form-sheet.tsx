@@ -119,6 +119,7 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
   const [selectedPhoto, setSelectedPhoto] = React.useState<string>(
     editing?.photoId ?? photos[0]?.id ?? "",
   );
+  const [pinned, setPinned] = React.useState<boolean>(false);
 
   const defaultValues: MemberFormValues = {
     fullName: editing?.fullName ?? "",
@@ -434,8 +435,9 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
             <div className={"flex items-center gap-2 mt-2"}>
               <Checkbox
                 id={"pinPhoto"}
-                checked={false}
+                checked={pinned}
                 onCheckedChange={(v) => {
+                  setPinned(Boolean(v));
                   if (Boolean(v)) {
                     void (async () => {
                       const memberId = editing?.id ?? props.member?.id ?? null;
