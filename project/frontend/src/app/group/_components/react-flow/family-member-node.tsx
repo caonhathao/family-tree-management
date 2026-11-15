@@ -10,6 +10,7 @@ interface FamilyMemberNodeProps {
     showHidden?: boolean;
     relationshipLabel?: string | null;
     isPinned?: boolean;
+    highlighted?: boolean;
   };
 }
 
@@ -54,7 +55,7 @@ export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
 
   return (
     <div
-      className={`relative px-4 py-2 shadow-md rounded-md border-2 bg-white transition-shadow hover:shadow-lg ${data.gender === "MALE" ? "border-blue-400" : "border-pink-400"}`}
+      className={`relative px-4 py-2 shadow-md rounded-md border-2 bg-white transition-shadow hover:shadow-lg ${data.gender === "MALE" ? "border-blue-400" : "border-pink-400"} ${data.highlighted ? "ring-4 ring-amber-400" : ""}`}
     >
       {data.isPinned && (
         <div

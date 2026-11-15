@@ -28,6 +28,8 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { FamilyMemberNode } from "./react-flow/family-member-node";
+import { MemberSearchDialog } from "./member-search-dialog";
+import { Search } from "lucide-react";
 import RelationshipForm from "./forms/relationship-form";
 import { IRelationshipDto } from "@/modules/relationships/relationship.dto";
 import { useDispatch, useSelector } from "react-redux";
@@ -64,6 +66,14 @@ const FlowFitView = ({
   return null;
 };
 
+const FlowBridge = ({ flowRef }: { flowRef: { current: any } }) => {
+  const rf = useReactFlow();
+  useEffect(() => {
+    flowRef.current = rf;
+  }, [rf, flowRef]);
+  return null;
+};
+
 export const GroupContentPage = ({
   group,
   family,
@@ -76,6 +86,7 @@ export const GroupContentPage = ({
   const dispatch = useDispatch<AppDispatch>();
 
   const constrainRef = useRef<HTMLDivElement>(null);
+  const flowRef = useRef<any>(null);
   const [openFamilyForm, setOpenFamilyForm] = useState<boolean>(false);
   const [openRelationForm, setOpenRelationForm] = useState<boolean>(false);
   const [showGrid, setShowGrid] = useState(true);
@@ -96,6 +107,8 @@ export const GroupContentPage = ({
   const [openDayDialog, setOpenDayDialog] = useState<boolean>(false);
   const [openMemberForm, setOpenMemberForm] = useState<boolean>(false);
   const [showHidden, setShowHidden] = useState<boolean>(false);
+  const [openSearch, setOpenSearch] = useState<boolean>(false);
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
 
   const familyState = useSelector((state: RootState) => state.family);
   const origin = familyState.origin;
@@ -123,9 +136,9 @@ export const GroupContentPage = ({
     () =>
       (built.nodes as Node[]).map((n) => ({
         ...n,
-        data: { ...n.data, showHidden },
+        data: { ...n.data, showHidden, highlighted: n.id === highlightedId },
       })),
-    [built.nodes, showHidden],
+    [built.nodes, showHidden, highlightedId],
   );
   const flowEdges = built.edges as Edge[];
 
@@ -308,6 +321,13 @@ export const GroupContentPage = ({
           />
           <button
             type={"button"}
+            aria-label={"Tìm người trên cây"}
+            onClick={() => setOpenSearch(true)}
+          >
+            <Search className={"h-4 w-4"} />
+          </button>
+          <button
+            type={"button"}
             aria-pressed={showHidden}
             onClick={() => setShowHidden((v) => !v)}
           >
@@ -348,8 +368,25 @@ export const GroupContentPage = ({
           setOpenState={setOpenMemberForm}
           groupId={group && "id" in group ? group.id : undefined}
         />
+        <MemberSearchDialog
+          groupId={group.id}
+          showHidden={showHidden}
+          open={openSearch}
+          onOpenChange={setOpenSearch}
+          onSelect={(memberId) => {
+            setHighlightedId(memberId);
+            const node = nodes.find((n) => n.id === memberId);
+            if (node && flowRef.current) {
+              flowRef.current.setCenter(node.position.x, node.position.y, {
+                zoom: 1.5,
+                duration: 400,
+              });
+            }
+          }}
+        />
         <div className={"w-full h-full border bg-slate-50"}>
           <ReactFlowProvider>
+            <FlowBridge flowRef={flowRef} />
             <FlowFitView layoutVersion={layoutVersion} nodes={nodes} />
             <ReactFlow
               nodes={nodes}

@@ -16,6 +16,7 @@ import type { IDraftFamilyData } from "@/types/draft.types";
 vi.mock("@/modules/family/tree.actions", () => ({
   getFamilyTreeAction: vi.fn(),
   applyChangesAction: vi.fn(),
+  searchMembersAction: vi.fn(),
 }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
@@ -165,6 +166,32 @@ describe("group runtime", () => {
     fireEvent.click(item);
     await waitFor(() => {
       expect(screen.getByText("Thêm thành viên")).toBeInTheDocument();
+    });
+  });
+
+  it("search button opens member search dialog", async () => {
+    const { getFamilyTreeAction } =
+      await import("@/modules/family/tree.actions");
+    vi.mocked(getFamilyTreeAction).mockResolvedValue(tree("EDITOR"));
+    const store = configureStore({
+      reducer: {
+        family: familyReducer,
+        user: userReducer,
+        events: eventsReducer,
+      },
+    });
+    render(
+      <Provider store={store}>
+        <GroupContentPage group={group} family={familyDraft} />
+      </Provider>,
+    );
+    await waitFor(() => {
+      expect(screen.getByText("An")).toBeInTheDocument();
+    });
+    const btn = screen.getByRole("button", { name: "Tìm người trên cây" });
+    fireEvent.click(btn);
+    await waitFor(() => {
+      expect(screen.getByText("Tìm người trên cây")).toBeInTheDocument();
     });
   });
 });
