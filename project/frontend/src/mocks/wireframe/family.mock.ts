@@ -198,11 +198,12 @@ export function registerFamilyMocks(): void {
         code: 200,
         message: "OK",
         data: {
-          group: {
-            id: group.id,
-            name: group.name,
-            role,
-          },
+          id: group.id,
+          name: group.name,
+          description: "Nhóm gia đình",
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          role,
           groupMembers,
         },
       };

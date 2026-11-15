@@ -21,6 +21,9 @@ type FamilyRead = {
 
 type GroupRead = {
   group?: { id: string; name: string; role: ITreeData["role"] };
+  id?: string;
+  name?: string;
+  role?: ITreeData["role"];
   groupMembers?: Array<
     | {
         membershipId: string;
@@ -61,8 +64,11 @@ export async function getFamilyTreeAction(
     );
 
     const f = familyRes && "data" in familyRes ? familyRes.data : undefined;
-    const group =
-      groupRes && "data" in groupRes ? groupRes.data?.group : undefined;
+    const group = (
+      groupRes && "data" in groupRes
+        ? (groupRes.data?.group ?? groupRes.data)
+        : undefined
+    ) as { id: string; name: string; role: ITreeData["role"] } | undefined;
     if (!f || !group) return null;
 
     const members = f.members ?? [];

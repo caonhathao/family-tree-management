@@ -47,7 +47,7 @@ describe("family mock handlers", () => {
       null,
     )) as Envelope;
     expect(res.success).toBe(true);
-    expect(res.data.group.role).toBe("OWNER");
+    expect(res.data.role).toBe("OWNER");
   });
 
   it("group-family returns VIEWER for demo", async () => {
@@ -57,7 +57,7 @@ describe("family mock handlers", () => {
       null,
     )) as Envelope;
     expect(res.success).toBe(true);
-    expect(res.data.group.role).toBe("VIEWER");
+    expect(res.data.role).toBe("VIEWER");
   });
 
   it("group-family returns 403 for outsider", async () => {
