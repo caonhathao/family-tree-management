@@ -60,6 +60,19 @@ export interface MockPhoto {
   pinnedMemberId?: string | null;
 }
 
+export interface MockActivity {
+  id: string;
+  groupId: string;
+  actorId: string;
+  actorName: string;
+  action: string;
+  targetType: string;
+  targetId: string;
+  targetLabel: string;
+  createdAt: string;
+  cursor: string;
+}
+
 export interface MockFamilyTree {
   members: ITreeMember[];
   relationships: ITreeRelationship[];
@@ -76,6 +89,7 @@ export const mockDb: {
   families: Record<string, MockFamilyTree>;
   albums: MockAlbum[];
   photos: MockPhoto[];
+  activities: MockActivity[];
 } = {
   users: [],
   invites: [],
@@ -85,6 +99,7 @@ export const mockDb: {
   families: {},
   albums: [],
   photos: [],
+  activities: [],
 };
 
 const counters: Record<string, number> = {};
@@ -251,6 +266,154 @@ export function resetMockDb(): void {
       hidden: true,
       ownerId: "u2",
       pinnedMemberId: null,
+    },
+  ];
+
+  // Seed activity log for grp_demo (12 entries across actions/targets).
+  mockDb.activities = [
+    {
+      id: "act_1",
+      groupId: "grp_demo",
+      actorId: "owner_demo",
+      actorName: "Nguyen Thanh Ha",
+      action: "MEMBER_CREATED",
+      targetType: "MEMBER",
+      targetId: "m3",
+      targetLabel: "Nguyen Van Cuong",
+      createdAt: "2025-01-01T10:00:00.000Z",
+      cursor: "2025-01-01T10:00:00.000Z|act_1",
+    },
+    {
+      id: "act_2",
+      groupId: "grp_demo",
+      actorId: "u1",
+      actorName: "Nguyen Thanh Ha",
+      action: "MEMBER_UPDATED",
+      targetType: "MEMBER",
+      targetId: "m6",
+      targetLabel: "Nguyen Thanh Ha",
+      createdAt: "2025-01-02T10:00:00.000Z",
+      cursor: "2025-01-02T10:00:00.000Z|act_2",
+    },
+    {
+      id: "act_3",
+      groupId: "grp_demo",
+      actorId: "owner_demo",
+      actorName: "Nguyen Thanh Ha",
+      action: "MEMBER_DELETED",
+      targetType: "MEMBER",
+      targetId: "m7",
+      targetLabel: "Nguyen Van Tuan",
+      createdAt: "2025-01-03T10:00:00.000Z",
+      cursor: "2025-01-03T10:00:00.000Z|act_3",
+    },
+    {
+      id: "act_4",
+      groupId: "grp_demo",
+      actorId: "u1",
+      actorName: "Nguyen Thanh Ha",
+      action: "RELATIONSHIP_CREATED",
+      targetType: "RELATIONSHIP",
+      targetId: "r7",
+      targetLabel: "Nguyen Van Cuong -> Nguyen Thanh Ha",
+      createdAt: "2025-01-04T10:00:00.000Z",
+      cursor: "2025-01-04T10:00:00.000Z|act_4",
+    },
+    {
+      id: "act_5",
+      groupId: "grp_demo",
+      actorId: "owner_demo",
+      actorName: "Nguyen Thanh Ha",
+      action: "RELATIONSHIP_DELETED",
+      targetType: "RELATIONSHIP",
+      targetId: "r9",
+      targetLabel: "Nguyen Van Cuong -> Nguyen Van Tuan",
+      createdAt: "2025-01-05T10:00:00.000Z",
+      cursor: "2025-01-05T10:00:00.000Z|act_5",
+    },
+    {
+      id: "act_6",
+      groupId: "grp_demo",
+      actorId: "u1",
+      actorName: "Nguyen Thanh Ha",
+      action: "FAMILY_UPDATED",
+      targetType: "FAMILY",
+      targetId: "grp_demo",
+      targetLabel: "Thong tin cay",
+      createdAt: "2025-01-06T10:00:00.000Z",
+      cursor: "2025-01-06T10:00:00.000Z|act_6",
+    },
+    {
+      id: "act_7",
+      groupId: "grp_demo",
+      actorId: "owner_demo",
+      actorName: "Nguyen Thanh Ha",
+      action: "FAMILY_LAYOUT_CHANGED",
+      targetType: "FAMILY",
+      targetId: "grp_demo",
+      targetLabel: "Sap xep cay",
+      createdAt: "2025-01-07T10:00:00.000Z",
+      cursor: "2025-01-07T10:00:00.000Z|act_7",
+    },
+    {
+      id: "act_8",
+      groupId: "grp_demo",
+      actorId: "owner_demo",
+      actorName: "Nguyen Thanh Ha",
+      action: "OWNERSHIP_TRANSFERRED",
+      targetType: "GROUP",
+      targetId: "grp_demo",
+      targetLabel: "Chuyen quyen so huu",
+      createdAt: "2025-01-08T10:00:00.000Z",
+      cursor: "2025-01-08T10:00:00.000Z|act_8",
+    },
+    {
+      id: "act_9",
+      groupId: "grp_demo",
+      actorId: "owner_demo",
+      actorName: "Nguyen Thanh Ha",
+      action: "MEMBER_ROLE_CHANGED",
+      targetType: "MEMBER",
+      targetId: "demo",
+      targetLabel: "Doi role VIEWER",
+      createdAt: "2025-01-09T10:00:00.000Z",
+      cursor: "2025-01-09T10:00:00.000Z|act_9",
+    },
+    {
+      id: "act_10",
+      groupId: "grp_demo",
+      actorId: "demo",
+      actorName: "Nguoi dung demo",
+      action: "MEMBER_JOINED",
+      targetType: "GROUP",
+      targetId: "grp_demo",
+      targetLabel: "Thanh vien moi",
+      createdAt: "2025-01-10T10:00:00.000Z",
+      cursor: "2025-01-10T10:00:00.000Z|act_10",
+    },
+    {
+      id: "act_11",
+      groupId: "grp_demo",
+      actorId: "u1",
+      actorName: "Nguyen Thanh Ha",
+      action: "PHOTO_HIDDEN",
+      targetType: "PHOTO",
+      targetId: "ph_2",
+      targetLabel: "Anh ph_2",
+      createdAt: "2025-01-11T10:00:00.000Z",
+      cursor: "2025-01-11T10:00:00.000Z|act_11",
+    },
+    {
+      id: "act_12",
+      groupId: "grp_demo",
+      actorId: "u1",
+      actorName: "Nguyen Thanh Ha",
+      action: "PHOTO_UNHIDDEN",
+      targetType: "PHOTO",
+      targetId: "ph_2",
+      targetLabel: "Mo anh ph_2",
+      createdAt: "2025-01-12T10:00:00.000Z",
+      cursor: "2025-01-12T10:00:00.000Z|act_12",
     },
   ];
 
