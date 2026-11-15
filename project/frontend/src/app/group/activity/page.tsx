@@ -3,6 +3,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getCurrentUserAction } from "@/modules/auth/auth.actions";
+import { ActivityPage } from "@/app/group/_components/activity/activity-page";
 
 type SearchParams = { groupId?: string } | Promise<{ groupId?: string }>;
 
@@ -32,7 +33,6 @@ export default async function GroupActivityPage({
     redirect("/invite");
   }
 
-  // VIEWER không được xem lịch sử thay đổi.
   try {
     const me = await getCurrentUserAction();
     const user = me?.user ?? null;
@@ -40,18 +40,8 @@ export default async function GroupActivityPage({
       redirect(`/group?groupId=${groupId}`);
     }
   } catch {
-    // ignore: không có thông tin user, tiếp tục render.
+    // ignore
   }
 
-  return (
-    <div
-      className={
-        "w-full h-full flex flex-col gap-2 p-4 text-sm sm:text-base lg:text-lg"
-      }
-    >
-      <h1 className={"text-lg font-semibold"}>Lịch sử thay đổi</h1>
-      <p>Nhóm: {groupId}</p>
-      <p className={"text-muted-foreground"}>Đang phát triển...</p>
-    </div>
-  );
+  return <ActivityPage groupId={groupId} />;
 }
