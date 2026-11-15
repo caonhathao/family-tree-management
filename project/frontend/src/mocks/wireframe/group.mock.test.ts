@@ -46,4 +46,80 @@ describe("group mock handler", () => {
     });
     expect((res as any).errors).toEqual({ group: ["ONE_TREE_PER_ACCOUNT"] });
   });
+
+  it("updates member role to EDITOR/VIEWER for OWNER caller", async () => {
+    const res = (await matchMockRequest(
+      "PATCH",
+      `${API_PREFIX}/group-member/mem_demo`,
+      { role: "EDITOR" },
+      { "x-user-id": "owner_demo" },
+    )) as any;
+    expect(res.success).toBe(true);
+    expect(res.code).toBe(200);
+    const gm = mockDb.groupMembers.find((m) => m.membershipId === "mem_demo");
+    expect(gm?.role).toBe("EDITOR");
+  });
+
+  it("blocks OWNER role assignment with 400", async () => {
+    const res = (await matchMockRequest(
+      "PATCH",
+      `${API_PREFIX}/group-member/mem_demo`,
+      { role: "OWNER" },
+      { "x-user-id": "owner_demo" },
+    )) as any;
+    expect(res.success).toBe(false);
+    expect(res.code).toBe(400);
+  });
+
+  it("returns 403 when caller is not OWNER", async () => {
+    const res = (await matchMockRequest(
+      "PATCH",
+      `${API_PREFIX}/group-member/mem_demo`,
+      { role: "EDITOR" },
+      { Authorization: "Bearer mock.demo" },
+    )) as any;
+    expect(res.success).toBe(false);
+    expect(res.code).toBe(403);
+  });
+
+  it("updates member role to VIEWER for OWNER caller", async () => {
+    const res = (await matchMockRequest(
+      "PATCH",
+      `${API_PREFIX}/group-member/mem_demo`,
+      { role: "VIEWER" },
+      { "x-user-id": "owner_demo" },
+    )) as any;
+    expect(res.success).toBe(true);
+    expect(res.code).toBe(200);
+    const gm = mockDb.groupMembers.find((m) => m.membershipId === "mem_demo");
+    expect(gm?.role).toBe("VIEWER");
+  });
+
+  it("transfers ownership and swaps roles", async () => {
+    const res = (await matchMockRequest(
+      "PATCH",
+      `${API_PREFIX}/group-family/grp_demo/transfer-ownership`,
+      { memberId: "mem_demo" },
+      { "x-user-id": "owner_demo" },
+    )) as any;
+    expect(res.success).toBe(true);
+    expect(res.code).toBe(200);
+    const oldOwner = mockDb.groupMembers.find((m) => m.userId === "owner_demo");
+    const newOwner = mockDb.groupMembers.find((m) => m.userId === "demo");
+    expect(oldOwner?.role).toBe("EDITOR");
+    expect(newOwner?.role).toBe("OWNER");
+    const group = mockDb.groups.find((g) => g.id === "grp_demo");
+    expect(group?.ownerId).toBe("demo");
+  });
+
+  it("transfer-ownership returns 403 for non-OWNER caller", async () => {
+    const res = (await matchMockRequest(
+      "PATCH",
+      `${API_PREFIX}/group-family/grp_demo/transfer-ownership`,
+      { memberId: "mem_owner_demo" },
+      { "x-user-id": "demo" },
+    )) as any;
+    expect(res.success).toBe(false);
+    expect(res.code).toBe(403);
+  });
 });
