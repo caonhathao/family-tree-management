@@ -20,12 +20,26 @@ type FamilyRead = {
 
 type GroupRead = {
   group?: { id: string; name: string; role: ITreeData["role"] };
-  groupMembers?: {
-    membershipId: string;
-    userId: string;
-    name: string;
-    role: ITreeData["role"];
-  }[];
+  groupMembers?: Array<
+    | {
+        membershipId: string;
+        userId: string;
+        name: string;
+        role: ITreeData["role"];
+      }
+    | {
+        membershipId?: string;
+        id?: string;
+        member?: {
+          userProfile?: {
+            id?: string;
+            userId?: string;
+            fullName?: string;
+          } | null;
+        };
+        role: ITreeData["role"];
+      }
+  >;
 };
 
 export async function getFamilyTreeAction(
@@ -60,12 +74,29 @@ export async function getFamilyTreeAction(
     const rawGroupMembers =
       groupRes && "data" in groupRes ? groupRes.data?.groupMembers : undefined;
     const groupMembers = Array.isArray(rawGroupMembers)
-      ? rawGroupMembers.map((gm) => ({
-          membershipId: gm.membershipId,
-          userId: gm.userId,
-          name: gm.name,
-          role: gm.role,
-        }))
+      ? rawGroupMembers.map((gm) => {
+          const nested = (
+            gm as {
+              member?: {
+                userProfile?: {
+                  id?: string;
+                  userId?: string;
+                  fullName?: string;
+                } | null;
+              };
+            }
+          ).member?.userProfile;
+          return {
+            membershipId:
+              (gm as { membershipId?: string }).membershipId ??
+              (gm as { id?: string }).id ??
+              nested?.id ??
+              "",
+            userId: (gm as { userId?: string }).userId ?? nested?.userId ?? "",
+            name: (gm as { name?: string }).name ?? nested?.fullName ?? "",
+            role: gm.role,
+          };
+        })
       : undefined;
 
     return {

@@ -49,9 +49,7 @@ const FamilySettingDrawer = ({
   const { profile } = useSelector((state: RootState) => state.user);
 
   const amIOwner = (data.groupMembers ?? []).some(
-    (m) =>
-      m.member.userProfile.userId === profile.id &&
-      m.role === MEMBER_ROLE.OWNER,
+    (m) => m.userId === profile.id && m.role === MEMBER_ROLE.OWNER,
   );
   const [transferOpen, setTransferOpen] = useState<boolean>(false);
   const [transferTarget, setTransferTarget] = useState<string>("");
@@ -204,12 +202,10 @@ const FamilySettingDrawer = ({
                     >
                       <option value={""}>Chọn người nhận</option>
                       {(data.groupMembers ?? [])
-                        .filter(
-                          (m) => m.member.userProfile.userId !== profile.id,
-                        )
+                        .filter((m) => m.userId !== profile.id)
                         .map((m) => (
                           <option key={m.membershipId} value={m.membershipId}>
-                            {m.member.userProfile.fullName}
+                            {m.name}
                           </option>
                         ))}
                     </select>

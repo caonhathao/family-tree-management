@@ -66,6 +66,65 @@ describe("tree actions", () => {
     expect(tree).toBeNull();
   });
 
+  it("getFamilyTreeAction accepts flat and nested groupMembers", async () => {
+    vi.mocked(apiRequest)
+      .mockResolvedValueOnce({
+        success: true,
+        code: 200,
+        message: "OK",
+        data: {
+          id: "fam_demo",
+          groupId: "grp_demo",
+          members: [],
+          relationships: [],
+          positions: {},
+          generation: 1,
+        },
+      } as never)
+      .mockResolvedValueOnce({
+        success: true,
+        code: 200,
+        message: "OK",
+        data: {
+          group: { id: "grp_demo", name: "Nhà họ", role: "OWNER" },
+          groupMembers: [
+            {
+              membershipId: "m_flat",
+              userId: "u_flat",
+              name: "Flat",
+              role: "EDITOR",
+            },
+            {
+              member: {
+                userProfile: {
+                  id: "u_nested",
+                  userId: "u_nested",
+                  fullName: "Nested",
+                },
+              },
+              role: "VIEWER",
+            },
+          ],
+        },
+      } as never);
+
+    const tree = await getFamilyTreeAction("grp_demo");
+    expect(tree?.groupMembers).toEqual([
+      {
+        membershipId: "m_flat",
+        userId: "u_flat",
+        name: "Flat",
+        role: "EDITOR",
+      },
+      {
+        membershipId: "u_nested",
+        userId: "u_nested",
+        name: "Nested",
+        role: "VIEWER",
+      },
+    ]);
+  });
+
   it("searchMembersAction returns members array", async () => {
     vi.mocked(apiRequest).mockResolvedValue({
       success: true,

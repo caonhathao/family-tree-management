@@ -67,27 +67,15 @@ const groupData = {
   groupMembers: [
     {
       membershipId: "mem_owner",
-      member: {
-        userProfile: {
-          avatar: "",
-          fullName: "Owner",
-          id: "u1",
-          userId: "u1",
-        },
-      },
+      userId: "u1",
+      name: "Owner",
       role: "OWNER",
       pinnedMemberId: null,
     },
     {
       membershipId: "mem_editor",
-      member: {
-        userProfile: {
-          avatar: "",
-          fullName: "Editor",
-          id: "u2",
-          userId: "u2",
-        },
-      },
+      userId: "u2",
+      name: "Editor",
       role: "EDITOR",
       pinnedMemberId: null,
     },
@@ -182,5 +170,19 @@ describe("family drawers", () => {
     fireEvent.click(screen.getAllByRole("button")[0]);
     await screen.findByText("Cài đặt nhóm");
     expect(screen.queryByText("Rời khỏi nhóm")).toBeNull();
+  });
+
+  it("renders flat-shaped group members names and roles", async () => {
+    const store = makeStore("u1");
+    render(
+      <Provider store={store}>
+        <FamilyInfoDrawer data={groupData} />
+      </Provider>,
+    );
+    fireEvent.click(screen.getAllByRole("button")[0]);
+    await screen.findByText("Thành viên nhóm");
+    expect(screen.getByText("Owner")).toBeInTheDocument();
+    expect(screen.getByText("Editor")).toBeInTheDocument();
+    expect(screen.getByText("(Chủ sở hữu)")).toBeInTheDocument();
   });
 });

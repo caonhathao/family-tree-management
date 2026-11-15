@@ -18,16 +18,10 @@ export interface IResponseGroupFamilyDetailDto {
   createdAt: string;
   updatedAt: string;
   groupMembers: {
-    member: {
-      userProfile: {
-        avatar: string;
-        fullName: string;
-        id: string;
-        userId: string;
-      };
-    };
-    role: MEMBER_ROLE;
     membershipId: string;
+    userId: string;
+    name: string;
+    role: MEMBER_ROLE;
     pinnedMemberId: string | null;
   }[];
 }

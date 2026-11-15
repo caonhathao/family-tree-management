@@ -14,3 +14,10 @@ Mock file: `src/mocks/wireframe/group.mock.ts`
 - **Request `role`**: frontend gửi kèm `role: "OWNER"` trong body `POST /api/group-family` (`ICreateGroupFamilyDto.role` = `MEMBER_ROLE.OWNER`). Đây là field **client chủ động gửi** — backend có thể bỏ qua và tự gán `OWNER` cho người tạo. Cần backend audit xác nhận body này được chấp nhận (nếu backend dùng `forbidNonWhitelisted` thì `role` sẽ bị reject → phải bỏ khỏi request).
 - **Response `role`**: `data.role` (`"OWNER"`) là role của người gọi trong nhóm vừa tạo.
 - **409 `ONE_TREE_PER_ACCOUNT`**: khi tài khoản đã có cây, backend trả `data.existingGroupId` + `data.existingGroupName` để frontend render màn conflict ("Bạn đã có một cây rồi") với đúng tên cây. Cần backend audit: hiện chưa rõ backend có trả 2 field này hay không.
+
+## Group detail `groupMembers` shape (contract)
+
+- **Canonical FE contract (source of truth until backend swap): FLAT** — mỗi phần tử:
+  `{ membershipId, userId, name, role, pinnedMemberId }` (khớp `IGroupMemberEntry` trong `src/types/tree.types.ts` và `mockDb.groupMembers`).
+- **Real backend hiện trả NESTED** — `group-family.service.ts` select `member.userProfile.{id,userId,fullName,avatar}` + `role` + `isLeader` + `pinnedMemberId`, không có `membershipId`. Đây là mismatch cần backend audit; frontend không code-around, mock là source of truth trong wireframe mode.
+- **`isLeader`**: backend vẫn emit (F5 yêu cầu drop). Frontend không đọc field này; cần backend audit để drop khỏi select/response.

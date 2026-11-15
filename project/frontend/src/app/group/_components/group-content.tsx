@@ -276,7 +276,7 @@ export const GroupContentPage = ({
   if (group && "id" in group) {
     const canManage = group.groupMembers.some(
       (m) =>
-        m.member.userProfile.userId === profile.id &&
+        m.userId === profile.id &&
         (m.role === MEMBER_ROLE.OWNER || m.role === MEMBER_ROLE.EDITOR),
     );
 

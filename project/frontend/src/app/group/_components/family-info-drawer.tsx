@@ -45,13 +45,11 @@ export const FamilyInfoDrawer = ({
 }) => {
   const { profile } = useSelector((state: RootState) => state.user);
   const amIOwner = data.groupMembers.some(
-    (m) =>
-      m.member.userProfile.userId === profile.id &&
-      m.role === MEMBER_ROLE.OWNER,
+    (m) => m.userId === profile.id && m.role === MEMBER_ROLE.OWNER,
   );
   const canManage = data.groupMembers.some(
     (m) =>
-      m.member.userProfile.userId === profile.id &&
+      m.userId === profile.id &&
       (m.role === MEMBER_ROLE.OWNER || m.role === MEMBER_ROLE.EDITOR),
   );
 
@@ -170,15 +168,13 @@ export const FamilyInfoDrawer = ({
                         >
                           <option value={""}>Chọn người nhận</option>
                           {(data.groupMembers ?? [])
-                            .filter(
-                              (m) => m.member.userProfile.userId !== profile.id,
-                            )
+                            .filter((m) => m.userId !== profile.id)
                             .map((m) => (
                               <option
                                 key={m.membershipId}
                                 value={m.membershipId}
                               >
-                                {m.member.userProfile.fullName}
+                                {m.name}
                               </option>
                             ))}
                         </select>
@@ -203,14 +199,9 @@ export const FamilyInfoDrawer = ({
                   >
                     <div className={"col-span-1"}>
                       <Avatar>
-                        <AvatarImage src={item.member.userProfile.avatar} />
+                        <AvatarImage src={undefined} />
                         <AvatarFallback>
-                          {
-                            item.member.userProfile.fullName
-                              .trim()
-                              .split(" ")
-                              .pop()?.[0]
-                          }
+                          {item.name.trim().split(" ").pop()?.[0]}
                         </AvatarFallback>
                       </Avatar>
                     </div>
@@ -219,7 +210,7 @@ export const FamilyInfoDrawer = ({
                         "col-span-4 flex flex-row justify-between items-center text-sm sm:text-base"
                       }
                     >
-                      {item.member.userProfile.fullName}
+                      {item.name}
                       {item.role === "OWNER" ? (
                         <p>(Chủ sở hữu)</p>
                       ) : item.role === "EDITOR" ? (
@@ -272,11 +263,7 @@ export const FamilyInfoDrawer = ({
                                 className={
                                   "hover:cursor-pointer text-sm sm:text-base"
                                 }
-                                onClick={() =>
-                                  handleRemoveMember(
-                                    item.member.userProfile.userId,
-                                  )
-                                }
+                                onClick={() => handleRemoveMember(item.userId)}
                               >
                                 <CiLogout />
                                 Xóa khỏi nhóm
