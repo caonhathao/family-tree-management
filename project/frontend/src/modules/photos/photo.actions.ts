@@ -116,3 +116,54 @@ export async function getPhotosByGroupAction(groupId: string) {
   void groupId;
   return [] as IPhotoDto[];
 }
+
+export async function getTrashAction(groupId?: string, deleter?: string) {
+  try {
+    const res = await apiRequest<IPhotoDto[] | { items?: IPhotoDto[] }>(
+      apiClient.trash.listTrash.url(groupId),
+      {
+        method: apiClient.trash.listTrash.method,
+        query: { groupId, deleter: deleter ?? "all" },
+      },
+    );
+    if (res && "data" in res && res.data != undefined) {
+      const d = res.data as
+        | IPhotoDto[]
+        | { items?: IPhotoDto[]; data?: IPhotoDto[] };
+      if (Array.isArray(d)) return d;
+      if (Array.isArray(d?.items)) return d.items ?? [];
+      if (Array.isArray(d?.data)) return d.data ?? [];
+      return [] as IPhotoDto[];
+    }
+    return [] as IPhotoDto[];
+  } catch (err: unknown) {
+    return ResponseFactory.handleError(err) as never;
+  }
+}
+
+export async function restorePhotoAction(id: string) {
+  try {
+    const res = await apiRequest<IPhotoDto>(apiClient.photos.restore.url(id), {
+      method: apiClient.photos.restore.method,
+    });
+    if (res && "data" in res && res.data != undefined) return res.data;
+    return ResponseFactory.error({ message: "Không thể khôi phục ảnh" });
+  } catch (err: unknown) {
+    return ResponseFactory.handleError(err);
+  }
+}
+
+export async function permanentDeleteTrashAction(id: string) {
+  try {
+    const res = await apiRequest<null>(
+      apiClient.trash.permanentDelete.url(id),
+      {
+        method: apiClient.trash.permanentDelete.method,
+      },
+    );
+    if (res && res.success) return res;
+    return ResponseFactory.error({ message: "Không thể xoá vĩnh viễn" });
+  } catch (err: unknown) {
+    return ResponseFactory.handleError(err);
+  }
+}
