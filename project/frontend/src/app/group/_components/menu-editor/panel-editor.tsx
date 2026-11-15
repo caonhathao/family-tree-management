@@ -20,7 +20,7 @@ import {
   saveConflict,
   saveFailed,
 } from "@/store/family/familySlice";
-import { selectDirty } from "@/store/family/familySelectors";
+import { selectDirty, selectRole } from "@/store/family/familySelectors";
 import { motion, useDragControls } from "framer-motion";
 import isEqual from "lodash.isequal";
 import {
@@ -122,6 +122,7 @@ export const PanelEditor = ({
   const { origin, status } = useSelector((state: RootState) => state.family);
   const draft = (origin ?? {}) as any;
   const isDirty = status === "dirty";
+  const role = useSelector((state: RootState) => selectRole(state));
   const startDrag = (e: React.PointerEvent) => {
     controls.start(e);
   };
@@ -206,40 +207,42 @@ export const PanelEditor = ({
             <DropdownMenuLabel className={"text-xs sm:text-sm lg:text-base"}>
               Hiển thị
             </DropdownMenuLabel>
-            <DropdownMenuItem
-              onClick={() =>
-                startTransition(async () => {
-                  dispatch(saveStarted());
-                  try {
-                    const res = await applyChangesAction(groupId, {
-                      familyId: origin?.familyId ?? "",
-                      baseGeneration: origin?.generation ?? 1,
-                      operations: [
-                        { type: "LAYOUT_SAVE", positions: [] } as any,
-                      ],
-                    });
-                    if (res.ok) dispatch(saveCompleted(res.tree));
-                    else if (res.kind === "conflict")
-                      dispatch(saveConflict(res.currentGeneration));
-                    else dispatch(saveFailed(res.message));
-                  } catch {
-                    router.push(
-                      `/auth?mode=login&callbackUrl=${encodeURIComponent(
-                        typeof window !== "undefined"
-                          ? window.location.pathname
-                          : "/group",
-                      )}`,
-                    );
-                  }
-                })
-              }
-              className={
-                "hover:cursor-pointer text-sm sm:text-base lg:text-base"
-              }
-            >
-              <FaSort />
-              Sắp xếp sơ đồ
-            </DropdownMenuItem>
+            {role !== "VIEWER" && (
+              <DropdownMenuItem
+                onClick={() =>
+                  startTransition(async () => {
+                    dispatch(saveStarted());
+                    try {
+                      const res = await applyChangesAction(groupId, {
+                        familyId: origin?.familyId ?? "",
+                        baseGeneration: origin?.generation ?? 1,
+                        operations: [
+                          { type: "LAYOUT_SAVE", positions: [] } as any,
+                        ],
+                      });
+                      if (res.ok) dispatch(saveCompleted(res.tree));
+                      else if (res.kind === "conflict")
+                        dispatch(saveConflict(res.currentGeneration));
+                      else dispatch(saveFailed(res.message));
+                    } catch {
+                      router.push(
+                        `/auth?mode=login&callbackUrl=${encodeURIComponent(
+                          typeof window !== "undefined"
+                            ? window.location.pathname
+                            : "/group",
+                        )}`,
+                      );
+                    }
+                  })
+                }
+                className={
+                  "hover:cursor-pointer text-sm sm:text-base lg:text-base"
+                }
+              >
+                <FaSort />
+                Sắp xếp sơ đồ
+              </DropdownMenuItem>
+            )}
             <DropdownMenuCheckboxItem
               checked={showGrid}
               onCheckedChange={setShowGrid}
@@ -274,38 +277,40 @@ export const PanelEditor = ({
             <DropdownMenuLabel className={"text-xs sm:text-sm lg:text-base"}>
               Hành động
             </DropdownMenuLabel>
-            <DropdownMenuItem
-              className={
-                "hover:cursor-pointer text-sm sm:text-base lg:text-base"
-              }
-              disabled={!isDirty}
-              onClick={() =>
-                startTransition(async () => {
-                  try {
-                    await handleSaveTree(
-                      dispatch,
-                      () => store.getState() as RootState,
-                      groupId,
-                    );
-                  } catch {
-                    router.push(
-                      `/auth?mode=login&callbackUrl=${encodeURIComponent(
-                        typeof window !== "undefined"
-                          ? window.location.pathname
-                          : "/group",
-                      )}`,
-                    );
-                  }
-                })
-              }
-            >
-              {isPending ? (
-                <LoaderModule className={"w-1 h-1"} />
-              ) : (
-                <FaRegSave />
-              )}
-              Lưu
-            </DropdownMenuItem>
+            {role !== "VIEWER" && (
+              <DropdownMenuItem
+                className={
+                  "hover:cursor-pointer text-sm sm:text-base lg:text-base"
+                }
+                disabled={!isDirty}
+                onClick={() =>
+                  startTransition(async () => {
+                    try {
+                      await handleSaveTree(
+                        dispatch,
+                        () => store.getState() as RootState,
+                        groupId,
+                      );
+                    } catch {
+                      router.push(
+                        `/auth?mode=login&callbackUrl=${encodeURIComponent(
+                          typeof window !== "undefined"
+                            ? window.location.pathname
+                            : "/group",
+                        )}`,
+                      );
+                    }
+                  })
+                }
+              >
+                {isPending ? (
+                  <LoaderModule className={"w-1 h-1"} />
+                ) : (
+                  <FaRegSave />
+                )}
+                Lưu
+              </DropdownMenuItem>
+            )}
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>

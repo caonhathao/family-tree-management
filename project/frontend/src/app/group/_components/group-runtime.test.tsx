@@ -20,7 +20,7 @@ vi.mock("@/modules/family/tree.actions", () => ({
 }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
-const tree = (role: "EDITOR" | "VIEWER"): ITreeData => ({
+const tree = (role: "OWNER" | "EDITOR" | "VIEWER"): ITreeData => ({
   familyId: "f1",
   groupId: "g1",
   members: [
@@ -192,6 +192,66 @@ describe("group runtime", () => {
     fireEvent.click(btn);
     await waitFor(() => {
       expect(screen.getByText("Tìm người trên cây")).toBeInTheDocument();
+    });
+  });
+
+  const renderPanel = (role: "OWNER" | "EDITOR" | "VIEWER") => {
+    const store = configureStore({ reducer: { family: familyReducer } });
+    store.dispatch(treeLoaded(tree(role)));
+    const container = document.createElement("div");
+    document.body.appendChild(container);
+    const ref = {
+      current: container,
+    } as React.RefObject<HTMLDivElement | null>;
+    render(
+      <Provider store={store}>
+        <PanelEditor
+          constraintsRef={ref}
+          setOpenFamilyForm={() => {}}
+          setOpenFamilyMemberForm={() => {}}
+          setOpenRelationshipForm={() => {}}
+          showGrid={true}
+          setShowGrid={() => {}}
+          onLayout={() => {}}
+          nodesDraggable={true}
+          setNodesDraggable={() => {}}
+          groupId={"g1"}
+        />
+      </Provider>,
+    );
+    return { store };
+  };
+
+  it("PanelEditor hides save and arrange controls for VIEWER", async () => {
+    renderPanel("VIEWER");
+    const trigger = screen.getAllByRole("button")[0];
+    fireEvent.pointerDown(trigger);
+    fireEvent.click(trigger);
+    await waitFor(() => {
+      expect(screen.queryByText("Lưu")).not.toBeInTheDocument();
+      expect(screen.queryByText("Sắp xếp sơ đồ")).not.toBeInTheDocument();
+    });
+  });
+
+  it("PanelEditor shows save and arrange controls for OWNER", async () => {
+    renderPanel("OWNER");
+    const trigger = screen.getAllByRole("button")[0];
+    fireEvent.pointerDown(trigger);
+    fireEvent.click(trigger);
+    await waitFor(() => {
+      expect(screen.getByText("Lưu")).toBeInTheDocument();
+      expect(screen.getByText("Sắp xếp sơ đồ")).toBeInTheDocument();
+    });
+  });
+
+  it("PanelEditor shows save and arrange controls for EDITOR", async () => {
+    renderPanel("EDITOR");
+    const trigger = screen.getAllByRole("button")[0];
+    fireEvent.pointerDown(trigger);
+    fireEvent.click(trigger);
+    await waitFor(() => {
+      expect(screen.getByText("Lưu")).toBeInTheDocument();
+      expect(screen.getByText("Sắp xếp sơ đồ")).toBeInTheDocument();
     });
   });
 });
