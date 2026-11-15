@@ -195,6 +195,174 @@ export const apiClient = {
       method: "DELETE" as HttpMethod,
     },
   },
+  albums: {
+    listAlbums: { url: `${API_PREFIX}/albums`, method: "GET" as HttpMethod },
+    getAlbums: { url: `${API_PREFIX}/albums`, method: "GET" as HttpMethod },
+    list: { url: `${API_PREFIX}/albums`, method: "GET" as HttpMethod },
+    getAll: { url: `${API_PREFIX}/albums`, method: "GET" as HttpMethod },
+    getAllAlbums: { url: `${API_PREFIX}/albums`, method: "GET" as HttpMethod },
+    getAlbum: {
+      url: (id?: string) => `${API_PREFIX}/albums/${id ?? ""}`,
+      method: "GET" as HttpMethod,
+    },
+    get: {
+      url: (id?: string) => `${API_PREFIX}/albums/${id ?? ""}`,
+      method: "GET" as HttpMethod,
+    },
+    createAlbum: { url: `${API_PREFIX}/albums`, method: "POST" as HttpMethod },
+    create: { url: `${API_PREFIX}/albums`, method: "POST" as HttpMethod },
+    deleteAlbum: {
+      url: (id?: string) => `${API_PREFIX}/albums/${id ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    removeAlbum: {
+      url: (id?: string) => `${API_PREFIX}/albums/${id ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    delete: {
+      url: (id?: string) => `${API_PREFIX}/albums/${id ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+  },
+  photos: {
+    uploadPhoto: {
+      url: `${API_PREFIX}/photos/upload`,
+      method: "POST" as HttpMethod,
+    },
+    upload: {
+      url: `${API_PREFIX}/photos/upload`,
+      method: "POST" as HttpMethod,
+    },
+    updatePhoto: {
+      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}`,
+      method: "PATCH" as HttpMethod,
+    },
+    hidePhoto: {
+      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}`,
+      method: "PATCH" as HttpMethod,
+    },
+    toggleHidden: {
+      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}`,
+      method: "PATCH" as HttpMethod,
+    },
+    update: {
+      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}`,
+      method: "PATCH" as HttpMethod,
+    },
+    deletePhoto: {
+      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    softDeletePhoto: {
+      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    delete: {
+      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    restorePhoto: {
+      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}/restore`,
+      method: "POST" as HttpMethod,
+    },
+    restore: {
+      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}/restore`,
+      method: "POST" as HttpMethod,
+    },
+    deletePhotoPermanently: {
+      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}/permanent`,
+      method: "DELETE" as HttpMethod,
+    },
+    permanentDeletePhoto: {
+      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}/permanent`,
+      method: "DELETE" as HttpMethod,
+    },
+    permanentDelete: {
+      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}/permanent`,
+      method: "DELETE" as HttpMethod,
+    },
+    assignPhoto: {
+      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}/assign`,
+      method: "PATCH" as HttpMethod,
+    },
+    assign: {
+      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}/assign`,
+      method: "PATCH" as HttpMethod,
+    },
+  },
+  activity: {
+    getActivity: {
+      url: (groupId?: string) =>
+        `${API_PREFIX}/groups/${groupId ?? ""}/activity`,
+      method: "GET" as HttpMethod,
+    },
+    getActivities: {
+      url: (groupId?: string) =>
+        `${API_PREFIX}/groups/${groupId ?? ""}/activity`,
+      method: "GET" as HttpMethod,
+    },
+    listActivity: {
+      url: (groupId?: string) =>
+        `${API_PREFIX}/groups/${groupId ?? ""}/activity`,
+      method: "GET" as HttpMethod,
+    },
+    list: {
+      url: (groupId?: string) =>
+        `${API_PREFIX}/groups/${groupId ?? ""}/activity`,
+      method: "GET" as HttpMethod,
+    },
+    getAll: {
+      url: (groupId?: string) =>
+        `${API_PREFIX}/groups/${groupId ?? ""}/activity`,
+      method: "GET" as HttpMethod,
+    },
+  },
+  trash: {
+    getTrash: {
+      url: (groupId?: string) =>
+        groupId
+          ? `${API_PREFIX}/groups/${groupId}/trash`
+          : `${API_PREFIX}/trash`,
+      method: "GET" as HttpMethod,
+    },
+    listTrash: {
+      url: (groupId?: string) =>
+        groupId
+          ? `${API_PREFIX}/groups/${groupId}/trash`
+          : `${API_PREFIX}/trash`,
+      method: "GET" as HttpMethod,
+    },
+    list: {
+      url: (groupId?: string) =>
+        groupId
+          ? `${API_PREFIX}/groups/${groupId}/trash`
+          : `${API_PREFIX}/trash`,
+      method: "GET" as HttpMethod,
+    },
+    getAll: {
+      url: (groupId?: string) =>
+        groupId
+          ? `${API_PREFIX}/groups/${groupId}/trash`
+          : `${API_PREFIX}/trash`,
+      method: "GET" as HttpMethod,
+    },
+    deleteTrash: {
+      url: (photoId?: string) => `${API_PREFIX}/trash/${photoId ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    permanentDeleteTrash: {
+      url: (photoId?: string) => `${API_PREFIX}/trash/${photoId ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    permanentDelete: {
+      url: (photoId?: string) => `${API_PREFIX}/trash/${photoId ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    delete: {
+      url: (photoId?: string) => `${API_PREFIX}/trash/${photoId ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+  },
   notifications: {
     getAllNotifications: {
       url: `${API_PREFIX}/notifications`,
