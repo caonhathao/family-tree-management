@@ -69,4 +69,24 @@ describe("family mock handlers", () => {
     expect(res.success).toBe(false);
     expect(res.code).toBe(403);
   });
+
+  it("group-family returns flat groupMembers matching db seed", async () => {
+    const res = (await matchMockRequest(
+      "GET",
+      `${API_PREFIX}/group-family/grp_demo?__mockToken=mock.u1`,
+      null,
+    )) as Envelope;
+    expect(res.success).toBe(true);
+    const members = res.data.groupMembers;
+    expect(Array.isArray(members)).toBe(true);
+    expect(members.length).toBe(3);
+
+    const u1 = members.find((m: any) => m.userId === "u1");
+    expect(u1).toBeDefined();
+    expect(u1.membershipId).toBe("mem_u1");
+    expect(u1.name).toBe("Nguyễn Thanh Hà");
+    expect(u1.role).toBe("OWNER");
+    expect(u1.member).toBeUndefined();
+    expect(u1.pinnedMemberId).toBeNull();
+  });
 });

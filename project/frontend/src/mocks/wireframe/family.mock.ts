@@ -133,14 +133,8 @@ export function registerFamilyMocks(): void {
         .filter((gm) => gm.groupId === groupId)
         .map((gm) => ({
           membershipId: gm.membershipId,
-          member: {
-            userProfile: {
-              id: gm.userId,
-              userId: gm.userId,
-              fullName: gm.name,
-              avatar: "",
-            },
-          },
+          userId: gm.userId,
+          name: gm.name,
           role: gm.role,
           pinnedMemberId: null,
         }));
