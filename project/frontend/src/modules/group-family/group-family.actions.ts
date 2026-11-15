@@ -108,7 +108,10 @@ export async function getInviteGroupInfoAction(
   }
 }
 
-export async function getAllGroupAction() {
+export async function getAllGroupAction(): Promise<
+  | IResponseGroupFamiliesDto[]
+  | ApiResponse<IResponseGroupFamiliesDto[], unknown>
+> {
   try {
     const res = await apiRequest<IResponseGroupFamiliesDto[]>(
       apiClient.groupFamily.getAll.url,
@@ -121,8 +124,8 @@ export async function getAllGroupAction() {
       return res.data;
     }
     return [] as IResponseGroupFamiliesDto[];
-  } catch (err: unknown) {
-    return ResponseFactory.handleError(err);
+  } catch {
+    return [] as IResponseGroupFamiliesDto[];
   }
 }
 
