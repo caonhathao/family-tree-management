@@ -20,5 +20,5 @@ Mock file: `src/mocks/wireframe/group.mock.ts`
 
 - **Canonical FE contract (source of truth until backend swap): FLAT** — mỗi phần tử:
   `{ membershipId, userId, name, role, pinnedMemberId }` (khớp `IGroupMemberEntry` trong `src/types/tree.types.ts` và `mockDb.groupMembers`).
-- **Real backend hiện trả NESTED** — `group-family.service.ts` select `member.userProfile.{id,userId,fullName,avatar}` + `role` + `isLeader` + `pinnedMemberId`, không có `membershipId`. Đây là mismatch cần backend audit; frontend không code-around, mock là source of truth trong wireframe mode.
-- **`isLeader`**: backend vẫn emit (F5 yêu cầu drop). Frontend không đọc field này; cần backend audit để drop khỏi select/response.
+- **Real backend hiện trả NESTED** — `group-family.service.ts` select `member.userProfile.{id,userId,fullName,avatar}` + `role` + cờ leadership (tên field camelCase dạng `is*Leader`) + `pinnedMemberId`, không có `membershipId`. Đây là mismatch cần backend audit; frontend không code-around, mock là source of truth trong wireframe mode.
+- **Cờ leadership (F5 yêu cầu drop)**: backend vẫn emit 1 field leadership trong response. Frontend không đọc field này ở bất kỳ đâu (grep gate Plan 2: **0 hit trong `src/`**); cần backend audit để drop khỏi select/response.
