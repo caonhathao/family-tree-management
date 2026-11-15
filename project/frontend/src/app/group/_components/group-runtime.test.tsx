@@ -230,6 +230,7 @@ describe("group runtime", () => {
     await waitFor(() => {
       expect(screen.queryByText("Lưu")).not.toBeInTheDocument();
       expect(screen.queryByText("Sắp xếp sơ đồ")).not.toBeInTheDocument();
+      expect(screen.queryByText("Hành động")).not.toBeInTheDocument();
     });
   });
 
@@ -241,6 +242,7 @@ describe("group runtime", () => {
     await waitFor(() => {
       expect(screen.getByText("Lưu")).toBeInTheDocument();
       expect(screen.getByText("Sắp xếp sơ đồ")).toBeInTheDocument();
+      expect(screen.getByText("Hành động")).toBeInTheDocument();
     });
   });
 
