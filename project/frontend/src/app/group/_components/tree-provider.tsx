@@ -31,7 +31,10 @@ export function TreeProvider({ tree, children }: TreeProviderProps) {
   const [showHidden, setShowHidden] = useState(false);
 
   const familyState = useSelector((state: RootState) => state.family);
-  const built = useMemo(() => selectBuildTree({ family: familyState }), [familyState]);
+  const built = useMemo(
+    () => selectBuildTree({ family: familyState }),
+    [familyState],
+  );
   const role = selectRole({ family: familyState });
 
   const nodesDraggable = role !== "VIEWER";

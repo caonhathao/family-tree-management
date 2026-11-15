@@ -101,7 +101,10 @@ export const GroupContentPage = ({
   const origin = familyState.origin;
   const saveState = selectSaveState({ family: familyState });
   const role = selectRole({ family: familyState });
-  const built = useMemo(() => selectBuildTree({ family: familyState }), [familyState]);
+  const built = useMemo(
+    () => selectBuildTree({ family: familyState }),
+    [familyState],
+  );
   const draft = (origin ?? {}) as any;
   const { profile } = useSelector((state: RootState) => state.user);
 
