@@ -108,7 +108,7 @@ export function AlbumDialog({
     <Dialog open={open} onOpenChange={(v) => (v ? setOpen(true) : close())}>
       <DialogContent className={"max-w-3xl"}>
         <DialogHeader>
-          <DialogTitle>{data.name}</DialogTitle>
+          <DialogTitle>{data.title ?? data.name}</DialogTitle>
         </DialogHeader>
         <div className={"flex flex-col gap-3"}>
           <PhotoUpload onUpload={handleUpload} />

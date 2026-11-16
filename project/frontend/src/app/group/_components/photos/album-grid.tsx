@@ -42,7 +42,7 @@ export function AlbumGrid({
             "flex flex-col gap-1 rounded border p-3 text-left hover:bg-accent"
           }
         >
-          <span className={"font-medium"}>{album.name}</span>
+          <span className={"font-medium"}>{album.title ?? album.name}</span>
           <span className={"text-xs text-muted-foreground"}>
             {album.photoIds?.length ?? album.photos?.length ?? 0} ảnh
           </span>

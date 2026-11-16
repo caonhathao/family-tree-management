@@ -88,10 +88,27 @@ export interface MockAlbum {
   id: string;
   groupId: string;
   name: string;
+  title?: string;
   description?: string;
   createdBy: string;
   createdAt: string;
+  updatedAt?: string;
+  deletedAt?: string | null;
   photoIds: string[];
+  videos?: string[];
+}
+
+export interface MockVideo {
+  id: string;
+  albumId: string;
+  videoUrl: string;
+  url?: string;
+  takenAt: string;
+  locationName?: string | null;
+  description?: string | null;
+  createdAt: string;
+  updatedAt?: string;
+  deletedAt?: string | null;
 }
 
 export interface MockPhoto {
@@ -99,11 +116,17 @@ export interface MockPhoto {
   groupId: string;
   albumId?: string;
   url: string;
+  imageUrl?: string;
   hidden: boolean;
   ownerId: string;
   deletedBy?: string;
   deletedAt?: string;
   pinnedMemberId?: string | null;
+  takenAt?: string;
+  locationName?: string | null;
+  description?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface MockActivity {
@@ -177,6 +200,7 @@ export const mockDb: {
   families: Record<string, MockFamilyTree>;
   albums: MockAlbum[];
   photos: MockPhoto[];
+  videos: MockVideo[];
   activities: MockActivity[];
   events: MockEvent[];
 } = {
@@ -189,6 +213,7 @@ export const mockDb: {
   families: {},
   albums: [],
   photos: [],
+  videos: [],
   activities: [],
   events: [],
 };
@@ -512,18 +537,24 @@ export function resetMockDb(): void {
       id: "alb_1",
       groupId: "grp_demo",
       name: "Họp mặt dòng họ 2025",
+      title: "Họp mặt dòng họ 2025",
       description: "Ảnh họp mặt",
       createdBy: "u1",
       createdAt: "2025-01-15T10:00:00.000Z",
+      updatedAt: "2025-01-15T10:00:00.000Z",
       photoIds: ["ph_1", "ph_2"],
+      videos: [],
     },
     {
       id: "alb_2",
       groupId: "grp_demo",
       name: "Ảnh gia đình",
+      title: "Ảnh gia đình",
       createdBy: "u2",
       createdAt: "2025-02-20T10:00:00.000Z",
+      updatedAt: "2025-02-20T10:00:00.000Z",
       photoIds: ["ph_3", "ph_4"],
+      videos: [],
     },
   ];
   // mock-seed
@@ -533,36 +564,52 @@ export function resetMockDb(): void {
       groupId: "grp_demo",
       albumId: "alb_1",
       url: "https://photos.mock/ph_1.png",
+      imageUrl: "https://photos.mock/ph_1.png",
       hidden: false,
       ownerId: "u1",
       pinnedMemberId: null,
+      takenAt: "2025-01-15T10:00:00.000Z",
+      createdAt: "2025-01-15T10:00:00.000Z",
+      updatedAt: "2025-01-15T10:00:00.000Z",
     },
     {
       id: "ph_2",
       groupId: "grp_demo",
       albumId: "alb_1",
       url: "https://photos.mock/ph_2.png",
+      imageUrl: "https://photos.mock/ph_2.png",
       hidden: false,
       ownerId: "u1",
       pinnedMemberId: "m6",
+      takenAt: "2025-01-15T10:00:00.000Z",
+      createdAt: "2025-01-15T10:00:00.000Z",
+      updatedAt: "2025-01-15T10:00:00.000Z",
     },
     {
       id: "ph_3",
       groupId: "grp_demo",
       albumId: "alb_2",
       url: "https://photos.mock/ph_3.png",
+      imageUrl: "https://photos.mock/ph_3.png",
       hidden: false,
       ownerId: "demo",
       pinnedMemberId: null,
+      takenAt: "2025-02-20T10:00:00.000Z",
+      createdAt: "2025-02-20T10:00:00.000Z",
+      updatedAt: "2025-02-20T10:00:00.000Z",
     },
     {
       id: "ph_4",
       groupId: "grp_demo",
       albumId: "alb_2",
       url: "https://photos.mock/ph_4.png",
+      imageUrl: "https://photos.mock/ph_4.png",
       hidden: true,
       ownerId: "u2",
       pinnedMemberId: null,
+      takenAt: "2025-02-20T10:00:00.000Z",
+      createdAt: "2025-02-20T10:00:00.000Z",
+      updatedAt: "2025-02-20T10:00:00.000Z",
     },
   ];
 

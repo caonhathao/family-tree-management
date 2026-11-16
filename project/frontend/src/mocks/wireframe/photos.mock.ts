@@ -76,7 +76,8 @@ export function registerPhotoMocks(): void {
     const album = mockDb.albums.find((a) => a.id === id);
     if (!album) return fail(404, "Album không tồn tại");
     const photos = mockDb.photos.filter((p) => p.albumId === id);
-    return ok({ ...album, photos });
+    const videos = mockDb.videos.filter((v) => v.albumId === id);
+    return ok({ ...album, photos, videos });
   });
 
   // POST /api/albums
@@ -84,19 +85,24 @@ export function registerPhotoMocks(): void {
     const body = (ctx.body ?? {}) as {
       groupId?: string;
       name?: string;
+      title?: string;
       description?: string;
     };
     const groupId = body.groupId ?? resolveGroupId(ctx);
     if (!groupId) return fail(400, "Thiếu groupId");
     const caller = resolveUserId(ctx);
+    const name = body.name ?? body.title ?? "";
     const album = {
       id: nextId("alb"),
       groupId,
-      name: body.name ?? "",
+      name,
+      title: body.title ?? name,
       description: body.description,
       createdBy: caller ?? "",
       createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
       photoIds: [] as string[],
+      videos: [] as string[],
     };
     mockDb.albums.push(album);
     return ok(album);
@@ -121,19 +127,30 @@ export function registerPhotoMocks(): void {
       groupId?: string;
       albumId?: string;
       url?: string;
+      imageUrl?: string;
+      takenAt?: string;
+      locationName?: string;
+      description?: string;
     };
     const groupId = body.groupId ?? resolveGroupId(ctx);
     if (!groupId) return fail(400, "Thiếu groupId");
     const caller = resolveUserId(ctx);
     const id = nextId("ph");
+    const url = body.url ?? body.imageUrl ?? `https://photos.mock/${id}.png`;
     const photo = {
       id,
       groupId,
       albumId: body.albumId,
-      url: body.url ?? `https://photos.mock/${id}.png`,
+      url,
+      imageUrl: body.imageUrl ?? url,
       hidden: false,
       ownerId: caller ?? "",
       pinnedMemberId: null as string | null,
+      takenAt: body.takenAt ?? new Date().toISOString(),
+      locationName: body.locationName ?? null,
+      description: body.description ?? null,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
     };
     mockDb.photos.push(photo);
     if (body.albumId) {
