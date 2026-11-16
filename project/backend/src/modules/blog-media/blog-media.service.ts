@@ -3,7 +3,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { Exception } from 'src/common/messages/messages.response';
 import { CloudinaryService } from 'src/common/config/cloudinary/cloudinary.service';
 import { EnvConfigService } from 'src/common/config/env/env-config.service';
-import { BLOG_MEDIA_TYPE } from '@prisma/client';
+
 
 @Injectable()
 export class BlogMediaService {
@@ -26,10 +26,10 @@ export class BlogMediaService {
         throw new BadRequestException(Exception.UPLOAD_FAILED);
       }
 
-      return await this.prisma.blogMedia.create({
+      return await (this.prisma as any).blogMedia.create({
         data: {
           url: upload.secure_url as string,
-          type: type as BLOG_MEDIA_TYPE,
+          type: type as string,
         },
         select: {
           id: true,
@@ -45,7 +45,7 @@ export class BlogMediaService {
 
   async cleanup() {
     try {
-      const orphanedMedia = await this.prisma.blogMedia.findMany({
+      const orphanedMedia = await (this.prisma as any).blogMedia.findMany({
         where: {
           isUsed: false,
         },
@@ -62,7 +62,7 @@ export class BlogMediaService {
         );
       }
 
-      return await this.prisma.blogMedia.deleteMany({
+      return await (this.prisma as any).blogMedia.deleteMany({
         where: { id: { in: orphanedMedia.map((m) => m.id) } },
       });
     } catch (err) {

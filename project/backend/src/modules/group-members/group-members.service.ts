@@ -55,7 +55,6 @@ export class GroupMemberService {
           memberId: true,
           groupId: true,
           role: true,
-          isLeader: true,
         },
       });
     } catch (err) {
@@ -79,7 +78,7 @@ export class GroupMemberService {
           memberId: data.id,
         },
       }),
-      //check if requester is leader
+      //check if requester is owner
       this.prisma.groupMember.findFirst({
         where: {
           groupId: groupId,
@@ -87,7 +86,7 @@ export class GroupMemberService {
         },
         select: {
           memberId: true,
-          isLeader: true,
+          role: true,
         },
       }),
     ]);
@@ -98,17 +97,16 @@ export class GroupMemberService {
       throw new ConflictException(Exception.NOT_EXIST);
     }
 
-    if (groupMember.isLeader) {
+    if (groupMember.role === MEMBER_ROLE.OWNER) {
       return await this.prisma.$transaction(async (tx) => {
-        //delete old leader
+        //demote old owner
         await tx.groupMember.updateMany({
           where: {
             groupId: groupId,
             memberId: userId,
           },
           data: {
-            isLeader: false,
-            role: MEMBER_ROLE.VIEWER,
+            role: MEMBER_ROLE.MEMBER,
           },
         });
         const newLeader = await tx.groupMember.update({
@@ -119,7 +117,6 @@ export class GroupMemberService {
             },
           },
           data: {
-            isLeader: true,
             role: MEMBER_ROLE.OWNER,
           },
           select: {
@@ -127,7 +124,6 @@ export class GroupMemberService {
             memberId: true,
             groupId: true,
             role: true,
-            isLeader: true,
           },
         });
         return newLeader;
@@ -158,7 +154,7 @@ export class GroupMemberService {
         throw new NotFoundException(Exception.NOT_EXIST);
 
       const target = members.find((m) => m.memberId === memberId);
-      if (target && target.isLeader)
+      if (target && target.role === MEMBER_ROLE.OWNER)
         throw new ForbiddenException(Exception.PEMRISSION);
 
       return await this.prisma.groupMember.deleteMany({

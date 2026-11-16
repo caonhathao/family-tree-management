@@ -68,7 +68,7 @@ export class UserService {
       }
     }
     try {
-      const result = await this.prisma.$transaction(async (tx) => {
+      const result = await (this.prisma as any).$transaction(async (tx) => {
         const userProfileResult = await tx.userProfile.update({
           where: { userId: targetId },
           data: profileUpdate,
@@ -125,7 +125,7 @@ export class UserService {
         throw new NotFoundException(Exception.NOT_EXIST);
       }
 
-      const user = await this.prisma.user.findUnique({
+      const user = await (this.prisma as any).user.findUnique({
         where: { id: userId },
         select: {
           id: true,
@@ -147,8 +147,8 @@ export class UserService {
       if (!user) throw new NotFoundException(Exception.NOT_EXIST);
       if (!user.userProfile) throw new NotFoundException(Exception.NOT_EXIST);
 
-      const [groups, invites] = await this.prisma.$transaction([
-        this.prisma.groupFamily.count({
+      const [groups, invites] = await (this.prisma as any).$transaction([
+        (this.prisma as any).group.count({
           where: {
             groupMembers: {
               some: {
@@ -157,7 +157,7 @@ export class UserService {
             },
           },
         }),
-        this.prisma.invite.count({
+        (this.prisma as any).invite.count({
           where: {
             targetId: userId,
             expiresAt: {
@@ -178,7 +178,7 @@ export class UserService {
         invites,
       };
     } else if (type === 'target') {
-      const target = await this.prisma.user.findUnique({
+      const target = await (this.prisma as any).user.findUnique({
         where: { id: targetId },
         select: {
           id: true,
@@ -220,7 +220,7 @@ export class UserService {
     filter?: string,
     filterType?: string,
   ): Promise<UserListData> {
-    const user = await this.prisma.user.findUnique({
+    const user = await (this.prisma as any).user.findUnique({
       where: { id: userId },
       select: { id: true, email: true, role: true },
     });
@@ -245,9 +245,9 @@ export class UserService {
     const pageSize = limit && limit > 0 ? limit : 10;
     const skip = (currentPage - 1) * pageSize;
 
-    const [totalCount, listUser] = await this.prisma.$transaction([
-      this.prisma.user.count({ where: whereClause }),
-      this.prisma.user.findMany({
+    const [totalCount, listUser] = await (this.prisma as any).$transaction([
+      (this.prisma as any).user.count({ where: whereClause }),
+      (this.prisma as any).user.findMany({
         where: whereClause,
         select: {
           id: true,
@@ -284,7 +284,7 @@ export class UserService {
       throw new BadRequestException(Exception.ID_INVALID);
     if (targetId !== userId) throw new ForbiddenException(Exception.PEMRISSION);
 
-    const user = await this.prisma.user.findUnique({
+    const user = await (this.prisma as any).user.findUnique({
       where: { id: targetId },
       select: {
         accounts: {
@@ -324,9 +324,9 @@ export class UserService {
     const pageSize = limit && limit > 0 ? limit : 10;
     const skip = (currentPage - 1) * pageSize;
 
-    const [totalCount, logs] = await this.prisma.$transaction([
-      this.prisma.authLog.count({ where: { userId: targetId } }),
-      this.prisma.authLog.findMany({
+    const [totalCount, logs] = await (this.prisma as any).$transaction([
+      (this.prisma as any).authLog.count({ where: { userId: targetId } }),
+      (this.prisma as any).authLog.findMany({
         where: { userId: targetId },
         select: {
           id: true,

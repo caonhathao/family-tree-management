@@ -21,12 +21,11 @@ export interface GroupMemberResponse {
     userProfile: GroupMemberUserProfile | null;
   };
   role: MEMBER_ROLE;
-  isLeader: boolean;
   pinnedMemberId: string | null;
 }
 
 export interface GroupDetail extends GroupData {
-  family: {
+  tree: {
     id: string;
     name: string;
     description: string;
@@ -52,7 +51,6 @@ export interface JoinGroupData {
   groupId: string;
   memberId: string;
   role: MEMBER_ROLE;
-  isLeader: boolean;
 }
 
 export type JoinGroupResponse = ApiDataResponse<JoinGroupData>;

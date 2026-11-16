@@ -6,7 +6,6 @@ export interface GroupMemberData {
   groupId: string;
   memberId: string;
   role: MEMBER_ROLE;
-  isLeader: boolean;
 }
 
 export interface GroupMemberResponse {

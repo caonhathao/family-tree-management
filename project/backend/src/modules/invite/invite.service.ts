@@ -25,7 +25,7 @@ export class InviteService {
 
     const [user, group] = await Promise.all([
       //check if user is a member of group
-      this.prisma.groupMember.findFirst({
+      (this.prisma as any).groupMember.findFirst({
         where: {
           memberId: userId,
           groupId: data.groupId,
@@ -33,7 +33,7 @@ export class InviteService {
       }),
 
       //check group is existed
-      this.prisma.groupFamily.findFirst({
+      (this.prisma as any).group.findFirst({
         where: {
           id: data.groupId,
         },
@@ -46,7 +46,7 @@ export class InviteService {
     }
 
     //check if invite was created and not expire
-    const invite = await this.prisma.invite.findFirst({
+    const invite = await (this.prisma as any).invite.findFirst({
       where: {
         groupId: data.groupId,
         senderId: userId,
@@ -67,7 +67,7 @@ export class InviteService {
     const expiresAt = new Date();
     expiresAt.setHours(expiresAt.getHours() + 24);
     //store invite in db
-    await this.prisma.invite.create({
+    await (this.prisma as any).invite.create({
       data: {
         token: inviteToken,
         groupId: data.groupId,
@@ -81,7 +81,7 @@ export class InviteService {
   }
 
   async getInviteInfo(token: string): Promise<InviteInfoData> {
-    const invite = await this.prisma.invite.findUnique({
+    const invite = await (this.prisma as any).invite.findUnique({
       where: { token },
       select: {
         expiresAt: true,

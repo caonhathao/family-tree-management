@@ -27,20 +27,20 @@ export class GroupFamilyService {
   async create(userId: string, data: CreateGroupFamilyDto): Promise<GroupData> {
     //console.log(data);
     try {
-      const newGroup = await this.prisma.groupFamily.create({
+      const newGroup = await this.prisma.group.create({
         data: {
           name: data.name,
           description: data.description,
+          ownerId: userId,
         },
         select: { id: true, name: true, description: true },
       });
-      // Add creator as owner and leader of the new group
+      // Add creator as owner of the new group
       await this.prisma.groupMember.create({
         data: {
           groupId: newGroup.id,
           memberId: userId,
           role: data.role || MEMBER_ROLE.OWNER,
-          isLeader: true,
         },
       });
       //console.log('new member at create group family service: ', newMember);
@@ -64,17 +64,17 @@ export class GroupFamilyService {
         groupId: groupId,
       },
       select: {
-        isLeader: true,
+        role: true,
       },
     });
 
-    if (!groupMember || !groupMember.isLeader) {
+    if (!groupMember || groupMember.role !== MEMBER_ROLE.OWNER) {
       throw new NotFoundException(Exception.NOT_EXIST);
     }
 
     if (data.name === '') throw new BadRequestException(Exception.BAD_REQUEST);
 
-    const updatedGroup = await this.prisma.groupFamily.update({
+    const updatedGroup = await this.prisma.group.update({
       where: { id: groupId },
       data: {
         ...data,
@@ -93,7 +93,7 @@ export class GroupFamilyService {
       throw new NotFoundException(Exception.NOT_EXIST);
     }
     //check group exist
-    const group = await this.prisma.groupFamily.findFirst({
+    const group = await this.prisma.group.findFirst({
       where: {
         id: groupId,
         groupMembers: {
@@ -104,7 +104,7 @@ export class GroupFamilyService {
         id: true,
         name: true,
         description: true,
-        family: {
+        tree: {
           select: {
             id: true,
             name: true,
@@ -126,7 +126,6 @@ export class GroupFamilyService {
               },
             },
             role: true,
-            isLeader: true,
             pinnedMemberId: true,
           },
         },
@@ -144,7 +143,7 @@ export class GroupFamilyService {
       throw new UnauthorizedException(Exception.UNAUTHORIZED);
     }
 
-    const groups = await this.prisma.groupFamily.findMany({
+    const groups = await this.prisma.group.findMany({
       where: { groupMembers: { some: { memberId: userId } } },
       select: {
         id: true,
@@ -202,7 +201,7 @@ export class GroupFamilyService {
           groupId: groupId,
         },
         select: {
-          isLeader: true,
+          role: true,
         },
       });
 
@@ -210,19 +209,19 @@ export class GroupFamilyService {
         throw new NotFoundException(Exception.NOT_EXIST);
       }
 
-      if (!groupMember.isLeader) {
+      if (groupMember.role !== MEMBER_ROLE.OWNER) {
         throw new ForbiddenException(Exception.PEMRISSION);
       }
-      //check group family exist
-      const groupFamily = await this.prisma.groupFamily.findFirst({
+      //check group exist
+      const group = await this.prisma.group.findFirst({
         where: {
           id: groupId,
         },
       });
 
-      if (!groupFamily) throw new NotFoundException(Exception.NOT_EXIST);
+      if (!group) throw new NotFoundException(Exception.NOT_EXIST);
 
-      return await this.prisma.groupFamily.delete({
+      return await this.prisma.group.delete({
         where: { id: groupId },
       });
     } catch (err) {
@@ -244,14 +243,13 @@ export class GroupFamilyService {
         select: {
           id: true,
           role: true,
-          isLeader: true,
         },
       });
 
       if (!member) throw new NotFoundException(Exception.NOT_EXIST);
 
-      if (member.isLeader) throw new ForbiddenException(Exception.PEMRISSION);
-      if (member.role !== MEMBER_ROLE.VIEWER)
+      if (member.role === MEMBER_ROLE.OWNER) throw new ForbiddenException(Exception.PEMRISSION);
+      if (member.role !== MEMBER_ROLE.MEMBER)
         throw new ForbiddenException(Exception.PEMRISSION);
 
       return await this.prisma.groupMember.delete({
@@ -352,7 +350,6 @@ export class GroupFamilyService {
           groupId: true,
           memberId: true,
           role: true,
-          isLeader: true,
         },
       });
       if (!member) throw new NotFoundException(Exception.NOT_EXIST);
@@ -360,7 +357,7 @@ export class GroupFamilyService {
     }
 
     //check group exist
-    const group = await this.prisma.groupFamily.findUnique({
+    const group = await this.prisma.group.findUnique({
       where: {
         id: invite.groupId,
       },
@@ -377,15 +374,13 @@ export class GroupFamilyService {
       data: {
         groupId: invite.groupId,
         memberId: getterId,
-        role: MEMBER_ROLE.VIEWER,
-        isLeader: false,
+        role: MEMBER_ROLE.MEMBER,
       },
       select: {
         id: true,
         groupId: true,
         memberId: true,
         role: true,
-        isLeader: true,
       },
     });
     if (!newMember) throw new ForbiddenException(Exception.CREATED);

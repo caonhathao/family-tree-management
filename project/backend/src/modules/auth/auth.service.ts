@@ -9,24 +9,27 @@ import { EnvConfigService } from 'src/common/config/env/env-config.service';
 import { BusinessException } from 'src/common/errors/business.exception';
 import { ErrorCode } from 'src/common/errors/error-codes.enum';
 import { HttpStatus } from 'src/common/constants/api';
-import { ResetPasswordDto } from './dto/reset-password.dto';
 import { OAuth2Client, TokenPayload } from 'google-auth-library';
 import { GoogleLoginDto } from './dto/google-login.dto';
 import { CreateBaseAuthDto } from './dto/create-base-auth.dto';
-import { ChangePasswordDto } from './dto/change-password.dto';
+import {
+  ChangePasswordDto,
+  ResetPasswordDto,
+  VerifyPasswordDto,
+} from './dto/password.dto';
 import { ChangeEmailDto } from './dto/change-email.dto';
 import { UnlinkProviderDto } from './dto/unlink-provider.dto';
-import { VerifyPasswordDto } from './dto/verify-password.dto';
 import { VerifyGoogleDto } from './dto/verify-google.dto';
 import { DeleteAccountDto } from './dto/delete-account.dto';
 import { AUTH_TYPE, MEMBER_ROLE, Prisma, PROVIDERS } from '@prisma/client';
 import { CloudinaryService } from 'src/common/config/cloudinary/cloudinary.service';
 import {
-  AuthActionData,
-  AuthLoginInfoData,
-  AuthResult,
-  AuthStatusData,
-  AuthTokens,
+  IAuthActionData,
+  IAuthLoginInfoData,
+  IAuthResetPasswordData,
+  IAuthResult,
+  IAuthStatusData,
+  IAuthTokens,
 } from './types/auth-response.type';
 
 @Injectable()
@@ -41,7 +44,7 @@ export class AuthService {
   async register(
     data: RegisterDto,
     { ipAddress, userAgent }: { ipAddress: string; userAgent: string },
-  ): Promise<AuthResult> {
+  ): Promise<IAuthResult> {
     // console.log(data);
     const email = await this.prisma.user.findFirst({
       where: {
@@ -60,6 +63,8 @@ export class AuthService {
     if (accountEmail) throw new BusinessException(ErrorCode.CONFLICT);
 
     const hashedPW = await bcrypt.hash(data.password, 10);
+
+    // create user + account + profile in a transaction
     const newUser = await this.prisma.$transaction(async (tx) => {
       const createdUser = await tx.user.create({
         data: {
@@ -100,7 +105,7 @@ export class AuthService {
       });
 
       if (!createdUser.userProfile || !createdUser.accounts) {
-        throw new Error('can not create new user profile');
+        throw new Error(ErrorCode.BAD_REQUEST);
       }
 
       const payload = {
@@ -135,7 +140,7 @@ export class AuthService {
   async loginBase(
     data: LoginBaseDto,
     { userAgent, ipAddress }: { userAgent: string; ipAddress: string },
-  ): Promise<AuthResult> {
+  ): Promise<IAuthResult> {
     try {
       //console.log('login data:', data);
       const user = await this.prisma.user.findFirst({
@@ -222,7 +227,7 @@ export class AuthService {
   async loginGoogle(
     token: GoogleLoginDto,
     { userAgent, ipAddress }: { userAgent: string; ipAddress: string },
-  ): Promise<AuthResult> {
+  ): Promise<IAuthResult> {
     try {
       const payload = await this.verifyGoogleToken(token.token);
       const googleEmail = payload.email as string;
@@ -402,7 +407,7 @@ export class AuthService {
     }
   }
 
-  async refresh(userId: string, refreshToken: string): Promise<AuthResult> {
+  async refresh(userId: string, refreshToken: string): Promise<IAuthResult> {
     try {
       const sessions = await this.prisma.session.findMany({
         where: { userId: userId },
@@ -468,15 +473,39 @@ export class AuthService {
     }
   }
 
-  async resetPassword(data: ResetPasswordDto): Promise<void> {
+  async resetPassword(data: ResetPasswordDto): Promise<IAuthResetPasswordData> {``
     try {
       //check user by email in database
       const user = await this.prisma.user.findFirst({
         where: {
           email: data.email,
         },
+        select: {
+          id: true,
+          accounts: {
+            select: {
+              id: true,
+            },
+          },
+        },
       });
       if (!user) throw new BusinessException(ErrorCode.NOT_EXIST);
+
+      const hashedPW = await bcrypt.hash(data.password, 10);
+      const res = await this.prisma.account.update({
+        where: {
+          id: user.accounts[0].id,
+          userId: user.id,
+        },
+        data: {
+          password: hashedPW,
+        },
+      });
+
+      if (!res) throw new BusinessException(ErrorCode.BAD_REQUEST);
+      return {
+        success: true,
+      };
     } catch (err) {
       console.log(
         `error at reset password service with email: ${data.email}`,
@@ -489,7 +518,7 @@ export class AuthService {
   async createBaseAuth(
     data: CreateBaseAuthDto,
     userId: string,
-  ): Promise<AuthActionData> {
+  ): Promise<IAuthActionData> {
     try {
       if (data.password !== data.confirmPassword) {
         throw new BusinessException(ErrorCode.BAD_REQUEST);
@@ -551,7 +580,7 @@ export class AuthService {
     userId: string,
     data: ChangePasswordDto,
     currentToken: string,
-  ): Promise<AuthActionData> {
+  ): Promise<IAuthActionData> {
     try {
       const user = await this.prisma.user.findUnique({
         where: { id: userId },
@@ -606,7 +635,7 @@ export class AuthService {
     userId: string,
     data: ChangeEmailDto,
     currentToken: string,
-  ): Promise<AuthActionData> {
+  ): Promise<IAuthActionData> {
     try {
       const user = await this.prisma.user.findUnique({
         where: { id: userId },
@@ -674,7 +703,7 @@ export class AuthService {
   async unlinkProvider(
     userId: string,
     data: UnlinkProviderDto,
-  ): Promise<AuthActionData> {
+  ): Promise<IAuthActionData> {
     try {
       const account = await this.prisma.account.findFirst({
         where: { id: data.accountId, userId },
@@ -711,7 +740,7 @@ export class AuthService {
   async linkGoogle(
     userId: string,
     data: GoogleLoginDto,
-  ): Promise<AuthActionData> {
+  ): Promise<IAuthActionData> {
     try {
       const payload = await this.verifyGoogleToken(data.token);
       const googleEmail = payload.email as string;
@@ -751,7 +780,7 @@ export class AuthService {
   async verifyPassword(
     userId: string,
     data: VerifyPasswordDto,
-  ): Promise<AuthLoginInfoData> {
+  ): Promise<IAuthLoginInfoData> {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
       select: {
@@ -779,7 +808,7 @@ export class AuthService {
   async verifyGoogle(
     userId: string,
     data: VerifyGoogleDto,
-  ): Promise<AuthLoginInfoData> {
+  ): Promise<IAuthLoginInfoData> {
     const payload = await this.verifyGoogleToken(data.token);
     const googleEmail = payload.email as string;
 
@@ -799,7 +828,7 @@ export class AuthService {
   async deleteAccount(
     userId: string,
     data: DeleteAccountDto,
-  ): Promise<AuthStatusData> {
+  ): Promise<IAuthStatusData> {
     try {
       const user = await this.prisma.user.findUnique({
         where: { id: userId },
@@ -837,12 +866,13 @@ export class AuthService {
       await this.prisma.$transaction(async (tx) => {
         // Chuyển quyền leader cho thành viên khác trước khi xóa
         const ledGroups = await tx.groupMember.findMany({
-          where: { memberId: userId, isLeader: true },
+          where: { memberId: userId, role: MEMBER_ROLE.OWNER },
           select: {
             group: {
               select: {
                 id: true,
-                family: { select: { id: true, ownerId: true } },
+                ownerId: true,
+                tree: { select: { id: true, ownerId: true } },
                 groupMembers: {
                   select: { id: true, memberId: true, role: true },
                 },
@@ -857,28 +887,34 @@ export class AuthService {
           );
           const successor =
             otherMembers.find((member) => member.role === MEMBER_ROLE.OWNER) ||
-            otherMembers.find((member) => member.role === MEMBER_ROLE.EDITOR) ||
+            otherMembers.find((member) => member.role === MEMBER_ROLE.MEMBER) ||
             otherMembers[0];
 
           if (successor) {
             await tx.groupMember.update({
               where: { id: successor.id },
-              data: { role: MEMBER_ROLE.OWNER, isLeader: true },
+              data: { role: MEMBER_ROLE.OWNER },
             });
-            if (group.family && group.family.ownerId === userId) {
-              await tx.family.update({
-                where: { id: group.family.id },
+            if (group.ownerId === userId) {
+              await tx.group.update({
+                where: { id: group.id },
+                data: { ownerId: successor.memberId },
+              });
+            }
+            if (group.tree && group.tree.ownerId === userId) {
+              await tx.tree.update({
+                where: { id: group.tree.id },
                 data: { ownerId: successor.memberId },
               });
             }
           } else {
             // Không còn ai trong nhóm → xóa luôn cả nhóm
-            await tx.groupFamily.delete({ where: { id: group.id } });
+            await tx.group.delete({ where: { id: group.id } });
           }
         }
 
         await tx.authLog.deleteMany({ where: { userId } });
-        await tx.activityLog.deleteMany({ where: { userId } });
+        await tx.activityLog.deleteMany({ where: { actorId: userId } });
         await tx.session.deleteMany({ where: { userId } });
         await tx.user.delete({ where: { id: userId } });
       });
@@ -902,7 +938,7 @@ export class AuthService {
     }
   }
 
-  private async getLoginInfo(userId: string): Promise<AuthLoginInfoData> {
+  private async getLoginInfo(userId: string): Promise<IAuthLoginInfoData> {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
       select: {
@@ -948,7 +984,7 @@ export class AuthService {
     userId: string,
     payload: TokenPayload,
     sessionOpts?: { userAgent: string; ipAddress: string },
-  ): Promise<AuthResult> {
+  ): Promise<IAuthResult> {
     return this.prisma.$transaction(async (tx) => {
       const googleEmail = payload.email as string;
 
@@ -1048,7 +1084,7 @@ export class AuthService {
     });
   }
 
-  async logout(userId: string, token: string): Promise<AuthStatusData> {
+  async logout(userId: string, token: string): Promise<IAuthStatusData> {
     try {
       return await this.prisma.$transaction(async (tx) => {
         const user = await tx.user.findUnique({ where: { id: userId } });
@@ -1071,7 +1107,7 @@ export class AuthService {
 
   private async getTokens(
     payload: Record<string, string>,
-  ): Promise<AuthTokens> {
+  ): Promise<IAuthTokens> {
     const [at, rt] = await Promise.all([
       this.jwtService.signAsync(payload, {
         secret: this.envConfig.jwtAccessKey,

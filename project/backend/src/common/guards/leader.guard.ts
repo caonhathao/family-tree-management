@@ -8,6 +8,7 @@ import {
 import { Reflector } from '@nestjs/core';
 import { PrismaService } from '../../prisma/prisma.service';
 import { IS_LEADER_KEY } from '../decorators/leader.decorator';
+import { MEMBER_ROLE } from '@prisma/client';
 import { JwtRequest } from 'src/modules/auth/types/jwt-payload.type';
 import { Exception } from '../messages/messages.response';
 import { Request } from 'express';
@@ -55,10 +56,10 @@ export class GroupLeaderGuard implements CanActivate {
           memberId: userId,
         },
       },
-      select: { isLeader: true },
+      select: { role: true },
     });
 
-    if (!member || !member.isLeader) {
+    if (!member || member.role !== MEMBER_ROLE.OWNER) {
       throw new ForbiddenException(
         'Chỉ Leader của nhóm mới có quyền thực hiện hành động này',
       );

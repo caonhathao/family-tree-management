@@ -56,7 +56,6 @@ export class RolesGuard implements CanActivate {
         },
         select: {
           role: true,
-          isLeader: true,
         },
       });
 
@@ -64,7 +63,7 @@ export class RolesGuard implements CanActivate {
         throw new ForbiddenException(Exception.NOT_EXIST);
       }
 
-      if (member.isLeader) return true;
+      if (member.role === MEMBER_ROLE.OWNER) return true;
 
       const hasPermission = requiredRoles.includes(member.role);
 

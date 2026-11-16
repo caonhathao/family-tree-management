@@ -321,7 +321,7 @@ export class EventService {
   }
 
   private assertCanManage(role: MEMBER_ROLE) {
-    if (role !== MEMBER_ROLE.OWNER && role !== MEMBER_ROLE.EDITOR) {
+    if (role !== MEMBER_ROLE.OWNER && role !== MEMBER_ROLE.MEMBER) {
       throw new ForbiddenException(Exception.PEMRISSION);
     }
   }

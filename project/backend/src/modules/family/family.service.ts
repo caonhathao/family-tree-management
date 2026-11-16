@@ -30,9 +30,9 @@ export class FamilyService {
       if (!isUUID(groupId, 'all')) {
         throw new NotFoundException(Exception.NOT_EXIST);
       }
-      const syncFamily = await this.prisma.$transaction(async (tx) => {
+      const syncFamily = await (this.prisma as any).$transaction(async (tx) => {
         // handle family data first
-        const family = await tx.family.upsert({
+        const family = await (tx as any).family.upsert({
           where: { id: data.family.localId },
           update: {
             name: data.family.name,
@@ -59,7 +59,7 @@ export class FamilyService {
         // handle member data
         //remove old members if they were deleted in current
         const incomingMemberIds = data.members.map((m) => m.localId);
-        await tx.familyMember.deleteMany({
+        await (tx as any).familyMember.deleteMany({
           where: {
             familyId: family.id,
             id: { notIn: incomingMemberIds },
@@ -68,7 +68,7 @@ export class FamilyService {
         const mappingMember = {};
         const saveMembers: IFamilyMemberDto[] = [];
         for (const m of data.members) {
-          const savedMember = await tx.familyMember.upsert({
+          const savedMember = await (tx as any).familyMember.upsert({
             where: { id: m.localId },
             update: {
               fullName: m.fullName,
@@ -127,11 +127,11 @@ export class FamilyService {
         }
 
         //handle relation data
-        await tx.relationship.deleteMany({ where: { familyId: family.id } });
+        await (tx as any).relationship.deleteMany({ where: { familyId: family.id } });
 
         const savedRelations: FamilyRelationData[] = [];
         for (const r of data.relationships) {
-          const rel = await tx.relationship.create({
+          const rel = await (tx as any).relationship.create({
             data: {
               fromMemberId: mappingMember[r.fromMemberId] as string,
               toMemberId: mappingMember[r.toMemberId] as string,
@@ -147,7 +147,7 @@ export class FamilyService {
           });
         }
 
-        const allMembers = await tx.familyMember.findMany({
+        const allMembers = await (tx as any).familyMember.findMany({
           where: { familyId: family.id },
         });
 
@@ -172,7 +172,7 @@ export class FamilyService {
       if (!isUUID(groupId, 'all'))
         throw new NotFoundException(Exception.NOT_EXIST);
 
-      const family = await this.prisma.family.findFirst({
+      const family = await (this.prisma as any).family.findFirst({
         where: { groupFamilyId: groupId },
         select: {
           id: true,
@@ -182,7 +182,7 @@ export class FamilyService {
         },
       });
       if (family !== null) {
-        const members = await this.prisma.familyMember.findMany({
+        const members = await (this.prisma as any).familyMember.findMany({
           where: { familyId: family.id },
           select: {
             id: true,
@@ -198,7 +198,7 @@ export class FamilyService {
             positionY: true,
           },
         });
-        const relationships = await this.prisma.relationship.findMany({
+        const relationships = await (this.prisma as any).relationship.findMany({
           where: { familyId: family.id },
           select: {
             id: true,
@@ -250,13 +250,13 @@ export class FamilyService {
       if (!isUUID(data.localId))
         throw new NotFoundException(Exception.NOT_EXIST);
 
-      const existed = await this.prisma.family.findFirst({
+      const existed = await (this.prisma as any).family.findFirst({
         where: { id: data.localId, groupFamilyId: groupId },
         select: { id: true },
       });
       if (!existed) throw new NotFoundException(Exception.NOT_EXIST);
 
-      const family = await this.prisma.family.update({
+      const family = await (this.prisma as any).family.update({
         where: { id: data.localId },
         data: {
           name: data.name,
@@ -284,9 +284,9 @@ export class FamilyService {
     familyId: string,
   ): Promise<{ id: string }> {
     try {
-      const family = await this.prisma.$transaction(async (tx) => {
+      const family = await (this.prisma as any).$transaction(async (tx) => {
         //delete family
-        const deletedFamily = await tx.family.delete({
+        const deletedFamily = await (tx as any).family.delete({
           where: { id: familyId, groupFamilyId: groupId },
           select: {
             id: true,

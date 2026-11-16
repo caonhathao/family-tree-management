@@ -1,7 +1,6 @@
 enum MEMBER_ROLE {
     OWNER
-    EDITOR
-    VIEWER
+    MEMBER
 }
 
 model Group {

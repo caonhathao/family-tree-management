@@ -39,7 +39,7 @@ export class FamilyController {
 
   @Post('/sync-data/:groupId')
   @UseGuards(AtGuard)
-  @Roles('EDITOR', 'OWNER')
+  @Roles('MEMBER')
   @ApiOperation({ summary: 'Sync family data' })
   @ApiParam({ name: 'groupId', description: 'Group family ID' })
   @ApiResponse({
@@ -64,7 +64,7 @@ export class FamilyController {
   }
 
   @Get(':groupId')
-  @Roles('EDITOR', 'OWNER', 'VIEWER')
+  @Roles('MEMBER')
   @UseGuards(AtGuard)
   @ApiOperation({ summary: 'Get family data' })
   @ApiParam({ name: 'groupId', description: 'Group family ID' })
@@ -85,7 +85,7 @@ export class FamilyController {
   }
 
   @Put(':groupId')
-  @Roles('OWNER', 'EDITOR')
+  @Roles('MEMBER')
   @UseGuards(AtGuard)
   @ApiOperation({ summary: 'Get family data' })
   @ApiParam({ name: 'groupId', description: 'Group family ID' })
@@ -111,7 +111,7 @@ export class FamilyController {
   }
 
   @Delete(':groupId/:familyId')
-  @Roles('OWNER', 'EDITOR')
+  @Roles('MEMBER')
   @UseGuards(AtGuard)
   @ApiOperation({ summary: 'Delete family data' })
   @ApiParam({ name: 'groupId', description: 'Group family ID' })

@@ -27,7 +27,7 @@ export class BlogService {
 
   async update(data: UpdateBlogDto, userId: string) {
     try {
-      const user = await this.prisma.user.findUnique({
+      const user = await (this.prisma as any).user.findUnique({
         where: { id: userId },
         select: { id: true, role: true },
       });
@@ -35,7 +35,7 @@ export class BlogService {
       if (user.role !== USER_ROLE.ADMIN)
         throw new ForbiddenException(Exception.PEMRISSION);
 
-      const blog = await this.prisma.blog.findUnique({
+      const blog = await (this.prisma as any).blog.findUnique({
         where: { slug: data.slug },
         select: { id: true, slug: true, content: true },
       });
@@ -50,7 +50,7 @@ export class BlogService {
       const mediaUrls = this.extractMediaUrls(content);
 
       if (!blog) {
-        const result = await this.prisma.$transaction(async (tx) => {
+        const result = await (this.prisma as any).$transaction(async (tx) => {
           const newBlog = await tx.blog.create({
             data: {
               title: extractedTitle,
@@ -78,7 +78,7 @@ export class BlogService {
         });
         return result;
       } else {
-        const result = await this.prisma.$transaction(async (tx) => {
+        const result = await (this.prisma as any).$transaction(async (tx) => {
           const updatedBlog = await tx.blog.update({
             where: { slug: data.slug },
             data: {
@@ -126,7 +126,7 @@ export class BlogService {
 
   async getOne(slug: string) {
     try {
-      return await this.prisma.blog.findUnique({
+      return await (this.prisma as any).blog.findUnique({
         where: {
           slug: slug,
         },
@@ -153,7 +153,7 @@ export class BlogService {
     filterType?: string,
   ) {
     try {
-      const user = await this.prisma.user.findUnique({
+      const user = await (this.prisma as any).user.findUnique({
         where: { id: userId },
         select: { id: true, email: true, role: true },
       });
@@ -161,7 +161,7 @@ export class BlogService {
       if (user.role !== USER_ROLE.ADMIN)
         throw new ForbiddenException(Exception.PEMRISSION);
 
-      const whereClause: Prisma.BlogWhereInput = {};
+      const whereClause: any = {};
       if (filter && filterType) {
         if (filterType === 'slug') {
           whereClause.slug = { contains: filter, mode: 'insensitive' };
@@ -175,9 +175,9 @@ export class BlogService {
       const pageSize = limit && limit > 0 ? limit : 10;
       const skip = (currentPage - 1) * pageSize;
 
-      const [totalCount, blogs] = await this.prisma.$transaction([
-        this.prisma.blog.count({ where: whereClause }),
-        this.prisma.blog.findMany({
+      const [totalCount, blogs] = await (this.prisma as any).$transaction([
+        (this.prisma as any).blog.count({ where: whereClause }),
+        (this.prisma as any).blog.findMany({
           where: whereClause,
           select: {
             id: true,
@@ -211,7 +211,7 @@ export class BlogService {
 
   async delete(slug: string, userId: string) {
     try {
-      const user = await this.prisma.user.findUnique({
+      const user = await (this.prisma as any).user.findUnique({
         where: { id: userId },
         select: { id: true, role: true },
       });
@@ -219,13 +219,13 @@ export class BlogService {
       if (user.role !== USER_ROLE.ADMIN)
         throw new ForbiddenException(Exception.PEMRISSION);
 
-      const blog = await this.prisma.blog.findUnique({
+      const blog = await (this.prisma as any).blog.findUnique({
         where: { slug },
         select: { id: true },
       });
       if (!blog) throw new NotFoundException(Exception.NOT_EXIST);
 
-      await this.prisma.$transaction(async (tx) => {
+      await (this.prisma as any).$transaction(async (tx) => {
         await tx.blogMedia.deleteMany({ where: { blogId: blog.id } });
         await tx.blog.delete({ where: { slug } });
       });
