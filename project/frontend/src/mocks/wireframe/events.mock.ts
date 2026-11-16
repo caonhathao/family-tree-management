@@ -71,6 +71,7 @@ function statusFor(start: string, end: string): MockEventInstance["status"] {
 }
 
 function makeRecurrence(raw: any, eventId: string): MockEventRecurrence {
+  const now = new Date().toISOString();
   return {
     id: nextId("rec"),
     eventId,
@@ -78,6 +79,8 @@ function makeRecurrence(raw: any, eventId: string): MockEventRecurrence {
     interval: raw?.interval ? Number(raw.interval) : 1,
     endsAt: raw?.endsAt ? new Date(raw.endsAt).toISOString() : null,
     count: raw?.count ? Number(raw.count) : null,
+    createdAt: now,
+    updatedAt: now,
   };
 }
 
@@ -95,6 +98,7 @@ function buildInstances(
   endTime: string,
   recurrence: MockEventRecurrence | null,
 ): MockEventInstance[] {
+  const nowIso = new Date().toISOString();
   const rows: MockEventInstance[] = [
     {
       id: nextId("inst"),
@@ -102,6 +106,8 @@ function buildInstances(
       startTime,
       endTime,
       status: statusFor(startTime, endTime),
+      createdAt: nowIso,
+      updatedAt: nowIso,
     },
   ];
 
@@ -122,6 +128,8 @@ function buildInstances(
         startTime: curStart.toISOString(),
         endTime: curEnd.toISOString(),
         status: "SCHEDULED",
+        createdAt: nowIso,
+        updatedAt: nowIso,
       });
     }
   }
@@ -331,6 +339,8 @@ export function registerEventMocks(): void {
       const body = (ctx.body ?? {}) as any;
       if (body.status) instance.status = body.status;
       else instance.status = "CANCELLED";
+
+      instance.updatedAt = new Date().toISOString();
 
       return ok(instance);
     },

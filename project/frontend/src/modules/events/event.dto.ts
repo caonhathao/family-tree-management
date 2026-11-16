@@ -16,6 +16,8 @@ export interface IResponseEventRecurrenceDto {
   interval: number;
   endsAt: string | null;
   count: number | null;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface IResponseEventInstanceDto {
@@ -24,6 +26,8 @@ export interface IResponseEventInstanceDto {
   startTime: string;
   endTime: string;
   status: EventInstanceStatus;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface IResponseEventDto {

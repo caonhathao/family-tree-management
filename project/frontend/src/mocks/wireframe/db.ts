@@ -148,6 +148,8 @@ export interface MockEventInstance {
   startTime: string;
   endTime: string;
   status: "SCHEDULED" | "ONGOING" | "COMPLETED" | "CANCELLED" | "SKIPPED";
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface MockEventRecurrence {
@@ -157,6 +159,8 @@ export interface MockEventRecurrence {
   interval: number;
   endsAt: string | null;
   count: number | null;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface MockEvent {
@@ -789,6 +793,8 @@ export function resetMockDb(): void {
           startTime: "2026-11-20T09:00:00.000Z",
           endTime: "2026-11-20T11:00:00.000Z",
           status: "SCHEDULED",
+          createdAt: "2026-11-01T08:00:00.000Z",
+          updatedAt: "2026-11-01T08:00:00.000Z",
         },
       ],
       group: { id: "grp_demo", name: "Nhà họ Nguyễn – Trần" },
@@ -819,6 +825,8 @@ export function resetMockDb(): void {
           startTime: "2026-11-22T18:00:00.000Z",
           endTime: "2026-11-22T20:00:00.000Z",
           status: "SCHEDULED",
+          createdAt: "2026-11-02T08:00:00.000Z",
+          updatedAt: "2026-11-02T08:00:00.000Z",
         },
       ],
       group: { id: "grp_demo", name: "Nhà họ Nguyễn – Trần" },
@@ -849,6 +857,8 @@ export function resetMockDb(): void {
           startTime: "2026-11-25T08:00:00.000Z",
           endTime: "2026-11-25T12:00:00.000Z",
           status: "SCHEDULED",
+          createdAt: "2026-11-03T08:00:00.000Z",
+          updatedAt: "2026-11-03T08:00:00.000Z",
         },
       ],
       group: { id: "grp_demo", name: "Nhà họ Nguyễn – Trần" },
@@ -879,6 +889,8 @@ export function resetMockDb(): void {
           startTime: "2026-12-01T10:00:00.000Z",
           endTime: "2026-12-01T12:00:00.000Z",
           status: "SCHEDULED",
+          createdAt: "2026-11-04T08:00:00.000Z",
+          updatedAt: "2026-11-04T08:00:00.000Z",
         },
       ],
       group: { id: "grp_demo", name: "Nhà họ Nguyễn – Trần" },
@@ -909,6 +921,8 @@ export function resetMockDb(): void {
           startTime: "2026-11-28T06:00:00.000Z",
           endTime: "2026-11-28T09:00:00.000Z",
           status: "SCHEDULED",
+          createdAt: "2026-11-05T08:00:00.000Z",
+          updatedAt: "2026-11-05T08:00:00.000Z",
         },
       ],
       group: { id: "grp_demo", name: "Nhà họ Nguyễn – Trần" },
