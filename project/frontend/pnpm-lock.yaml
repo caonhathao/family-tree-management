@@ -77,6 +77,9 @@ importers:
       google-auth-library:
         specifier: ^10.5.0
         version: 10.5.0
+      immer:
+        specifier: ^11.1.4
+        version: 11.1.4
       jwt-decode:
         specifier: ^4.0.0
         version: 4.0.0

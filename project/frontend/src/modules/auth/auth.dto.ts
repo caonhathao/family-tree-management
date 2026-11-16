@@ -24,6 +24,16 @@ export interface IRegisterDto {
   password: string;
   confirmPassword: string;
   fullName: string;
+  token?: string;
+}
+
+export interface IForgotPasswordDto {
+  email: string;
+}
+
+export interface IResetPasswordDto {
+  password: string;
+  token?: string;
 }
 
 export interface ILoginBaseDto {
@@ -80,4 +90,46 @@ export interface ILoginInfoAccountDto {
 
 export interface IResponseLoginInfoDto {
   accounts: ILoginInfoAccountDto[];
+}
+
+/**
+ * Shape của `GET /api/auth/me` — dùng cho màn "một tài khoản một cây".
+ *
+ * Có **hai** shape được backend trả về:
+ * 1. **Mock** (`src/mocks/wireframe/auth.mock.ts`): `{ user: { id, fullName,
+ *    email, hasGroup, groupId, groupName, groupRole } }`.
+ * 2. **Real backend** (`auth.controller.ts` → `getMe()`): `{ id, role }` —
+ *    **phẳng, không có wrapper `user`**, và **không** có `hasGroup` /
+ *    `groupId` / `groupName` / `email`.
+ *
+ * `groupName` / `hasGroup` / `groupId` là field **cần backend audit**: backend
+ * thật hiện chưa trả chúng. Xem `docs/contracts/auth.md`.
+ */
+export interface IMeUserDto {
+  id: string;
+  fullName?: string;
+  email?: string | null;
+  hasGroup: boolean;
+  groupId?: string | null;
+  groupName?: string | null;
+  groupRole?: "OWNER" | "EDITOR" | "VIEWER" | null;
+  /** Role của user — chỉ có ở shape phẳng của real backend. */
+  role?: string;
+}
+
+export interface IMeDto {
+  user: IMeUserDto;
+}
+
+/** Shape phẳng của real backend: `data = { id, role }`. */
+export interface IMeFlatDto {
+  id: string;
+  role?: string;
+  user?: undefined;
+  fullName?: string;
+  email?: string | null;
+  hasGroup?: boolean;
+  groupId?: string | null;
+  groupName?: string | null;
+  groupRole?: "OWNER" | "EDITOR" | "VIEWER" | null;
 }

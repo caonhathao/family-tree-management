@@ -35,14 +35,7 @@ export const FamilyDtoSchema = z.object({
   lineageType: z.nativeEnum(LINEAGE_TYPE),
 });
 
-export const SyncFamilyDtoSchema = z.object({
-  members: z.array(FamilyMemberDtoSchema),
-  relationships: z.array(RelationshipDtoSchema),
-  family: FamilyDtoSchema,
-});
-
 export type IFamilyMemberDto = z.infer<typeof FamilyMemberDtoSchema>;
 export type IRelationshipDto = z.infer<typeof RelationshipDtoSchema>;
 export type IFamilyDto = z.infer<typeof FamilyDtoSchema>;
-export type FamilyDto = z.infer<typeof SyncFamilyDtoSchema>;
 export type IBiographyContent = z.infer<typeof BiographyContentSchema>;

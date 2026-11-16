@@ -2,36 +2,22 @@ import { NextRequest, NextResponse } from "next/server";
 import { IAuthResponseDto } from "./modules/auth/auth.dto";
 import { apiClient } from "./lib/api/api-client.lib";
 import { apiRequest } from "./lib/api/http.client";
+import { EnvConfig } from "@/lib/env/env-config.lib";
 
-const publicRoutes = [
+export const publicRoutes = [
   "/",
-  "/features",
-  "/tutorials",
   "/auth",
-  "/faq",
-  "/api/auth/login-base",
-  "/api/auth/register",
-  "/api/auth/refresh",
-  "/api/auth/login-google",
+  "/auth/forgot-password",
+  "/auth/reset-password",
+  "/invite",
+  "/features",
 ];
-const roleRights = {
-  ADMIN: [
-    "/admin",
-    "/admin/dashboard",
-    "/admin/users",
-    "/admin/user_feedbacks",
-    "/admin/blogs",
-    "/admin/blog_editor",
-    "/admin/supports",
-  ],
-  USER: ["/profile"],
-};
 
-function isPublicRoute(pathname: string): boolean {
-  if (publicRoutes.includes(pathname)) return true;
-  return false;
+export function isPublicRoute(pathname: string): boolean {
+  return publicRoutes.some(
+    (route) => pathname === route || pathname.startsWith(route + "/"),
+  );
 }
-
 async function verifyViaBackend(
   token: string,
 ): Promise<{ id: string; role: string } | null> {
@@ -75,6 +61,24 @@ export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const accessToken = req.cookies.get("access_token")?.value;
   const refreshToken = req.cookies.get("refresh_token")?.value;
+
+  if (EnvConfig.wireframeMocks) {
+    // Dynamic import: giữ mock db KHÔNG nằm trong bundle middleware của
+    // production (chỉ được nạp khi thực sự bật wireframe mock mode).
+    const { mockUserIdFromToken } = await import("@/mocks/wireframe/db");
+    const mockUserId = mockUserIdFromToken(accessToken);
+    if (mockUserId) {
+      if (pathname.startsWith("/auth")) {
+        const res = NextResponse.redirect(new URL("/", req.url));
+        res.headers.set("x-middleware-cache", "no-cache");
+        return res;
+      }
+      const requestHeaders = new Headers(req.headers);
+      requestHeaders.set("x-user-id", mockUserId);
+      return NextResponse.next({ request: { headers: requestHeaders } });
+    }
+    return NextResponse.next();
+  }
 
   let userId: string | null = null;
   let userRole: string | null = null;
@@ -128,16 +132,6 @@ export async function proxy(req: NextRequest) {
 
   // BƯỚC 3: Kiểm tra quyền truy cập (RBAC)
   if (userId) {
-    const isAdminRoute =
-      pathname.startsWith("/admin") ||
-      roleRights.ADMIN.some((route) => pathname.startsWith(route));
-
-    if (isAdminRoute && userRole !== "ADMIN") {
-      const res = NextResponse.redirect(new URL("/403", req.url));
-      res.headers.set("x-middleware-cache", "no-cache");
-      return res;
-    }
-
     if (pathname.startsWith("/auth")) {
       const res = NextResponse.redirect(new URL("/", req.url));
       res.headers.set("x-middleware-cache", "no-cache");

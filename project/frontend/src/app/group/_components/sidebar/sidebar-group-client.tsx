@@ -4,36 +4,25 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
 } from "@/components/ui/sidebar";
 import { IResponseGroupFamiliesDto } from "@/modules/group-family/group-family.dto";
 import logo from "../../../../../public/img/family-tree-logo.webp";
-import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
+import { IoIosArrowForward, IoMdHome } from "react-icons/io";
 import {
-  MdDashboard,
-  MdAccountTree,
-  MdGroup,
-  MdAutoAwesome,
-  MdTimeline,
-  MdDescription,
-  MdImage,
-  MdMoreVert,
-} from "react-icons/md";
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import Image from "next/image";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { MdOutlineContactSupport } from "react-icons/md";
+import NewGroupForm from "../forms/new-group-form";
 import { cn } from "@/lib/utils";
-import { useMemo } from "react";
-
-const navItems = [
-  { label: "Tổng quan", icon: MdDashboard, match: "tong-quan" },
-  { label: "Gia phả", icon: MdAccountTree, match: "group" },
-  { label: "Thành viên", icon: MdGroup, match: "thanh-vien" },
-  { label: "Kỷ niệm", icon: MdAutoAwesome, match: "ky-niem" },
-  { label: "Dòng thời gian", icon: MdTimeline, match: "dong-thoi-gian" },
-  { label: "Tài liệu", icon: MdDescription, match: "tai-lieu" },
-  { label: "Ảnh", icon: MdImage, match: "anh" },
-] as const;
 
 const SidebarGroupClient = ({
   data,
@@ -41,114 +30,146 @@ const SidebarGroupClient = ({
   data: IResponseGroupFamiliesDto[];
 }) => {
   const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
-  const groupId = searchParams.get("groupId");
-
-  const currentGroup = useMemo(
-    () => data.find((g) => g.id === groupId),
-    [data, groupId],
-  );
-
-  const activeName = currentGroup?.name ?? "Nhà họ Cao";
-  const firstChar = activeName.charAt(0).toUpperCase();
-
+  const activeGroupId = searchParams.get("groupId");
+  const getColorFromName = (name: string) => {
+    const avatarColors = [
+      "var(--avatar-color-1)",
+      "var(--avatar-color-2)",
+      "var(--avatar-color-3)",
+      "var(--avatar-color-4)",
+      "var(--avatar-color-5)",
+      "var(--avatar-color-6)",
+    ];
+    const charCodeSum = name
+      .split("")
+      .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    return avatarColors[charCodeSum % avatarColors.length];
+  };
   return (
-    <Sidebar
-      collapsible={"icon"}
-      className={"bg-surface border-r border-outline-variant/30"}
-    >
-      {/* Sidebar Header */}
-      <SidebarHeader
-        className={
-          "flex flex-row items-center gap-2 px-6 bg-surface border-b border-outline-variant/30 h-14 w-full"
-        }
-      >
-        <Image
-          src={logo.src}
-          width={32}
-          height={32}
-          alt={"logo"}
-          className={"h-8 w-8 object-contain rounded-full shrink-0"}
-        />
-        <span
-          className={
-            "text-label-md font-bold text-primary group-data-[collapsible=icon]:hidden"
-          }
-        >
-          MY FAMILY
-        </span>
+    <Sidebar collapsible={"icon"} className={"bg-background"}>
+      <SidebarHeader className={"flex flex-row justify-between items-center"}>
+        <SidebarMenu>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <SidebarMenuButton
+                size={"lg"}
+                className={
+                  "min-h-12 hover:cursor-pointer w-full flex flex-row justify-between items-center"
+                }
+              >
+                <div
+                  className={
+                    "flex aspect-square size-8 items-center justify-center rounded-lg shrink-0"
+                  }
+                >
+                  <Image
+                    src={logo.src}
+                    width={2000}
+                    height={2000}
+                    alt={"logo"}
+                    className={"rounded-lg w-10 border-2"}
+                  />
+                </div>
+                <div
+                  className={
+                    "text-sm font-bold group-data-[collapsible=icon]:hidden sm:text-base lg:text-lg"
+                  }
+                >
+                  Xin chào
+                </div>
+                <IoIosArrowForward />
+              </SidebarMenuButton>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem
+                className={
+                  "hover:cursor-pointer text-sm sm:text-base lg:text-lg gap-3"
+                }
+                onClick={() => router.push("/")}
+              >
+                <IoMdHome />
+                Về trang chủ
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                className={
+                  "hover:cursor-pointer text-sm sm:text-base lg:text-lg gap-3"
+                }
+                onClick={() => router.push("/tutorials")}
+              >
+                <MdOutlineContactSupport />
+                Hướng dẫn
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </SidebarMenu>
       </SidebarHeader>
-
-      {/* Sidebar Content - feature nav */}
-      <SidebarGroup className={"group-data-[collapsible=icon]:hidden"}>
-        <SidebarContent
-          className={"flex flex-col gap-2 py-6 px-4 overflow-y-auto"}
-        >
-          <SidebarMenu className={"flex flex-col gap-1"}>
-            {navItems.map((item) => {
-              const isActive = item.match === "group";
-              return (
-                <SidebarMenuButton
-                  key={item.label}
-                  className={cn(
-                    "h-10 flex items-center gap-3 px-3 py-2 rounded-lg text-label-md transition-colors hover:cursor-pointer",
-                    isActive
-                      ? "bg-primary/5 text-primary font-bold"
-                      : "text-on-surface-variant hover:bg-surface-container",
-                  )}
-                  onClick={() => {
-                    if (item.match === "group" && groupId) {
-                      router.push(`/group?groupId=${groupId}`);
-                    }
+      <SidebarGroup>
+        <SidebarGroupLabel className={"text-xs sm:text-base lg:text-lg"}>
+          Danh sách
+        </SidebarGroupLabel>
+        <SidebarContent>
+          {data && data.length === 0 ? (
+            <div
+              className={
+                "w-full flex flex-col justify-center items-center gap-3 group-data-[collapsible=icon]:hidden"
+              }
+            >
+              <p className={"text-sm italic"}>(Trống)</p>
+            </div>
+          ) : (
+            data.map((item, index) => (
+              <SidebarMenuButton
+                key={index}
+                className={cn(
+                  "w-full h-fit p-0 justify-start items-center gap-2 hover:cursor-pointer",
+                  // Khi thu nhỏ: bỏ padding mặc định, ép căn giữa tuyệt đối
+                  "group-data-[state=collapsed]:p-0! group-data-[state=collapsed]:justify-center",
+                  // Highlight nhóm đang active dựa trên pathname + groupId hiện tại
+                  pathname?.startsWith("/group") &&
+                    activeGroupId === item.id &&
+                    "bg-accent text-accent-foreground",
+                )}
+                onClick={() => router.push(`/group?groupId=${item.id}`)}
+              >
+                <div
+                  className={
+                    "relative size-7 lg:size-8 shrink-0 border rounded-lg font-bold flex items-center justify-center"
+                  }
+                  style={{
+                    backgroundColor: `color-mix(in srgb, ${getColorFromName(item.name)} 12%, transparent)`,
+                    color: getColorFromName(item.name),
+                    borderColor: getColorFromName(item.name),
                   }}
                 >
-                  <item.icon size={20} />
-                  <span className={"flex-1"}>{item.label}</span>
-                </SidebarMenuButton>
-              );
-            })}
-          </SidebarMenu>
+                  {item.name[0]}
+                  {item.hasEventToday ? (
+                    <span
+                      className={
+                        "absolute -top-1 -right-1 size-2.5 rounded-full bg-red-500 ring-2 ring-background"
+                      }
+                    />
+                  ) : null}
+                </div>
+                <div
+                  className={
+                    "flex flex-row items-center gap-2 text-sm group-data-[collapsible=icon]:hidden sm:text-base lg:text-lg"
+                  }
+                >
+                  {item.name}
+                  {item.hasEventToday ? (
+                    <span className={"size-2 rounded-full bg-red-500"} />
+                  ) : null}
+                </div>
+              </SidebarMenuButton>
+            ))
+          )}
+          <NewGroupForm className={"group-data-[collapsible=icon]:hidden"} />
         </SidebarContent>
       </SidebarGroup>
-
-      {/* Sidebar Footer */}
-      <SidebarFooter className={"p-4 border-t border-outline-variant/30"}>
-        <div
-          className={
-            "flex items-center gap-3 group-data-[collapsible=icon]:justify-center"
-          }
-        >
-          <div
-            className={
-              "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-container text-on-primary-container text-label-md"
-            }
-          >
-            {firstChar}
-          </div>
-          <div
-            className={
-              "flex flex-1 flex-col min-w-0 group-data-[collapsible=icon]:hidden"
-            }
-          >
-            <span
-              className={"text-label-md font-semibold text-on-surface truncate"}
-            >
-              {activeName}
-            </span>
-            <span className={"text-label-sm text-on-surface-variant"}>
-              Quản trị viên
-            </span>
-          </div>
-          <MdMoreVert
-            size={20}
-            className={
-              "text-on-surface-variant group-data-[collapsible=icon]:hidden"
-            }
-          />
-        </div>
-      </SidebarFooter>
+      <SidebarFooter></SidebarFooter>
     </Sidebar>
   );
 };
-
 export default SidebarGroupClient;

@@ -2,15 +2,10 @@
 
 import { LoaderModule } from "@/components/shared/loader-module";
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
 import { GroupContentWrapper } from "./_components/group-content-wrapper";
-import { getAllGroupAction } from "@/modules/group-family/group-family.actions";
-
-const NoFamilyMessage = () => (
-  <div className="w-full h-screen flex justify-center items-center text-sm text-muted-foreground sm:text-base lg:text-lg">
-    Bạn chưa tham gia gia đình nào.
-  </div>
-);
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { getCurrentUserAction } from "@/modules/auth/auth.actions";
 
 export default async function GroupPage({
   searchParams,
@@ -20,15 +15,17 @@ export default async function GroupPage({
   const { groupId } = await searchParams;
 
   if (!groupId) {
-    const groups = await getAllGroupAction();
-    const groupList = Array.isArray(groups) ? groups : [];
-    const firstGroup = groupList[0];
-
-    if (firstGroup) {
-      redirect(`/group?groupId=${firstGroup.id}`);
+    const cookieStore = await cookies();
+    const accessToken = cookieStore.get("access_token")?.value;
+    const me = accessToken ? await getCurrentUserAction() : null;
+    const user = me?.user ?? null;
+    if (!user) {
+      redirect("/auth?callbackUrl=/group");
     }
-
-    return <NoFamilyMessage />;
+    if (user.groupId) {
+      redirect(`/group?groupId=${user.groupId}`);
+    }
+    redirect("/invite");
   }
 
   return (

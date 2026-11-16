@@ -18,16 +18,10 @@ export interface IResponseGroupFamilyDetailDto {
   createdAt: string;
   updatedAt: string;
   groupMembers: {
-    member: {
-      userProfile: {
-        avatar: string;
-        fullName: string;
-        id: string;
-        userId: string;
-      };
-    };
+    membershipId: string;
+    userId: string;
+    name: string;
     role: MEMBER_ROLE;
-    isLeader: boolean;
     pinnedMemberId: string | null;
   }[];
 }
@@ -47,16 +41,22 @@ export interface IResponseJoinGroupDto {
   groupId: string;
   memberId: string;
   role: string;
-  isLeader: boolean;
 }
 
 export interface IResponseInviteGroupInfoDto {
-  id: string;
-  name: string;
-  description: string | null;
-  memberCount: number;
-  sender: {
+  id?: string;
+  name?: string;
+  groupName?: string;
+  description?: string | null;
+  memberCount?: number;
+  sender?: {
     fullName: string;
     avatar: string | null;
   } | null;
+  inviterName?: string;
+  role?: string;
+  expiresAt?: string;
+  groupId?: string;
+  token?: string;
+  status?: string;
 }

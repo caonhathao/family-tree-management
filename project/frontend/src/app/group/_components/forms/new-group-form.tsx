@@ -25,13 +25,11 @@ import {
 } from "@/components/ui/select";
 import { createGroupFamilyAction } from "@/modules/group-family/group-family.actions";
 import { ICreateGroupFamilyDto } from "@/modules/group-family/group-family.dto";
-import { ISuccessResponse } from "@/types/base.types";
+
 import { CreateGroupFamilySchema } from "@/modules/group-family/group-family.client-schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState, useTransition } from "react";
 import { Controller, useForm } from "react-hook-form";
-import { ApiResponse } from "@/types/api.types";
-import { cn } from "@/lib/utils";
 
 const NewGroupForm = ({ className }: { className?: string }) => {
   const {
@@ -59,14 +57,14 @@ const NewGroupForm = ({ className }: { className?: string }) => {
     e?.preventDefault();
 
     startTransition(async () => {
-      const result: ISuccessResponse | ApiResponse<never, unknown> | undefined =
-        await createGroupFamilyAction(values);
+      const result: unknown = await createGroupFamilyAction(values);
       // console.log(result);
 
-      if (result && "errors" in result) {
+      const r = result as { errors?: unknown; message?: string } | null;
+      if (r && r.errors) {
         Toaster({
           title: "Khởi tạo thất bại",
-          description: result.message,
+          description: r.message || "Khởi tạo thất bại",
           type: "error",
         });
         return;
@@ -90,13 +88,7 @@ const NewGroupForm = ({ className }: { className?: string }) => {
         <div className={"w-full flex justify-center items-center"}>
           <Button
             variant={"default"}
-            className={cn(
-              "hover:cursor-pointer w-fit",
-              className,
-              "text-sm sm:text-base lg:text-base",
-              "p-5 rounded-full shadow-sm hover:bg-primary/90 hover:shadow-md hover:text-on-primary active:scale-[0.98]",
-              "bg-on-primary-container",
-            )}
+            className={`hover:cursor-pointer w-fit ${className} text-sm sm:text-base lg:text-base p-5 rounded-md border border-primary/30 shadow-sm hover:bg-primary/90 hover:shadow-md active:scale-[0.98]`}
           >
             Tạo nhóm
           </Button>
