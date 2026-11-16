@@ -37,6 +37,7 @@ export interface MockGroupMember {
   name: string;
   role: "OWNER" | "EDITOR" | "VIEWER";
   groupId: string;
+  pinnedMemberId?: string | null;
   linkedMemberId?: string | null;
 }
 
@@ -223,6 +224,7 @@ export function resetMockDb(): void {
       name: "Nguyễn Thanh Hà",
       role: "OWNER",
       groupId: "grp_demo",
+      pinnedMemberId: null,
       linkedMemberId: "m6",
     },
     // mock-seed
@@ -232,6 +234,7 @@ export function resetMockDb(): void {
       name: "Nguyễn Thanh Hà",
       role: "OWNER",
       groupId: "grp_demo",
+      pinnedMemberId: null,
       linkedMemberId: "m6",
     },
     // mock-seed
@@ -241,6 +244,7 @@ export function resetMockDb(): void {
       name: "Người dùng demo",
       role: "VIEWER",
       groupId: "grp_demo",
+      pinnedMemberId: null,
       linkedMemberId: "m7",
     },
   ];

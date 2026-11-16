@@ -77,6 +77,7 @@ export function registerGroupMocks(): void {
         name: user?.fullName ?? "",
         role: "OWNER",
         groupId: id,
+        pinnedMemberId: null,
       });
     }
 

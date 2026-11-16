@@ -15,6 +15,7 @@ export interface IResponseGroupFamilyDetailDto {
   id: string;
   name: string;
   description: string;
+  ownerId?: string;
   createdAt: string;
   updatedAt: string;
   groupMembers: {
@@ -30,6 +31,7 @@ export interface IResponseGroupFamiliesDto {
   id: string;
   name: string;
   description: string;
+  ownerId?: string;
   createdAt: string;
   updatedAt: string;
   in_event: boolean;

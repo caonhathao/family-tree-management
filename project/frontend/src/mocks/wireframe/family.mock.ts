@@ -206,7 +206,7 @@ export function registerFamilyMocks(): void {
           userId: gm.userId,
           name: gm.name,
           role: gm.role,
-          pinnedMemberId: null,
+          pinnedMemberId: gm.pinnedMemberId ?? null,
         }));
 
       return {
@@ -217,6 +217,7 @@ export function registerFamilyMocks(): void {
           id: group.id,
           name: group.name,
           description: "Nhóm gia đình",
+          ownerId: group.ownerId,
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
           role,
