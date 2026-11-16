@@ -15,8 +15,8 @@ import {
   ApiBearerAuth,
   ApiParam,
 } from '@nestjs/swagger';
-import { FamilyService } from './family.service';
-import { FamilyDto, IFamilyDto } from './dto/create-family.dto';
+import { FamilyService } from './tree.service';
+import { FamilyDto, IFamilyDto } from './dto/create-tree.dto';
 import { GetCurrentUserId } from 'src/common/decorators/get-user-id.decorator';
 import { ResponseFactory } from 'src/common/factories/response.factory';
 import { ValidMessageResponse } from 'src/common/messages/messages.response';
@@ -28,7 +28,7 @@ import {
   FamilyDetailResponse,
   NewFamilyResponse,
   UpdateFamilyResponse,
-} from './types/family-response.type';
+} from './types/tree-response.type';
 
 @ApiTags('family')
 @ApiBearerAuth()

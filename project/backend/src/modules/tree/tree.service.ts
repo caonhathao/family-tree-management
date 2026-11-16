@@ -5,7 +5,7 @@ import {
   IBiographyContent,
   IFamilyDto,
   IFamilyMemberDto,
-} from './dto/create-family.dto';
+} from './dto/create-tree.dto';
 import { Exception } from 'src/common/messages/messages.response';
 import { isUUID } from 'class-validator';
 import { GENDER, LINEAGE_TYPE, TYPE_RELATIONSHIP } from '@prisma/client';
@@ -14,7 +14,7 @@ import {
   FamilyRelationData,
   FamilySyncData,
   UpdateFamilyData,
-} from './types/family-response.type';
+} from './types/tree-response.type';
 
 @Injectable()
 export class FamilyService {

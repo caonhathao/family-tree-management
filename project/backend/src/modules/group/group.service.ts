@@ -7,8 +7,8 @@ import {
 } from '@nestjs/common';
 import { Exception } from 'src/common/messages/messages.response';
 import { PrismaService } from '../../prisma/prisma.service';
-import { UpdateGroupFamilyDto } from './dto/update-group-family.dto';
-import { CreateGroupFamilyDto } from './dto/create-group-family.dto';
+import { UpdateGroupFamilyDto } from './dto/update-group.dto';
+import { CreateGroupFamilyDto } from './dto/create-group.dto';
 import { EVENT_INSTANCE_STATUS, MEMBER_ROLE } from '@prisma/client';
 import { isUUID } from 'class-validator';
 import { endOfDay, startOfDay } from 'date-fns';
@@ -19,7 +19,7 @@ import {
   GroupListEntry,
   JoinGroupData,
   QuitGroupData,
-} from './types/group-family-response.type';
+} from './types/group-response.type';
 
 @Injectable()
 export class GroupFamilyService {
