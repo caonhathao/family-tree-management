@@ -42,10 +42,21 @@ function resolveUserId(ctx: MockRequestCtx): string | null {
 export function registerInviteMocks(): void {
   registerMock("GET", `${API_PREFIX}/invite/:token`, (ctx: MockRequestCtx) => {
     const token = ctx.params.token;
-    const invite = mockDb.invites.find(
-      (i) => i.token === token && i.status === "valid",
-    );
-    if (!invite) {
+    const invite = mockDb.invites.find((i) => i.token === token);
+    if (!invite || invite.status !== "valid") {
+      // also treat expired by date
+      if (invite && new Date() > new Date(invite.expiresAt)) {
+        // fall through to 404
+      }
+      return {
+        success: false,
+        code: 404,
+        message: "Link mời không còn hiệu lực",
+        data: null,
+        errors: { token: ["INVITE_EXPIRED"] },
+      };
+    }
+    if (new Date() > new Date(invite.expiresAt)) {
       return {
         success: false,
         code: 404,
@@ -59,6 +70,7 @@ export function registerInviteMocks(): void {
       code: 200,
       message: "OK",
       data: {
+        id: invite.id ?? invite.token,
         token: invite.token,
         status: "valid",
         groupName: invite.groupName,
@@ -66,6 +78,8 @@ export function registerInviteMocks(): void {
         role: invite.role,
         expiresAt: invite.expiresAt,
         groupId: invite.groupId,
+        senderId: invite.senderId,
+        targetId: invite.targetId,
       },
     };
   });
@@ -155,8 +169,10 @@ export function registerInviteMocks(): void {
     const expiresAt = new Date(
       Date.now() + 7 * 24 * 60 * 60 * 1000,
     ).toISOString();
+    const inviteId = token;
 
     mockDb.invites.push({
+      id: inviteId,
       token,
       status: "valid",
       groupName: group.name,
@@ -164,6 +180,9 @@ export function registerInviteMocks(): void {
       role: "VIEWER",
       expiresAt,
       groupId,
+      senderId: caller,
+      targetId: null,
+      createdAt: new Date().toISOString(),
     });
 
     return {
@@ -171,9 +190,14 @@ export function registerInviteMocks(): void {
       code: 200,
       message: "OK",
       data: {
+        id: inviteId,
         token,
+        groupId,
+        senderId: caller,
+        targetId: null,
         expiresAt,
         inviteUrl: `/invite?token=${token}`,
+        inviteLink: `/invite?token=${token}`,
       },
     };
   });

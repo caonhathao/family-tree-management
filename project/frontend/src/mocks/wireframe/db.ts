@@ -58,6 +58,7 @@ export interface MockAuthLog {
 }
 
 export interface MockInvite {
+  id?: string;
   token: string;
   status: "valid" | "expired";
   groupName: string;
@@ -65,6 +66,9 @@ export interface MockInvite {
   role: "VIEWER";
   expiresAt: string;
   groupId: string;
+  senderId: string;
+  targetId: string | null;
+  createdAt?: string;
 }
 
 export interface MockGroup {
@@ -495,6 +499,7 @@ export function resetMockDb(): void {
   mockDb.invites = [
     // mock-seed
     {
+      id: "inv_9c41f2",
       token: "inv_9c41f2",
       status: "valid",
       groupName: "Nhà họ Nguyễn – Trần",
@@ -502,9 +507,13 @@ export function resetMockDb(): void {
       role: "VIEWER",
       expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
       groupId: "grp_demo",
+      senderId: "owner_demo",
+      targetId: null,
+      createdAt: "2025-01-01T00:00:00.000Z",
     },
     // mock-seed
     {
+      id: "inv_old",
       token: "inv_old",
       status: "expired",
       groupName: "Nhà họ Nguyễn – Trần",
@@ -512,6 +521,9 @@ export function resetMockDb(): void {
       role: "VIEWER",
       expiresAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
       groupId: "grp_demo",
+      senderId: "owner_demo",
+      targetId: null,
+      createdAt: "2025-01-01T00:00:00.000Z",
     },
   ];
   mockDb.resetTokens = ["rst_valid"]; // mock-seed
