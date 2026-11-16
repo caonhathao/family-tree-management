@@ -86,3 +86,10 @@ Prettier is enforced as an **eslint error** in both packages, with **opposite qu
 - `graphs/*.drawio` — source ERD and flow diagrams (edit these, not the rendered `.png`).
 - `project/backend/postman.json` and `.postman/` — API collection; keep in sync when adding endpoints.
 - `project/frontend/generated_credentials.txt` is checked in — do not treat it as an example file.
+
+## Code search order (bắt buộc)
+
+1. **`graphify`** (nếu `graphify-out/` tồn tại): query/explain kiến trúc, module, community, god nodes, quan hệ file.
+2. **`codebase-memory-mcp`**: `search_graph` → `trace_path` → `get_code_snippet` → `query_graph` → `get_architecture`.
+3. **`codegraph`**: fallback khi CBM không có index/lỗi/rỗng; dùng `codegraph_explore` (kèm `projectPath` nếu cần).
+4. **`grep`/`glob`/`read`**: fallback cuối cho non-code, literal chính xác, hoặc khi graph tools rỗng.

@@ -63,7 +63,9 @@ Vì vậy ngoài 4 danh sách việc (xoá / sửa / thêm / thứ tự), còn m
 | [03-pham-vi-them.md](./03-pham-vi-them.md) | 12 nhóm cần thêm — granular CRUD, gán ảnh cho node, register `?token=`, chặn group thứ 2, cột chủ media, import/export, search, timeline |
 | [04-thu-tu-thuc-hien.md](./04-thu-tu-thuc-hien.md) | 5 phase, thứ tự phụ thuộc, tiêu chí nghiệm thu |
 | [05-pham-vi-tiem-do.md](./05-pham-vi-tiem-do.md) | **7 bất biến bắt buộc** — dùng làm review gate cho mọi PR, kèm danh sách vi phạm hiện tại |
-| [06-bo-sung-tu-khao-sat-fe.md](./06-bo-sung-tu-khao-sat-fe.md) | **Bổ sung từ khảo sát frontend** (2026-09-27) — 2 yêu cầu chặn tiến độ, nổi bật là `POST /family/:groupId/changes` (batch) |
+| [06-bo-sung-tu-khao-sat-fe.md](./06-bo-sung-tu-khao-sat-fe.md) |
+| [07-ghi-chu-fe-plan2.md](./07-ghi-chu-fe-plan2.md) | Ghi chu FE Plan 2 - API can them/sua, response shape, DB changes |
+| [08-huong-dan-implement.md](./08-huong-dan-implement.md) | Huong dan implement backend - module map, DB schema, endpoint inventory, authz, audit, migration | **Bổ sung từ khảo sát frontend** (2026-09-27) — 2 yêu cầu chặn tiến độ, nổi bật là `POST /family/:groupId/changes` (batch) |
 
 ## Ghi chú bắt buộc khi đọc
 

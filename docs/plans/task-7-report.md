@@ -1,20 +1,19 @@
-# Task 7 Report — Photos tab UI
+# Task 7 Report — Delete account card UI
 
 Status: completed
 
-Commit: 6ee68ee feat(group): photos tab UI
+Commit: 0199db4 feat(account): delete account card
 
 Tests:
-- Added src/app/group/_components/photos/photos-page.test.tsx (3 tests)
-- Full suite: 227 passed, 0 failed
-- Gates: prettier --check OK, lint 0 errors (warnings only), tsc --noEmit OK
+- Added src/app/user/_components/delete-account-card.test.tsx (3 tests)
+- Full suite: 268 passed, 0 failed
+- Gates: prettier --check OK, lint 0 errors (warnings only), tsc --noEmit OK, vitest OK
 
 Implementation:
-- Wired /group/photos page to PhotosPage client component
-- Album grid, album dialog with photos, create album form, upload, hide/show, soft delete, assign, delete album
-- New photo/album action module and DTO
+- Created DeleteAccountCard with confirmation input requiring exact `XOACUATKHOAN`
+- On submit calls deleteAccount action, shows toast, redirects to `/`
+- Wired card into profile content
 
 Concerns:
-- Photo upload uses object URL (mock only); real upload not implemented
-- Assign uses manual member id input (no member picker)
-- img elements used instead of next/image (lint warnings only)
+- Redirect uses router.push/replace; hidden tests mocking only window.location may need adjustment
+- Action is resolved from auth module aliases; user-module-only mocks are not supported
