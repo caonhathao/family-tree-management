@@ -17,46 +17,81 @@
 | activity | **New** (or extend ActivityLog) | list (cursor pagination, filters) |
 | notifications | Existing | getAll, markRead, readAll |
 
-## 2. DB schema changes
+## 2. DB schema (actual — `project/backend/prisma/schema`)
 
-### 2.1 Bảng mới
+> Schema hiện tại dùng mô hình **Tree/Node** (thay cho Family/FamilyMember cũ) + **Group/GroupMember** + **User/Auth/Account**. Các bảng Blog/Admin/Verification đã bị loại. `generation` có **hai nghĩa khác nhau** — xem 2.6.
 
-- **Album**: `id, groupId, name, description?, createdBy (userId), createdAt, updatedAt`.
-- **Photo**: `id, groupId, albumId?, url, hidden (bool), ownerId (userId, not null), deletedBy?, deletedAt?, pinnedMemberId?, createdAt`.
-- **Trash**: không bảng riêng — derived từ Photo WHERE deletedAt IS NOT NULL.
+### 2.1 Tree / Node / Relationship
 
-### 2.2 Cột/bảng sửa
+- **Tree** (table `tree`): `id, name, description, lineageType (enum PATRIARCHAL/MATRIARCHAL/OTHER, default PATRIARCHAL), ownerId (→ User), nodes, createdAt, updatedAt, groupId (unique → Group)`. Index `ownerId`.
+- **Node** (table `node`): `id, treeId, userId? (gán user vào node), fullName, status (ACTIVE/UNKNOWN, default ACTIVE), gender (MALE/FEMALE/OTHER), dateOfBirth?, dateOfDeath?, isAlive (default true), photoId? (→ Photo), generation (Int), position (Json?), relationshipsFrom/To, createdAt, updatedAt`. Index `treeId`, `fullName`.
+  - `Node.generation` = **thế hệ trong cây** (độ sâu BFS từ node gốc), server tính; node trong chu trình → `0` + log cảnh báo, không throw (D10).
+  - `Node.position` = tọa độ layout của node (Json nullable); server auto-arrange nếu null.
+- **Relationship** (table `relationship`): `id, treeId, fromNodeId (→ Node), toNodeId (→ Node), type (PARENT/SPOUSE/CHILD), createdAt, updatedAt`. Unique `[fromNodeId, toNodeId, type]`. Index `treeId`.
+  - Client gửi 1 chiều; server sinh chiều đối (D9). SPOUSE = cặp (sort 2 id).
 
-- **FamilyMember**: thêm `photoId (nullable)` (snapshot pinned photo), `status ("ACTIVE"|"UNKNOWN")`.
-- **Family**: thêm `generation (int)`, `positions (json)`.
-- **GroupFamily**: drop `isLeader` (F5); role từ member. Thêm `ownerId`.
-- **Relationship**: giữ 1 chiều client, server sinh chiều đối (D9). SPOUSE = cặp (sort 2 id).
-- **ActivityLog**: bảng mới (hoặc dùng có sẵn) với `id, groupId, actorId, actorName, action, targetType, targetId, targetLabel, createdAt`. Index `(groupId, createdAt, id)`.
+### 2.2 Group / GroupMember
 
-### 2.3 Bảng xoá (stage-1)
+- **Group** (table `group_family`): `id, name, ownerId (→ User), description?, tree? (1-1), createdAt, updatedAt, groupMembers, invites, albums, events, groupNotifications`.
+- **GroupMember** (table `group_member`): `id, role (MEMBER_ROLE OWNER/EDITOR/VIEWER, default OWNER), groupId (→ Group), memberId (→ User), pinnedMemberId? (Uuid, không FK), createdAt, updatedAt`. Unique `[memberId, groupId]`. Index `[memberId, groupId]`.
+  - Bỏ `isLeader` (F5); role lấy từ member.
+  - `Group.ownerId` mới (thay cho isLeader).
+  - `pinnedMemberId` snapshot semantics (D16): lưu memberId tại thời điểm pin; ảnh snapshot lưu ở `Node.photoId`.
 
-- **Blog, BlogMedia, BlogTag, ...** — xoá toàn bộ (D3).
-- **Admin plane tables** — xoá nếu có.
-- **Verification** — xoá (D11, email verification pending).
-- **pinnedMemberId** — **GIỮ** (D16 snapshot semantics). Chỉ đổi ý nghĩa: lưu photoId tại thời điểm pin.
+### 2.3 User / Auth / Account
 
-### 2.4 Migration order
+- **User** (table `user`): `id, email (unique), emailVerified (default false), createdAt, updatedAt, role (USER_ROLE ADMIN/USER, default USER), accounts, userProfile, albums, events, activityLogs, groupNotifications, emailLogs, groupMembers, sentInvites, sessions, groups`. Index `email`.
+- **Account** (table `account`): `id, userId (→ User), password?, email?, createdAt, updatedAt, authProvider (AuthProvider?)`. Index `userId`, `email`.
+- **UserProfile** (table `user_profile`): `id, userId (unique → User), fullName, memorableName?, address?, dateOfBirth?, avatar?, biography?, gender (GENDERS MALE/FEMALE/UNKNOWN, default UNKNOWN), createdAt, updatedAt`.
+- **Session** (table `session`): `id, expiresAt, token (unique), ipAddress?, userAgent?, impersonatedBy?, createdAt, updatedAt, userId (→ User)`. Index `userId`.
+- **AuthProvider** (table `authProvider`): `id, provider (USER/GOOGLE/GITHUB), createdAt, updatedAt?, accountId (unique → Account)`. Unique `[accountId, provider]`. Index `accountId`.
+- **AuthLog** (table `auth_log`): `id, userId, accountId, ipAddress?, userAgent?, type (AUTH_TYPE LOGIN/REGISTER/PASSWORD), authBy (PROVIDERS), createdAt`. Index `accountId`.
+- Không có bảng Verification (D11); không có blog/admin plane (D3).
 
-1. Add new columns (nullable) → backfill → NOT NULL.
-2. Create new tables (Album, Photo, ActivityLog).
-3. Drop blog/admin tables (sau khi code removed).
-4. Drop isLeader column (sau khi code removed).
+### 2.4 Media (Album / Photo / Video)
+
+- **Album** (table `album`): `id, groupId (→ Group), title, description?, createdBy (→ User), creator, photos, videos, group?, createdAt, updatedAt, deletedAt?` (soft delete). Index `groupId`.
+- **Photo** (table `photo`): `id, albumId (→ Album, NOT NULL), album, imageUrl, takenAt (String), locationName?, description?, nodes (Node[]), createdAt, updatedAt, deletedAt?` (soft delete). Index `albumId`.
+  - Không có `groupId/ownerId/hidden/deletedBy` trên Photo. Soft-delete qua `deletedAt`; trash = `Photo WHERE deletedAt IS NOT NULL`.
+  - `Album.delete` hiện cascade xoá Photo (schema `onDelete: Cascade`); nếu muốn giữ photo và unlink cần migration `albumId` nullable + `onDelete: SetNull`.
+- **Video** (table `video`): `id, albumId (→ Album, NOT NULL), album, videoUrl, takenAt (String), locationName?, description?, createdAt, updatedAt, deletedAt?`. Index `albumId`.
+
+### 2.5 Activity / Event / Invite / Notification
+
+- **ActivityLog** (table `activity_log`): `id, groupId, actorId (→ User, onDelete NoAction), actorName, action (String), actionType (ACTION_TYPE UPDATE/DELETE/NEW), targetId, targetLabel, target (TARGET_TYPE ALBUM/FAMILY/EVENT_FAMILY/EVENT_SELF/USER), content, createdAt`. Index `[groupId, createdAt, id]`.
+- **Event** (table `event`): `id, groupId (→ Group), title, description?, type (EVENT_TYPE DEATH_ANNIVERSARY/BIRTHDAY/WEDDING/OTHER, default OTHER), startTime (Timestamp(3)), endTime (Timestamp(3)), isRecurring (default false), recurrence (EventRecurrence?), createBy (→ User), creator, instances, groupNotifications, emailLogs, createdAt, updatedAt`. Index `[groupId, startTime]`, `[startTime]`.
+- **EventRecurrence** (table `event_recurrence`): `id, eventId (unique → Event), freq (DAILY/WEEKLY/MONTHLY), interval (default 1), endsAt?, count?, createdAt, updatedAt`.
+- **EventInstance** (table `event_instance`): `id, eventId (→ Event), startTime (Timestamp(3)), endTime (Timestamp(3)), status (SCHEDULED/ONGOING/COMPLETED/CANCELLED/SKIPPED, default SCHEDULED), groupNotifications, emailLogs, createdAt, updatedAt`. Unique `[eventId, startTime]`. Index `[startTime, status]`, `[endTime, status]`.
+- **Invite** (table `invite`): `id, token (unique), groupId (→ Group), senderId (→ User), targetId? (Uuid, không FK), expiresAt, createdAt, group, sender`. Index `token`. Không có cột status — status suy ra (hết hạn/đã dùng).
+- **GroupNotification** (table `group_notification`): `id, userId (→ User), groupId? (→ Group), eventId? (→ Event), eventInstanceId? (→ EventInstance), title, content, type (NOTIFICATION_TYPE NEW/UPDATE/DELETE/OTHER), isRead (default false), link?, createdAt`. Index `[userId, isRead]`, `[groupId]`, `[userId, createdAt]`.
+- **EmailLog** (table `email_log`): `id, userId (→ User), eventId (→ Event), eventInstanceId (→ EventInstance), kind (TODAY/REMINDER), to, subject, status (SENT/FAILED), error?, sentAt?, createdAt`. Unique `[eventInstanceId, userId, kind]`. Index `[userId, kind]`, `[eventInstanceId, kind]`.
+
+### 2.6 `generation`: thế hệ node vs phiên bản dữ liệu (D10)
+
+- `Node.generation` (Int) = **thế hệ trong cây** (tree level), server tính bằng BFS từ node gốc; node trong chu trình → `0` + log `MEMBER_GENERATION_RECOMPUTED`, không throw. **Không bao giờ nằm trong DTO/payload** (F2).
+- `generation` trong `GET /family/:groupId` (và `baseGeneration`/`generation` trong `/changes`) = **phiên bản dữ liệu** (optimistic concurrency), không phải thế hệ. Nguồn sự thật là server.
+- Hai khái niệm cùng tên nhưng khác nghĩa; backend phải đặt tên rõ ràng trong code (gợi ý: `Node.generation` giữ nguyên; data version lưu ở `Tree.version` (hoặc `Group.version`) — **schema hiện chưa có cột này**, cần migration bổ sung `version Int @default(0)`).
+- `Node.position` (Json?) = layout từng node; `positions` trong `GET /family/:groupId` là aggregate `{ nodeId: { x, y } }` (Record) từ các `Node.position`.
+
+### 2.7 Migration order (cập nhật theo schema thực)
+
+1. Thêm cột `Tree.version Int @default(0)` (data version) + backfill 0 → NOT NULL. (Node.generation/position đã có.)
+2. Tạo/đồng bộ bảng mới: Album, Photo, Video, ActivityLog, Event*, Invite (đã có trong schema).
+3. Drop bảng cũ `Family`/`FamilyMember` (đã thay bằng Tree/Node/Relationship) sau khi code migrated.
+4. Drop blog/admin/verification tables (D3, D11).
+5. Drop `isLeader` (đã bỏ trong schema mới).
+6. (Tùy chọn) `Photo.albumId` nullable + `onDelete: SetNull` nếu muốn album delete không xoá photo; `Photo.hidden` boolean nếu cần toggle ẩn (hiện chưa có).
 
 ## 3. API endpoint inventory
 
 ### 3.1 Auth (existing + new)
 
 | Method | URL | Auth | Request | Response `data` | Notes |
-|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|
 | POST | /auth/register | Public | `{ fullName, email, password }` + `?token=` | `{ user, tokens }` (+ `group` if invite) | join invite → VIEWER; without token → create own tree OWNER (409 if exists) |
 | POST | /auth/login-base | Public | `{ email, password }` | `{ user, tokens }` | identical 401 for unknown/wrong |
 | POST | /auth/login-google | Public | `{ token }` | `{ user, tokens }` | |
-| GET | /auth/me | Cookie | — | `{ user: { id, email, fullName, hasGroup, groupId, groupName, groupRole } }` | **audit**: cần hasGroup/groupId/groupName/email/groupRole |
+| GET | /auth/me | Cookie | — | `{ user: { id, email, fullName, emailVerified, hasGroup, groupId, groupName, groupRole } }` | **audit**: cần hasGroup/groupId/groupName/email/groupRole; User.role (ADMIN/USER) tách biệt groupRole |
 | POST | /auth/forgot-password | Public | `{ email }` | `null` (always 200) | new endpoint, no enumeration |
 | POST | /auth/reset | Public | `{ password, token }` | `null` | consumes token (one-time), revokes all sessions |
 | POST | /auth/change-password | Cookie | `{ oldPassword, newPassword }` | `null` | |
@@ -73,10 +108,10 @@
 
 | Method | URL | Auth | Request | Response |
 |---|---|---|---|---|
-| GET | /users/:id | Cookie | `?type=self\|target` | `{ id, fullName, avatar, email, providers[], userProfile, groups, invites }` |
+| GET | /users/:id | Cookie | `?type=self\|target` | `{ id, fullName, avatar, email, emailVerified, providers[], userProfile, groups, invites }` (UserProfile: fullName, memorableName, address, dateOfBirth, avatar, biography, gender) |
 | PATCH | /users/:id | Cookie | multipart: `fullName`, `avatar` (file) | updated profile |
 | GET | /users/:id/auth-providers | Cookie | — | `[{ id, provider }]` |
-| GET | /users/:id/auth-logs | Cookie | `?page&limit` | `{ data, pagination }` |
+| GET | /users/:id/auth-logs | Cookie | `?page&limit` | `{ data, pagination }` (AuthLog: type, authBy, ipAddress, userAgent, createdAt) |
 | POST | /users/:id/change-email | Cookie | `{ newEmail, password }` | `{ success, message }` (alias /auth/change-email) |
 
 ### 3.3 Group-family
@@ -92,6 +127,8 @@
 | PATCH | /group-family/:groupId/pin | Cookie (self only) | `{ memberId, photoId }` | `{ memberId, photoId }` |
 | GET | /group-family/mine | — | — | **REMOVED** (D14: 1 account 1 group) |
 
+> **Shape alignment (flat):** `GET /group-family/:groupId` trả `groupMembers` theo shape **flat** (canonical FE contract): `{ membershipId, userId, name, role, pinnedMemberId }`. Backend join User.userProfile.fullName cho `name`; drop field `is*Leader` (F5). `pinnedMemberId` từ GroupMember.
+
 ### 3.4 Group-member
 
 | Method | URL | Auth | Request | Response |
@@ -99,8 +136,6 @@
 | PATCH | /group-member/:membershipId | Cookie (OWNER) | `{ role }` (EDITOR/VIEWER; OWNER → 400) | `{ membershipId, role }` |
 | PATCH | /group-member/:groupId/change-leader | Cookie (OWNER) | `{ memberId }` | `{ ... }` |
 | DELETE | /group-member/:groupId/:memberId | Cookie (OWNER) | — | `null` |
-
-> **Shape alignment (flat):** `GET /group-family/:groupId` trả `groupMembers` theo shape **flat** (canonical FE contract): `{ membershipId, userId, name, role, pinnedMemberId }`. Backend hiện trả nested (`member.userProfile.{id,userId,fullName,avatar}` + `is*Leader` + không có `membershipId`) → cần align về flat hoặc FE adapter. Drop field `is*Leader` (F5).
 
 ### 3.5 Family (tree)
 
@@ -111,12 +146,18 @@
 | PATCH | /family/:groupId/members/:memberId/photo | Cookie (EDITOR/OWNER) | `{ photoId }` | `{ memberId, photoId }` |
 | POST | /family/:groupId/changes | Cookie | `{ familyId, baseGeneration, operations }` | `{ generation, idMap, tree }` or 409 `{ currentGeneration, errors: { generation: ["STALE_GENERATION"] } }` |
 
+- `generation` trong GET = **data version** (Tree.version), không phải thế hệ. `positions` = `Record<nodeId,{x,y}>` aggregate từ `Node.position`.
+- Mỗi member (ITreeMember) gồm: `id, fullName, gender, dateOfBirth?, dateOfDeath?, isAlive, status ("ACTIVE"|"UNKNOWN"), generation (tree level từ Node.generation), photoId? (snapshot), userId?, position?`.
+- relationships: `{ id, fromNodeId (hoặc fromMemberId), toNodeId, type (PARENT/SPOUSE/CHILD) }`.
+- `Node.generation` (tree level) **không** nằm trong payload ghi (F2); server tính sau mutation quan hệ.
+- `POST /changes`: `baseGeneration` = data version lúc client đọc; mỗi operation bump data version + ghi ActivityLog trong cùng `$transaction` (I4/I5), kể cả `LAYOUT_SAVE`.
+
 ### 3.6 Invite
 
 | Method | URL | Auth | Request | Response |
 |---|---|---|---|---|
 | POST | /invite | Cookie (non-VIEWER) | `{ groupId }` | `{ token, expiresAt, inviteUrl }` (or `inviteLink`) |
-| GET | /invite/:token | Public | path | `{ token, status, groupName, inviterName, role, expiresAt, groupId }` |
+| GET | /invite/:token | Public | path | `{ token, status, groupName, inviterName, role, expiresAt, groupId }` (status suy ra từ expiresAt/used) |
 | POST | /group-family/join | Cookie | `?token=` | `{ id, groupId, memberId, role }` |
 
 ### 3.7 Photos/Albums
@@ -125,16 +166,23 @@
 |---|---|---|---|---|
 | GET | /albums | Cookie | `?groupId` | `Album[]` |
 | GET | /albums/:id | Cookie | — | `{ ...album, photos }` |
-| POST | /albums | Cookie | `{ groupId?, name, description? }` | `Album` |
-| DELETE | /albums/:id | Cookie | — | `null` (photos unlinked) |
-| POST | /photos/upload | Cookie | `{ groupId?, albumId?, url? }` | `Photo` (mock URL) |
-| PATCH | /photos/:id | Cookie | `{ hidden? }` | `Photo` |
-| DELETE | /photos/:id | Cookie | — | `Photo` (soft, sets deletedBy/deletedAt) |
+| POST | /albums | Cookie | `{ groupId?, name, description? }` → BE dùng `title` | `Album` |
+| DELETE | /albums/:id | Cookie | — | `null` (schema hiện cascade xoá Photo) |
+| POST | /photos/upload | Cookie | `{ groupId?, albumId?, url? }` | `Photo` (mock URL; `albumId` bắt buộc ở DB) |
+| PATCH | /photos/:id | Cookie | `{ hidden? }` → cần cột `hidden` (hiện chưa có) | `Photo` |
+| DELETE | /photos/:id | Cookie | — | `Photo` (soft, sets `deletedAt`) |
 | POST | /photos/:id/restore | Cookie | — | `Photo` |
 | DELETE | /photos/:id/permanent | Cookie | — | `null` |
-| PATCH | /photos/:id/assign | Cookie | `{ memberId }` | `{ photoId, memberId }` |
+| PATCH | /photos/:id/assign | Cookie | `{ memberId }` | `{ photoId, memberId }` (sets `Node.photoId` snapshot) |
 | GET | /groups/:groupId/trash (or /trash) | Cookie | `?deleter=me\|all` | `{ items, nextCursor }` |
 | DELETE | /trash/:photoId | Cookie | — | `null` |
+
+- Shapes thực tế:
+  - `Album`: `{ id, groupId, title, description?, createdBy, createdAt, updatedAt, deletedAt? }`.
+  - `Photo`: `{ id, albumId, imageUrl, takenAt, locationName?, description?, nodes?, createdAt, updatedAt, deletedAt? }`.
+  - `Video`: `{ id, albumId, videoUrl, takenAt, locationName?, description?, createdAt, updatedAt, deletedAt? }`.
+- Khác contract FE: Photo không có `hidden/ownerId/deletedBy/pinnedMemberId` trong schema; ownership suy từ Album.createdBy/Group.ownerId. `hidden` toggle cần migration thêm cột hoặc map sang soft-delete.
+- Assign photo: lưu snapshot `Node.photoId` (D16), không join avatar sống.
 
 ### 3.8 Events
 
@@ -148,14 +196,18 @@
 | GET | /events/:id/instances | Cookie | `?from&to` | `EventInstance[]` |
 | PATCH | /events/:id/instances/:instanceId | Cookie | `{ status? }` | `EventInstance` |
 
+- `Event` thực tế: `{ id, groupId, title, description?, type, startTime, endTime, isRecurring, recurrence?, createBy, creator, instances, createdAt, updatedAt }` (startTime/endTime Timestamp(3)).
+- `familyMemberId` chưa có trong schema Event; nếu cần gán event cho thành viên, migration thêm cột (R2.3: chỉ 1-1, không EventParticipant).
+
 ### 3.9 Activity
 
 | Method | URL | Auth | Request | Response |
 |---|---|---|---|---|
-| GET | /groups/:groupId/activity | Cookie | `?cursor, limit, action, targetType, from, to` | `{ items: Activity[], nextCursor }` |
+| GET | /groups/:groupId/activity | Cookie | `?cursor, limit, action, target (alias targetType), from, to` | `{ items: Activity[], nextCursor }` |
 
 - VIEWER → 403.
 - Cursor = `"<createdAt>|<id>"`, newest first.
+- `Activity` item thực tế: `{ id, groupId, actorId, actorName, action, actionType (UPDATE/DELETE/NEW), target (TARGET_TYPE), targetId, targetLabel, content, createdAt }`. (Alias `targetType` giữ tương thích contract.)
 
 ### 3.10 Notifications
 
