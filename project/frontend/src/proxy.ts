@@ -18,19 +18,6 @@ export function isPublicRoute(pathname: string): boolean {
     (route) => pathname === route || pathname.startsWith(route + "/"),
   );
 }
-const roleRights = {
-  ADMIN: [
-    "/admin",
-    "/admin/dashboard",
-    "/admin/users",
-    "/admin/user_feedbacks",
-    "/admin/blogs",
-    "/admin/blog_editor",
-    "/admin/supports",
-  ],
-  USER: ["/profile"],
-};
-
 async function verifyViaBackend(
   token: string,
 ): Promise<{ id: string; role: string } | null> {
@@ -145,16 +132,6 @@ export async function proxy(req: NextRequest) {
 
   // BƯỚC 3: Kiểm tra quyền truy cập (RBAC)
   if (userId) {
-    const isAdminRoute =
-      pathname.startsWith("/admin") ||
-      roleRights.ADMIN.some((route) => pathname.startsWith(route));
-
-    if (isAdminRoute && userRole !== "ADMIN") {
-      const res = NextResponse.redirect(new URL("/403", req.url));
-      res.headers.set("x-middleware-cache", "no-cache");
-      return res;
-    }
-
     if (pathname.startsWith("/auth")) {
       const res = NextResponse.redirect(new URL("/", req.url));
       res.headers.set("x-middleware-cache", "no-cache");

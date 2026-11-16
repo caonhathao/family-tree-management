@@ -86,32 +86,6 @@ describe("proxy middleware", () => {
     expect(vi.mocked(NextResponse.next)).toHaveBeenCalled();
   });
 
-  it("redirects a non-admin user away from /admin", async () => {
-    mockMeResponse("u1", "USER");
-
-    await proxy(createRequest("/admin", { accessToken: "at" }));
-
-    expect(NextResponse.redirect).toHaveBeenCalledWith(
-      new URL("/403", "http://localhost:3000/admin"),
-    );
-    const [result] = vi.mocked(NextResponse.redirect).mock.results;
-    const res = result?.value as { headers: Map<string, string> };
-    expect(res.headers.get("x-middleware-cache")).toBe("no-cache");
-  });
-
-  it("allows an admin user on admin routes and injects identity headers", async () => {
-    mockMeResponse("u1", "ADMIN");
-
-    await proxy(createRequest("/admin/dashboard", { accessToken: "at" }));
-
-    expect(NextResponse.redirect).not.toHaveBeenCalled();
-    const last = vi.mocked(NextResponse.next).mock.calls.at(-1)?.[0] as
-      | { request: { headers: Headers } }
-      | undefined;
-    expect(last?.request.headers.get("x-user-id")).toBe("u1");
-    expect(last?.request.headers.get("x-user-role")).toBe("ADMIN");
-  });
-
   it("redirects a logged-in user away from /auth", async () => {
     mockMeResponse("u1", "USER");
 
