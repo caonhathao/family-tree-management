@@ -132,6 +132,10 @@ export const apiClient = {
       method: "GET" as HttpMethod,
     },
     getAll: { url: `${API_PREFIX}/users`, method: "GET" as HttpMethod },
+    changeEmail: {
+      url: (userId: string) => `${API_PREFIX}/users/${userId}/change-email`,
+      method: "POST" as HttpMethod,
+    },
     getAuthProviders: {
       url: (userId: string) => `${API_PREFIX}/users/${userId}/auth-providers`,
       method: "GET" as HttpMethod,
@@ -139,6 +143,10 @@ export const apiClient = {
     getAuthLogs: {
       url: (userId: string) => `${API_PREFIX}/users/${userId}/auth-logs`,
       method: "GET" as HttpMethod,
+    },
+    deleteAccount: {
+      url: `${API_PREFIX}/auth/account`,
+      method: "DELETE" as HttpMethod,
     },
   },
   groupMember: {
@@ -155,6 +163,7 @@ export const apiClient = {
   },
   invite: {
     createInvite: { url: `${API_PREFIX}/invite`, method: "POST" as HttpMethod },
+    create: { url: `${API_PREFIX}/invite`, method: "POST" as HttpMethod },
     getInviteInfo: {
       url: (token: string) => `${API_PREFIX}/invite/${token}`,
       method: "GET" as HttpMethod,

@@ -52,4 +52,19 @@ describe("apiClient", () => {
       expect(url.startsWith("/api")).toBe(true);
     }
   });
+
+  it("exposes account client entries", () => {
+    expect(apiClient.user.updateUser).toBeDefined();
+    expect(apiClient.user.getDetail).toBeDefined();
+    expect(apiClient.user.changeEmail).toBeDefined();
+    expect(apiClient.user.getAuthProviders).toBeDefined();
+    expect(apiClient.user.deleteAccount).toBeDefined();
+    expect(apiClient.invite.create).toBeDefined();
+  });
+
+  it("sets account entry methods", () => {
+    expect(apiClient.user.changeEmail.method).toBe("POST");
+    expect(apiClient.user.deleteAccount.method).toBe("DELETE");
+    expect(apiClient.invite.create.method).toBe("POST");
+  });
 });
