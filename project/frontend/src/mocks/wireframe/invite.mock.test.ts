@@ -51,4 +51,51 @@ describe("invite mock handler", () => {
     expect((res as any).code).toBe(404);
     expect((res as any).errors).toEqual({ token: ["INVITE_EXPIRED"] });
   });
+
+  it("creates invite for OWNER caller", async () => {
+    const res = (await matchMockRequest(
+      "POST",
+      `${API_PREFIX}/invite`,
+      { groupId: "grp_demo" },
+      { "x-user-id": "owner_demo" },
+    )) as any;
+    expect(res.success).toBe(true);
+    expect(res.code).toBe(200);
+    expect(typeof res.data.token).toBe("string");
+    expect(res.data.token).toMatch(/^inv_/);
+    expect(typeof res.data.expiresAt).toBe("string");
+    expect(typeof res.data.inviteUrl).toBe("string");
+    expect(res.data.inviteUrl).toContain(res.data.token);
+    const diff = new Date(res.data.expiresAt).getTime() - Date.now();
+    expect(diff).toBeGreaterThan(6 * 24 * 60 * 60 * 1000);
+    expect(diff).toBeLessThan(8 * 24 * 60 * 60 * 1000);
+  });
+
+  it("creates invite for EDITOR caller", async () => {
+    await matchMockRequest(
+      "PATCH",
+      `${API_PREFIX}/group-member/mem_demo`,
+      { role: "EDITOR" },
+      { "x-user-id": "owner_demo" },
+    );
+    const res = (await matchMockRequest(
+      "POST",
+      `${API_PREFIX}/invite`,
+      { groupId: "grp_demo" },
+      { "x-user-id": "demo" },
+    )) as any;
+    expect(res.success).toBe(true);
+    expect(res.code).toBe(200);
+  });
+
+  it("returns 403 for VIEWER caller", async () => {
+    const res = (await matchMockRequest(
+      "POST",
+      `${API_PREFIX}/invite`,
+      { groupId: "grp_demo" },
+      { "x-user-id": "demo" },
+    )) as any;
+    expect(res.success).toBe(false);
+    expect(res.code).toBe(403);
+  });
 });
