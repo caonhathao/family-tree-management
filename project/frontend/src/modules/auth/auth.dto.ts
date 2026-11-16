@@ -1,16 +1,53 @@
-import { PROVIDERS, USER_ROLE } from "@/types/enums";
+import { AUTH_TYPE, PROVIDERS, USER_ROLE } from "@/types/enums";
 
 export interface IUserType {
   id: string;
   role: USER_ROLE;
   userProfile: {
     fullName: string;
-    avatar: string | undefined;
+    avatar: string | null | undefined;
   };
 }
 
+export interface IAuthProviderDto {
+  id: string;
+  accountId: string;
+  provider: PROVIDERS | string;
+  createdAt?: string;
+  updatedAt?: string | null;
+}
+
+export interface IAccountDto {
+  id: string;
+  userId: string;
+  password?: string | null;
+  email?: string | null;
+  createdAt?: string;
+  updatedAt?: string;
+  authProvider?: IAuthProviderDto | null;
+}
+
+export interface IAuthLogDto {
+  id: string;
+  userId?: string;
+  accountId: string;
+  ipAddress?: string | null;
+  userAgent?: string | null;
+  type: AUTH_TYPE | string;
+  authBy: PROVIDERS | string;
+  createdAt: string | Date;
+}
+
+export type IResponseAuthLog = IAuthLogDto;
+
 export interface IAuthResponseDto {
-  user: IUserType;
+  user: IUserType & {
+    email?: string | null;
+    emailVerified?: boolean;
+    accounts?: IAccountDto[];
+    createdAt?: string;
+    updatedAt?: string;
+  };
   tokens: {
     accessToken: string;
     refreshToken: string;
@@ -84,8 +121,8 @@ export interface IDeleteAccountResponseDto {
 export interface ILoginInfoAccountDto {
   id: string;
   email: string | null;
-  provider: PROVIDERS | null;
-  createdAt: string;
+  provider: PROVIDERS | string | null;
+  createdAt: string | Date;
 }
 
 export interface IResponseLoginInfoDto {
