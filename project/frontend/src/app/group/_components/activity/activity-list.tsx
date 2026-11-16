@@ -27,7 +27,7 @@ export function ActivityList({ items }: ActivityListProps) {
           <div className={"mt-1 flex flex-wrap items-center gap-2"}>
             <span className={"font-mono text-xs"}>{item.action}</span>
             <span className={"text-xs text-muted-foreground"}>
-              {item.targetType}
+              {item.target ?? item.targetType}
             </span>
             <span>{item.targetLabel}</span>
           </div>

@@ -135,9 +135,13 @@ export interface MockActivity {
   actorId: string;
   actorName: string;
   action: string;
-  targetType: string;
+  actionType?: string;
+  // BE schema uses `target`; keep `targetType` as compat alias.
+  target?: string;
+  targetType?: string;
   targetId: string;
   targetLabel: string;
+  content?: string;
   createdAt: string;
   cursor: string;
 }
@@ -764,6 +768,28 @@ export function resetMockDb(): void {
       cursor: "2025-01-12T10:00:00.000Z|act_12",
     },
   ];
+
+  // Align MockActivity with BE ActivityLog schema (actionType, target, content).
+  mockDb.activities = mockDb.activities.map((a: MockActivity) => {
+    const action = String(a.action ?? "");
+    const inferredActionType =
+      action.endsWith("_DELETED") || action === "PHOTO_HIDDEN"
+        ? "DELETE"
+        : action.endsWith("_CREATED") ||
+            action.endsWith("_JOINED") ||
+            action.endsWith("_IMPORTED") ||
+            action.endsWith("_RESTORED")
+          ? "NEW"
+          : "UPDATE";
+    const target = a.target ?? a.targetType ?? "FAMILY";
+    return {
+      ...a,
+      actionType: a.actionType ?? inferredActionType,
+      target,
+      targetType: a.targetType ?? target,
+      content: a.content ?? a.targetLabel ?? action,
+    };
+  });
 
   // Seed events for grp_demo (5 events).
   mockDb.events = [

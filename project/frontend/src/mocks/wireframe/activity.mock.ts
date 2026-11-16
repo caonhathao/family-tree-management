@@ -25,6 +25,8 @@ export function registerActivityMocks(): void {
     (ctx: MockRequestCtx) => {
       const groupId = ctx.params.groupId;
       const actionFilter = ctx.query.get("action");
+      const actionTypeFilter = ctx.query.get("actionType");
+      const targetFilter = ctx.query.get("target");
       const targetTypeFilter = ctx.query.get("targetType");
       const from = ctx.query.get("from");
       const to = ctx.query.get("to");
@@ -39,8 +41,19 @@ export function registerActivityMocks(): void {
       if (actionFilter) {
         items = items.filter((a) => a.action === actionFilter);
       }
+      if (actionTypeFilter) {
+        items = items.filter((a) => a.actionType === actionTypeFilter);
+      }
+      if (targetFilter) {
+        items = items.filter(
+          (a) => a.target === targetFilter || a.targetType === targetFilter,
+        );
+      }
       if (targetTypeFilter) {
-        items = items.filter((a) => a.targetType === targetTypeFilter);
+        items = items.filter(
+          (a) =>
+            a.targetType === targetTypeFilter || a.target === targetTypeFilter,
+        );
       }
       if (from) {
         items = items.filter((a) => a.createdAt >= from);
@@ -82,6 +95,8 @@ export function registerActivityMocks(): void {
       // delegate by rewriting params is not possible; replicate quickly
       const groupId = ctx.params.groupId;
       const actionFilter = ctx.query.get("action");
+      const actionTypeFilter = ctx.query.get("actionType");
+      const targetFilter = ctx.query.get("target");
       const targetTypeFilter = ctx.query.get("targetType");
       const from = ctx.query.get("from");
       const to = ctx.query.get("to");
@@ -93,8 +108,17 @@ export function registerActivityMocks(): void {
 
       let items = mockDb.activities.filter((a) => a.groupId === groupId);
       if (actionFilter) items = items.filter((a) => a.action === actionFilter);
+      if (actionTypeFilter)
+        items = items.filter((a) => a.actionType === actionTypeFilter);
+      if (targetFilter)
+        items = items.filter(
+          (a) => a.target === targetFilter || a.targetType === targetFilter,
+        );
       if (targetTypeFilter)
-        items = items.filter((a) => a.targetType === targetTypeFilter);
+        items = items.filter(
+          (a) =>
+            a.targetType === targetTypeFilter || a.target === targetTypeFilter,
+        );
       if (from) items = items.filter((a) => a.createdAt >= from);
       if (to) items = items.filter((a) => a.createdAt <= to);
       items = [...items].sort((a, b) => {
@@ -125,6 +149,8 @@ export function registerActivityMocks(): void {
     (ctx: MockRequestCtx) => {
       const groupId = ctx.params.groupId;
       const actionFilter = ctx.query.get("action");
+      const actionTypeFilter = ctx.query.get("actionType");
+      const targetFilter = ctx.query.get("target");
       const targetTypeFilter = ctx.query.get("targetType");
       const from = ctx.query.get("from");
       const to = ctx.query.get("to");
@@ -136,8 +162,17 @@ export function registerActivityMocks(): void {
 
       let items = mockDb.activities.filter((a) => a.groupId === groupId);
       if (actionFilter) items = items.filter((a) => a.action === actionFilter);
+      if (actionTypeFilter)
+        items = items.filter((a) => a.actionType === actionTypeFilter);
+      if (targetFilter)
+        items = items.filter(
+          (a) => a.target === targetFilter || a.targetType === targetFilter,
+        );
       if (targetTypeFilter)
-        items = items.filter((a) => a.targetType === targetTypeFilter);
+        items = items.filter(
+          (a) =>
+            a.targetType === targetTypeFilter || a.target === targetTypeFilter,
+        );
       if (from) items = items.filter((a) => a.createdAt >= from);
       if (to) items = items.filter((a) => a.createdAt <= to);
       items = [...items].sort((a, b) => {

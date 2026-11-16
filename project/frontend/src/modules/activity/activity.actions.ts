@@ -21,6 +21,8 @@ export async function listActivityAction(
           cursor: params.cursor ?? undefined,
           limit: params.limit ?? 10,
           action: params.action || undefined,
+          actionType: params.actionType || undefined,
+          target: params.target || undefined,
           targetType: params.targetType || undefined,
           from: params.from || undefined,
           to: params.to || undefined,
