@@ -19,6 +19,39 @@ Chi liet ke cac API ma FE goi (theo `project/frontend/src/lib/api/api-client.lib
 
 ## 3. Group Family
 
+| FE endpoint | Method | FE gui / FE can nhan | BE status |
+|---|---|---|---|
+| `/group-family/:groupId/transfer-ownership` | PATCH | Body `{ newOwnerId }`. FE can `{ groupId, newOwnerId }` de chuyen quyen so huu | Thieu (transfer-ownership) |
+
+## 4. User
+
+| FE endpoint | Method | FE gui / FE can nhan | BE status |
+|---|---|---|---|
+| `/users/:userId/change-email` | POST | Body `{ newEmail }`. FE can `{ userId, email }` (hoac message success). Mismatch path — BE cung cap `/auth/change-email` | Path mismatch |
+
+## 5. Group Member
+
+| FE endpoint | Method | FE gui / FE can nhan | BE status |
+|---|---|---|---|
+| `/group-member/:membershipId` | PATCH | Body `{ role }` (`EDITOR`/`VIEWER`; khong cho `OWNER`). FE can `{ membershipId, role }`. Mismatch path — BE cung cap `/group-member/:groupId` | Path mismatch |" oldString">
+## 3. Group Family
+
+| FE endpoint | Method | BE status |
+|---|---|---|
+| `/group-family/:groupId/transfer-ownership` | PATCH | Thieu |
+
+## 4. User
+
+| FE endpoint | Method | BE status |
+|---|---|---|
+| `/users/:userId/change-email` | POST | Path mismatch — BE cung cap `/auth/change-email` |
+
+## 5. Group Member
+
+| FE endpoint | Method | BE status |
+|---|---|---|
+| `/group-member/:membershipId` | PATCH | Path mismatch — BE cung cap `/group-member/:groupId` |
+
 | FE endpoint | Method | BE status |
 |---|---|---|
 | `/group-family/:groupId/transfer-ownership` | PATCH | Thieu |
