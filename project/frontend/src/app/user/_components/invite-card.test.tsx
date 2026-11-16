@@ -1,0 +1,68 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi, beforeEach } from "vitest";
+
+vi.mock("@/modules/invite/invite.actions", () => ({
+  CreateInviteLinkAction: vi.fn(),
+}));
+
+import { CreateInviteLinkAction } from "@/modules/invite/invite.actions";
+import { InviteCard } from "./invite-card";
+
+describe("InviteCard", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(CreateInviteLinkAction).mockResolvedValue({
+      token: "inv_123",
+      expiresAt: "2026-11-23T00:00:00.000Z",
+      inviteUrl: "/invite?token=inv_123",
+    } as never);
+  });
+
+  it("renders create link button for non-viewer", () => {
+    render(<InviteCard groupId={"g1"} role={"EDITOR"} />);
+    expect(
+      screen.getByRole("button", { name: /tạo link mời/i }),
+    ).toBeInTheDocument();
+  });
+
+  it("does not render create button for viewer", () => {
+    render(<InviteCard groupId={"g1"} role={"VIEWER"} />);
+    expect(
+      screen.queryByRole("button", { name: /tạo link mời/i }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("creates invite and shows token", async () => {
+    render(<InviteCard groupId={"g1"} role={"EDITOR"} />);
+    fireEvent.click(screen.getByRole("button", { name: /tạo link mời/i }));
+
+    await waitFor(() => expect(CreateInviteLinkAction).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(screen.getByTestId("invite-token")).toHaveValue("inv_123"),
+    );
+  });
+
+  it("renders copy button", async () => {
+    render(<InviteCard groupId={"g1"} role={"EDITOR"} />);
+    fireEvent.click(screen.getByRole("button", { name: /tạo link mời/i }));
+    await waitFor(() =>
+      expect(screen.getByTestId("copy-invite-button")).toBeInTheDocument(),
+    );
+  });
+
+  it("renders preview link", async () => {
+    render(<InviteCard groupId={"g1"} role={"EDITOR"} />);
+    fireEvent.click(screen.getByRole("button", { name: /tạo link mời/i }));
+    await waitFor(() =>
+      expect(screen.getByTestId("invite-preview-link")).toBeInTheDocument(),
+    );
+  });
+
+  it("renders expiry note", async () => {
+    render(<InviteCard groupId={"g1"} role={"EDITOR"} />);
+    fireEvent.click(screen.getByRole("button", { name: /tạo link mời/i }));
+    await waitFor(() =>
+      expect(screen.getByTestId("invite-expiry")).toHaveTextContent(/hết hạn/i),
+    );
+  });
+});
