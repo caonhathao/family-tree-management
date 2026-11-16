@@ -14,6 +14,7 @@ import { GoogleLoginDto } from './dto/google-login.dto';
 import { CreateBaseAuthDto } from './dto/create-base-auth.dto';
 import {
   ChangePasswordDto,
+  ForgotPasswordDto,
   ResetPasswordDto,
   VerifyPasswordDto,
 } from './dto/password.dto';
@@ -25,6 +26,7 @@ import { AUTH_TYPE, MEMBER_ROLE, Prisma, PROVIDERS } from '@prisma/client';
 import { CloudinaryService } from 'src/common/config/cloudinary/cloudinary.service';
 import {
   IAuthActionData,
+  IAuthForgotPasswordData,
   IAuthLoginInfoData,
   IAuthResetPasswordData,
   IAuthResult,
@@ -473,7 +475,34 @@ export class AuthService {
     }
   }
 
-  async resetPassword(data: ResetPasswordDto): Promise<IAuthResetPasswordData> {``
+  async forgotPassword(
+    data: ForgotPasswordDto,
+  ): Promise<IAuthForgotPasswordData> {
+    try {
+      const user = await this.prisma.user.findFirst({
+        where: {
+          email: data.email,
+        },
+        select: {
+          id: true,
+          email: true,
+        },
+      });
+      if (!user) throw new Error(ErrorCode.NOT_EXIST);
+      return {
+        success: true,
+        email: user.email,
+      } as IAuthForgotPasswordData;
+    } catch (err) {
+      console.log(
+        `error at reset password service with email: ${data.email}`,
+        err,
+      );
+      throw err;
+    }
+  }
+
+  async resetPassword(data: ResetPasswordDto): Promise<IAuthResetPasswordData> {
     try {
       //check user by email in database
       const user = await this.prisma.user.findFirst({
@@ -505,7 +534,7 @@ export class AuthService {
       if (!res) throw new BusinessException(ErrorCode.BAD_REQUEST);
       return {
         success: true,
-      };
+      } as IAuthResetPasswordData;
     } catch (err) {
       console.log(
         `error at reset password service with email: ${data.email}`,

@@ -28,6 +28,7 @@ import { GoogleLoginDto } from './dto/google-login.dto';
 import { CreateBaseAuthDto } from './dto/create-base-auth.dto';
 import {
   ChangePasswordDto,
+  ForgotPasswordDto,
   ResetPasswordDto,
   VerifyPasswordDto,
 } from './dto/password.dto';
@@ -159,6 +160,23 @@ export class AuthController {
     @Body() resetData: ResetPasswordDto,
   ): Promise<ApiResponseType<any>> {
     const user = await this.authService.resetPassword(resetData);
+
+    return ResponseFactory.success({
+      data: user,
+      code: HttpStatus.OK,
+      message: ValidMessageResponse.LOGIN,
+    });
+  }
+
+  @Post('forgot-password')
+  @ApiOperation({ summary: 'Forgot password' })
+  @ApiResponse({ status: 200, description: 'Forgot password successful' })
+  @ApiResponse({ status: 401, description: 'Invalid credentials' })
+  @ApiResponse({ status: 404, description: 'User not found' })
+  async forgotPassword(
+    @Body() forgotData: ForgotPasswordDto,
+  ): Promise<ApiResponseType<any>> {
+    const user = await this.authService.forgotPassword(forgotData);
 
     return ResponseFactory.success({
       data: user,

@@ -56,3 +56,8 @@ export type IAuthLoginInfoResponse = ApiDataResponse<IAuthLoginInfoData>;
 export interface IAuthResetPasswordData {
   success: boolean;
 }
+
+export interface IAuthForgotPasswordData {
+  success: boolean;
+  email: string;
+}

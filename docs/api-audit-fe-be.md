@@ -10,6 +10,20 @@ Chỉ liệt kê các API mà FE gọi (theo `project/frontend/src/lib/api/api-c
 
 ## 2. Family
 
+| FE endpoint | Method | FE gửi / FE cần nhận | BE status |
+|---|---|---|---|
+| `/family/:groupId` | GET / PUT | Đã có (getFamily/updateFamily) — không nằm audit | OK |
+| `/family/:groupId/members` | GET | Query `?q=` (searchMembers). FE cần trả về `ITreeMember[]` (id, name, fullName, birthDate, gender, phone, email, photoUrl, generation, position...) | Thiếu (searchMembers) |
+| `/family/:groupId/changes` | POST | Body `{ familyId, baseGeneration, operations[] }`. `operations` là ChangeOperation union: `MEMBER_CREATE` (clientRef + data member), `MEMBER_UPDATE` (id + partial member), `RELATION_CREATE` (clientRef, fromId, toId, kind), `RELATION_DELETE` (id), `LAYOUT_SAVE` (positions[]). FE cần nhận `{ generation, idMap?: Record<string,string>, tree?: FamilyRead }` để map clientRef -> server id và render lại tree. Xung đột generation trả 409 với `currentGeneration` | Thiếu (applyChanges) |
+| `/family/:groupId/members/:memberId/photo` | PATCH | Body `{ photoId }`. FE cần `{ memberId, photoId }` để gán avatar cho member | Thiếu (assignPhoto) |" oldString">
+## 2. Family
+
+| FE endpoint | Method | BE status |
+|---|---|---|
+| `/family/:groupId/members` | GET | Thiếu (searchMembers) |
+| `/family/:groupId/changes` | POST | Thiếu (applyChanges) |
+| `/family/:groupId/members/:memberId/photo` | PATCH | Thiếu (assignPhoto) |
+
 | FE endpoint | Method | BE status |
 |---|---|---|
 | `/family/:groupId/members` | GET | Thiếu (searchMembers) |

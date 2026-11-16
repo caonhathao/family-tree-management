@@ -27,7 +27,7 @@ export class VerifyPasswordDto {
   password: string = '';
 }
 
-export class ForgetPasswordDto {
+export class ForgotPasswordDto {
   @ApiProperty({ example: 'abc@email.com' })
   @IsString()
   @IsEmail({}, { message: InvalidMessageResponse.EMAIL })
