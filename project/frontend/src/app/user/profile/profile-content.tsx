@@ -20,6 +20,7 @@ import { Separator } from "@/components/ui/separator";
 import { FaArrowRight } from "react-icons/fa6";
 import { ApiResponse } from "@/types/api.types";
 import { Toaster } from "@/components/shared/toast";
+import DeleteAccountCard from "@/app/user/_components/delete-account-card";
 
 const MAX_AVATAR_SIZE_MB = 2;
 const AVATAR_ALLOWED_TYPES = ["image/jpeg", "image/webp"];
@@ -265,6 +266,8 @@ const ProfileContent = ({
           </div>
         </div>
       </div>
+      <Separator />
+      <DeleteAccountCard />
     </div>
   );
 };
