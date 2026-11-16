@@ -7,11 +7,54 @@ import { layoutTree } from "@/lib/family/derive";
 export interface MockUser {
   id: string;
   email: string;
+  emailVerified?: boolean;
+  role?: string;
   fullName: string;
   groupId: string | null;
   password?: string;
   avatar?: string | null;
   providers?: { id: string; provider: string }[];
+  userProfile?: {
+    id: string;
+    userId: string;
+    fullName: string;
+    memorableName?: string | null;
+    address?: string | null;
+    dateOfBirth?: string | null;
+    avatar?: string | null;
+    biography?: string | null;
+    gender?: string;
+    createdAt?: string;
+    updatedAt?: string;
+  };
+  accounts?: {
+    id: string;
+    userId: string;
+    password?: string | null;
+    email?: string | null;
+    createdAt?: string;
+    updatedAt?: string;
+    authProvider?: {
+      id: string;
+      accountId: string;
+      provider: string;
+      createdAt?: string;
+      updatedAt?: string | null;
+    } | null;
+  }[];
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface MockAuthLog {
+  id: string;
+  userId: string;
+  accountId: string;
+  ipAddress: string | null;
+  userAgent: string | null;
+  type: string;
+  authBy: string;
+  createdAt: string;
 }
 
 export interface MockInvite {
@@ -126,6 +169,7 @@ export interface MockFamilyTree {
 
 export const mockDb: {
   users: MockUser[];
+  authLogs: MockAuthLog[];
   invites: MockInvite[];
   groups: MockGroup[];
   groupMembers: MockGroupMember[];
@@ -137,6 +181,7 @@ export const mockDb: {
   events: MockEvent[];
 } = {
   users: [],
+  authLogs: [],
   invites: [],
   groups: [],
   groupMembers: [],
@@ -172,6 +217,55 @@ export function resetMockDb(): void {
         { id: "acc_u1", provider: "USER" },
         { id: "g_u1", provider: "GOOGLE" },
       ],
+      userProfile: {
+        id: "up_u1",
+        userId: "u1",
+        fullName: "Nguyễn Thanh Hà",
+        memorableName: "",
+        address: "",
+        dateOfBirth: null,
+        avatar: "https://mock.avatar/u1.png",
+        biography: "",
+        gender: "UNKNOWN",
+        createdAt: "2025-01-01T00:00:00.000Z",
+        updatedAt: "2025-01-01T00:00:00.000Z",
+      },
+      accounts: [
+        {
+          id: "acc_u1",
+          userId: "u1",
+          password: "DemoPass!123",
+          email: "owner_demo@example.com",
+          createdAt: "2025-01-01T00:00:00.000Z",
+          updatedAt: "2025-01-01T00:00:00.000Z",
+          authProvider: {
+            id: "acc_u1",
+            accountId: "acc_u1",
+            provider: "USER",
+            createdAt: "2025-01-01T00:00:00.000Z",
+            updatedAt: null,
+          },
+        },
+        {
+          id: "g_u1",
+          userId: "u1",
+          password: null,
+          email: "owner_demo@example.com",
+          createdAt: "2025-01-01T00:00:00.000Z",
+          updatedAt: "2025-01-01T00:00:00.000Z",
+          authProvider: {
+            id: "g_u1",
+            accountId: "g_u1",
+            provider: "GOOGLE",
+            createdAt: "2025-01-01T00:00:00.000Z",
+            updatedAt: null,
+          },
+        },
+      ],
+      emailVerified: true,
+      role: "USER",
+      createdAt: "2025-01-01T00:00:00.000Z",
+      updatedAt: "2025-01-01T00:00:00.000Z",
     },
     // mock-seed
     {
@@ -185,6 +279,55 @@ export function resetMockDb(): void {
         { id: "acc_owner_demo", provider: "USER" },
         { id: "g_owner_demo", provider: "GOOGLE" },
       ],
+      userProfile: {
+        id: "up_owner_demo",
+        userId: "owner_demo",
+        fullName: "Nguyễn Thanh Hà",
+        memorableName: "",
+        address: "",
+        dateOfBirth: null,
+        avatar: "https://mock.avatar/owner_demo.png",
+        biography: "",
+        gender: "UNKNOWN",
+        createdAt: "2025-01-01T00:00:00.000Z",
+        updatedAt: "2025-01-01T00:00:00.000Z",
+      },
+      accounts: [
+        {
+          id: "acc_owner_demo",
+          userId: "owner_demo",
+          password: "DemoPass!123",
+          email: "owner@family.local",
+          createdAt: "2025-01-01T00:00:00.000Z",
+          updatedAt: "2025-01-01T00:00:00.000Z",
+          authProvider: {
+            id: "acc_owner_demo",
+            accountId: "acc_owner_demo",
+            provider: "USER",
+            createdAt: "2025-01-01T00:00:00.000Z",
+            updatedAt: null,
+          },
+        },
+        {
+          id: "g_owner_demo",
+          userId: "owner_demo",
+          password: null,
+          email: "owner@family.local",
+          createdAt: "2025-01-01T00:00:00.000Z",
+          updatedAt: "2025-01-01T00:00:00.000Z",
+          authProvider: {
+            id: "g_owner_demo",
+            accountId: "g_owner_demo",
+            provider: "GOOGLE",
+            createdAt: "2025-01-01T00:00:00.000Z",
+            updatedAt: null,
+          },
+        },
+      ],
+      emailVerified: true,
+      role: "USER",
+      createdAt: "2025-01-01T00:00:00.000Z",
+      updatedAt: "2025-01-01T00:00:00.000Z",
     },
     // mock-seed
     {
@@ -195,6 +338,40 @@ export function resetMockDb(): void {
       password: "DemoPass!123",
       avatar: null,
       providers: [{ id: "acc_u2", provider: "USER" }],
+      userProfile: {
+        id: "up_u2",
+        userId: "u2",
+        fullName: "Người dùng demo",
+        memorableName: "",
+        address: "",
+        dateOfBirth: null,
+        avatar: null,
+        biography: "",
+        gender: "UNKNOWN",
+        createdAt: "2025-01-01T00:00:00.000Z",
+        updatedAt: "2025-01-01T00:00:00.000Z",
+      },
+      accounts: [
+        {
+          id: "acc_u2",
+          userId: "u2",
+          password: "DemoPass!123",
+          email: "demo@family.local",
+          createdAt: "2025-01-01T00:00:00.000Z",
+          updatedAt: "2025-01-01T00:00:00.000Z",
+          authProvider: {
+            id: "acc_u2",
+            accountId: "acc_u2",
+            provider: "USER",
+            createdAt: "2025-01-01T00:00:00.000Z",
+            updatedAt: null,
+          },
+        },
+      ],
+      emailVerified: true,
+      role: "USER",
+      createdAt: "2025-01-01T00:00:00.000Z",
+      updatedAt: "2025-01-01T00:00:00.000Z",
     },
     // mock-seed
     {
@@ -205,6 +382,40 @@ export function resetMockDb(): void {
       password: "DemoPass!123",
       avatar: null,
       providers: [{ id: "acc_demo", provider: "USER" }],
+      userProfile: {
+        id: "up_demo",
+        userId: "demo",
+        fullName: "Người dùng demo",
+        memorableName: "",
+        address: "",
+        dateOfBirth: null,
+        avatar: null,
+        biography: "",
+        gender: "UNKNOWN",
+        createdAt: "2025-01-01T00:00:00.000Z",
+        updatedAt: "2025-01-01T00:00:00.000Z",
+      },
+      accounts: [
+        {
+          id: "acc_demo",
+          userId: "demo",
+          password: "DemoPass!123",
+          email: "guest_demo@family.local",
+          createdAt: "2025-01-01T00:00:00.000Z",
+          updatedAt: "2025-01-01T00:00:00.000Z",
+          authProvider: {
+            id: "acc_demo",
+            accountId: "acc_demo",
+            provider: "USER",
+            createdAt: "2025-01-01T00:00:00.000Z",
+            updatedAt: null,
+          },
+        },
+      ],
+      emailVerified: true,
+      role: "USER",
+      createdAt: "2025-01-01T00:00:00.000Z",
+      updatedAt: "2025-01-01T00:00:00.000Z",
     },
   ];
   mockDb.groups = [
@@ -271,6 +482,29 @@ export function resetMockDb(): void {
     },
   ];
   mockDb.resetTokens = ["rst_valid"]; // mock-seed
+
+  mockDb.authLogs = [
+    {
+      id: "alog_1",
+      userId: "u1",
+      accountId: "acc_u1",
+      ipAddress: "127.0.0.1",
+      userAgent: "mock-agent",
+      type: "LOGIN",
+      authBy: "USER",
+      createdAt: "2025-01-01T10:00:00.000Z",
+    },
+    {
+      id: "alog_2",
+      userId: "owner_demo",
+      accountId: "acc_owner_demo",
+      ipAddress: "127.0.0.1",
+      userAgent: "mock-agent",
+      type: "LOGIN",
+      authBy: "GOOGLE",
+      createdAt: "2025-01-02T10:00:00.000Z",
+    },
+  ];
 
   // mock-seed
   mockDb.albums = [

@@ -11,12 +11,17 @@ const initialState: UserState = {
   profile: {
     email: "",
     id: "",
+    fullName: "",
+    avatar: null,
+    providers: [],
     userProfile: {
       avatar: "",
       biography: "",
       dateOfBirth: "",
       fullName: "",
       gender: GENDERS.UNKNOWN,
+      memorableName: null,
+      address: null,
     },
     groups: 0,
     invites: 0,

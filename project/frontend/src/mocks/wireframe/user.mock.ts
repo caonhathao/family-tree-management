@@ -57,12 +57,19 @@ function bodyField(ctx: MockRequestCtx, key: string): unknown {
 }
 
 function buildProfile(user: (typeof mockDb.users)[number]): MockUserProfile {
+  const up = user.userProfile;
   return {
     id: user.id,
-    fullName: user.fullName,
-    avatar: user.avatar ?? null,
+    fullName: up?.fullName ?? user.fullName,
+    avatar: up?.avatar ?? user.avatar ?? null,
     email: user.email,
-    providers: user.providers ?? [],
+    providers:
+      user.providers ??
+      user.accounts
+        ?.map((a) => a.authProvider)
+        .filter(Boolean)
+        .map((p) => ({ id: p!.accountId, provider: p!.provider })) ??
+      [],
   };
 }
 
@@ -84,6 +91,7 @@ export function registerUserMocks(): void {
       };
     }
     const profile = buildProfile(user);
+    const up = user.userProfile;
     return {
       success: true,
       code: 200,
@@ -91,13 +99,13 @@ export function registerUserMocks(): void {
       data: {
         ...profile,
         userProfile: {
-          fullName: user.fullName,
-          avatar: user.avatar ?? null,
-          memorableName: "",
-          address: "",
-          dateOfBirth: null,
-          biography: "",
-          gender: "UNKNOWN",
+          fullName: up?.fullName ?? user.fullName,
+          memorableName: up?.memorableName ?? "",
+          avatar: up?.avatar ?? user.avatar ?? null,
+          address: up?.address ?? "",
+          dateOfBirth: up?.dateOfBirth ?? null,
+          biography: up?.biography ?? "",
+          gender: up?.gender ?? "UNKNOWN",
         },
         groups: groupCountFor(user.id),
         invites: 0,
@@ -121,18 +129,42 @@ export function registerUserMocks(): void {
     const fullName = bodyField(ctx, "fullName") ?? bodyField(ctx, "name");
     if (typeof fullName === "string" && fullName.trim() !== "") {
       user.fullName = fullName;
+      if (user.userProfile) user.userProfile.fullName = fullName;
     }
 
     const avatarField = bodyField(ctx, "avatar");
     if (typeof avatarField === "string") {
       user.avatar = avatarField;
+      if (user.userProfile) user.userProfile.avatar = avatarField;
     } else if (avatarField instanceof File) {
       user.avatar = `https://mock.avatar/${user.id}.jpg`;
+      if (user.userProfile) user.userProfile.avatar = user.avatar;
     }
     const avatarUrl = bodyField(ctx, "avatarUrl");
-    if (typeof avatarUrl === "string") user.avatar = avatarUrl;
+    if (typeof avatarUrl === "string") {
+      user.avatar = avatarUrl;
+      if (user.userProfile) user.userProfile.avatar = avatarUrl;
+    }
+
+    const memorableName = bodyField(ctx, "memorableName");
+    if (typeof memorableName === "string" && user.userProfile) {
+      user.userProfile.memorableName = memorableName;
+    }
+    const address = bodyField(ctx, "address");
+    if (typeof address === "string" && user.userProfile) {
+      user.userProfile.address = address;
+    }
+    const biography = bodyField(ctx, "biography");
+    if (typeof biography === "string" && user.userProfile) {
+      user.userProfile.biography = biography;
+    }
+    const dateOfBirth = bodyField(ctx, "dateOfBirth");
+    if (typeof dateOfBirth === "string" && user.userProfile) {
+      user.userProfile.dateOfBirth = dateOfBirth;
+    }
 
     const profile = buildProfile(user);
+    const up = user.userProfile;
     return {
       success: true,
       code: 200,
@@ -140,13 +172,13 @@ export function registerUserMocks(): void {
       data: {
         ...profile,
         userProfile: {
-          fullName: user.fullName,
-          avatar: user.avatar ?? null,
-          memorableName: "",
-          address: "",
-          dateOfBirth: null,
-          biography: "",
-          gender: "UNKNOWN",
+          fullName: up?.fullName ?? user.fullName,
+          memorableName: up?.memorableName ?? "",
+          avatar: up?.avatar ?? user.avatar ?? null,
+          address: up?.address ?? "",
+          dateOfBirth: up?.dateOfBirth ?? null,
+          biography: up?.biography ?? "",
+          gender: up?.gender ?? "UNKNOWN",
         },
         groups: groupCountFor(user.id),
         invites: 0,
@@ -263,15 +295,20 @@ export function registerUserMocks(): void {
       }
       const page = Number(ctx.query.get("page") ?? "1") || 1;
       const limit = Number(ctx.query.get("limit") ?? "10") || 10;
+      const logs = mockDb.authLogs.filter((l) => l.userId === id);
+      const totalItems = logs.length;
+      const totalPages = Math.ceil(totalItems / limit) || 0;
+      const start = (page - 1) * limit;
+      const data = logs.slice(start, start + limit);
       return {
         success: true,
         code: 200,
         message: "OK",
         data: {
-          data: [],
+          data,
           pagination: {
-            totalItems: 0,
-            totalPages: 0,
+            totalItems,
+            totalPages,
             currentPage: page,
             pageSize: limit,
           },
