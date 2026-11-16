@@ -10,6 +10,8 @@ export interface MockUser {
   fullName: string;
   groupId: string | null;
   password?: string;
+  avatar?: string | null;
+  providers?: { id: string; provider: string }[];
 }
 
 export interface MockInvite {
@@ -164,6 +166,11 @@ export function resetMockDb(): void {
       fullName: "Nguyễn Thanh Hà",
       groupId: "grp_demo",
       password: "DemoPass!123",
+      avatar: "https://mock.avatar/u1.png",
+      providers: [
+        { id: "acc_u1", provider: "USER" },
+        { id: "g_u1", provider: "GOOGLE" },
+      ],
     },
     // mock-seed
     {
@@ -172,6 +179,11 @@ export function resetMockDb(): void {
       fullName: "Nguyễn Thanh Hà",
       groupId: "grp_demo",
       password: "DemoPass!123",
+      avatar: "https://mock.avatar/owner_demo.png",
+      providers: [
+        { id: "acc_owner_demo", provider: "USER" },
+        { id: "g_owner_demo", provider: "GOOGLE" },
+      ],
     },
     // mock-seed
     {
@@ -180,6 +192,8 @@ export function resetMockDb(): void {
       fullName: "Người dùng demo",
       groupId: null,
       password: "DemoPass!123",
+      avatar: null,
+      providers: [{ id: "acc_u2", provider: "USER" }],
     },
     // mock-seed
     {
@@ -188,6 +202,8 @@ export function resetMockDb(): void {
       fullName: "Người dùng demo",
       groupId: null,
       password: "DemoPass!123",
+      avatar: null,
+      providers: [{ id: "acc_demo", provider: "USER" }],
     },
   ];
   mockDb.groups = [
