@@ -65,7 +65,7 @@
 | POST | /auth/link-google | Cookie | `{ token }` | `null` | |
 | POST | /auth/verify-password | Cookie | `{ password }` | `{ valid }` | |
 | POST | /auth/verify-google | Cookie | `{ token }` | `{ valid }` | |
-| DELETE | /auth/account | Cookie | `{ password? }` | `{ success }` | transfer ownership; delete group if no successor; revoke sessions |
+| DELETE | /auth/account | Cookie | `{ password? }` | `{ success }` | transfer ownership to closest remaining member (owner -> next by list order); if only 1 member remains, reject (409 `LAST_MEMBER`); revoke sessions |
 | POST | /auth/logout | Cookie | — | `null` | |
 | POST | /auth/refresh | Public | cookie refresh_token | `{ tokens }` | |
 
@@ -99,6 +99,8 @@
 | PATCH | /group-member/:membershipId | Cookie (OWNER) | `{ role }` (EDITOR/VIEWER; OWNER → 400) | `{ membershipId, role }` |
 | PATCH | /group-member/:groupId/change-leader | Cookie (OWNER) | `{ memberId }` | `{ ... }` |
 | DELETE | /group-member/:groupId/:memberId | Cookie (OWNER) | — | `null` |
+
+> **Shape alignment (flat):** `GET /group-family/:groupId` trả `groupMembers` theo shape **flat** (canonical FE contract): `{ membershipId, userId, name, role, pinnedMemberId }`. Backend hiện trả nested (`member.userProfile.{id,userId,fullName,avatar}` + `is*Leader` + không có `membershipId`) → cần align về flat hoặc FE adapter. Drop field `is*Leader` (F5).
 
 ### 3.5 Family (tree)
 
@@ -198,6 +200,7 @@ Existing: `GET /notifications`, `PATCH /notifications/:id/read`, `PATCH /notific
 | Soft-delete + restore photos (trash) | photos.md | New endpoints |
 | Activity list endpoint | activity.md | New |
 | Delete account transfers ownership | user.md | Implement |
+| Delete account when last member | user.md | Reject (409 `LAST_MEMBER`) — cannot delete if only 1 member remains |
 
 ## 8. Implementation order (suggested)
 
