@@ -169,16 +169,6 @@ export const apiClient = {
       method: "GET" as HttpMethod,
     },
   },
-  blog: {
-    upsert: `${API_PREFIX}/blog`,
-    list: `${API_PREFIX}/blog/list`,
-    get: (slug: string) => `${API_PREFIX}/blog/${slug}`,
-    delete: (slug: string) => `${API_PREFIX}/blog/${slug}`,
-  },
-  blogMedia: {
-    upload: `${API_PREFIX}/blog-media/upload`,
-    cleanup: `${API_PREFIX}/blog-media/cleanup`,
-  },
   events: {
     createEvent: { url: `${API_PREFIX}/events`, method: "POST" as HttpMethod },
     getAllEvents: { url: `${API_PREFIX}/events`, method: "GET" as HttpMethod },
