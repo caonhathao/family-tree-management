@@ -208,7 +208,7 @@ export function registerUserMocks(): void {
   registerMock(
     "POST",
     `${API_PREFIX}/users/:id/change-email`,
-    (ctx: MockRequestCtx) => changeEmailHandler(ctx, ctx.params.id) as any,
+    (ctx: MockRequestCtx) => changeEmailHandler(ctx, ctx.params.id) as never,
   );
 
   // POST /api/auth/change-email (frontend current endpoint)
@@ -218,7 +218,7 @@ export function registerUserMocks(): void {
     (ctx: MockRequestCtx) => {
       const caller = resolveUserId(ctx);
       const id = caller ?? mockDb.users[0]?.id ?? "";
-      return changeEmailHandler(ctx, id) as any;
+      return changeEmailHandler(ctx, id) as never;
     },
   );
 
