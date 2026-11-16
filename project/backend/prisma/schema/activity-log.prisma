@@ -13,19 +13,21 @@ enum ACTION_TYPE {
 }
 
 model ActivityLog {
-    id        String      @id @default(uuid()) @db.Uuid
-    familyId  String      @db.Uuid
-    family    Family      @relation(fields: [familyId], references: [id], onDelete: Cascade)
-    userId    String      @db.Uuid
-    user      User        @relation(fields: [userId], references: [id], onDelete: NoAction)
-    action    ACTION_TYPE
-    targetId  String      @db.Uuid
-    target    TARGET_TYPE
-    content   String
-    createdAt DateTime    @default(now())
+    id          String      @id @default(uuid()) @db.Uuid
+    groupId     String      @db.Uuid
+    actorId     String      @db.Uuid
+    actorName   String
+    action      String
+    actionType  ACTION_TYPE
+    targetId    String      @db.Uuid
+    targetLabel String
+    target      TARGET_TYPE
+    content     String
+    createdAt   DateTime    @default(now())
 
-    @@index([familyId])
-    @@index([userId])
+    user   User   @relation(fields: [actorId], references: [id], onDelete: NoAction)
+
+    @@index([groupId, createdAt, id])
     @@map("activity_log")
 }
 
