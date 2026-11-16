@@ -9,6 +9,10 @@ export interface IFamilyMemberDto {
   generation: number;
   positionX?: number;
   positionY?: number;
+  position?: { x: number; y: number } | null;
+  photoId?: string | null;
+  avatarUrl?: string;
+  status?: "ACTIVE" | "UNKNOWN";
   createdAt?: string;
 }
 
@@ -21,6 +25,7 @@ export interface IUpdateFamilyMemberDto {
   isAlive: boolean;
   biography?: string;
   generation: number;
+  photoId?: string | null;
 }
 
 export interface ResponseCreateFamilyMemberDto {
@@ -29,6 +34,7 @@ export interface ResponseCreateFamilyMemberDto {
   generation: string;
   isAlive: string;
   avatarUrl: string;
+  photoId?: string | null;
 }
 
 export interface ResponseUpdateFamilyMemberDto {
@@ -37,4 +43,12 @@ export interface ResponseUpdateFamilyMemberDto {
   generation: string;
   isAlive: string;
   avatarUrl: string;
+  photoId?: string | null;
 }
+
+// Back-compat aliases (FamilyMember -> Node).
+export type INodeDto = IFamilyMemberDto;
+export type INodeUpdateDto = IUpdateFamilyMemberDto;
+export type INodeCreateResponseDto = ResponseCreateFamilyMemberDto;
+export type INodeUpdateResponseDto = ResponseUpdateFamilyMemberDto;
+export type INode = IFamilyMemberDto;

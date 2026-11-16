@@ -19,7 +19,11 @@ export const FamilyMemberDtoSchema = z.object({
   generation: z.number(),
   positionX: z.number().nullable().optional(),
   positionY: z.number().nullable().optional(),
+  position: z.object({ x: z.number(), y: z.number() }).nullable().optional(),
+  photoId: z.string().nullable().optional(),
 });
+
+// Back-compat alias (FamilyMember -> Node).
 
 export const RelationshipDtoSchema = z.object({
   localId: z.string(),
@@ -36,6 +40,10 @@ export const FamilyDtoSchema = z.object({
 });
 
 export type IFamilyMemberDto = z.infer<typeof FamilyMemberDtoSchema>;
+
+// Back-compat aliases (FamilyMember -> Node).
+export type INodeDto = IFamilyMemberDto;
+export const NodeDtoSchema = FamilyMemberDtoSchema;
 export type IRelationshipDto = z.infer<typeof RelationshipDtoSchema>;
 export type IFamilyDto = z.infer<typeof FamilyDtoSchema>;
 export type IBiographyContent = z.infer<typeof BiographyContentSchema>;

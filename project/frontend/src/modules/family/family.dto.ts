@@ -51,6 +51,7 @@ export interface IResponseFamilyDto {
   };
   _count: {
     familyMembers: true;
+    nodes: true;
     albums: true;
     events: true;
   };

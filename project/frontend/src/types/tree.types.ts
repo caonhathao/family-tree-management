@@ -2,27 +2,46 @@ export type TreeMemberStatus = "ACTIVE" | "UNKNOWN";
 
 export type TreeRelationshipKind = "PARENT" | "SPOUSE";
 
-export interface ITreeMember {
+export interface INode {
   id: string;
+  treeId?: string;
+  userId?: string | null;
   fullName: string;
   gender: string;
+  status: "ACTIVE" | "UNKNOWN";
   dateOfBirth?: string;
   dateOfDeath?: string;
   isAlive?: boolean;
   biography?: string;
   avatarUrl?: string;
-  photoId?: string;
-  status: "ACTIVE" | "UNKNOWN";
+  photoId?: string | null;
+  generation?: number;
+  position?: { x: number; y: number } | null;
   parentId?: string;
   spouseId?: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
+
+// Back-compat aliases (FamilyMember -> Node).
+export type ITreeMember = INode;
+export type ITreeNode = INode;
+export type Node = INode;
 
 export interface ITreeRelationship {
   id: string;
+  treeId?: string;
   fromId: string;
   toId: string;
+  fromNodeId?: string;
+  toNodeId?: string;
   kind: "PARENT" | "SPOUSE";
+  type?: "PARENT" | "SPOUSE" | "CHILD";
 }
+
+// Back-compat aliases (Relationship).
+export type IRelationship = ITreeRelationship;
+export type Relationship = ITreeRelationship;
 
 export interface IGroupMemberEntry {
   membershipId: string;
@@ -35,6 +54,7 @@ export interface ITreeData {
   familyId: string;
   groupId: string;
   members: ITreeMember[];
+  nodes?: ITreeMember[];
   relationships: ITreeRelationship[];
   positions: Record<string, { x: number; y: number }>;
   generation: number;

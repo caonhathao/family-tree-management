@@ -2,7 +2,7 @@ import { HttpMethod } from "./http.client";
 
 export const API_PREFIX = "/api";
 
-export const apiClient = {
+const apiClientBase = {
   auth: {
     me: { url: `${API_PREFIX}/auth/me`, method: "GET" as HttpMethod },
     register: {
@@ -380,4 +380,18 @@ export const apiClient = {
   health: {
     check: `${API_PREFIX}/health-check`,
   },
+} as const;
+
+export type ApiClient = typeof apiClientBase & {
+  tree: (typeof apiClientBase)["family"];
+  node: (typeof apiClientBase)["family"];
+  nodes: (typeof apiClientBase)["family"];
 };
+
+export const apiClient: ApiClient = apiClientBase as ApiClient;
+
+const _apiClientAny = apiClient as Record<string, unknown>;
+const _familyAny = apiClient.family as unknown;
+_apiClientAny.tree = _familyAny;
+_apiClientAny.node = _familyAny;
+_apiClientAny.nodes = _familyAny;

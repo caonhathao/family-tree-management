@@ -62,6 +62,12 @@ export function registerFamilyMocks(): void {
         tree = emptyTree();
         mockDb.families[groupId] = tree;
       }
+      const members = (tree.members ?? []).map((m: any) => ({
+        ...m,
+        generation: m.generation ?? tree.generation ?? 1,
+        position: (tree.positions ?? {})[m.id] ?? m.position ?? null,
+        photoId: m.photoId ?? null,
+      }));
       return {
         success: true,
         code: 200,
@@ -69,7 +75,8 @@ export function registerFamilyMocks(): void {
         data: {
           id: `fam_${groupId}`,
           groupId,
-          members: tree.members,
+          members,
+          nodes: members,
           relationships: tree.relationships,
           generation: tree.generation,
           positions: tree.positions,
@@ -91,9 +98,18 @@ export function registerFamilyMocks(): void {
         mockDb.families[groupId] = tree;
       }
       const q = (ctx.query.get("q") ?? "").trim().toLowerCase();
-      const members = q
-        ? tree.members.filter((m) => m.fullName.toLowerCase().includes(q))
-        : tree.members;
+      const members = (
+        q
+          ? tree.members.filter((m: any) =>
+              m.fullName.toLowerCase().includes(q),
+            )
+          : tree.members
+      ).map((m: any) => ({
+        ...m,
+        generation: m.generation ?? tree.generation ?? 1,
+        position: (tree.positions ?? {})[m.id] ?? m.position ?? null,
+        photoId: m.photoId ?? null,
+      }));
       return {
         success: true,
         code: 200,
@@ -346,7 +362,18 @@ export function registerFamilyMocks(): void {
           tree: {
             id: `fam_${groupId}`,
             groupId,
-            members: tree.members,
+            members: (tree.members ?? []).map((m: any) => ({
+              ...m,
+              generation: m.generation ?? tree.generation ?? 1,
+              position: (tree.positions ?? {})[m.id] ?? m.position ?? null,
+              photoId: m.photoId ?? null,
+            })),
+            nodes: (tree.members ?? []).map((m: any) => ({
+              ...m,
+              generation: m.generation ?? tree.generation ?? 1,
+              position: (tree.positions ?? {})[m.id] ?? m.position ?? null,
+              photoId: m.photoId ?? null,
+            })),
             relationships: tree.relationships,
             positions: tree.positions,
             generation: tree.generation,
