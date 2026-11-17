@@ -27,9 +27,7 @@ import { PinMemberDto } from './dto/pin-member.dto';
 import { AtGuard } from '../auth/guards/auth.guard';
 import { HttpStatus } from 'src/common/constants/api';
 import {
-  DeletedGroupResponse,
   GroupDetailResponse,
-  GroupListResponse,
   GroupResponse,
   JoinGroupResponse,
   QuitGroupResponse,
@@ -112,49 +110,9 @@ export class GroupFamilyController {
     });
   }
 
-  @Get()
-  @UseGuards(AtGuard)
-  @ApiOperation({ summary: 'Get all group families for current user' })
-  @ApiResponse({
-    status: 200,
-    description: 'Group families retrieved successfully',
-  })
-  @ApiResponse({ status: 401, description: 'Unauthorized' })
-  async getAllGroupFamilies(
-    @GetCurrentUserId() userId: string,
-  ): Promise<GroupListResponse> {
-    const groupFamilies = await this.groupFamilyService.getAll(userId);
-    return ResponseFactory.success({
-      data: groupFamilies,
-      message: ValidMessageResponse.GETTED,
-    });
-  }
-
-  @Delete(':id')
-  @UseGuards(AtGuard)
-  @ApiOperation({ summary: 'Destroy a group family (leader only)' })
-  @ApiParam({ name: 'id', description: 'Group family ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Group family deleted successfully',
-  })
-  @ApiResponse({ status: 403, description: 'Forbidden' })
-  @ApiResponse({ status: 404, description: 'Group family not found' })
-  @ApiResponse({ status: 401, description: 'Unauthorized' })
-  async destroyGroupFamily(
-    @GetCurrentUserId() userId: string,
-    @Param('id') groupId: string,
-  ): Promise<DeletedGroupResponse> {
-    const result = await this.groupFamilyService.delete(userId, groupId);
-    return ResponseFactory.success({
-      data: result,
-      message: ValidMessageResponse.DELETED,
-    });
-  }
-
   @Delete(':id/quit')
   @UseGuards(AtGuard)
-  @ApiOperation({ summary: 'Quit a group family (viewer only)' })
+  @ApiOperation({ summary: 'Quit a group family ' })
   @ApiParam({ name: 'id', description: 'Group family ID' })
   @ApiResponse({
     status: 200,
