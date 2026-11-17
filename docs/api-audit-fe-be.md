@@ -10,7 +10,6 @@ Muc dich: liet ke API FE goi ma BE chua co hoac khac path/method, kem muc dich s
 ## 2. Tree
 | FE endpoint | Method | Muc dich | BE status |
 |---|---|---|---|
-| `/tree/:groupId` | GET/PUT | Lay/cap nhat thong tin cay gia pha theo group | OK (BE: `/family/:groupId`) |
 | `/tree/:groupId/members` | GET | Tim kiem node thanh vien trong cay | Thieu |
 | `/tree/:groupId/changes` | POST | Dong bo thay doi cay (them/sua/xoa node, quan he, layout) | Thieu |
 | `/tree/:groupId/members/:memberId/photo` | PATCH | Gan anh dai dien cho node | Thieu |
