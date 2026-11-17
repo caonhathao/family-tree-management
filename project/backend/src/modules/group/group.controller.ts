@@ -18,6 +18,7 @@ import {
   ApiQuery,
 } from '@nestjs/swagger';
 import { GroupFamilyService } from './group.service';
+import { MemberService } from '../members/members.service';
 import { GetCurrentUserId } from 'src/common/decorators/get-user-id.decorator';
 import { ResponseFactory } from 'src/common/factories/response.factory';
 import { ValidMessageResponse } from 'src/common/messages/messages.response';
@@ -25,6 +26,10 @@ import { UpdateGroupFamilyDto } from './dto/update-group.dto';
 import { CreateGroupFamilyDto } from './dto/create-group.dto';
 import { PinMemberDto } from './dto/pin-member.dto';
 import { AtGuard } from '../auth/guards/auth.guard';
+import { GroupLeaderGuard } from 'src/common/guards/leader.guard';
+import { IsLeader } from 'src/common/decorators/leader.decorator';
+import { RolesGuard } from 'src/common/guards/roles.guard';
+import { UpdateGroupMemberDto } from '../members/dto/update-group-member.dto';
 import { HttpStatus } from 'src/common/constants/api';
 import {
   GroupDetailResponse,
@@ -37,7 +42,10 @@ import {
 @ApiBearerAuth()
 @Controller('group-family')
 export class GroupFamilyController {
-  constructor(private readonly groupFamilyService: GroupFamilyService) {}
+  constructor(
+  private readonly groupFamilyService: GroupFamilyService,
+  private readonly memberService: MemberService,
+) {}
 
   @Post()
   @UseGuards(AtGuard)
@@ -175,6 +183,21 @@ export class GroupFamilyController {
     return ResponseFactory.success({
       code: HttpStatus.OK,
       data: groupFamily,
+      message: ValidMessageResponse.UPDATED,
+    });
+  }
+
+  @Patch(':groupId/transfer-ownership')
+  @UseGuards(AtGuard, RolesGuard, GroupLeaderGuard)
+  @IsLeader()
+  async transferOwnership(
+    @GetCurrentUserId() userId: string,
+    @Param('groupId') groupId: string,
+    @Body() data: UpdateGroupMemberDto,
+  ) {
+    const result = await this.memberService.changeLeader(userId, groupId, data);
+    return ResponseFactory.success({
+      data: result,
       message: ValidMessageResponse.UPDATED,
     });
   }

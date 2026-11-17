@@ -5,5 +5,6 @@ import { MemberService } from './members.service';
 @Module({
   controllers: [MemberController],
   providers: [MemberService],
+  exports: [MemberService],
 })
 export class GroupMemberModule {}
