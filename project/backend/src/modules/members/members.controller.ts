@@ -31,7 +31,7 @@ import { MemberService } from './members.service';
 @ApiBearerAuth()
 @UseGuards(AtGuard, RolesGuard, GroupLeaderGuard)
 @Controller('group-member')
-export class GroupMemberController {
+export class MemberController {
   constructor(private readonly memberService: MemberService) {}
 
   @Patch(':groupId')

@@ -164,7 +164,7 @@ export class AuthController {
     return ResponseFactory.success({
       data: user,
       code: HttpStatus.OK,
-      message: ValidMessageResponse.LOGIN,
+      message: ValidMessageResponse.UPDATED,
     });
   }
 
@@ -181,7 +181,7 @@ export class AuthController {
     return ResponseFactory.success({
       data: user,
       code: HttpStatus.OK,
-      message: ValidMessageResponse.LOGIN,
+      message: ValidMessageResponse.GETTED,
     });
   }
 
@@ -194,7 +194,7 @@ export class AuthController {
     @GetCurrentUserId() userId: string,
     @Body() data: CreateBaseAuthDto,
   ): Promise<IAuthActionResponse> {
-    const result = await this.authService.createBaseAuth(data, userId);
+    const result = await this.authService.createBaseAuth(userId, data);
 
     return ResponseFactory.success({
       data: result,

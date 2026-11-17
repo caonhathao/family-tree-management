@@ -6,10 +6,10 @@ export class CreateBaseAuthDto {
   @ApiProperty({ example: 'password' })
   @IsString()
   @MinLength(6, { message: InvalidMessageResponse.PASSWORD_MIN })
-  password: string;
+  password: string = '';
 
   @ApiProperty({ example: 'password' })
   @IsString()
   @IsNotEmpty({ message: InvalidMessageResponse.PASSWORD_MIN })
-  confirmPassword: string;
+  confirmPassword: string = '';
 }

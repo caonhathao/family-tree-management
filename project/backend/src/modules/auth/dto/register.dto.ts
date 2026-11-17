@@ -18,6 +18,11 @@ export class RegisterDto {
   @MinLength(6, { message: InvalidMessageResponse.PASSWORD_MIN })
   password: string = '';
 
+  @ApiProperty({ example: 'confirm password' })
+  @IsString()
+  @MinLength(6, { message: InvalidMessageResponse.PASSWORD_MIN })
+  confirmPassword: string = '';
+
   @ApiProperty({ example: 'John Deep' })
   @IsString()
   @IsNotEmpty({ message: InvalidMessageResponse.NAME_EMPTY })

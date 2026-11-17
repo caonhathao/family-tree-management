@@ -14,7 +14,7 @@ import { TransformInterceptor } from './common/interceptors/transform.intercepto
 import { CloudinaryModule } from './common/config/cloudinary/cloudinary.module';
 import { GroupFamilyModule } from './modules/group/group.module';
 import { UserModule } from './modules/users/user.module';
-import { GroupMemberModule } from './modules/group-members/group-members.module';
+import { GroupMemberModule } from './modules/members/members.module';
 import { InviteModule } from './modules/invite/invite.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { TaskModule } from './schedule/task-schedule.module';
