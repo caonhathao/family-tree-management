@@ -1,27 +1,27 @@
 import { MEMBER_ROLE } from '@prisma/client';
 import { StatusCode } from 'src/common/constants/api';
 
-export interface GroupMemberData {
+export interface IGroupMemberData {
   id: string;
   groupId: string;
   memberId: string;
   role: MEMBER_ROLE;
 }
 
-export interface GroupMemberResponse {
+export interface IGroupMemberResponse {
   success: boolean;
   message: string;
-  data: GroupMemberData;
+  data: IGroupMemberData;
   code: StatusCode;
 }
 
-export interface RemoveMemberData {
+export interface IRemoveMemberData {
   count: number;
 }
 
-export interface RemoveMemberResponse {
+export interface IRemoveMemberResponse {
   success: boolean;
   message: string;
-  data: RemoveMemberData;
+  data: IRemoveMemberData;
   code: StatusCode;
 }
