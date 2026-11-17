@@ -7,12 +7,12 @@ import { PrismaModule } from './prisma/prisma.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { envValidationSchema } from './common/config/env/env';
 import config from './common/config/env/config';
-import { FamilyModule } from './modules/family/family.module';
+import { FamilyModule } from './modules/tree/tree.module';
 import { EnvConfigModule } from './common/config/env/env-config.module';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
 
 import { CloudinaryModule } from './common/config/cloudinary/cloudinary.module';
-import { GroupFamilyModule } from './modules/group-family/group-family.module';
+import { GroupFamilyModule } from './modules/group/group.module';
 import { UserModule } from './modules/users/user.module';
 import { GroupMemberModule } from './modules/group-members/group-members.module';
 import { InviteModule } from './modules/invite/invite.module';

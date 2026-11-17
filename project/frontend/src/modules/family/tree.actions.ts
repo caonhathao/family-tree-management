@@ -51,9 +51,9 @@ export async function getFamilyTreeAction(
 ): Promise<ITreeData | null> {
   try {
     const familyRes = await apiRequest<FamilyRead>(
-      apiClient.family.getFamily.url(groupId),
+      apiClient.tree.getFamily.url(groupId),
       {
-        method: apiClient.family.getFamily.method,
+        method: apiClient.tree.getFamily.method,
       },
     );
     const groupRes = await apiRequest<GroupRead>(
@@ -130,9 +130,9 @@ export async function searchMembersAction(
 ): Promise<ITreeMember[]> {
   try {
     const res = await apiRequest<ITreeMember[]>(
-      apiClient.family.searchMembers.url(groupId),
+      apiClient.tree.searchMembers.url(groupId),
       {
-        method: apiClient.family.searchMembers.method,
+        method: apiClient.tree.searchMembers.method,
         query: { q },
       },
     );
@@ -161,8 +161,8 @@ export async function applyChangesAction(
       generation: number;
       idMap?: Record<string, string>;
       tree?: FamilyRead;
-    }>(apiClient.family.applyChanges.url(groupId), {
-      method: apiClient.family.applyChanges.method,
+    }>(apiClient.tree.applyChanges.url(groupId), {
+      method: apiClient.tree.applyChanges.method,
       body: req,
     });
 
@@ -222,9 +222,9 @@ export async function assignPhotoAction(
 ) {
   try {
     const res = await apiRequest<{ memberId: string; photoId: string }>(
-      apiClient.family.assignPhoto.url(groupId, memberId),
+      apiClient.tree.assignPhoto.url(groupId, memberId),
       {
-        method: apiClient.family.assignPhoto.method,
+        method: apiClient.tree.assignPhoto.method,
         body: { photoId },
       },
     );

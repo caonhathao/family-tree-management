@@ -11,9 +11,9 @@ export async function GetFamilyData(
 ): Promise<IDraftFamilyData | ApiResponse<IDraftFamilyData, unknown>> {
   try {
     const res = await apiRequest<IDraftFamilyData>(
-      apiClient.family.getFamily.url(groupId),
+      apiClient.tree.getFamily.url(groupId),
       {
-        method: apiClient.family.getFamily.method,
+        method: apiClient.tree.getFamily.method,
       },
     );
 

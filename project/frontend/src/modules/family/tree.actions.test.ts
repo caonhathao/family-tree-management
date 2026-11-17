@@ -47,8 +47,8 @@ describe("tree actions", () => {
     const tree = await getFamilyTreeAction("grp_demo");
     expect(apiRequest).toHaveBeenNthCalledWith(
       1,
-      apiClient.family.getFamily.url("grp_demo"),
-      expect.objectContaining({ method: apiClient.family.getFamily.method }),
+      apiClient.tree.getFamily.url("grp_demo"),
+      expect.objectContaining({ method: apiClient.tree.getFamily.method }),
     );
     expect(tree).not.toBeNull();
     expect(tree?.familyId).toBe("fam_demo");
@@ -134,9 +134,9 @@ describe("tree actions", () => {
     } as never);
     const members = await searchMembersAction("grp_demo", "A");
     expect(apiRequest).toHaveBeenCalledWith(
-      apiClient.family.searchMembers.url("grp_demo"),
+      apiClient.tree.searchMembers.url("grp_demo"),
       expect.objectContaining({
-        method: apiClient.family.searchMembers.method,
+        method: apiClient.tree.searchMembers.method,
         query: { q: "A" },
       }),
     );
