@@ -8,14 +8,14 @@ Chi liet ke cac API ma FE goi (theo `project/frontend/src/lib/api/api-client.lib
 |---|---|---|
 | `/auth/forgot-password` | POST | Thieu |
 
-## 2. Family
+## 2. Tree (family tree) — FE dung `tree`/`node`, BE hien tai van `family`
 
-| FE endpoint | Method | FE gui / FE can nhan | BE status |
+| FE endpoint (desired) | Method | FE gui / FE can nhan | BE status |
 |---|---|---|---|
-| `/family/:groupId` | GET / PUT | Da co (getFamily/updateFamily) — khong nam audit | OK |
-| `/family/:groupId/members` | GET | Query `?q=` (searchMembers). FE can tra ve `ITreeMember[]` (id, name, fullName, birthDate, gender, phone, email, photoUrl, generation, position...) | Thieu (searchMembers) |
-| `/family/:groupId/changes` | POST | Body `{ familyId, baseGeneration, operations[] }`. `operations` la ChangeOperation union: `MEMBER_CREATE` (clientRef + data member), `MEMBER_UPDATE` (id + partial member), `RELATION_CREATE` (clientRef, fromId, toId, kind), `RELATION_DELETE` (id), `LAYOUT_SAVE` (positions[]). FE can nhan `{ generation, idMap?: Record<string,string>, tree?: FamilyRead }` de map clientRef -> server id va render lai tree. Xung dot generation tra 409 voi `currentGeneration` | Thieu (applyChanges) |
-| `/family/:groupId/members/:memberId/photo` | PATCH | Body `{ photoId }`. FE can `{ memberId, photoId }` de gan avatar cho member | Thieu (assignPhoto) |
+| `/tree/:groupId` | GET / PUT | Da co (getFamily/updateFamily) — khong nam audit | OK (BE: `/family/:groupId`) |
+| `/tree/:groupId/members` | GET | Query `?q=` (searchMembers). FE can tra ve node list `ITreeMember[]` | Thieu (BE: `/family/:groupId/members`) |
+| `/tree/:groupId/changes` | POST | Body `{ familyId/treeId, baseGeneration, operations[] }` (MEMBER_CREATE/UPDATE, RELATION_CREATE/DELETE, LAYOUT_SAVE). FE can nhan `{ generation, idMap?, tree? }` | Thieu (BE: `/family/:groupId/changes`) |
+| `/tree/:groupId/members/:memberId/photo` (hoac `/node/:nodeId/photo`) | PATCH | Body `{ photoId }`. FE can `{ nodeId, photoId }` de gan avatar cho node | Thieu (BE: `/family/:groupId/members/:memberId/photo`) |
 
 ## 3. Group Family
 
