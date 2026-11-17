@@ -1,105 +1,62 @@
 # API Audit: Frontend wants vs Backend provides
 
-Chi liet ke cac API ma FE goi (theo `project/frontend/src/lib/api/api-client.lib.ts`) ma BE hien **khong co** hoac **khac path/method**. Cac API khop nhau da loai bo.
+Muc dich: liet ke API FE goi ma BE chua co hoac khac path/method, kem muc dich su dung.
 
 ## 1. Auth
-
-| FE endpoint | Method | BE status |
-|---|---|---|
-| `/auth/forgot-password` | POST | Thieu |
-
-## 2. Tree (family tree) — FE dung `tree`/`node`, BE hien tai van `family`
-
-| FE endpoint (desired) | Method | FE gui / FE can nhan | BE status |
+| FE endpoint | Method | Muc dich | BE status |
 |---|---|---|---|
-| `/tree/:groupId` | GET / PUT | Da co (getFamily/updateFamily) — khong nam audit | OK (BE: `/family/:groupId`) |
-| `/tree/:groupId/members` | GET | Query `?q=` (searchMembers). FE can tra ve node list `ITreeMember[]` | Thieu (BE: `/family/:groupId/members`) |
-| `/tree/:groupId/changes` | POST | Body `{ familyId/treeId, baseGeneration, operations[] }` (MEMBER_CREATE/UPDATE, RELATION_CREATE/DELETE, LAYOUT_SAVE). FE can nhan `{ generation, idMap?, tree? }` | Thieu (BE: `/family/:groupId/changes`) |
-| `/tree/:groupId/members/:memberId/photo` (hoac `/node/:nodeId/photo`) | PATCH | Body `{ photoId }`. FE can `{ nodeId, photoId }` de gan avatar cho node | Thieu (BE: `/family/:groupId/members/:memberId/photo`) |
+| `/auth/forgot-password` | POST | Gui email reset mat khau | Thieu |
+
+## 2. Tree
+| FE endpoint | Method | Muc dich | BE status |
+|---|---|---|---|
+| `/tree/:groupId` | GET/PUT | Lay/cap nhat thong tin cay gia pha theo group | OK (BE: `/family/:groupId`) |
+| `/tree/:groupId/members` | GET | Tim kiem node thanh vien trong cay | Thieu |
+| `/tree/:groupId/changes` | POST | Dong bo thay doi cay (them/sua/xoa node, quan he, layout) | Thieu |
+| `/tree/:groupId/members/:memberId/photo` | PATCH | Gan anh dai dien cho node | Thieu |
 
 ## 3. Group Family
-
-| FE endpoint | Method | FE gui / FE can nhan | BE status |
+| FE endpoint | Method | Muc dich | BE status |
 |---|---|---|---|
-| `/group-family/:groupId/transfer-ownership` | PATCH | Body `{ newOwnerId }`. FE can `{ groupId, newOwnerId }` de chuyen quyen so huu | Thieu (transfer-ownership) |
+| `/group-family/:groupId/transfer-ownership` | PATCH | Chuyen quyen so huu group | Thieu |
 
 ## 4. User
-
-| FE endpoint | Method | FE gui / FE can nhan | BE status |
+| FE endpoint | Method | Muc dich | BE status |
 |---|---|---|---|
-| `/users/:userId/change-email` | POST | Body `{ newEmail }`. FE can `{ userId, email }` (hoac message success). Mismatch path — BE cung cap `/auth/change-email` | Path mismatch |
+| `/users/:userId/change-email` | POST | Doi email nguoi dung | Path mismatch |
 
 ## 5. Group Member
-
-| FE endpoint | Method | FE gui / FE can nhan | BE status |
+| FE endpoint | Method | Muc dich | BE status |
 |---|---|---|---|
-| `/group-member/:membershipId` | PATCH | Body `{ role }` (`EDITOR`/`VIEWER`; khong cho `OWNER`). FE can `{ membershipId, role }`. Mismatch path — BE cung cap `/group-member/:groupId` | Path mismatch |" oldString">
-## 3. Group Family
+| `/group-member/:membershipId` | PATCH | Doi vai tro thanh vien trong group | Path mismatch |
 
-| FE endpoint | Method | BE status |
-|---|---|---|
-| `/group-family/:groupId/transfer-ownership` | PATCH | Thieu |
+## 6. Albums
+| FE endpoint | Method | Muc dich | BE status |
+|---|---|---|---|
+| `/albums` | GET/POST | Liet ke/tao album anh | Thieu module |
+| `/albums/:id` | GET/DELETE | Xem/xoa album | Thieu module |
 
-## 4. User
-
-| FE endpoint | Method | BE status |
-|---|---|---|
-| `/users/:userId/change-email` | POST | Path mismatch — BE cung cap `/auth/change-email` |
-
-## 5. Group Member
-
-| FE endpoint | Method | BE status |
-|---|---|---|
-| `/group-member/:membershipId` | PATCH | Path mismatch — BE cung cap `/group-member/:groupId` |
-
-| FE endpoint | Method | BE status |
-|---|---|---|
-| `/group-family/:groupId/transfer-ownership` | PATCH | Thieu |
-
-## 4. User
-
-| FE endpoint | Method | BE status |
-|---|---|---|
-| `/users/:userId/change-email` | POST | Path mismatch — BE cung cap `/auth/change-email` |
-
-## 5. Group Member
-
-| FE endpoint | Method | BE status |
-|---|---|---|
-| `/group-member/:membershipId` | PATCH | Path mismatch — BE cung cap `/group-member/:groupId` |
-
-## 6. Albums (toan bo module thieu o BE)
-
-| FE endpoint | Method |
-|---|---|
-| `/albums` | GET / POST |
-| `/albums/:id` | GET / DELETE |
-
-## 7. Photos (toan bo module thieu o BE)
-
-| FE endpoint | Method |
-|---|---|
-| `/photos/upload` | POST |
-| `/photos/:id` | PATCH / DELETE |
-| `/photos/:id/restore` | POST |
-| `/photos/:id/permanent` | DELETE |
-| `/photos/:id/assign` | PATCH |
+## 7. Photos
+| FE endpoint | Method | Muc dich | BE status |
+|---|---|---|---|
+| `/photos/upload` | POST | Tai anh len | Thieu module |
+| `/photos/:id` | PATCH/DELETE | Sua/xoa anh | Thieu module |
+| `/photos/:id/restore` | POST | Khoi phuc anh da xoa | Thieu module |
+| `/photos/:id/permanent` | DELETE | Xoa vinh vien anh | Thieu module |
+| `/photos/:id/assign` | PATCH | Gan anh vao node/member | Thieu module |
 
 ## 8. Activity
-
-| FE endpoint | Method |
-|---|---|
-| `/groups/:groupId/activity` | GET |
+| FE endpoint | Method | Muc dich | BE status |
+|---|---|---|---|
+| `/groups/:groupId/activity` | GET | Lich su hoat dong cua group | Thieu module |
 
 ## 9. Trash
-
-| FE endpoint | Method |
-|---|---|
-| `/groups/:groupId/trash` (va `/trash`) | GET |
-| `/trash/:photoId` | DELETE |
+| FE endpoint | Method | Muc dich | BE status |
+|---|---|---|---|
+| `/groups/:groupId/trash` | GET | Danh sach anh da xoa | Thieu module |
+| `/trash/:photoId` | DELETE | Xoa vinh vien anh trong trash | Thieu module |
 
 ## Tong ket
-
-- Thieu hoan toan module: Albums, Photos, Activity, Trash.
-- Thieu endpoint le: Auth forgot-password; Family members/changes/assignPhoto; GroupFamily transfer-ownership.
+- Thieu module: Albums, Photos, Activity, Trash.
+- Thieu endpoint le: Auth forgot-password; Tree members/changes/assignPhoto; GroupFamily transfer-ownership.
 - Mismatch path: User change-email; GroupMember updateRole.
