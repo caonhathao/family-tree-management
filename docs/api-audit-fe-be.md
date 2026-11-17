@@ -15,10 +15,10 @@ Muc dich: liet ke API FE goi ma BE chua co hoac khac path/method, kem muc dich s
 | `/tree/:groupId/changes` | POST | Dong bo thay doi cay (them/sua/xoa node, quan he, layout) | Thieu |
 | `/tree/:groupId/members/:memberId/photo` | PATCH | Gan anh dai dien cho node | Thieu |
 
-## 3. Group Family
-| FE endpoint | Method | Muc dich | BE status |
-|---|---|---|---|
-| `/group-family/:groupId/transfer-ownership` | PATCH | Chuyen quyen so huu group | Thieu |
+## 3. Group Family / Members (transfer ownership)
+| FE endpoint | Method | Muc dich | BE tuong duong | BE status |
+|---|---|---|---|---|
+| `/group-family/:groupId/transfer-ownership` | PATCH | Chuyen quyen so huu group | `/members/leader/:groupId` (changeGroupMemberLeader) | Co the dung lai (khac path) |
 
 ## 4. User
 | FE endpoint | Method | Muc dich | BE status |
