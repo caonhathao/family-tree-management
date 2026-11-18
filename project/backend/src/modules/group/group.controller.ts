@@ -38,14 +38,14 @@ import {
   QuitGroupResponse,
 } from './types/group-response.type';
 
-@ApiTags('group-family')
+@ApiTags('group')
 @ApiBearerAuth()
-@Controller('group-family')
+@Controller('group')
 export class GroupFamilyController {
   constructor(
-  private readonly groupFamilyService: GroupFamilyService,
-  private readonly memberService: MemberService,
-) {}
+    private readonly groupFamilyService: GroupFamilyService,
+    private readonly memberService: MemberService,
+  ) {}
 
   @Post()
   @UseGuards(AtGuard)
@@ -189,6 +189,18 @@ export class GroupFamilyController {
 
   @Patch(':groupId/transfer-ownership')
   @UseGuards(AtGuard, RolesGuard, GroupLeaderGuard)
+  @ApiOperation({ summary: 'Change group leader' })
+  @ApiParam({ name: 'groupId', description: 'Group ID' })
+  @ApiResponse({
+    status: 200,
+    description: 'Group leader changed successfully',
+  })
+  @ApiResponse({
+    status: 403,
+    description: 'Forbidden - Only current leader can change leader',
+  })
+  @ApiResponse({ status: 404, description: 'Group or member not found' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
   @IsLeader()
   async transferOwnership(
     @GetCurrentUserId() userId: string,

@@ -43,8 +43,8 @@ model Node {
     dateOfBirth DateTime?
     dateOfDeath DateTime?
     isAlive     Boolean     @default(true)
-    photoId     String?     @db.Uuid
-    photo       Photo?      @relation(fields: [photoId], references: [id], onDelete: Cascade)
+    mediaId     String?     @db.Uuid
+    Media       Media?      @relation(fields: [mediaId], references: [id], onDelete: Cascade)
     generation  Int
     position    Json?
 

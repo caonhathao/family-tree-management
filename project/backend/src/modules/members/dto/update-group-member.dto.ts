@@ -10,7 +10,7 @@ export class UpdateGroupMemberDto {
   })
   @IsUUID('all', { message: InvalidMessageResponse.ID_INVAILD })
   @IsNotEmpty({ message: InvalidMessageResponse.ID_EMPTY })
-  id: string;
+  id: string = '';
 
   @ApiProperty({
     description: 'New role for the member',

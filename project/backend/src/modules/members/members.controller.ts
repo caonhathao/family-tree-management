@@ -27,10 +27,10 @@ import {
 } from './types/member-response.type';
 import { MemberService } from './members.service';
 
-@ApiTags('group-member')
+@ApiTags('member')
 @ApiBearerAuth()
 @UseGuards(AtGuard, RolesGuard, GroupLeaderGuard)
-@Controller('group-member')
+@Controller('member')
 export class MemberController {
   constructor(private readonly memberService: MemberService) {}
 
@@ -54,32 +54,6 @@ export class MemberController {
     @Body() data: UpdateGroupMemberDto,
   ): Promise<IGroupMemberResponse> {
     const result = await this.memberService.updateRole(userId, groupId, data);
-    return ResponseFactory.success({
-      data: result,
-      message: ValidMessageResponse.UPDATED,
-    });
-  }
-
-  @Patch('leader/:groupId')
-  @ApiOperation({ summary: 'Change group leader' })
-  @ApiParam({ name: 'groupId', description: 'Group ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Group leader changed successfully',
-  })
-  @ApiResponse({
-    status: 403,
-    description: 'Forbidden - Only current leader can change leader',
-  })
-  @ApiResponse({ status: 404, description: 'Group or member not found' })
-  @ApiResponse({ status: 401, description: 'Unauthorized' })
-  @IsLeader()
-  async changeGroupMemberLeader(
-    @GetCurrentUserId() userId: string,
-    @Param('groupId') groupId: string,
-    @Body() data: UpdateGroupMemberDto,
-  ): Promise<IGroupMemberResponse> {
-    const result = await this.memberService.changeLeader(userId, groupId, data);
     return ResponseFactory.success({
       data: result,
       message: ValidMessageResponse.UPDATED,
