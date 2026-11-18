@@ -17,7 +17,7 @@ import {
   ApiBearerAuth,
   ApiQuery,
 } from '@nestjs/swagger';
-import { GroupFamilyService } from './group.service';
+import { GroupService } from './group.service';
 import { MemberService } from '../members/members.service';
 import { GetCurrentUserId } from 'src/common/decorators/get-user-id.decorator';
 import { ResponseFactory } from 'src/common/factories/response.factory';
@@ -41,9 +41,9 @@ import {
 @ApiTags('group')
 @ApiBearerAuth()
 @Controller('group')
-export class GroupFamilyController {
+export class GroupController {
   constructor(
-    private readonly groupFamilyService: GroupFamilyService,
+    private readonly groupService: GroupService,
     private readonly memberService: MemberService,
   ) {}
 
@@ -62,7 +62,7 @@ export class GroupFamilyController {
   ): Promise<GroupResponse> {
     // console.log('userId:', userId);
     // console.log('data:', data);
-    const groupFamily = await this.groupFamilyService.create(userId, data);
+    const groupFamily = await this.groupService.create(userId, data);
     return ResponseFactory.success({
       data: groupFamily,
       code: HttpStatus.CREATED,
@@ -86,11 +86,7 @@ export class GroupFamilyController {
     @Param('id') groupId: string,
     @Body() data: UpdateGroupFamilyDto,
   ): Promise<GroupResponse> {
-    const groupFamily = await this.groupFamilyService.update(
-      userId,
-      groupId,
-      data,
-    );
+    const groupFamily = await this.groupService.update(userId, groupId, data);
     return ResponseFactory.success({
       data: groupFamily,
       message: ValidMessageResponse.UPDATED,
@@ -111,7 +107,7 @@ export class GroupFamilyController {
     @GetCurrentUserId() userId: string,
     @Param('id') groupId: string,
   ): Promise<GroupDetailResponse> {
-    const groupFamily = await this.groupFamilyService.getOne(userId, groupId);
+    const groupFamily = await this.groupService.getOne(userId, groupId);
     return ResponseFactory.success({
       data: groupFamily,
       message: ValidMessageResponse.GETTED,
@@ -133,7 +129,7 @@ export class GroupFamilyController {
     @GetCurrentUserId() userId: string,
     @Param('id') groupId: string,
   ): Promise<QuitGroupResponse> {
-    const result = await this.groupFamilyService.quitGroup(userId, groupId);
+    const result = await this.groupService.quitGroup(userId, groupId);
     return ResponseFactory.success({
       data: result,
       message: ValidMessageResponse.DELETED,
@@ -152,7 +148,7 @@ export class GroupFamilyController {
     @Param('id') groupId: string,
     @Body() data: PinMemberDto,
   ) {
-    const result = await this.groupFamilyService.pinMember(
+    const result = await this.groupService.pinMember(
       userId,
       groupId,
       data.familyMemberId ?? null,
@@ -179,7 +175,7 @@ export class GroupFamilyController {
     @GetCurrentUserId() userId: string,
     @Query('token') code: string,
   ): Promise<JoinGroupResponse> {
-    const groupFamily = await this.groupFamilyService.joinGroup(code, userId);
+    const groupFamily = await this.groupService.joinGroup(code, userId);
     return ResponseFactory.success({
       code: HttpStatus.OK,
       data: groupFamily,

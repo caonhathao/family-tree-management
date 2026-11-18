@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
-import { GroupFamilyController } from './group.controller';
-import { GroupFamilyService } from './group.service';
-import { GroupMemberModule } from '../members/members.module';
+import { GroupController } from './group.controller';
+import { GroupService } from './group.service';
+import { MemberModule } from '../members/members.module';
 
 @Module({
-  imports: [GroupMemberModule],
-  controllers: [GroupFamilyController],
-  providers: [GroupFamilyService],
+  imports: [MemberModule],
+  controllers: [GroupController],
+  providers: [GroupService],
 })
-export class GroupFamilyModule {}
+export class GroupModule {}

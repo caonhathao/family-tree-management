@@ -20,7 +20,7 @@ export class AlbumAuditService {
   async createAlbum(
     userId: string,
     data: INewAlbumDto,
-  ): Promise<IBaseAlbumData> {
+  ): Promise<IBaseAlbumData[]> {
     try {
       const user = await this.prisma.user.findFirst({
         where: {
@@ -49,7 +49,7 @@ export class AlbumAuditService {
 
       if (!result) throw new ForbiddenException(Exception.BAD_REQUEST);
 
-      return result;
+      return [result];
     } catch (err) {
       console.log('album service failed: ', err);
       throw err;

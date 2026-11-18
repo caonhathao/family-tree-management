@@ -20,7 +20,9 @@ export class AlbumService {
     return this.albumGetService.getOne(...args);
   }
 
-  createAlbum(...args: [string, data: INewAlbumDto]): Promise<IBaseAlbumData> {
+  createAlbum(
+    ...args: [string, data: INewAlbumDto]
+  ): Promise<IBaseAlbumData[]> {
     return this.albumAuditService.createAlbum(...args);
   }
 

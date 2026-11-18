@@ -19,7 +19,7 @@ export class CreateGroupFamilyDto {
   @IsNotEmpty({ message: InvalidMessageResponse.NAME_EMPTY })
   @MinLength(6, { message: InvalidMessageResponse.NAME_MIN })
   @MaxLength(30, { message: InvalidMessageResponse.NAME_MAX })
-  name: string;
+  name: string = '';
 
   @ApiProperty({
     description: 'Group family description',

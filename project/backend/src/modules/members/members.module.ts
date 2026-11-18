@@ -7,4 +7,4 @@ import { MemberService } from './members.service';
   providers: [MemberService],
   exports: [MemberService],
 })
-export class GroupMemberModule {}
+export class MemberModule {}

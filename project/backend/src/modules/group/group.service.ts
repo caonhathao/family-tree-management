@@ -14,7 +14,7 @@ import { GroupGetService } from './services/group-get.service';
 import { GroupActivitiesService } from './services/group-activities.service';
 
 @Injectable()
-export class GroupFamilyService {
+export class GroupService {
   constructor(
     private prisma: PrismaService,
     private groupNewService: GroupNewService,
