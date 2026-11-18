@@ -3,9 +3,7 @@
 Muc dich: liet ke API FE goi ma BE chua co hoac khac path/method, kem muc dich su dung.
 
 ## 1. Auth
-| FE endpoint | Method | Muc dich | BE status |
-|---|---|---|---|
-| `/auth/forgot-password` | POST | Gui email reset mat khau | Thieu |
+_(khong co API can build)_
 
 ## 2. Tree
 | FE endpoint | Method | Muc dich | BE status |
@@ -15,9 +13,7 @@ Muc dich: liet ke API FE goi ma BE chua co hoac khac path/method, kem muc dich s
 | `/tree/:groupId/members/:memberId/photo` | PATCH | Gan anh dai dien cho node | Thieu |
 
 ## 3. Group Family / Members (transfer ownership)
-| FE endpoint | Method | Muc dich | BE tuong duong | BE status |
-|---|---|---|---|---|
-| `/group-family/:groupId/transfer-ownership` | PATCH | Chuyen quyen so huu group | `/members/leader/:groupId` (changeGroupMemberLeader) | Co the dung lai (khac path) |
+_(BE da co `/group-family/:groupId/transfer-ownership`)_
 
 ## 4. User
 | FE endpoint | Method | Muc dich | BE status |
