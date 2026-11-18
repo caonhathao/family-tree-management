@@ -26,10 +26,7 @@ _(BE da co `/group-family/:groupId/transfer-ownership`)_
 | `/group-member/:membershipId` | PATCH | Doi vai tro thanh vien trong group | Path mismatch |
 
 ## 6. Albums
-| FE endpoint | Method | Muc dich | BE status |
-|---|---|---|---|
-| `/albums` | GET/POST | Liet ke/tao album anh | Thieu module |
-| `/albums/:id` | GET/DELETE | Xem/xoa album | Thieu module |
+_(BE da co `/albums` GET/POST, `/albums/:id` GET/DELETE)_
 
 ## 7. Photos
 | FE endpoint | Method | Muc dich | BE status |
