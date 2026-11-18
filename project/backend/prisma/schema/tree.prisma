@@ -44,7 +44,7 @@ model Node {
     dateOfDeath DateTime?
     isAlive     Boolean     @default(true)
     mediaId     String?     @db.Uuid
-    Media       Media?      @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+    Media       Media[]
     generation  Int
     position    Json?
 

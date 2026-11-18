@@ -1,22 +1,23 @@
 import { MEDIA_TYPE } from '@prisma/client';
 
-export interface INewAlbum {
-  useId: string;
+export interface INewAlbumDto {
   name: string;
-  desc: string;
+  desc: string | null;
+  listItem: string[];
+  groupId: string;
 }
 
-export interface INewMedia {
+export interface INewMediaDto {
   userId: string;
   type: MEDIA_TYPE;
   albumId: string | null;
 }
 
-enum DELETE_TYPE {
+export enum DELETE_TYPE {
   ALBUM,
   MEDIA,
 }
-export interface IDeleteItemList {
+export interface IDeleteItemListDto {
   id: string[];
   type: DELETE_TYPE;
 }

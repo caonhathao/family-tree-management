@@ -1,6 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
-import { IBaseAlbumData } from '../dto/album-get.dto';
+import { Exception } from 'src/common/messages/messages.response';
+import {
+  IBaseAlbumData,
+  IAlbumDetail,
+  IMediaItem,
+} from '../types/album-response.type';
 
 @Injectable()
 export class AlbumGetService {
@@ -20,6 +25,45 @@ export class AlbumGetService {
       });
       if (!data) return [];
       return data;
+    } catch (err) {
+      console.log('album service failed: ', err);
+      throw err;
+    }
+  }
+
+  async getOne(userId: string, albumId: string): Promise<IAlbumDetail> {
+    try {
+      const data = await this.prisma.album.findFirst({
+        where: {
+          id: albumId,
+          createdBy: userId,
+        },
+        select: {
+          id: true,
+          createdAt: true,
+          updatedAt: true,
+          deletedAt: true,
+          Media: {
+            select: {
+              id: true,
+              url: true,
+              type: true,
+              createdAt: true,
+              updatedAt: true,
+              deletedAt: true,
+            },
+          },
+        },
+      });
+      if (!data) throw new NotFoundException(Exception.NOT_EXIST);
+      const result: IAlbumDetail = {
+        id: data.id,
+        list: data.Media as IMediaItem[],
+        createdAt: data.createdAt,
+        updatedAt: data.updatedAt,
+        deletedAt: data.deletedAt,
+      };
+      return result;
     } catch (err) {
       console.log('album service failed: ', err);
       throw err;

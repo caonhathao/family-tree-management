@@ -1,11 +1,13 @@
+import { MEDIA_TYPE } from '@prisma/client';
+
 //DTO: Data requirements when adding new members
-export interface IAlbumItem {
+export interface IMediaItem {
   id: string;
   url: string;
-  type: string;
+  type: MEDIA_TYPE;
   createdAt: Date;
   updatedAt: Date;
-  deleteAt: Date | null;
+  deletedAt: Date | null;
 }
 
 export interface IBaseAlbumData {
@@ -16,5 +18,5 @@ export interface IBaseAlbumData {
 }
 
 export interface IAlbumDetail extends IBaseAlbumData {
-  list: IAlbumItem[] | null;
+  list: IMediaItem[] | null;
 }

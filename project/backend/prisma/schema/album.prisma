@@ -1,17 +1,14 @@
 model Album {
-    id          String  @id @default(uuid()) @db.Uuid
-    groupId     String  @db.Uuid
+    id          String    @id @default(uuid()) @db.Uuid
     title       String
     description String?
-    createdBy   String  @db.Uuid
-    creator     User    @relation(fields: [createdBy], references: [id], onDelete: Cascade)
-    group       Group?  @relation(fields: [groupId], references: [id])
+    createdBy   String    @db.Uuid
+    creator     User      @relation(fields: [createdBy], references: [id], onDelete: Cascade)
+    Media       Media[]
+    createdAt   DateTime  @default(now())
+    updatedAt   DateTime  @updatedAt
+    deletedAt   DateTime?
 
-    createdAt DateTime  @default(now())
-    updatedAt DateTime  @updatedAt
-    deletedAt DateTime?
-
-    @@index([groupId])
     @@map("album")
 }
 
@@ -22,18 +19,17 @@ enum MEDIA_TYPE {
 
 model Media {
     id           String     @id @default(uuid()) @db.Uuid
-    albumId      String?    @db.Uuid
+    albumId      String     @db.Uuid
     url          String
     type         MEDIA_TYPE
     takenAt      String
     locationName String?
     description  String?
-
-    nodes Node[]
-
-    createdAt DateTime  @default(now())
-    updatedAt DateTime  @updatedAt
-    deletedAt DateTime?
+    node         Node[]
+    createdAt    DateTime   @default(now())
+    updatedAt    DateTime   @updatedAt
+    deletedAt    DateTime?
+    album        Album      @relation(fields: [albumId], references: [id])
 
     @@index([albumId])
     @@map("photo")
