@@ -225,67 +225,67 @@ const apiClientBase = {
   },
   photos: {
     uploadPhoto: {
-      url: `${API_PREFIX}/photos/upload`,
+      url: `${API_PREFIX}/media/upload`,
       method: "POST" as HttpMethod,
     },
     upload: {
-      url: `${API_PREFIX}/photos/upload`,
+      url: `${API_PREFIX}/media/upload`,
       method: "POST" as HttpMethod,
     },
     updatePhoto: {
-      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}`,
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}`,
       method: "PATCH" as HttpMethod,
     },
     hidePhoto: {
-      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}`,
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}`,
       method: "PATCH" as HttpMethod,
     },
     toggleHidden: {
-      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}`,
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}`,
       method: "PATCH" as HttpMethod,
     },
     update: {
-      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}`,
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}`,
       method: "PATCH" as HttpMethod,
     },
     deletePhoto: {
-      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}`,
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}`,
       method: "DELETE" as HttpMethod,
     },
     softDeletePhoto: {
-      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}`,
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}`,
       method: "DELETE" as HttpMethod,
     },
     delete: {
-      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}`,
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}`,
       method: "DELETE" as HttpMethod,
     },
     restorePhoto: {
-      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}/restore`,
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}/restore`,
       method: "POST" as HttpMethod,
     },
     restore: {
-      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}/restore`,
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}/restore`,
       method: "POST" as HttpMethod,
     },
     deletePhotoPermanently: {
-      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}/permanent`,
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}/permanent`,
       method: "DELETE" as HttpMethod,
     },
     permanentDeletePhoto: {
-      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}/permanent`,
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}/permanent`,
       method: "DELETE" as HttpMethod,
     },
     permanentDelete: {
-      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}/permanent`,
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}/permanent`,
       method: "DELETE" as HttpMethod,
     },
     assignPhoto: {
-      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}/assign`,
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}/assign`,
       method: "PATCH" as HttpMethod,
     },
     assign: {
-      url: (id?: string) => `${API_PREFIX}/photos/${id ?? ""}/assign`,
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}/assign`,
       method: "PATCH" as HttpMethod,
     },
   },
