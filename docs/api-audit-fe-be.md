@@ -27,13 +27,14 @@ _(FE không gọi `/users/:userId/change-email`; dùng `/auth/change-email`)_
 _(BE da co `/albums` GET/POST, `/albums/:id` GET/DELETE)_
 
 ## 7. Media (former Photos)
-| FE endpoint | Method | Muc dich | BE status |
-|---|---|---|---|
-| `/media/upload` | POST | Tai anh/video len | Thieu module |
-| `/media/:id` | PATCH/DELETE | Sua/xoa media | Thieu module |
-| `/media/:id/restore` | POST | Khoi phuc media da xoa | Thieu module |
-| `/media/:id/permanent` | DELETE | Xoa vinh vien media | Thieu module |
-| `/media/:id/assign` | PATCH | Gan media vao node/member | Thieu module |
+| FE endpoint | Method | Muc dich | Tham so/Body (FE) | Tra ve (FE) |
+|---|---|---|---|---|
+| `/media/upload` | POST | Tai anh/video len | `IUploadPhotoDto`: groupId (req), albumId?, url/imageUrl?, takenAt?, locationName?, description? | `IPhotoDto` |
+| `/media/:id` | PATCH | An/hien media | body `{ hidden: boolean }` | `IPhotoDto` |
+| `/media/:id` | DELETE | Xoa mem media | path id | `IPhotoDto` |
+| `/media/:id/restore` | POST | Khoi phuc media | path id | `IPhotoDto` |
+| `/media/:id/permanent` | DELETE | Xoa vinh vien | path id | number |
+| `/media/:id/assign` | PATCH | Gan media vao member | body `{ memberId }` | `{ photoId, memberId }` |
 
 ## 8. Activity
 | FE endpoint | Method | Muc dich | BE status |
