@@ -26,14 +26,14 @@ _(FE không gọi `/users/:userId/change-email`; dùng `/auth/change-email`)_
 ## 6. Albums
 _(BE da co `/albums` GET/POST, `/albums/:id` GET/DELETE)_
 
-## 7. Photos
+## 7. Media (former Photos)
 | FE endpoint | Method | Muc dich | BE status |
 |---|---|---|---|
-| `/photos/upload` | POST | Tai anh len | Thieu module |
-| `/photos/:id` | PATCH/DELETE | Sua/xoa anh | Thieu module |
-| `/photos/:id/restore` | POST | Khoi phuc anh da xoa | Thieu module |
-| `/photos/:id/permanent` | DELETE | Xoa vinh vien anh | Thieu module |
-| `/photos/:id/assign` | PATCH | Gan anh vao node/member | Thieu module |
+| `/media/upload` | POST | Tai anh/video len | Thieu module |
+| `/media/:id` | PATCH/DELETE | Sua/xoa media | Thieu module |
+| `/media/:id/restore` | POST | Khoi phuc media da xoa | Thieu module |
+| `/media/:id/permanent` | DELETE | Xoa vinh vien media | Thieu module |
+| `/media/:id/assign` | PATCH | Gan media vao node/member | Thieu module |
 
 ## 8. Activity
 | FE endpoint | Method | Muc dich | BE status |
