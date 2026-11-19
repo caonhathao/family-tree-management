@@ -109,3 +109,4 @@ const GroupCard = ({ group }: { group: IResponseGroupFamiliesDto }) => {
 };
 
 export default GroupCard;
+

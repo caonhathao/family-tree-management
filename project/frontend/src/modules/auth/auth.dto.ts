@@ -170,3 +170,4 @@ export interface IMeFlatDto {
   groupName?: string | null;
   groupRole?: "OWNER" | "EDITOR" | "VIEWER" | null;
 }
+

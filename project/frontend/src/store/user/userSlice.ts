@@ -43,3 +43,4 @@ const userSlide = createSlice({
 
 export const { setProfile, clearProfile } = userSlide.actions;
 export default userSlide.reducer;
+

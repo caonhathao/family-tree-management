@@ -197,3 +197,4 @@ export function ActivityPage({ groupId }: ActivityPageProps) {
 }
 
 export default ActivityPage;
+

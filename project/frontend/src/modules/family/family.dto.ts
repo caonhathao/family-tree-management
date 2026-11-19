@@ -56,3 +56,4 @@ export interface IResponseFamilyDto {
     events: true;
   };
 }
+

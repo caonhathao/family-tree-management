@@ -35,3 +35,4 @@ export default async function GroupEventsPage({
 
   return <EventsPage groupId={groupId} />;
 }
+

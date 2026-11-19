@@ -20,7 +20,7 @@ export const FamilyMemberDtoSchema = z.object({
   positionX: z.number().nullable().optional(),
   positionY: z.number().nullable().optional(),
   position: z.object({ x: z.number(), y: z.number() }).nullable().optional(),
-  photoId: z.string().nullable().optional(),
+  mediaId: z.string().nullable().optional(),
 });
 
 // Back-compat alias (FamilyMember -> Node).
@@ -47,3 +47,4 @@ export const NodeDtoSchema = FamilyMemberDtoSchema;
 export type IRelationshipDto = z.infer<typeof RelationshipDtoSchema>;
 export type IFamilyDto = z.infer<typeof FamilyDtoSchema>;
 export type IBiographyContent = z.infer<typeof BiographyContentSchema>;
+

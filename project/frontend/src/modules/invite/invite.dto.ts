@@ -27,3 +27,4 @@ export interface IInviteDto {
 
 export type IResponseInviteDto = IInviteDto;
 export type IInviteInfoDto = IInviteDto;
+

@@ -6,7 +6,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import familyReducer from "@/store/family/familySlice";
 import { MemberFormSheet } from "./member-form-sheet";
 import { pinSelfAction } from "@/modules/group-family/group-family.actions";
-import { assignPhotoAction } from "@/modules/family/tree.actions";
+import { assignMediaAction } from "@/modules/family/tree.actions";
 
 vi.mock("@/modules/group-family/group-family.actions", () => ({
   pinSelfAction: vi.fn().mockResolvedValue({ success: true }),
@@ -17,7 +17,7 @@ vi.mock("@/modules/group-family/group-family.actions", () => ({
 vi.mock("@/modules/family/tree.actions", () => ({
   getFamilyTreeAction: vi.fn().mockResolvedValue(null),
   applyChangesAction: vi.fn(),
-  assignPhotoAction: vi.fn().mockResolvedValue({ success: true }),
+  assignMediaAction: vi.fn().mockResolvedValue({ success: true }),
   searchMembersAction: vi.fn(),
 }));
 
@@ -127,7 +127,7 @@ describe("MemberFormSheet", () => {
     ).toBeInTheDocument();
   });
 
-  it("hides photo grid for VIEWER", () => {
+  it("hides media grid for VIEWER", () => {
     const store = configureStore({
       reducer: { family: familyReducer },
       preloadedState: {
@@ -167,11 +167,11 @@ describe("MemberFormSheet", () => {
         />
       </Provider>,
     );
-    // grid buttons (photos) should not render for viewer
+    // grid buttons (media) should not render for viewer
     expect(screen.queryByRole("button", { name: /ph_/i })).toBeNull();
   });
 
-  it("shows photo grid for EDITOR", () => {
+  it("shows media grid for EDITOR", () => {
     const store = makeStore();
     // makeStore role OWNER; override not needed
     render(
@@ -187,7 +187,7 @@ describe("MemberFormSheet", () => {
         />
       </Provider>,
     );
-    // at least one photo button rendered
+    // at least one media button rendered
     expect(screen.getAllByRole("button").length).toBeGreaterThan(0);
   });
 
@@ -211,3 +211,4 @@ describe("MemberFormSheet", () => {
     });
   });
 });
+

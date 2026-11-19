@@ -10,3 +10,4 @@ export const UserSchema = z.object({
   biography: z.string().optional(),
   avatar: z.string().optional(),
 });
+

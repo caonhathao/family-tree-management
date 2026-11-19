@@ -82,3 +82,4 @@ export interface IUpdateEventDto {
   isRecurring?: boolean;
   recurrence?: ICreateRecurrenceDto;
 }
+

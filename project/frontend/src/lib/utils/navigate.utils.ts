@@ -15,3 +15,4 @@ const navigateTo = ({ router, url, action }: NavigateToOptions) => {
 };
 
 export { navigateTo };
+

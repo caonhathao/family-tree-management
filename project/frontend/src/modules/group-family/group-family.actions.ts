@@ -255,14 +255,14 @@ export async function pinMemberAction(
 export async function pinSelfAction(
   groupId: string,
   memberId: string,
-  photoId: string,
+  mediaId: string,
 ) {
   try {
-    const res = await apiRequest<{ memberId: string; photoId: string }>(
+    const res = await apiRequest<{ memberId: string; mediaId: string }>(
       apiClient.groupFamily.pinMember.url(groupId),
       {
         method: apiClient.groupFamily.pinMember.method,
-        body: { memberId, photoId },
+        body: { memberId, mediaId },
       },
     );
 
@@ -274,3 +274,4 @@ export async function pinSelfAction(
     return ResponseFactory.handleError(err);
   }
 }
+

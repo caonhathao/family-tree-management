@@ -301,3 +301,4 @@ describe("InvitePage", () => {
     ).toBeInTheDocument();
   });
 });
+

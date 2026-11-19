@@ -59,3 +59,4 @@ export const ChangeEmailSchema = z.object({
 export const VerifyPasswordSchema = z.object({
   password: z.string().min(8, "Mật khẩu phải có ít nhất 8 kí tự"),
 });
+

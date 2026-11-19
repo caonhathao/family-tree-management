@@ -34,7 +34,7 @@ import { MemberService } from './members.service';
 export class MemberController {
   constructor(private readonly memberService: MemberService) {}
 
-  @Patch(':groupId')
+  @Patch(':membershipId')
   @ApiOperation({ summary: 'Update group member role' })
   @ApiParam({ name: 'groupId', description: 'Group ID' })
   @ApiResponse({
@@ -50,10 +50,14 @@ export class MemberController {
   @IsLeader()
   async updateGroupMemberRole(
     @GetCurrentUserId() userId: string,
-    @Param('groupId') groupId: string,
+    @Param('membershipId') membershipId: string,
     @Body() data: UpdateGroupMemberDto,
   ): Promise<IGroupMemberResponse> {
-    const result = await this.memberService.updateRole(userId, groupId, data);
+    const result = await this.memberService.updateRole(
+      userId,
+      membershipId,
+      data,
+    );
     return ResponseFactory.success({
       data: result,
       message: ValidMessageResponse.UPDATED,

@@ -88,3 +88,4 @@ export function JoinCard({ token }: { token: string }) {
     </div>
   );
 }
+

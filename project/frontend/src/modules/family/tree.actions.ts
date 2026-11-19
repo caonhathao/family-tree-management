@@ -16,7 +16,7 @@ type FamilyRead = {
   generation?: number;
   role?: ITreeData["role"];
   groupName?: string;
-  photos?: { id: string; url: string }[];
+  media?: { id: string; url: string }[];
 };
 
 type GroupRead = {
@@ -117,7 +117,7 @@ export async function getFamilyTreeAction(
       role: group.role,
       groupName: group.name,
       groupMembers,
-      photos: f.photos,
+      media: f.media,
     };
   } catch {
     return null;
@@ -215,17 +215,17 @@ export async function applyChangesAction(
   }
 }
 
-export async function assignPhotoAction(
+export async function assignMediaAction(
   groupId: string,
   memberId: string,
-  photoId: string,
+  mediaId: string,
 ) {
   try {
-    const res = await apiRequest<{ memberId: string; photoId: string }>(
-      apiClient.tree.assignPhoto.url(groupId, memberId),
+    const res = await apiRequest<{ memberId: string; mediaId: string }>(
+      apiClient.tree.assignMedia.url(groupId, memberId),
       {
-        method: apiClient.tree.assignPhoto.method,
-        body: { photoId },
+        method: apiClient.tree.assignMedia.method,
+        body: { mediaId },
       },
     );
 
@@ -243,3 +243,4 @@ export async function assignPhotoAction(
     } as const;
   }
 }
+

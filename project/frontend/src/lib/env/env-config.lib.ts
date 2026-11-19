@@ -74,3 +74,4 @@ export const EnvConfig = {
 export function getWireframeMockMode(): boolean {
   return process.env.FEATURE_WIREFRAME_MOCKS === "1";
 }
+

@@ -44,3 +44,4 @@ export function EventsPage({ groupId }: EventsPageProps) {
 }
 
 export default EventsPage;
+

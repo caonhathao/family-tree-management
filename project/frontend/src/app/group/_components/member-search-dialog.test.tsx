@@ -119,3 +119,4 @@ describe("member search dialog", () => {
     expect(screen.getByText("Binh")).toBeInTheDocument();
   });
 });
+

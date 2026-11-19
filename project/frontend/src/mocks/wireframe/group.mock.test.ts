@@ -123,11 +123,11 @@ describe("group mock handler", () => {
     expect(res.code).toBe(403);
   });
 
-  it("pins own member node with photo snapshot", async () => {
+  it("pins own member node with media snapshot", async () => {
     const res = (await matchMockRequest(
       "PATCH",
       `${API_PREFIX}/group-family/grp_demo/pin`,
-      { memberId: "m6", photoId: "ph_1" },
+      { memberId: "m6", mediaId: "ph_1" },
       { "x-user-id": "u1" },
     )) as any;
     expect(res.success).toBe(true);
@@ -138,35 +138,36 @@ describe("group mock handler", () => {
       null,
     )) as any;
     const m6 = treeRes.data.members.find((m: any) => m.id === "m6");
-    expect(m6.photoId).toBe("ph_1");
+    expect(m6.mediaId).toBe("ph_1");
   });
 
   it("pin returns 403 for other member node", async () => {
     const res = (await matchMockRequest(
       "PATCH",
       `${API_PREFIX}/group-family/grp_demo/pin`,
-      { memberId: "m7", photoId: "ph_1" },
+      { memberId: "m7", mediaId: "ph_1" },
       { "x-user-id": "u1" },
     )) as any;
     expect(res.success).toBe(false);
     expect(res.code).toBe(403);
   });
 
-  it("pin is snapshot: changing photos keeps member photoId", async () => {
+  it("pin is snapshot: changing media keeps member mediaId", async () => {
     await matchMockRequest(
       "PATCH",
       `${API_PREFIX}/group-family/grp_demo/pin`,
-      { memberId: "m6", photoId: "ph_1" },
+      { memberId: "m6", mediaId: "ph_1" },
       { "x-user-id": "u1" },
     );
-    const before = mockDb.photos.find((p) => p.id === "ph_1");
-    if (before) before.url = "https://photos.mock/changed.png";
+    const before = mockDb.media.find((p) => p.id === "ph_1");
+    if (before) before.url = "https://media.mock/changed.png";
     const treeRes = (await matchMockRequest(
       "GET",
       `${API_PREFIX}/family/grp_demo?__mockToken=mock.u1`,
       null,
     )) as any;
     const m6 = treeRes.data.members.find((m: any) => m.id === "m6");
-    expect(m6.photoId).toBe("ph_1");
+    expect(m6.mediaId).toBe("ph_1");
   });
 });
+

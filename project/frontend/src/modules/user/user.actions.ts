@@ -176,3 +176,4 @@ export const getAllAuthLogs = cache(async (page: number, limit: number) => {
     return ResponseFactory.handleError(err);
   }
 });
+

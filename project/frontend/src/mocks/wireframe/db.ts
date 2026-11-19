@@ -98,7 +98,7 @@ export interface MockAlbum {
   createdAt: string;
   updatedAt?: string;
   deletedAt?: string | null;
-  photoIds: string[];
+  mediaIds: string[];
   videos?: string[];
 }
 
@@ -115,7 +115,7 @@ export interface MockVideo {
   deletedAt?: string | null;
 }
 
-export interface MockPhoto {
+export interface MockMedia {
   id: string;
   groupId: string;
   albumId?: string;
@@ -211,7 +211,7 @@ export const mockDb: {
   resetTokens: string[];
   families: Record<string, MockFamilyTree>;
   albums: MockAlbum[];
-  photos: MockPhoto[];
+  media: MockMedia[];
   videos: MockVideo[];
   activities: MockActivity[];
   events: MockEvent[];
@@ -224,7 +224,7 @@ export const mockDb: {
   resetTokens: [],
   families: {},
   albums: [],
-  photos: [],
+  media: [],
   videos: [],
   activities: [],
   events: [],
@@ -562,7 +562,7 @@ export function resetMockDb(): void {
       createdBy: "u1",
       createdAt: "2025-01-15T10:00:00.000Z",
       updatedAt: "2025-01-15T10:00:00.000Z",
-      photoIds: ["ph_1", "ph_2"],
+      mediaIds: ["ph_1", "ph_2"],
       videos: [],
     },
     {
@@ -573,18 +573,18 @@ export function resetMockDb(): void {
       createdBy: "u2",
       createdAt: "2025-02-20T10:00:00.000Z",
       updatedAt: "2025-02-20T10:00:00.000Z",
-      photoIds: ["ph_3", "ph_4"],
+      mediaIds: ["ph_3", "ph_4"],
       videos: [],
     },
   ];
   // mock-seed
-  mockDb.photos = [
+  mockDb.media = [
     {
       id: "ph_1",
       groupId: "grp_demo",
       albumId: "alb_1",
-      url: "https://photos.mock/ph_1.png",
-      imageUrl: "https://photos.mock/ph_1.png",
+      url: "https://media.mock/ph_1.png",
+      imageUrl: "https://media.mock/ph_1.png",
       hidden: false,
       ownerId: "u1",
       pinnedMemberId: null,
@@ -596,8 +596,8 @@ export function resetMockDb(): void {
       id: "ph_2",
       groupId: "grp_demo",
       albumId: "alb_1",
-      url: "https://photos.mock/ph_2.png",
-      imageUrl: "https://photos.mock/ph_2.png",
+      url: "https://media.mock/ph_2.png",
+      imageUrl: "https://media.mock/ph_2.png",
       hidden: false,
       ownerId: "u1",
       pinnedMemberId: "m6",
@@ -609,8 +609,8 @@ export function resetMockDb(): void {
       id: "ph_3",
       groupId: "grp_demo",
       albumId: "alb_2",
-      url: "https://photos.mock/ph_3.png",
-      imageUrl: "https://photos.mock/ph_3.png",
+      url: "https://media.mock/ph_3.png",
+      imageUrl: "https://media.mock/ph_3.png",
       hidden: false,
       ownerId: "demo",
       pinnedMemberId: null,
@@ -622,8 +622,8 @@ export function resetMockDb(): void {
       id: "ph_4",
       groupId: "grp_demo",
       albumId: "alb_2",
-      url: "https://photos.mock/ph_4.png",
-      imageUrl: "https://photos.mock/ph_4.png",
+      url: "https://media.mock/ph_4.png",
+      imageUrl: "https://media.mock/ph_4.png",
       hidden: true,
       ownerId: "u2",
       pinnedMemberId: null,
@@ -1059,3 +1059,4 @@ export function mockUserIdFromToken(
   if (!id) return null;
   return mockDb.users.some((u) => u.id === id) ? id : null;
 }
+

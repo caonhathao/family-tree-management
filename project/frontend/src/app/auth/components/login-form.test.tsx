@@ -189,3 +189,4 @@ describe("LoginForm", () => {
     expect(push).toHaveBeenCalledWith("/auth?mode=register&token=inv_9c41f2");
   });
 });
+

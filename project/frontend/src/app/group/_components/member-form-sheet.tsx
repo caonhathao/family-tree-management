@@ -40,7 +40,7 @@ import { useDispatch, useSelector, useStore } from "react-redux";
 import { memberFormSchema } from "@/modules/family/family.client-schemas";
 import z from "zod";
 import {
-  assignPhotoAction,
+  assignMediaAction,
   getFamilyTreeAction,
 } from "@/modules/family/tree.actions";
 import { pinSelfAction } from "@/modules/group-family/group-family.actions";
@@ -115,9 +115,9 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
   const p = editing ? parentsOf(editing.id, origin) : null;
   const groupId = props.groupId;
   const role = useSelector((state: RootState) => selectRole(state));
-  const photos = origin?.photos ?? mockDb.photos;
-  const [selectedPhoto, setSelectedPhoto] = React.useState<string>(
-    editing?.photoId ?? photos[0]?.id ?? "",
+  const media = origin?.media ?? mockDb.media;
+  const [selectedMedia, setSelectedMedia] = React.useState<string>(
+    editing?.mediaId ?? media[0]?.id ?? "",
   );
   const [pinned, setPinned] = React.useState<boolean>(false);
 
@@ -130,7 +130,7 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
     biography: editing?.biography ?? "",
     fatherId: p?.fatherId ?? "",
     motherId: p?.motherId ?? "",
-    photoId: editing?.photoId ?? "",
+    mediaId: editing?.mediaId ?? "",
   };
 
   const {
@@ -168,8 +168,8 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
       dateOfDeath: values.isAlive ? undefined : values.dateOfDeath || undefined,
       isAlive: values.isAlive ?? true,
       biography: values.biography || undefined,
-      avatarUrl: values.photoId || editing?.avatarUrl,
-      photoId: values.photoId || editing?.photoId,
+      avatarUrl: values.mediaId || editing?.avatarUrl,
+      mediaId: values.mediaId || editing?.mediaId,
       status: editing?.status ?? "ACTIVE",
     };
 
@@ -388,15 +388,15 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
             <Label>Ảnh</Label>
             {role === "OWNER" || role === "EDITOR" ? (
               <div className={"grid grid-cols-4 gap-2"}>
-                {photos.map((ph) => (
+                {media.map((ph) => (
                   <button
                     key={ph.id}
                     type={"button"}
                     onClick={() => {
-                      setSelectedPhoto(ph.id);
-                      setValue("photoId", ph.id);
+                      setSelectedMedia(ph.id);
+                      setValue("mediaId", ph.id);
                       if (editing?.id && groupId) {
-                        void assignPhotoAction(groupId, editing.id, ph.id).then(
+                        void assignMediaAction(groupId, editing.id, ph.id).then(
                           (res) => {
                             if (
                               res &&
@@ -420,7 +420,7 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
                     }}
                     className={
                       "border rounded p-1 " +
-                      (selectedPhoto === ph.id ? "border-blue-500" : "")
+                      (selectedMedia === ph.id ? "border-blue-500" : "")
                     }
                   >
                     <img
@@ -434,7 +434,7 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
             ) : null}
             <div className={"flex items-center gap-2 mt-2"}>
               <Checkbox
-                id={"pinPhoto"}
+                id={"pinMedia"}
                 checked={pinned}
                 onCheckedChange={(v) => {
                   setPinned(Boolean(v));
@@ -452,7 +452,7 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
                       const res = await pinSelfAction(
                         groupId,
                         memberId,
-                        selectedPhoto || photos[0]?.id || "",
+                        selectedMedia || media[0]?.id || "",
                       );
                       if (
                         res &&
@@ -476,7 +476,7 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
                           dispatch(
                             memberUpserted({
                               ...editing,
-                              photoId: selectedPhoto || photos[0]?.id,
+                              mediaId: selectedMedia || media[0]?.id,
                             } as ITreeMember),
                           );
                         }
@@ -497,7 +497,7 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
                   }
                 }}
               />
-              <Label htmlFor={"pinPhoto"}>Gắn ảnh của tôi vào node này</Label>
+              <Label htmlFor={"pinMedia"}>Gắn ảnh của tôi vào node này</Label>
             </div>
           </div>
 
@@ -540,3 +540,4 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
 }
 
 export default MemberFormSheet;
+

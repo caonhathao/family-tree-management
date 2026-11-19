@@ -72,3 +72,4 @@ describe("mock registry", () => {
     expect(res).toBeNull();
   });
 });
+

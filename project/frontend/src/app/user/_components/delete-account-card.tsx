@@ -160,3 +160,4 @@ export function DeleteAccountCard(_props: DeleteAccountCardProps) {
 }
 
 export default DeleteAccountCard;
+

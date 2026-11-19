@@ -12,3 +12,4 @@ export interface ResponseUpdateGroupMemberDto {
   role: string;
   pinnedMemberId?: string | null;
 }
+

@@ -29,5 +29,6 @@ export const memberFormSchema = z.object({
   biography: z.string().optional(),
   fatherId: z.string().optional(),
   motherId: z.string().optional(),
-  photoId: z.string().optional(),
+  mediaId: z.string().optional(),
 });
+

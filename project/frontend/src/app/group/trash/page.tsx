@@ -35,3 +35,4 @@ export default async function GroupTrashPage({
 
   return <TrashPage groupId={groupId} />;
 }
+

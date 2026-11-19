@@ -66,7 +66,7 @@ export function registerFamilyMocks(): void {
         ...m,
         generation: m.generation ?? tree.generation ?? 1,
         position: (tree.positions ?? {})[m.id] ?? m.position ?? null,
-        photoId: m.photoId ?? null,
+        mediaId: m.mediaId ?? null,
       }));
       return {
         success: true,
@@ -80,7 +80,7 @@ export function registerFamilyMocks(): void {
           relationships: tree.relationships,
           generation: tree.generation,
           positions: tree.positions,
-          photos: mockDb.photos,
+          media: mockDb.media,
         },
       };
     },
@@ -108,7 +108,7 @@ export function registerFamilyMocks(): void {
         ...m,
         generation: m.generation ?? tree.generation ?? 1,
         position: (tree.positions ?? {})[m.id] ?? m.position ?? null,
-        photoId: m.photoId ?? null,
+        mediaId: m.mediaId ?? null,
       }));
       return {
         success: true,
@@ -119,10 +119,10 @@ export function registerFamilyMocks(): void {
     },
   );
 
-  // PATCH /api/family/:groupId/members/:memberId/photo
+  // PATCH /api/family/:groupId/members/:memberId/media
   registerMock(
     "PATCH",
-    `${API_PREFIX}/family/:groupId/members/:memberId/photo`,
+    `${API_PREFIX}/family/:groupId/members/:memberId/media`,
     (ctx: MockRequestCtx) => {
       const groupId = ctx.params.groupId;
       const memberId = ctx.params.memberId;
@@ -156,18 +156,18 @@ export function registerFamilyMocks(): void {
         };
       }
       const tree = mockDb.families[groupId];
-      const body = (ctx.body ?? {}) as { photoId?: string };
+      const body = (ctx.body ?? {}) as { mediaId?: string };
       if (tree) {
         const member = tree.members.find((m: any) => m.id === memberId);
         if (member) {
-          (member as any).photoId = body.photoId;
+          (member as any).mediaId = body.mediaId;
         }
       }
       return {
         success: true,
         code: 200,
         message: "OK",
-        data: { memberId, photoId: body.photoId },
+        data: { memberId, mediaId: body.mediaId },
       };
     },
   );
@@ -367,13 +367,13 @@ export function registerFamilyMocks(): void {
               ...m,
               generation: m.generation ?? tree.generation ?? 1,
               position: (tree.positions ?? {})[m.id] ?? m.position ?? null,
-              photoId: m.photoId ?? null,
+              mediaId: m.mediaId ?? null,
             })),
             nodes: (tree.members ?? []).map((m: any) => ({
               ...m,
               generation: m.generation ?? tree.generation ?? 1,
               position: (tree.positions ?? {})[m.id] ?? m.position ?? null,
-              photoId: m.photoId ?? null,
+              mediaId: m.mediaId ?? null,
             })),
             relationships: tree.relationships,
             positions: tree.positions,
@@ -386,3 +386,4 @@ export function registerFamilyMocks(): void {
     },
   );
 }
+

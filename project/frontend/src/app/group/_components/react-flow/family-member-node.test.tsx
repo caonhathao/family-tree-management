@@ -4,7 +4,7 @@ import React from "react";
 import { FamilyMemberNode } from "./family-member-node";
 
 describe("FamilyMemberNode", () => {
-  it("renders img when photoId present", () => {
+  it("renders img when mediaId present", () => {
     render(
       <FamilyMemberNode
         id={"m1"}
@@ -13,14 +13,14 @@ describe("FamilyMemberNode", () => {
           fullName: "Nguyen Van A",
           gender: "MALE",
           status: "ACTIVE",
-          photoId: "ph_1",
+          mediaId: "ph_1",
         }}
       />,
     );
     expect(screen.getByRole("img")).toBeInTheDocument();
   });
 
-  it("renders initials fallback when no photoId", () => {
+  it("renders initials fallback when no mediaId", () => {
     render(
       <FamilyMemberNode
         id={"m2"}
@@ -36,3 +36,4 @@ describe("FamilyMemberNode", () => {
     expect(screen.getByText("B")).toBeInTheDocument();
   });
 });
+

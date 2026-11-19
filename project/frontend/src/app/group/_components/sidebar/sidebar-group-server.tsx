@@ -10,3 +10,4 @@ export async function SidebarGroupServer({
   const groups = Array.isArray(groupList) ? groupList : [];
   return <div>{children(groups)}</div>;
 }
+

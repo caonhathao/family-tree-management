@@ -15,7 +15,7 @@ vi.mock("@/lib/env/env-config.lib", () => ({
   EnvConfig: { backendApiUrl: "http://localhost:3001", wireframeMocks: true },
 }));
 
-import { softDeletePhotoAction } from "@/modules/photos/photo.actions";
+import { softDeleteMediaAction } from "@/modules/media/media.actions";
 import { TrashPage } from "./trash-page";
 
 describe("trash page", () => {
@@ -24,7 +24,7 @@ describe("trash page", () => {
   });
 
   it("renders trash list", async () => {
-    await softDeletePhotoAction("ph_2");
+    await softDeleteMediaAction("ph_2");
     render(<TrashPage groupId={"grp_demo"} />);
     await waitFor(() => {
       expect(screen.getByText("ph_2")).toBeInTheDocument();
@@ -41,7 +41,7 @@ describe("trash page", () => {
   });
 
   it("permanent deletes item", async () => {
-    await softDeletePhotoAction("ph_3");
+    await softDeleteMediaAction("ph_3");
     render(<TrashPage groupId={"grp_demo"} />);
     await waitFor(() => expect(screen.getByText("ph_3")).toBeInTheDocument());
     fireEvent.click(screen.getByRole("button", { name: "Xoá vĩnh viễn" }));
@@ -50,3 +50,4 @@ describe("trash page", () => {
     });
   });
 });
+

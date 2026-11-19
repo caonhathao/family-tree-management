@@ -185,9 +185,9 @@ export function registerGroupMocks(): void {
       const callerGm = mockDb.groupMembers.find(
         (gm) => gm.groupId === groupId && gm.userId === caller,
       );
-      const body = (ctx.body ?? {}) as { memberId?: string; photoId?: string };
+      const body = (ctx.body ?? {}) as { memberId?: string; mediaId?: string };
       const memberId = body.memberId;
-      const photoId = body.photoId;
+      const mediaId = body.mediaId;
       // self-only: caller may only pin their own linked member node
       if (
         !callerGm ||
@@ -208,14 +208,14 @@ export function registerGroupMocks(): void {
           (m: { id: string }) => m.id === memberId,
         );
         if (member) {
-          (member as { photoId?: string }).photoId = photoId;
+          (member as { mediaId?: string }).mediaId = mediaId;
         }
       }
       return {
         success: true,
         code: 200,
         message: "OK",
-        data: { memberId, photoId },
+        data: { memberId, mediaId },
       };
     },
   );
@@ -287,3 +287,4 @@ export function registerGroupMocks(): void {
     },
   );
 }
+

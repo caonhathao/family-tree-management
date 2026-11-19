@@ -245,3 +245,4 @@ export function InviteCard(props: InviteCardProps) {
 }
 
 export default InviteCard;
+

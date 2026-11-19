@@ -45,3 +45,4 @@ export async function listActivityAction(
 export async function getActivityAction(groupId: string) {
   return listActivityAction(groupId);
 }
+

@@ -48,9 +48,9 @@ export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
   const tempAvatar = lastName ? lastName[0].toUpperCase() : "?";
 
   const [imgError, setImgError] = React.useState(false);
-  const photoUrl = data.photoId
-    ? (mockDb.photos.find((p) => p.id === data.photoId)?.url ??
-      `https://photos.mock/${data.photoId}.png`)
+  const mediaUrl = data.mediaId
+    ? (mockDb.media.find((p) => p.id === data.mediaId)?.url ??
+      `https://media.mock/${data.mediaId}.png`)
     : null;
 
   return (
@@ -65,9 +65,9 @@ export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
         />
       )}
       <div className={"flex items-center"}>
-        {photoUrl && !imgError ? (
+        {mediaUrl && !imgError ? (
           <img
-            src={photoUrl}
+            src={mediaUrl}
             alt={data.fullName}
             className={"rounded-full w-8 h-8 object-cover mr-2"}
             onError={() => setImgError(true)}
@@ -128,3 +128,4 @@ export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
     </div>
   );
 };
+

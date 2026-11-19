@@ -38,3 +38,4 @@ export function ActivityList({ items }: ActivityListProps) {
 }
 
 export default ActivityList;
+

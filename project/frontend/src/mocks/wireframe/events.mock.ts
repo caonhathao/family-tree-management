@@ -360,3 +360,4 @@ export function registerEventMocks(): void {
 export function registerEventsMocks(): void {
   registerEventMocks();
 }
+

@@ -50,3 +50,4 @@ describe("events page", () => {
     // click a day button? Hard; check popover opened by calendar role maybe
   });
 });
+

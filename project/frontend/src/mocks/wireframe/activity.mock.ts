@@ -201,3 +201,4 @@ export function registerActivityMocks(): void {
 export function registerActivitiesMocks(): void {
   registerActivityMocks();
 }
+

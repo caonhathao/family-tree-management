@@ -24,7 +24,7 @@ vi.mock("next/navigation", () => ({
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getCurrentUserAction } from "@/modules/auth/auth.actions";
-import PhotosPage from "./photos/page";
+import MediaPage from "./media/page";
 import EventsPage from "./events/page";
 import ActivityPage from "./activity/page";
 import TrashPage from "./trash/page";
@@ -40,8 +40,8 @@ beforeEach(() => {
 });
 
 describe("group tab routes", () => {
-  it("photos renders placeholder + group id", async () => {
-    const ui = await PhotosPage({ searchParams: { groupId: GROUP_ID } });
+  it("media renders placeholder + group id", async () => {
+    const ui = await MediaPage({ searchParams: { groupId: GROUP_ID } });
     render(ui as never);
     expect(screen.getByText(new RegExp(GROUP_ID))).toBeInTheDocument();
   });
@@ -75,7 +75,7 @@ describe("group tab routes", () => {
       },
     } as never);
 
-    await PhotosPage({ searchParams: {} });
+    await MediaPage({ searchParams: {} });
     expect(redirect).toHaveBeenCalledWith("/invite");
   });
 
@@ -109,3 +109,4 @@ describe("group tab routes", () => {
     expect(screen.getByText(new RegExp(GROUP_ID))).toBeInTheDocument();
   });
 });
+

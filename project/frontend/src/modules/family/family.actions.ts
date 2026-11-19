@@ -28,3 +28,4 @@ export async function GetFamilyData(
     return ResponseFactory.handleError(err);
   }
 }
+

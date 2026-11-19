@@ -99,3 +99,4 @@ describe("invite mock handler", () => {
     expect(res.code).toBe(403);
   });
 });
+

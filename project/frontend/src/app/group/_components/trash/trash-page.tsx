@@ -4,17 +4,17 @@ import React from "react";
 import { Button } from "@/components/ui/button";
 import {
   getTrashAction,
-  restorePhotoAction,
+  restoreMediaAction,
   permanentDeleteTrashAction,
-} from "@/modules/photos/photo.actions";
-import type { IPhotoDto } from "@/modules/photos/photo.dto";
+} from "@/modules/media/media.actions";
+import type { IMediaDto } from "@/modules/media/media.dto";
 
 export interface TrashPageProps {
   groupId: string;
 }
 
 export function TrashPage({ groupId }: TrashPageProps) {
-  const [items, setItems] = React.useState<IPhotoDto[]>([]);
+  const [items, setItems] = React.useState<IMediaDto[]>([]);
   const [loading, setLoading] = React.useState(false);
   const [deleter, setDeleter] = React.useState<"me" | "all">("all");
   const [busyId, setBusyId] = React.useState<string | null>(null);
@@ -37,7 +37,7 @@ export function TrashPage({ groupId }: TrashPageProps) {
   const handleRestore = async (id: string) => {
     setBusyId(id);
     try {
-      await restorePhotoAction(id);
+      await restoreMediaAction(id);
       await refresh();
     } finally {
       setBusyId(null);
@@ -89,20 +89,20 @@ export function TrashPage({ groupId }: TrashPageProps) {
         </p>
       ) : (
         <div className={"grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"}>
-          {items.map((photo) => (
+          {items.map((media) => (
             <div
-              key={photo.id}
+              key={media.id}
               className={"flex flex-col gap-1 rounded border p-2"}
             >
               <img
-                src={photo.url}
-                alt={photo.id}
+                src={media.url}
+                alt={media.id}
                 className={"h-24 w-full object-cover"}
               />
-              <span className={"text-xs font-medium"}>{photo.id}</span>
-              {photo.deleterName ? (
+              <span className={"text-xs font-medium"}>{media.id}</span>
+              {media.deleterName ? (
                 <span className={"text-xs text-muted-foreground"}>
-                  Xoá bởi: {photo.deleterName}
+                  Xoá bởi: {media.deleterName}
                 </span>
               ) : null}
               <div className={"flex flex-wrap gap-1"}>
@@ -110,8 +110,8 @@ export function TrashPage({ groupId }: TrashPageProps) {
                   type={"button"}
                   size={"sm"}
                   variant={"outline"}
-                  disabled={busyId === photo.id}
-                  onClick={() => handleRestore(photo.id)}
+                  disabled={busyId === media.id}
+                  onClick={() => handleRestore(media.id)}
                 >
                   Khôi phục
                 </Button>
@@ -119,8 +119,8 @@ export function TrashPage({ groupId }: TrashPageProps) {
                   type={"button"}
                   size={"sm"}
                   variant={"destructive"}
-                  disabled={busyId === photo.id}
-                  onClick={() => handlePermanentDelete(photo.id)}
+                  disabled={busyId === media.id}
+                  onClick={() => handlePermanentDelete(media.id)}
                 >
                   Xoá vĩnh viễn
                 </Button>
@@ -134,3 +134,4 @@ export function TrashPage({ groupId }: TrashPageProps) {
 }
 
 export default TrashPage;
+

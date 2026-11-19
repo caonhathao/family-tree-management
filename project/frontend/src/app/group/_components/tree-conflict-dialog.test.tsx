@@ -137,3 +137,4 @@ describe("tree conflict dialog", () => {
     expect(screen.queryByRole("link", { name: /xem lịch sử/i })).toBeNull();
   });
 });
+

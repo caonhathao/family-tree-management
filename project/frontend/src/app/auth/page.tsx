@@ -30,3 +30,4 @@ const AuthPage = async () => {
 };
 
 export default AuthPage;
+

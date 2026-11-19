@@ -62,3 +62,4 @@ export interface IResponseInviteGroupInfoDto {
   token?: string;
   status?: string;
 }
+

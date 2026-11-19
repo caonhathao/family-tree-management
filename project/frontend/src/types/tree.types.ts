@@ -14,7 +14,7 @@ export interface INode {
   isAlive?: boolean;
   biography?: string;
   avatarUrl?: string;
-  photoId?: string | null;
+  mediaId?: string | null;
   generation?: number;
   position?: { x: number; y: number } | null;
   parentId?: string;
@@ -61,7 +61,7 @@ export interface ITreeData {
   role: "OWNER" | "EDITOR" | "VIEWER";
   groupName: string;
   groupMembers?: IGroupMemberEntry[];
-  photos?: { id: string; url: string }[];
+  media?: { id: string; url: string }[];
 }
 
 export type ChangeOperation =
@@ -102,3 +102,4 @@ export type DirtySet = {
     | Array<Record<string, unknown>>;
   layout: Record<string, { x: number; y: number }> | null;
 };
+

@@ -199,3 +199,4 @@ export function GroupCard(props: GroupCardProps) {
 }
 
 export default GroupCard;
+
