@@ -16,9 +16,7 @@ _(khong co API can build)_
 _(BE da co `/group-family/:groupId/transfer-ownership`)_
 
 ## 4. User
-| FE endpoint | Method | Muc dich | BE status |
-|---|---|---|---|
-| `/users/:userId/change-email` | POST | Doi email nguoi dung | Path mismatch |
+_(FE không gọi `/users/:userId/change-email`; dùng `/auth/change-email`)_
 
 ## 5. Group Member
 | FE endpoint | Method | Muc dich | BE status |
