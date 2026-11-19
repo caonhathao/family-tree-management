@@ -19,9 +19,9 @@ _(BE da co `/group-family/:groupId/transfer-ownership`)_
 _(FE không gọi `/users/:userId/change-email`; dùng `/auth/change-email`)_
 
 ## 5. Group Member
-| FE endpoint | Method | Muc dich | BE status |
-|---|---|---|---|
-| `/group-member/:membershipId` | PATCH | Doi vai tro thanh vien trong group | Path mismatch |
+| FE endpoint | Method | Muc dich | BE tuong duong | BE status |
+|---|---|---|---|---|
+| `/group-member/:membershipId` | PATCH | Doi vai tro thanh vien trong group | `/member/:groupId` (body: id, role) | Path mismatch |
 
 ## 6. Albums
 _(BE da co `/albums` GET/POST, `/albums/:id` GET/DELETE)_
