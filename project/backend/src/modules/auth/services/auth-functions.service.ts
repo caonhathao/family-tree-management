@@ -3,7 +3,7 @@ import { PROVIDERS, AUTH_TYPE, Prisma } from '@prisma/client';
 import { TokenPayload, OAuth2Client } from 'google-auth-library';
 import { BusinessException } from 'src/common/errors/business.exception';
 import { ErrorCode } from 'src/common/errors/error-codes.enum';
-import { UserProfileDto } from 'src/modules/users/dto/create-user.dto';
+import { UserProfileDto } from 'src/modules/users/dto/user-create.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
 import {
   IAuthLoginInfoData,

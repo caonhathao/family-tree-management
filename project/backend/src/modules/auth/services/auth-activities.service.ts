@@ -3,7 +3,7 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { IAuthResult, IAuthStatusData } from '../types/auth-response.type';
 import { BusinessException } from 'src/common/errors/business.exception';
 import { ErrorCode } from 'src/common/errors/error-codes.enum';
-import { UserProfileDto } from 'src/modules/users/dto/create-user.dto';
+import { UserProfileDto } from 'src/modules/users/dto/user-create.dto';
 import { EnvConfigService } from 'src/common/config/env/env-config.service';
 import { PROVIDERS, MEMBER_ROLE } from '@prisma/client';
 import { CloudinaryService } from 'src/common/config/cloudinary/cloudinary.service';

@@ -4,7 +4,7 @@ import { IAuthResult } from '../types/auth-response.type';
 import { PROVIDERS, AUTH_TYPE } from '@prisma/client';
 import { BusinessException } from 'src/common/errors/business.exception';
 import { ErrorCode } from 'src/common/errors/error-codes.enum';
-import { UserProfileDto } from 'src/modules/users/dto/create-user.dto';
+import { UserProfileDto } from 'src/modules/users/dto/user-create.dto';
 import { GoogleLoginDto } from '../dto/google-login.dto';
 import { LoginBaseDto } from '../dto/login.dto';
 import * as bcrypt from 'bcrypt';
