@@ -223,7 +223,7 @@ const apiClientBase = {
       method: "DELETE" as HttpMethod,
     },
   },
-  photos: {
+  media: {
     uploadPhoto: {
       url: `${API_PREFIX}/media/upload`,
       method: "POST" as HttpMethod,
@@ -395,3 +395,4 @@ const _familyAny = apiClient.tree as unknown;
 _apiClientAny.tree = _familyAny;
 _apiClientAny.node = _familyAny;
 _apiClientAny.nodes = _familyAny;
+

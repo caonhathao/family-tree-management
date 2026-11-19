@@ -62,8 +62,8 @@ export async function deleteAlbumAction(id: string) {
 
 export async function uploadPhotoAction(payload: IUploadPhotoDto) {
   try {
-    const res = await apiRequest<IPhotoDto>(apiClient.photos.upload.url, {
-      method: apiClient.photos.upload.method,
+    const res = await apiRequest<IPhotoDto>(apiClient.media.upload.url, {
+      method: apiClient.media.upload.method,
       body: payload,
     });
     if (res && "data" in res && res.data != undefined) return res.data;
@@ -75,8 +75,8 @@ export async function uploadPhotoAction(payload: IUploadPhotoDto) {
 
 export async function toggleHiddenPhotoAction(id: string, hidden: boolean) {
   try {
-    const res = await apiRequest<IPhotoDto>(apiClient.photos.update.url(id), {
-      method: apiClient.photos.update.method,
+    const res = await apiRequest<IPhotoDto>(apiClient.media.update.url(id), {
+      method: apiClient.media.update.method,
       body: { hidden },
     });
     if (res && "data" in res && res.data != undefined) return res.data;
@@ -88,8 +88,8 @@ export async function toggleHiddenPhotoAction(id: string, hidden: boolean) {
 
 export async function softDeletePhotoAction(id: string) {
   try {
-    const res = await apiRequest<IPhotoDto>(apiClient.photos.delete.url(id), {
-      method: apiClient.photos.delete.method,
+    const res = await apiRequest<IPhotoDto>(apiClient.media.delete.url(id), {
+      method: apiClient.media.delete.method,
     });
     if (res && "data" in res && res.data != undefined) return res.data;
     return ResponseFactory.error({ message: "Không thể xoá ảnh" });
@@ -101,8 +101,8 @@ export async function softDeletePhotoAction(id: string) {
 export async function assignPhotoAction(photoId: string, memberId: string) {
   try {
     const res = await apiRequest<{ photoId: string; memberId: string }>(
-      apiClient.photos.assign.url(photoId),
-      { method: apiClient.photos.assign.method, body: { memberId } },
+      apiClient.media.assign.url(photoId),
+      { method: apiClient.media.assign.method, body: { memberId } },
     );
     if (res && "data" in res && res.data != undefined) return res.data;
     return ResponseFactory.error({ message: "Không thể gán ảnh" });
@@ -143,8 +143,8 @@ export async function getTrashAction(groupId?: string, deleter?: string) {
 
 export async function restorePhotoAction(id: string) {
   try {
-    const res = await apiRequest<IPhotoDto>(apiClient.photos.restore.url(id), {
-      method: apiClient.photos.restore.method,
+    const res = await apiRequest<IPhotoDto>(apiClient.media.restore.url(id), {
+      method: apiClient.media.restore.method,
     });
     if (res && "data" in res && res.data != undefined) return res.data;
     return ResponseFactory.error({ message: "Không thể khôi phục ảnh" });
@@ -167,3 +167,4 @@ export async function permanentDeleteTrashAction(id: string) {
     return ResponseFactory.handleError(err);
   }
 }
+
