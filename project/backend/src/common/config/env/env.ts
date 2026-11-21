@@ -19,15 +19,22 @@ export const envValidationSchema = Joi.object({
 
   MAX_FILE_SIZE: Joi.number().default(2),
 
-  FOLDER_ALBUM: Joi.string().required(),
-  FOLDER_USER: Joi.string().required(),
-  FOLDER_FAMILY: Joi.string().required(),
-  FOLDER_BLOG: Joi.string().required(),
-  CLOUDINARY_NAME: Joi.string().required(),
-  CLOUDINARY_API_KEY: Joi.string().required(),
-  CLOUDINARY_API_SECRET: Joi.string().required(),
-  CLOUDINARY_URL: Joi.string().required(),
+  // FOLDER_ALBUM: Joi.string().required(),
+  // FOLDER_USER: Joi.string().required(),
+  // FOLDER_FAMILY: Joi.string().required(),
+  // FOLDER_BLOG: Joi.string().required(),
+
+  // CLOUDINARY_NAME: Joi.string().required(),
+  // CLOUDINARY_API_KEY: Joi.string().required(),
+  // CLOUDINARY_API_SECRET: Joi.string().required(),
+  // CLOUDINARY_URL: Joi.string().required(),
+
+  UPLOAD_DIR: Joi.string().default('/app/uploads'),
+  UPLOAD_URL_PREFIX: Joi.string().default('/uploads'),
+  PUBLIC_BASE_URL: Joi.string().uri().required(),
+
   CLIENT_DOMAIN: Joi.string().uri().required(),
+
   GOOGLE_CLIENT_ID: Joi.string().required(),
 
   RESEND_API_KEY: Joi.string().allow('').optional(),

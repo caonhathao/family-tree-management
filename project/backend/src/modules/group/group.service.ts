@@ -2,10 +2,10 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CreateGroupFamilyDto } from './dto/create-group.dto';
 import {
-  GroupData,
-  GroupDetail,
-  JoinGroupData,
-  QuitGroupData,
+  IGroupData,
+  IGroupDetail,
+  IJoinGroupData,
+  IQuitGroupData,
 } from './types/group-response.type';
 import { GroupNewService } from './services/group-new.service';
 import { GroupCreateService } from './services/group-update.service';
@@ -23,23 +23,23 @@ export class GroupService {
     private groupActivitiesService: GroupActivitiesService,
   ) {}
 
-  create(...args: [string, CreateGroupFamilyDto]): Promise<GroupData> {
+  create(...args: [string, CreateGroupFamilyDto]): Promise<IGroupData> {
     return this.groupNewService.create(...args);
   }
 
-  update(...args: [string, string, UpdateGroupFamilyDto]): Promise<GroupData> {
+  update(...args: [string, string, UpdateGroupFamilyDto]): Promise<IGroupData> {
     return this.groupUpdateService.update(...args);
   }
 
-  getOne(...args: [string, string]): Promise<GroupDetail> {
+  getOne(...args: [string, string]): Promise<IGroupDetail> {
     return this.groupGetService.getOne(...args);
   }
 
-  quitGroup(...args: [string, string]): Promise<QuitGroupData> {
+  quitGroup(...args: [string, string]): Promise<IQuitGroupData> {
     return this.groupActivitiesService.quitGroup(...args);
   }
 
-  joinGroup(...args: [string, string]): Promise<JoinGroupData> {
+  joinGroup(...args: [string, string]): Promise<IJoinGroupData> {
     return this.groupActivitiesService.joinGroup(...args);
   }
 

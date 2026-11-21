@@ -19,6 +19,7 @@ model User {
     accounts           Account[]
     userProfile        UserProfile?
     albums             Album[]
+    medias             Media[]
     events             Event[]
     activityLogs       ActivityLog[]
     groupNotifications GroupNotification[]

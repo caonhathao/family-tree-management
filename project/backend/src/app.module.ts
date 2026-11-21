@@ -11,19 +11,17 @@ import { FamilyModule } from './modules/tree/tree.module';
 import { EnvConfigModule } from './common/config/env/env-config.module';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
 
-import { CloudinaryModule } from './common/config/cloudinary/cloudinary.module';
-import { GroupFamilyModule } from './modules/group/group.module';
+import { GroupModule } from './modules/group/group.module';
 import { UserModule } from './modules/users/user.module';
-import { GroupMemberModule } from './modules/members/members.module';
+import { MemberModule } from './modules/members/members.module';
 import { InviteModule } from './modules/invite/invite.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { TaskModule } from './schedule/task-schedule.module';
 import { PassportModule } from '@nestjs/passport';
 import { HealthCheckModule } from './modules/health-check/health-check.module';
-import { BlogModule } from './modules/blog/blog.module';
-import { BlogMediaModule } from './modules/blog-media/blog-media.module';
 import { EventsModule } from './modules/events/events.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
+import { StorageModule } from './common/config/storage/storage.module';
 
 @Module({
   imports: [
@@ -39,18 +37,17 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
     PrismaModule,
     AuthModule,
     FamilyModule,
-    CloudinaryModule,
-    GroupFamilyModule,
+    // CloudinaryModule,
+    GroupModule,
     UserModule,
-    GroupMemberModule,
+    MemberModule,
     InviteModule,
     TaskModule,
     PassportModule,
     HealthCheckModule,
-    BlogModule,
-    BlogMediaModule,
     EventsModule,
     NotificationsModule,
+    StorageModule,
   ],
   controllers: [AppController],
   providers: [

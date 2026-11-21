@@ -30,12 +30,12 @@ import { GroupLeaderGuard } from 'src/common/guards/leader.guard';
 import { IsLeader } from 'src/common/decorators/leader.decorator';
 import { RolesGuard } from 'src/common/guards/roles.guard';
 import { UpdateGroupMemberDto } from '../members/dto/update-group-member.dto';
-import { HttpStatus } from 'src/common/constants/api';
+import { ApiDataResponse, HttpStatus } from 'src/common/constants/api';
 import {
-  GroupDetailResponse,
-  GroupResponse,
-  JoinGroupResponse,
-  QuitGroupResponse,
+  IGroupData,
+  IGroupDetail,
+  IJoinGroupData,
+  IQuitGroupData,
 } from './types/group-response.type';
 
 @ApiTags('group')
@@ -59,7 +59,7 @@ export class GroupController {
   async createGroupFamily(
     @GetCurrentUserId() userId: string,
     @Body() data: CreateGroupFamilyDto,
-  ): Promise<GroupResponse> {
+  ): Promise<ApiDataResponse<IGroupData>> {
     // console.log('userId:', userId);
     // console.log('data:', data);
     const groupFamily = await this.groupService.create(userId, data);
@@ -85,7 +85,7 @@ export class GroupController {
     @GetCurrentUserId() userId: string,
     @Param('id') groupId: string,
     @Body() data: UpdateGroupFamilyDto,
-  ): Promise<GroupResponse> {
+  ): Promise<ApiDataResponse<IGroupData>> {
     const groupFamily = await this.groupService.update(userId, groupId, data);
     return ResponseFactory.success({
       data: groupFamily,
@@ -106,7 +106,7 @@ export class GroupController {
   async getGroupFamily(
     @GetCurrentUserId() userId: string,
     @Param('id') groupId: string,
-  ): Promise<GroupDetailResponse> {
+  ): Promise<ApiDataResponse<IGroupDetail>> {
     const groupFamily = await this.groupService.getOne(userId, groupId);
     return ResponseFactory.success({
       data: groupFamily,
@@ -128,7 +128,7 @@ export class GroupController {
   async quitGroupFamily(
     @GetCurrentUserId() userId: string,
     @Param('id') groupId: string,
-  ): Promise<QuitGroupResponse> {
+  ): Promise<ApiDataResponse<IQuitGroupData>> {
     const result = await this.groupService.quitGroup(userId, groupId);
     return ResponseFactory.success({
       data: result,
@@ -147,7 +147,7 @@ export class GroupController {
     @GetCurrentUserId() userId: string,
     @Param('id') groupId: string,
     @Body() data: PinMemberDto,
-  ) {
+  ): Promise<ApiDataResponse<{ pinnedMemberId: string | null }>> {
     const result = await this.groupService.pinMember(
       userId,
       groupId,
@@ -174,7 +174,7 @@ export class GroupController {
   async joinGroupFamily(
     @GetCurrentUserId() userId: string,
     @Query('token') code: string,
-  ): Promise<JoinGroupResponse> {
+  ): Promise<ApiDataResponse<IJoinGroupData>> {
     const groupFamily = await this.groupService.joinGroup(code, userId);
     return ResponseFactory.success({
       code: HttpStatus.OK,
