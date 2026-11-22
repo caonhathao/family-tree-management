@@ -93,3 +93,21 @@ Prettier is enforced as an **eslint error** in both packages, with **opposite qu
 2. **`codebase-memory-mcp`**: `search_graph` → `trace_path` → `get_code_snippet` → `query_graph` → `get_architecture`.
 3. **`codegraph`**: fallback khi CBM không có index/lỗi/rỗng; dùng `codegraph_explore` (kèm `projectPath` nếu cần).
 4. **`grep`/`glob`/`read`**: fallback cuối cho non-code, literal chính xác, hoặc khi graph tools rỗng.
+
+## Phân tách phạm vi lưu trữ tài liệu: Repo vs Second Brain
+
+Áp dụng cho mọi phiên làm việc khi viết/cập nhật tài liệu.
+
+### 1. Chỉ làm việc trên Plan/Spec cấp Repo khi:
+- Đang lên kế hoạch tính năng mới, chia task theo PR/branch, thử nghiệm kiến trúc chưa chốt.
+- Đang debug, ghi checklist sửa lỗi ngắn hạn, migration step, tài liệu kỹ thuật gắn chặt mã nguồn cục bộ (OpenAPI, schema chi tiết, hướng dẫn chạy/CI của repo).
+- **Hành động:** lưu/cập nhật trực tiếp trong `docs/` hoặc thư mục plan của repo. **Tuyệt đối không** đẩy plan nháp/task đang dở sang `D:/second-brain`.
+
+### 2. Cập nhật vào Second Brain (`D:/second-brain`) khi:
+- Tính năng/thay đổi lớn đã hoàn thành, kiểm thử xong và chốt làm chuẩn vận hành.
+- Có thay đổi về **Business Rules (BR-...)**, luồng nghiệp vụ cốt lõi, quyết định kiến trúc quan trọng (ADR), quy ước giao tiếp giữa nhiều hệ thống/repo.
+- Rút ra kinh nghiệm xử lý lỗi, SOP/Playbook hoặc mẫu cấu hình tái sử dụng được.
+- **Hành động:** chắt lọc phần đã ổn định (không copy nguyên văn plan nháp dài dòng) cập nhật vào `D:/second-brain/projects/<ten-du-an>/` hoặc `D:/second-brain/playbooks/` (hoặc tạo đề xuất trong `D:/second-brain/inbox/` nếu cần duyệt). Giữ đúng định dạng Obsidian Markdown (YAML frontmatter `title`, `tags`, `created`, liên kết `[[...]]`). Nhắc người dùng chạy `graphify . --update` tại `D:/second-brain` sau khi cập nhật.
+
+### 3. Chống trùng lặp
+- Không sao chép y nguyên toàn bộ tài liệu kỹ thuật chi tiết của repo sang Second Brain; Second Brain chỉ lưu tổng quan kiến trúc, quy tắc nghiệp vụ, quyết định cốt lõi và liên kết tham chiếu về repo.
