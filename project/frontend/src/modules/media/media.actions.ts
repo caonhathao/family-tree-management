@@ -100,10 +100,16 @@ export async function softDeleteMediaAction(id: string) {
 
 export async function assignMediaAction(mediaId: string, memberId: string) {
   try {
-    const res = await apiRequest<{ mediaId: string; memberId: string }>(
-      apiClient.media.assign.url(mediaId),
-      { method: apiClient.media.assign.method, body: { memberId } },
-    );
+    const res = await apiRequest<{
+      id: string;
+      userId: string;
+      groupId: string;
+      avatarId: string;
+      avatar: { url: string };
+    }>(apiClient.media.assign.url(mediaId), {
+      method: apiClient.media.assign.method,
+      body: { memberId, mediaId },
+    });
     if (res && "data" in res && res.data != undefined) return res.data;
     return ResponseFactory.error({ message: "Không thể gán ảnh" });
   } catch (err: unknown) {
@@ -143,7 +149,7 @@ export async function getTrashAction(groupId?: string, deleter?: string) {
 
 export async function restoreMediaAction(id: string) {
   try {
-    const res = await apiRequest<IMediaDto>(apiClient.media.restore.url(id), {
+    const res = await apiRequest<boolean>(apiClient.media.restore.url(id), {
       method: apiClient.media.restore.method,
     });
     if (res && "data" in res && res.data != undefined) return res.data;
