@@ -31,3 +31,13 @@ export class UploadMediaDto {
   @ApiProperty({ description: 'image description', example: 'not things' })
   description?: string;
 }
+
+export class AssignMediaDto {
+  @ApiProperty({ description: 'member id', example: '123456' })
+  @IsUUID('all', { message: InvalidMessageResponse.ID_EMPTY })
+  memberId: string = '';
+
+  @ApiProperty({ description: 'media id', example: '123456' })
+  @IsUUID('all', { message: InvalidMessageResponse.ID_EMPTY })
+  mediaId: string = '';
+}

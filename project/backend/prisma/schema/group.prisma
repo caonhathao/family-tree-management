@@ -12,26 +12,28 @@ model Group {
     tree               Tree?
     createdAt          DateTime            @default(now())
     updatedAt          DateTime            @updatedAt
-    groupMembers       GroupMember[]
+    members            Member[]
     invites            Invite[]
     events             Event[]
     groupNotifications GroupNotification[]
 
-    @@map("group_family")
+    @@map("group")
 }
 
-model GroupMember {
+model Member {
     id             String      @id @default(uuid()) @db.Uuid()
     role           MEMBER_ROLE @default(OWNER)
     groupId        String      @db.Uuid()
     group          Group       @relation(fields: [groupId], references: [id], onDelete: Cascade)
-    memberId       String      @db.Uuid()
-    member         User        @relation(fields: [memberId], references: [id], onDelete: Cascade)
+    userId         String      @db.Uuid()
+    user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+    avatarId       String      @unique @db.Uuid()
+    avatar         Media       @relation(fields: [avatarId], references: [id])
     pinnedMemberId String?     @db.Uuid()
     createdAt      DateTime    @default(now())
     updatedAt      DateTime    @updatedAt
 
-    @@unique([memberId, groupId])
-    @@index([memberId, groupId])
-    @@map("group_member")
+    @@unique([userId, id])
+    @@index([userId])
+    @@map("member")
 }

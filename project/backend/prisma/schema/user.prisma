@@ -24,7 +24,7 @@ model User {
     activityLogs       ActivityLog[]
     groupNotifications GroupNotification[]
     emailLogs          EmailLog[]
-    groupMembers       GroupMember[]
+    members            Member[]
     sentInvites        Invite[]            @relation("SentInvites")
     sessions           Session[]
     groups             Group[]

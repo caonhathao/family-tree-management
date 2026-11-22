@@ -34,11 +34,12 @@ model Media {
     description  String?
     visible      VISIBLE    @default(PUBLIC)
     node         Node[]
+    album        Album      @relation(fields: [albumId], references: [id])
+    user         User       @relation(fields: [createBy], references: [id])
+    members      Member?
     createdAt    DateTime   @default(now())
     updatedAt    DateTime   @updatedAt
     deletedAt    DateTime?
-    album        Album      @relation(fields: [albumId], references: [id])
-    user         User       @relation(fields: [createBy], references: [id])
 
     @@index([albumId])
     @@map("media")

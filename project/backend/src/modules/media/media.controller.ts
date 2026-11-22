@@ -1,8 +1,10 @@
 import {
   Body,
   Controller,
+  Delete,
   HttpStatus,
   Param,
+  Patch,
   Post,
   UseGuards,
 } from '@nestjs/common';
@@ -18,9 +20,10 @@ import { GetCurrentUserId } from 'src/common/decorators/get-user-id.decorator';
 import { ResponseFactory } from 'src/common/factories/response.factory';
 import { ValidMessageResponse } from 'src/common/messages/messages.response';
 import { AtGuard } from '../auth/guards/auth.guard';
-import { UploadMediaDto } from './dto/media.dto';
+import { AssignMediaDto, UploadMediaDto } from './dto/media.dto';
 import { ApiDataResponse } from 'src/common/constants/api';
-import { IMediaItem } from './types/media.type';
+import { IMediaAssign, IMediaItem } from './types/media.type';
+import { VISIBLE } from '@prisma/client';
 
 @ApiTags('media')
 @ApiBearerAuth()
@@ -70,6 +73,102 @@ export class MediaController {
       code: HttpStatus.OK,
       data: media,
       message: ValidMessageResponse.UPDATED,
+    });
+  }
+
+  @Patch(':id')
+  @UseGuards(AtGuard)
+  @ApiOperation({ summary: 'Change visible mode of media' })
+  @ApiResponse({
+    status: 201,
+    description: 'Media changed visible mode successfully',
+  })
+  @ApiParam({ name: 'id', description: 'media id' })
+  @ApiResponse({ status: 400, description: 'Bad request' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  async visibleMedia(
+    @Param('id') id: string,
+    visibleMode: VISIBLE,
+  ): Promise<ApiDataResponse<boolean>> {
+    const result = await this.mediaService.visibleMedia(id, visibleMode);
+    return ResponseFactory.success({
+      data: result,
+      message: ValidMessageResponse.UPDATED,
+    });
+  }
+
+  @Patch(':id/assign')
+  @UseGuards(AtGuard)
+  @ApiOperation({ summary: 'Assign any media (image) for member as a avatar' })
+  @ApiResponse({
+    status: 201,
+    description: 'Media assigned successfully',
+  })
+  @ApiParam({ name: 'id', description: 'media id' })
+  @ApiResponse({ status: 400, description: 'Bad request' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  async assignMedia(
+    @GetCurrentUserId() userId: string,
+    data: AssignMediaDto,
+  ): Promise<ApiDataResponse<IMediaAssign>> {
+    const result = await this.mediaService.assignMedia(userId, data);
+    return ResponseFactory.success({
+      data: result,
+      message: ValidMessageResponse.UPDATED,
+    });
+  }
+
+  @Delete(':id/:target')
+  @UseGuards(AtGuard)
+  @ApiOperation({ summary: 'Soft delete media' })
+  @ApiResponse({
+    status: 201,
+    description: 'Media deleted successfully',
+  })
+  @ApiParam({ name: 'id', description: 'media id' })
+  @ApiParam({ name: 'target id', description: 'member id' })
+  @ApiResponse({ status: 400, description: 'Bad request' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  async softDelete(
+    @GetCurrentUserId() userId: string,
+    @Param('target') targetId: string,
+    @Param('id') mediaId: string,
+  ): Promise<ApiDataResponse<IMediaItem>> {
+    const result = await this.mediaService.softDelete(
+      userId,
+      targetId,
+      mediaId,
+    );
+    return ResponseFactory.success({
+      data: result,
+      message: ValidMessageResponse.DELETED,
+    });
+  }
+
+  @Delete(':id/:target/permanent')
+  @UseGuards(AtGuard)
+  @ApiOperation({ summary: 'Soft delete media' })
+  @ApiResponse({
+    status: 201,
+    description: 'Media deleted successfully',
+  })
+  @ApiParam({ name: 'id', description: 'media id' })
+  @ApiParam({ name: 'target id', description: 'member id' })
+  @ApiResponse({ status: 400, description: 'Bad request' })
+  @ApiResponse({ status: 401, description: 'Unauthorized' })
+  async hardDelete(
+    @GetCurrentUserId() userId: string,
+    @Param('target') targetId: string,
+    @Param('id') mediaId: string,
+  ): Promise<ApiDataResponse<number>> {
+    const result = await this.mediaService.hardDelete(
+      userId,
+      targetId,
+      mediaId,
+    );
+    return ResponseFactory.success({
+      data: result,
+      message: ValidMessageResponse.DELETED,
     });
   }
 }

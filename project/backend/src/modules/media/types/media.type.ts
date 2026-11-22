@@ -8,3 +8,13 @@ export interface IMediaItem {
   updatedAt: Date;
   deletedAt: Date | null;
 }
+
+export interface IMediaAssign {
+  id: string;
+  userId: string;
+  groupId: string;
+  avatarId: string;
+  avatar: {
+    url: string;
+  };
+}

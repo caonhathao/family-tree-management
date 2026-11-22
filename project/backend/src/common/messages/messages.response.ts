@@ -57,4 +57,5 @@ export const Exception = {
   SIZE_INVALID: 't_size_invalid',
   UNIQUE_INVALID: 't_unique_invalid',
   UPDATED: 't_updated_failed',
+  DELETED: 't_deleted_failed',
 } as const;
