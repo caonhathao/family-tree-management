@@ -77,7 +77,7 @@ export async function toggleHiddenMediaAction(id: string, hidden: boolean) {
   try {
     const res = await apiRequest<IMediaDto>(apiClient.media.update.url(id), {
       method: apiClient.media.update.method,
-      body: { hidden },
+      body: { visibleMode: hidden ? "HIDDEN" : "PUBLIC" },
     });
     if (res && "data" in res && res.data != undefined) return res.data;
     return ResponseFactory.error({ message: "Không thể ẩn/hiện ảnh" });
@@ -86,11 +86,12 @@ export async function toggleHiddenMediaAction(id: string, hidden: boolean) {
   }
 }
 
-export async function softDeleteMediaAction(id: string) {
+export async function softDeleteMediaAction(id: string, targetId: string) {
   try {
-    const res = await apiRequest<IMediaDto>(apiClient.media.delete.url(id), {
-      method: apiClient.media.delete.method,
-    });
+    const res = await apiRequest<IMediaDto>(
+      apiClient.media.delete.url(id, targetId),
+      { method: apiClient.media.delete.method },
+    );
     if (res && "data" in res && res.data != undefined) return res.data;
     return ResponseFactory.error({ message: "Không thể xoá ảnh" });
   } catch (err: unknown) {

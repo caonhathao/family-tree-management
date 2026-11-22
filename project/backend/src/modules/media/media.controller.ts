@@ -88,7 +88,7 @@ export class MediaController {
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   async visibleMedia(
     @Param('id') id: string,
-    visibleMode: VISIBLE,
+    @Body('visibleMode') visibleMode: VISIBLE,
   ): Promise<ApiDataResponse<boolean>> {
     const result = await this.mediaService.visibleMedia(id, visibleMode);
     return ResponseFactory.success({
@@ -109,7 +109,7 @@ export class MediaController {
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   async assignMedia(
     @GetCurrentUserId() userId: string,
-    data: AssignMediaDto,
+    @Body() data: AssignMediaDto,
   ): Promise<ApiDataResponse<IMediaAssign>> {
     const result = await this.mediaService.assignMedia(userId, data);
     return ResponseFactory.success({

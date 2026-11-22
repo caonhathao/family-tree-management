@@ -249,15 +249,18 @@ const apiClientBase = {
       method: "PATCH" as HttpMethod,
     },
     deleteMedia: {
-      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}`,
+      url: (id?: string, target?: string) =>
+        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}`,
       method: "DELETE" as HttpMethod,
     },
     softDeleteMedia: {
-      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}`,
+      url: (id?: string, target?: string) =>
+        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}`,
       method: "DELETE" as HttpMethod,
     },
     delete: {
-      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}`,
+      url: (id?: string, target?: string) =>
+        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}`,
       method: "DELETE" as HttpMethod,
     },
     restoreMedia: {
@@ -269,15 +272,18 @@ const apiClientBase = {
       method: "POST" as HttpMethod,
     },
     deleteMediaPermanently: {
-      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}/permanent`,
+      url: (id?: string, target?: string) =>
+        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}/permanent`,
       method: "DELETE" as HttpMethod,
     },
     permanentDeleteMedia: {
-      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}/permanent`,
+      url: (id?: string, target?: string) =>
+        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}/permanent`,
       method: "DELETE" as HttpMethod,
     },
     permanentDelete: {
-      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}/permanent`,
+      url: (id?: string, target?: string) =>
+        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}/permanent`,
       method: "DELETE" as HttpMethod,
     },
     assignMedia: {
