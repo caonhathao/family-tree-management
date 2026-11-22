@@ -1,0 +1,98 @@
+- generic [active] [ref=f14e1]:
+  - generic [ref=f14e2]:
+    - complementary [ref=f14e3]:
+      - link "N Xin chào ›" [ref=f14e5] [cursor=pointer]:
+        - /url: s07-tree.html
+        - generic [ref=f14e6]: "N"
+        - generic [ref=f14e8]: Xin chào
+        - generic [ref=f14e9]: ›
+      - generic [ref=f14e10]:
+        - generic [ref=f14e11]:
+          - generic [ref=f14e12]: Danh sách
+          - link "N Nhà họ Nguyễn – Trần" [ref=f14e13] [cursor=pointer]:
+            - /url: s07-tree.html
+            - generic [ref=f14e14]: "N"
+            - generic [ref=f14e16]: Nhà họ Nguyễn – Trần
+        - generic [ref=f14e17]:
+          - generic [ref=f14e18]: Cây
+          - link "⌥ Cây gia phả" [ref=f14e19] [cursor=pointer]:
+            - /url: s07-tree.html
+            - generic [ref=f14e20]: ⌥
+            - generic [ref=f14e21]: Cây gia phả
+          - link "▣ Ảnh" [ref=f14e22] [cursor=pointer]:
+            - /url: s12-albums.html
+            - generic [ref=f14e23]: ▣
+            - generic [ref=f14e24]: Ảnh
+          - link "◷ Sự kiện" [ref=f14e25] [cursor=pointer]:
+            - /url: s13-events.html
+            - generic [ref=f14e26]: ◷
+            - generic [ref=f14e27]: Sự kiện
+          - link "≡ Lịch sử thay đổi" [ref=f14e28] [cursor=pointer]:
+            - /url: s10-activity.html
+            - generic [ref=f14e29]: ≡
+            - generic [ref=f14e30]: Lịch sử thay đổi
+    - generic [ref=f14e31]:
+      - banner [ref=f14e32]:
+        - button "Bật hoặc tắt thanh bên" [ref=f14e33] [cursor=pointer]: ☰
+        - heading "Quản lý gia phả" [level=2] [ref=f14e35]
+        - generic [ref=f14e36]:
+          - generic [ref=f14e37]: bản 42
+          - link "Danh sách màn" [ref=f14e38] [cursor=pointer]:
+            - /url: index.html
+      - main [ref=f14e39]:
+        - generic [ref=f14e40]:
+          - generic [ref=f14e41]:
+            - heading "Lưu thay đổi" [level=1] [ref=f14e42]
+            - paragraph [ref=f14e43]: Bấm “Thử lưu” để mở hộp thoại xử lý mâu thuẫn. Hộp thoại không chọn sẵn lựa chọn nào.
+          - generic [ref=f14e44]:
+            - generic [ref=f14e45]: ⚠
+            - generic [ref=f14e46]:
+              - text: "Có người đã lưu trước bạn:"
+              - strong [ref=f14e47]: Trần Thị Mai
+              - text: đổi tên
+              - strong [ref=f14e48]: Trần Thị Mai
+              - text: →
+              - strong [ref=f14e49]: Trần Thị Mai Bích
+              - text: ","
+              - strong [ref=f14e50]: Lê Thị Lan
+              - text: thêm ngày mất. Bạn còn
+              - strong [ref=f14e51]: 3 thay đổi
+              - text: chưa lưu.
+            - button "Xử lý" [ref=f14e52] [cursor=pointer]
+          - generic [ref=f14e53]:
+            - generic [ref=f14e54]:
+              - generic [ref=f14e55]:
+                - heading "Thay đổi của bạn" [level=3] [ref=f14e56]
+                - paragraph [ref=f14e57]: Chưa ghi lên máy chủ
+              - generic [ref=f14e58]:
+                - generic [ref=f14e60]:
+                  - text: Thêm thành viên
+                  - generic [ref=f14e61]: Nguyễn Minh Châu · đời 4
+                - generic [ref=f14e63]:
+                  - text: Sửa ngày sinh
+                  - generic [ref=f14e64]: Nguyễn Minh Anh · 12/04/1971 → 12/04/1972
+                - generic [ref=f14e66]:
+                  - text: Kéo node
+                  - generic [ref=f14e67]: Trần Ngọc Mai · chỉ trên máy này
+            - generic [ref=f14e68]:
+              - generic [ref=f14e69]:
+                - heading "Thay đổi của người khác" [level=3] [ref=f14e70]
+                - paragraph [ref=f14e71]: Đọc từ lịch sử thay đổi
+              - generic [ref=f14e72]:
+                - generic [ref=f14e74]:
+                  - text: Trần Thị Mai · Đổi tên
+                  - generic [ref=f14e75]: Trần Thị Mai → Trần Thị Mai Bích
+                - generic [ref=f14e77]:
+                  - text: Lê Thị Lan · Thêm ngày mất
+                  - generic [ref=f14e78]: ngày mất 08/03/2026
+                - generic [ref=f14e80]:
+                  - text: Nguyễn Minh Khôi · Gắn ảnh
+                  - generic [ref=f14e81]: ph2 → ph5
+  - generic [ref=f14e82]:
+    - generic [ref=f14e83]: "Vai trò:"
+    - combobox [ref=f14e84]:
+      - option "CHỦ NHÓM" [selected]
+      - option "BIÊN TẬP VIÊN"
+      - option "NGƯỜI XEM"
+      - option "KHÁCH"
+      - option "CHƯA ĐĂNG NHẬP"

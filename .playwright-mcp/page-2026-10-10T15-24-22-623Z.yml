@@ -1,0 +1,110 @@
+- generic [active] [ref=f15e1]:
+  - generic [ref=f15e2]:
+    - complementary [ref=f15e3]:
+      - link "N Xin chào ›" [ref=f15e5] [cursor=pointer]:
+        - /url: s07-tree.html
+        - generic [ref=f15e6]: "N"
+        - generic [ref=f15e8]: Xin chào
+        - generic [ref=f15e9]: ›
+      - generic [ref=f15e10]:
+        - generic [ref=f15e11]:
+          - generic [ref=f15e12]: Danh sách
+          - link "N Nhà họ Nguyễn – Trần" [ref=f15e13] [cursor=pointer]:
+            - /url: s07-tree.html
+            - generic [ref=f15e14]: "N"
+            - generic [ref=f15e16]: Nhà họ Nguyễn – Trần
+        - generic [ref=f15e17]:
+          - generic [ref=f15e18]: Cây
+          - link "⌥ Cây gia phả" [ref=f15e19] [cursor=pointer]:
+            - /url: s07-tree.html
+            - generic [ref=f15e20]: ⌥
+            - generic [ref=f15e21]: Cây gia phả
+          - link "▣ Ảnh" [ref=f15e22] [cursor=pointer]:
+            - /url: s12-albums.html
+            - generic [ref=f15e23]: ▣
+            - generic [ref=f15e24]: Ảnh
+          - link "◷ Sự kiện" [ref=f15e25] [cursor=pointer]:
+            - /url: s13-events.html
+            - generic [ref=f15e26]: ◷
+            - generic [ref=f15e27]: Sự kiện
+          - link "≡ Lịch sử thay đổi" [ref=f15e28] [cursor=pointer]:
+            - /url: s10-activity.html
+            - generic [ref=f15e29]: ≡
+            - generic [ref=f15e30]: Lịch sử thay đổi
+    - generic [ref=f15e31]:
+      - banner [ref=f15e32]:
+        - button "Bật hoặc tắt thanh bên" [ref=f15e33] [cursor=pointer]: ☰
+        - heading "Quản lý gia phả" [level=2] [ref=f15e35]
+        - generic [ref=f15e36]: bản 42
+      - main [ref=f15e38]
+  - generic [ref=f15e42]:
+    - generic [ref=f15e43]:
+      - heading "Thêm thành viên" [level=3] [ref=f15e44]
+      - paragraph [ref=f15e45]: Chưa lưu gì cho tới khi bấm Lưu trên cây
+    - generic [ref=f15e46]:
+      - generic [ref=f15e47]:
+        - generic [ref=f15e48]:
+          - generic [ref=f15e49]: Họ và tên
+          - textbox "Họ và tên" [ref=f15e50]: Nguyễn Minh Châu
+        - generic [ref=f15e51]:
+          - generic [ref=f15e52]: Giới tính
+          - combobox "Giới tính" [ref=f15e53]:
+            - option "Nam"
+            - option "Nữ" [selected]
+      - generic [ref=f15e54]:
+        - generic [ref=f15e55]:
+          - generic [ref=f15e56]: Ngày sinh
+          - textbox "Ngày sinh" [ref=f15e57]: 1998-04-12
+        - generic [ref=f15e58]:
+          - generic [ref=f15e59]: Ngày mất (Tùy chọn)
+          - textbox "Ngày mất (Tùy chọn)" [ref=f15e60]
+      - generic [ref=f15e61]:
+        - generic [ref=f15e62]: Cha / Mẹ
+        - generic [ref=f15e63]:
+          - generic [aria-hidden]: ⌕
+          - combobox "Cha / Mẹ" [ref=f15e64]:
+            - option "— Gõ tên để tìm —"
+            - option "Nguyễn Văn Minh · đời 1"
+            - option "Trần Thị Hồng · đời 1"
+            - option "Nguyễn Văn Cường · đời 2" [selected]
+            - option "Lê Thị Lan · đời 2"
+            - option "Trần Thị Mai · đời 2"
+            - option "Nguyễn Thanh Hà · đời 3"
+            - option "Nguyễn Văn Tuấn · đời 3"
+            - option "Trần Quốc Bảo · đời 3"
+            - option "Nguyễn Minh Khôi · đời 4"
+            - option "Nguyễn Bích Ngọc · đời 4"
+            - option "Trần Ngọc Mai · đời 4"
+            - option "Nguyễn Minh Anh · đời 4"
+        - paragraph [ref=f15e65]: Chọn một người. Quan hệ được gửi một chiều nhưng đọc ra hai chiều, nên con hiển thị dưới cả cha lẫn mẹ.
+      - generic [ref=f15e66]:
+        - generic [ref=f15e67]: Ảnh trên node
+        - generic [ref=f15e68]:
+          - generic [ref=f15e69]:
+            - generic [ref=f15e71]:
+              - generic [ref=f15e72]: Chưa có ảnh
+              - generic [ref=f15e73]: —
+            - button "Gắn ảnh có sẵn" [ref=f15e74] [cursor=pointer]
+          - button "◉ Gắn ảnh của tôi vào node này" [ref=f15e75] [cursor=pointer]:
+            - generic [ref=f15e76]: ◉
+            - generic [ref=f15e77]: Gắn ảnh của tôi vào node này
+          - paragraph [ref=f15e78]: Lấy đúng ảnh hồ sơ của bạn tại thời điểm này và chụp lại. Sau này bạn đổi ảnh hồ sơ thì ảnh trên node này không đổi theo.
+      - generic [ref=f15e79]:
+        - generic [ref=f15e80]: ⚠
+        - generic [ref=f15e81]:
+          - text: Trong cây đang có hai người tên
+          - strong [ref=f15e82]: Nguyễn Văn Cường
+          - text: . Có thể trùng tên, hệ thống không tự gộp và cũng không cảnh báo.
+    - generic [ref=f15e83]:
+      - generic [ref=f15e84]: Chưa có thay đổi nào được ghi
+      - generic [ref=f15e85]:
+        - button "Huỷ" [ref=f15e86] [cursor=pointer]
+        - button "Thêm" [ref=f15e87] [cursor=pointer]
+  - generic [ref=f15e88]:
+    - generic [ref=f15e89]: "Vai trò:"
+    - combobox [ref=f15e90]:
+      - option "CHỦ NHÓM" [selected]
+      - option "BIÊN TẬP VIÊN"
+      - option "NGƯỜI XEM"
+      - option "KHÁCH"
+      - option "CHƯA ĐĂNG NHẬP"
