@@ -27,16 +27,9 @@ _(FE không gọi `/users/:userId/change-email`; dùng `/auth/change-email`)_
 _(BE da co `/albums` GET/POST, `/albums/:id` GET/DELETE)_
 
 ## 7. Media (former Photos)
-| FE endpoint | Method | Muc dich | Tham so/Body (FE) | Tra ve (FE) |
-|---|---|---|---|---|
-| `/media/upload` | POST | Tai anh/video len | `IUploadPhotoDto`: groupId (req), albumId?, url/imageUrl?, takenAt?, locationName?, description? | `IPhotoDto` |
-| `/media/:id` | PATCH | An/hien media | body `{ hidden: boolean }` | `IPhotoDto` |
-| `/media/:id` | DELETE | Xoa mem media | path id | `IPhotoDto` |
-| `/media/:id/restore` | POST | Khoi phuc media | path id | `IPhotoDto` |
-| `/media/:id/permanent` | DELETE | Xoa vinh vien | path id | number |
-| `/media/:id/assign` | PATCH | Gan media vao member | body `{ memberId }` | `{ photoId, memberId }` |
+_(BE da co `/media/*`; FE da align)_
 
-## 8. Activity
+## 8. Activity:
 | FE endpoint | Method | Muc dich | BE status |
 |---|---|---|---|
 | `/groups/:groupId/activity` | GET | Lich su hoat dong cua group | Thieu module |
@@ -48,6 +41,6 @@ _(BE da co `/albums` GET/POST, `/albums/:id` GET/DELETE)_
 | `/trash/:photoId` | DELETE | Xoa vinh vien anh trong trash | Thieu module |
 
 ## Tong ket
-- Thieu module: Albums, Photos, Activity, Trash.
+- Thieu module: Albums, Activity, Trash.
 - Thieu endpoint le: Auth forgot-password; Tree members/changes/assignPhoto; GroupFamily transfer-ownership.
 - Mismatch path: User change-email; GroupMember updateRole.
