@@ -297,28 +297,28 @@ const apiClientBase = {
   },
   activity: {
     getActivity: {
-      url: (groupId?: string) =>
-        `${API_PREFIX}/groups/${groupId ?? ""}/activity`,
+      url: (groupId: string, page: number = 1, limit: number = 10) =>
+        `${API_PREFIX}/activity/${groupId}/${page}/${limit}`,
       method: "GET" as HttpMethod,
     },
     getActivities: {
-      url: (groupId?: string) =>
-        `${API_PREFIX}/groups/${groupId ?? ""}/activity`,
+      url: (groupId: string, page: number = 1, limit: number = 10) =>
+        `${API_PREFIX}/activity/${groupId}/${page}/${limit}`,
       method: "GET" as HttpMethod,
     },
     listActivity: {
-      url: (groupId?: string) =>
-        `${API_PREFIX}/groups/${groupId ?? ""}/activity`,
+      url: (groupId: string, page: number = 1, limit: number = 10) =>
+        `${API_PREFIX}/activity/${groupId}/${page}/${limit}`,
       method: "GET" as HttpMethod,
     },
     list: {
-      url: (groupId?: string) =>
-        `${API_PREFIX}/groups/${groupId ?? ""}/activity`,
+      url: (groupId: string, page: number = 1, limit: number = 10) =>
+        `${API_PREFIX}/activity/${groupId}/${page}/${limit}`,
       method: "GET" as HttpMethod,
     },
     getAll: {
-      url: (groupId?: string) =>
-        `${API_PREFIX}/groups/${groupId ?? ""}/activity`,
+      url: (groupId: string, page: number = 1, limit: number = 10) =>
+        `${API_PREFIX}/activity/${groupId}/${page}/${limit}`,
       method: "GET" as HttpMethod,
     },
   },
