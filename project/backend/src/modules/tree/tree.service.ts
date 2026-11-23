@@ -1,45 +1,40 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
-import {
-  FamilyDto,
-  IBiographyContent,
-  IFamilyDto,
-  IFamilyMemberDto,
-} from './dto/create-tree.dto';
 import { Exception } from 'src/common/messages/messages.response';
 import { isUUID } from 'class-validator';
-import { GENDER, LINEAGE_TYPE, TYPE_RELATIONSHIP } from '@prisma/client';
+import { LINEAGE_TYPE, TYPE_RELATIONSHIP } from '@prisma/client';
 import {
-  FamilyDetailData,
-  FamilyRelationData,
-  FamilySyncData,
-  UpdateFamilyData,
+  ITreeDetailData,
+  ITreeInfo,
+  ITreeRelationData,
+  ITreeSyncData,
 } from './types/tree-response.type';
+import { TreeDto, INodeDto, ITreeDto } from './dto/create-tree.dto';
 
 @Injectable()
-export class FamilyService {
+export class TreeService {
   constructor(private prisma: PrismaService) {}
 
-  async syncFamilyData(
+  async syncTreeData(
     userId: string,
     groupId: string,
-    data: FamilyDto,
-  ): Promise<FamilySyncData> {
+    data: TreeDto,
+  ): Promise<ITreeSyncData> {
     try {
       //check validation
       if (!isUUID(groupId, 'all')) {
         throw new NotFoundException(Exception.NOT_EXIST);
       }
-      const syncFamily = await (this.prisma as any).$transaction(async (tx) => {
-        // handle family data first
-        const family = await (tx as any).family.upsert({
-          where: { id: data.family.localId },
+      const syncTree = await this.prisma.$transaction(async (tx) => {
+        // handle tree data first
+        const tree = await tx.tree.upsert({
+          where: { id: data.tree.localId },
           update: {
-            name: data.family.name,
-            description: data.family.description as string,
+            name: data.tree.name,
+            description: data.tree.description as string,
             ownerId: userId,
-            groupFamilyId: groupId,
-            lineageType: data.family.lineageType as LINEAGE_TYPE,
+            groupId: groupId,
+            lineageType: data.tree.lineageType as LINEAGE_TYPE,
           },
           select: {
             id: true,
@@ -48,38 +43,36 @@ export class FamilyService {
             lineageType: true,
           },
           create: {
-            id: data.family.localId,
-            name: data.family.name,
-            description: data.family.description as string,
+            id: data.tree.localId,
+            name: data.tree.name,
+            description: data.tree.description as string,
             ownerId: userId,
-            groupFamilyId: groupId,
-            lineageType: data.family.lineageType as LINEAGE_TYPE,
+            groupId: groupId,
+            lineageType: data.tree.lineageType as LINEAGE_TYPE,
           },
         });
         // handle member data
         //remove old members if they were deleted in current
         const incomingMemberIds = data.members.map((m) => m.localId);
-        await (tx as any).familyMember.deleteMany({
+        await tx.node.deleteMany({
           where: {
-            familyId: family.id,
+            familyId: tree.id,
             id: { notIn: incomingMemberIds },
           },
         });
         const mappingMember = {};
-        const saveMembers: IFamilyMemberDto[] = [];
+        const saveMembers: INodeDto[] = [];
         for (const m of data.members) {
-          const savedMember = await (tx as any).familyMember.upsert({
+          const savedMember = await tx.node.upsert({
             where: { id: m.localId },
             update: {
               fullName: m.fullName,
-              gender: m.gender as GENDER,
+              gender: m.gender,
               dateOfBirth: m.dateOfBirth ? new Date(m.dateOfBirth) : undefined,
               dateOfDeath: m.dateOfDeath ? new Date(m.dateOfDeath) : undefined,
               isAlive: m.isAlive,
-              biography: m.biography as IBiographyContent,
               generation: m.generation,
-              positionX: m.positionX,
-              positionY: m.positionY,
+              position: m.position as { x: number; y: number } | undefined,
             },
             select: {
               id: true,
@@ -88,23 +81,19 @@ export class FamilyService {
               dateOfBirth: true,
               dateOfDeath: true,
               isAlive: true,
-              biography: true,
               generation: true,
-              positionX: true,
-              positionY: true,
+              position: true,
             },
             create: {
               id: m.localId,
-              familyId: family.id,
+              treeId: tree.id,
               fullName: m.fullName,
-              gender: m.gender as GENDER,
+              gender: m.gender,
               dateOfBirth: m.dateOfBirth ? new Date(m.dateOfBirth) : undefined,
               dateOfDeath: m.dateOfDeath ? new Date(m.dateOfDeath) : undefined,
               isAlive: m.isAlive,
-              biography: m.biography as IBiographyContent,
               generation: m.generation,
-              positionX: m.positionX,
-              positionY: m.positionY,
+              position: m.position as { x: number; y: number } | undefined,
             },
           });
           mappingMember[m.localId] = savedMember.id;
@@ -116,64 +105,62 @@ export class FamilyService {
             dateOfBirth: savedMember.dateOfBirth?.toISOString(),
             dateOfDeath: savedMember.dateOfDeath?.toISOString(),
             isAlive: savedMember.isAlive,
-            biography: savedMember.biography as unknown as IBiographyContent,
-            positionX: savedMember.positionX
-              ? savedMember.positionX
-              : undefined,
-            positionY: savedMember.positionY
-              ? savedMember.positionY
+            position: savedMember.position
+              ? (savedMember.position as { x: number; y: number })
               : undefined,
           });
         }
 
         //handle relation data
-        await (tx as any).relationship.deleteMany({ where: { familyId: family.id } });
+        await tx.relationship.deleteMany({ where: { treeId: tree.id } });
 
-        const savedRelations: FamilyRelationData[] = [];
+        const savedRelations: ITreeRelationData[] = [];
         for (const r of data.relationships) {
-          const rel = await (tx as any).relationship.create({
+          const rel = await tx.relationship.create({
             data: {
-              fromMemberId: mappingMember[r.fromMemberId] as string,
-              toMemberId: mappingMember[r.toMemberId] as string,
+              fromNodeId: mappingMember[r.fromNodeId] as string,
+              toNodeId: mappingMember[r.toNodeId] as string,
               type: r.type as TYPE_RELATIONSHIP,
-              familyId: family.id,
+              treeId: tree.id,
             },
           });
           savedRelations.push({
             localId: r.localId,
-            fromMemberId: rel.fromMemberId,
-            toMemberId: rel.toMemberId,
+            fromNodeId: rel.fromNodeId,
+            toNodeId: rel.toNodeId,
             type: rel.type,
           });
         }
 
-        const allMembers = await (tx as any).familyMember.findMany({
-          where: { familyId: family.id },
+        const allNodes = await tx.node.findMany({
+          where: { treeId: tree.id },
         });
 
         return {
-          family,
-          members: allMembers.map((m) => ({ ...m, localId: m.id })),
+          tree,
+          nodes: allNodes.map((m) => ({
+            ...m,
+            localId: m.id,
+            position: m.position as { x: number; y: number },
+          })),
           relationships: savedRelations,
         };
       });
-      return syncFamily;
+      return syncTree;
     } catch (err) {
-      console.error('err at sync family data service:', err);
+      console.error('err at sync tree data service:', err);
       throw err;
     }
   }
-  async getFamilyData(
-    userId: string,
-    groupId: string,
-  ): Promise<FamilyDetailData> {
+
+  async getTreeData(userId: string, groupId: string): Promise<ITreeDetailData> {
     try {
       //check validation
       if (!isUUID(groupId, 'all'))
         throw new NotFoundException(Exception.NOT_EXIST);
 
-      const family = await (this.prisma as any).family.findFirst({
-        where: { groupFamilyId: groupId },
+      const tree = await this.prisma.tree.findFirst({
+        where: { groupId: groupId },
         select: {
           id: true,
           name: true,
@@ -181,52 +168,50 @@ export class FamilyService {
           lineageType: true,
         },
       });
-      if (family !== null) {
-        const members = await (this.prisma as any).familyMember.findMany({
-          where: { familyId: family.id },
+      if (tree !== null) {
+        const nodes = await this.prisma.node.findMany({
+          where: { treeId: tree.id },
           select: {
             id: true,
-            familyId: true,
+            treeId: true,
             fullName: true,
             gender: true,
-            biography: true,
             dateOfBirth: true,
             dateOfDeath: true,
             isAlive: true,
             generation: true,
-            positionX: true,
-            positionY: true,
+            position: true,
           },
         });
-        const relationships = await (this.prisma as any).relationship.findMany({
-          where: { familyId: family.id },
+        const relationships = await this.prisma.relationship.findMany({
+          where: { treeId: tree.id },
           select: {
             id: true,
-            fromMemberId: true,
-            toMemberId: true,
+            fromNodeId: true,
+            toNodeId: true,
             type: true,
           },
         });
         return {
-          members: members.map((m) => ({
+          nodes: nodes.map((m) => ({
             ...m,
             localId: m.id,
-            biography: m.biography as unknown as IBiographyContent,
+            position: m.position as { x: number; y: number },
           })),
           relationships: relationships.map((r) => ({
             ...r,
             localId: r.id,
           })),
-          family: {
-            ...family,
-            localId: family.id,
+          tree: {
+            ...tree,
+            localId: tree.id,
           },
         };
       }
       return {
-        members: [],
+        nodes: [],
         relationships: [],
-        family: {
+        tree: {
           localId: '',
           name: '',
           description: '',
@@ -234,15 +219,16 @@ export class FamilyService {
         },
       };
     } catch (err) {
-      console.error('err at get family data service:', err);
+      console.error('err at get tree data service:', err);
       throw err;
     }
   }
-  async updateFamilyInfo(
+
+  async updateTreeInfo(
     userId: string,
     groupId: string,
-    data: IFamilyDto,
-  ): Promise<UpdateFamilyData> {
+    data: ITreeDto,
+  ): Promise<ITreeInfo> {
     try {
       //check validation
       if (!isUUID(groupId, 'all'))
@@ -250,13 +236,13 @@ export class FamilyService {
       if (!isUUID(data.localId))
         throw new NotFoundException(Exception.NOT_EXIST);
 
-      const existed = await (this.prisma as any).family.findFirst({
-        where: { id: data.localId, groupFamilyId: groupId },
+      const existed = await this.prisma.tree.findFirst({
+        where: { id: data.localId, groupId: groupId },
         select: { id: true },
       });
       if (!existed) throw new NotFoundException(Exception.NOT_EXIST);
 
-      const family = await (this.prisma as any).family.update({
+      const tree = await this.prisma.tree.update({
         where: { id: data.localId },
         data: {
           name: data.name,
@@ -271,32 +257,32 @@ export class FamilyService {
         },
       });
 
-      return family;
+      return tree;
     } catch (err) {
-      console.error('err at update family info service:', err);
+      console.error('err at update tree info service:', err);
       throw err;
     }
   }
 
-  async deleteFamilyData(
+  async deleteTreeData(
     userId: string,
     groupId: string,
     familyId: string,
   ): Promise<{ id: string }> {
     try {
-      const family = await (this.prisma as any).$transaction(async (tx) => {
-        //delete family
-        const deletedFamily = await (tx as any).family.delete({
-          where: { id: familyId, groupFamilyId: groupId },
+      const tree = await this.prisma.$transaction(async (tx) => {
+        //delete tree
+        const deletedFamily = await tx.tree.delete({
+          where: { id: familyId, groupId: groupId },
           select: {
             id: true,
           },
         });
         return deletedFamily;
       });
-      return family;
+      return tree;
     } catch (err) {
-      console.error('err at delete family data service:', err);
+      console.error('err at delete tree data service:', err);
       throw err;
     }
   }
