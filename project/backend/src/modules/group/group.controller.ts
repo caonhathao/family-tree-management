@@ -1,7 +1,6 @@
 import {
   Body,
   Controller,
-  Delete,
   Get,
   Param,
   Patch,
@@ -35,7 +34,6 @@ import {
   IGroupData,
   IGroupDetail,
   IJoinGroupData,
-  IQuitGroupData,
 } from './types/group-response.type';
 
 @ApiTags('group')
@@ -114,27 +112,27 @@ export class GroupController {
     });
   }
 
-  @Delete(':id/quit')
-  @UseGuards(AtGuard)
-  @ApiOperation({ summary: 'Quit a group family ' })
-  @ApiParam({ name: 'id', description: 'Group family ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Quit group family successfully',
-  })
-  @ApiResponse({ status: 403, description: 'Forbidden' })
-  @ApiResponse({ status: 404, description: 'Group family not found' })
-  @ApiResponse({ status: 401, description: 'Unauthorized' })
-  async quitGroupFamily(
-    @GetCurrentUserId() userId: string,
-    @Param('id') groupId: string,
-  ): Promise<ApiDataResponse<IQuitGroupData>> {
-    const result = await this.groupService.quitGroup(userId, groupId);
-    return ResponseFactory.success({
-      data: result,
-      message: ValidMessageResponse.DELETED,
-    });
-  }
+  // @Delete(':id/quit')
+  // @UseGuards(AtGuard)
+  // @ApiOperation({ summary: 'Quit a group family ' })
+  // @ApiParam({ name: 'id', description: 'Group family ID' })
+  // @ApiResponse({
+  //   status: 200,
+  //   description: 'Quit group family successfully',
+  // })
+  // @ApiResponse({ status: 403, description: 'Forbidden' })
+  // @ApiResponse({ status: 404, description: 'Group family not found' })
+  // @ApiResponse({ status: 401, description: 'Unauthorized' })
+  // async quitGroupFamily(
+  //   @GetCurrentUserId() userId: string,
+  //   @Param('id') groupId: string,
+  // ): Promise<ApiDataResponse<IQuitGroupData>> {
+  //   const result = await this.groupService.quitGroup(userId, groupId);
+  //   return ResponseFactory.success({
+  //     data: result,
+  //     message: ValidMessageResponse.DELETED,
+  //   });
+  // }
 
   @Patch(':id/pin')
   @UseGuards(AtGuard)

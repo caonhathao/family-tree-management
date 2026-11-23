@@ -2,12 +2,15 @@ import { Injectable } from '@nestjs/common';
 import { MEMBER_ROLE } from '@prisma/client';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateGroupFamilyDto } from '../dto/create-group.dto';
-import { GroupData } from '../types/group-response.type';
+import { IGroupData } from '../types/group-response.type';
 
 @Injectable()
 export class GroupNewService {
   constructor(private prisma: PrismaService) {}
-  async create(userId: string, data: CreateGroupFamilyDto): Promise<GroupData> {
+  async create(
+    userId: string,
+    data: CreateGroupFamilyDto,
+  ): Promise<IGroupData> {
     //console.log(data);
     try {
       const newGroup = await this.prisma.group.create({
@@ -19,10 +22,10 @@ export class GroupNewService {
         select: { id: true, name: true, description: true },
       });
       // Add creator as owner of the new group
-      await this.prisma.groupMember.create({
+      await this.prisma.member.create({
         data: {
           groupId: newGroup.id,
-          memberId: userId,
+          userId: userId,
           role: data.role || MEMBER_ROLE.OWNER,
         },
       });

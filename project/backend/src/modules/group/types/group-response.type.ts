@@ -39,7 +39,6 @@ export interface IGroupListEntry extends IGroupData {
 export interface IJoinGroupData {
   id: string;
   groupId: string;
-  memberId: string;
   role: MEMBER_ROLE;
 }
 

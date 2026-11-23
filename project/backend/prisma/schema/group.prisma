@@ -27,8 +27,8 @@ model Member {
     group          Group       @relation(fields: [groupId], references: [id], onDelete: Cascade)
     userId         String      @db.Uuid()
     user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-    avatarId       String      @unique @db.Uuid()
-    avatar         Media       @relation(fields: [avatarId], references: [id])
+    avatarId       String?     @unique @db.Uuid()
+    avatar         Media?      @relation(fields: [avatarId], references: [id])
     pinnedMemberId String?     @db.Uuid()
     createdAt      DateTime    @default(now())
     updatedAt      DateTime    @updatedAt

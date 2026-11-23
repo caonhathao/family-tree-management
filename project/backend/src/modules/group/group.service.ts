@@ -5,7 +5,6 @@ import {
   IGroupData,
   IGroupDetail,
   IJoinGroupData,
-  IQuitGroupData,
 } from './types/group-response.type';
 import { GroupNewService } from './services/group-new.service';
 import { GroupCreateService } from './services/group-update.service';
@@ -32,12 +31,12 @@ export class GroupService {
   }
 
   getOne(...args: [string, string]): Promise<IGroupDetail> {
-    return this.groupGetService.getOne(...args);
+    return this.groupGetService.get(...args);
   }
 
-  quitGroup(...args: [string, string]): Promise<IQuitGroupData> {
-    return this.groupActivitiesService.quitGroup(...args);
-  }
+  // quitGroup(...args: [string, string]): Promise<IQuitGroupData> {
+  //   return this.groupActivitiesService.quitGroup(...args);
+  // }
 
   joinGroup(...args: [string, string]): Promise<IJoinGroupData> {
     return this.groupActivitiesService.joinGroup(...args);

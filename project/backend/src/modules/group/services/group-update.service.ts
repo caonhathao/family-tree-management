@@ -8,7 +8,7 @@ import { isUUID } from 'class-validator';
 import { Exception } from 'src/common/messages/messages.response';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { UpdateGroupFamilyDto } from '../dto/update-group.dto';
-import { GroupData } from '../types/group-response.type';
+import { IGroupData } from '../types/group-response.type';
 
 @Injectable()
 export class GroupCreateService {
@@ -17,11 +17,11 @@ export class GroupCreateService {
     userId: string,
     groupId: string,
     data: UpdateGroupFamilyDto,
-  ): Promise<GroupData> {
+  ): Promise<IGroupData> {
     if (!isUUID(groupId, 'all')) {
       throw new NotFoundException(Exception.NOT_EXIST);
     }
-    const groupMember = await this.prisma.groupMember.findFirst({
+    const groupMember = await this.prisma.member.findFirst({
       where: {
         memberId: userId,
         groupId: groupId,
