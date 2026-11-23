@@ -9,7 +9,7 @@ enum TARGET_TYPE {
 enum ACTION_TYPE {
     UPDATE
     DELETE
-    NEW
+    CREATE
 }
 
 model ActivityLog {
@@ -22,10 +22,9 @@ model ActivityLog {
     targetId    String      @db.Uuid
     targetLabel String
     target      TARGET_TYPE
-    content     String
+    content     String?
     createdAt   DateTime    @default(now())
-
-    user   User   @relation(fields: [actorId], references: [id], onDelete: NoAction)
+    user        User        @relation(fields: [actorId], references: [id], onDelete: NoAction)
 
     @@index([groupId, createdAt, id])
     @@map("activity_log")

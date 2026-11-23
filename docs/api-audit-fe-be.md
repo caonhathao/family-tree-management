@@ -21,7 +21,7 @@ _(FE không gọi `/users/:userId/change-email`; dùng `/auth/change-email`)_
 ## 5. Group Member
 | FE endpoint | Method | Muc dich | BE tuong duong | BE status |
 |---|---|---|---|---|
-| `/group-member/:membershipId` | PATCH | Doi vai tro thanh vien trong group | `/member/:groupId` (body: id, role) | Path mismatch |
+| `/group-member/:membershipId` | PATCH | Doi vai tro thanh vien trong group | `/member/:membershipId` (body: id, role) | Da align FE → `/member/:membershipId` |
 
 ## 6. Albums
 _(BE da co `/albums` GET/POST, `/albums/:id` GET/DELETE)_

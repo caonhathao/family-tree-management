@@ -18,7 +18,7 @@ export class GroupActivitiesService {
         throw new NotFoundException(Exception.NOT_EXIST);
       }
 
-      const member = await this.prisma.groupMember.findFirst({
+      const member = await this.prisma.member.findFirst({
         where: {
           memberId: userId,
           groupId: groupId,
@@ -36,7 +36,7 @@ export class GroupActivitiesService {
       if (member.role !== MEMBER_ROLE.MEMBER)
         throw new ForbiddenException(Exception.PEMRISSION);
 
-      return await this.prisma.groupMember.delete({
+      return await this.prisma.member.delete({
         where: {
           memberId_groupId: {
             memberId: userId,

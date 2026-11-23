@@ -96,7 +96,7 @@ export function registerGroupMocks(): void {
   // PATCH /api/group-member/:membershipId  (change role)
   registerMock(
     "PATCH",
-    `${API_PREFIX}/group-member/:membershipId`,
+    `${API_PREFIX}/member/:membershipId`,
     (ctx: MockRequestCtx) => {
       const membershipId = ctx.params.membershipId;
       const gm = mockDb.groupMembers.find(

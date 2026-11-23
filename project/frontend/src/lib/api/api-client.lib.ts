@@ -152,12 +152,12 @@ const apiClientBase = {
   groupMember: {
     updateRole: {
       url: (membershipId: string) =>
-        `${API_PREFIX}/group-member/${membershipId}`,
+        `${API_PREFIX}/member/${membershipId}`,
       method: "PATCH" as HttpMethod,
     },
     deleteGroupMember: {
       url: (groupId: string, memberId: string) =>
-        `${API_PREFIX}/group-member/${groupId}/${memberId}`,
+        `${API_PREFIX}/member/${groupId}/${memberId}`,
       method: "DELETE" as HttpMethod,
     },
   },

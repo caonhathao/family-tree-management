@@ -50,7 +50,7 @@ describe("group mock handler", () => {
   it("updates member role to EDITOR/VIEWER for OWNER caller", async () => {
     const res = (await matchMockRequest(
       "PATCH",
-      `${API_PREFIX}/group-member/mem_demo`,
+      `${API_PREFIX}/member/mem_demo`,
       { role: "EDITOR" },
       { "x-user-id": "owner_demo" },
     )) as any;
@@ -63,7 +63,7 @@ describe("group mock handler", () => {
   it("blocks OWNER role assignment with 400", async () => {
     const res = (await matchMockRequest(
       "PATCH",
-      `${API_PREFIX}/group-member/mem_demo`,
+      `${API_PREFIX}/member/mem_demo`,
       { role: "OWNER" },
       { "x-user-id": "owner_demo" },
     )) as any;
@@ -74,7 +74,7 @@ describe("group mock handler", () => {
   it("returns 403 when caller is not OWNER", async () => {
     const res = (await matchMockRequest(
       "PATCH",
-      `${API_PREFIX}/group-member/mem_demo`,
+      `${API_PREFIX}/member/mem_demo`,
       { role: "EDITOR" },
       { Authorization: "Bearer mock.demo" },
     )) as any;
@@ -85,7 +85,7 @@ describe("group mock handler", () => {
   it("updates member role to VIEWER for OWNER caller", async () => {
     const res = (await matchMockRequest(
       "PATCH",
-      `${API_PREFIX}/group-member/mem_demo`,
+      `${API_PREFIX}/member/mem_demo`,
       { role: "VIEWER" },
       { "x-user-id": "owner_demo" },
     )) as any;

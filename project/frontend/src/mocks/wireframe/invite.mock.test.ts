@@ -74,7 +74,7 @@ describe("invite mock handler", () => {
   it("creates invite for EDITOR caller", async () => {
     await matchMockRequest(
       "PATCH",
-      `${API_PREFIX}/group-member/mem_demo`,
+      `${API_PREFIX}/member/mem_demo`,
       { role: "EDITOR" },
       { "x-user-id": "owner_demo" },
     );

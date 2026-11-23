@@ -6,7 +6,7 @@ import { ErrorCode } from 'src/common/errors/error-codes.enum';
 import { UserProfileDto } from 'src/modules/users/dto/user-create.dto';
 import { EnvConfigService } from 'src/common/config/env/env-config.service';
 import { PROVIDERS, MEMBER_ROLE } from '@prisma/client';
-import { CloudinaryService } from 'src/common/config/cloudinary/cloudinary.service';
+// import { CloudinaryService } from 'src/common/config/cloudinary/cloudinary.service';
 import { DeleteAccountDto } from '../dto/delete-account.dto';
 import { AuthFunctionsService } from './auth-functions.service';
 import * as bcrypt from 'bcrypt';
@@ -16,7 +16,7 @@ export class AuthActivitiesService {
   constructor(
     private prisma: PrismaService,
     private envConfig: EnvConfigService,
-    private cloudinaryService: CloudinaryService,
+    // private cloudinaryService: CloudinaryService,
     private functions: AuthFunctionsService,
   ) {}
 
@@ -150,16 +150,16 @@ export class AuthActivitiesService {
 
       await this.prisma.$transaction(async (tx) => {
         // Chuyển quyền leader cho thành viên khác trước khi xóa
-        const ledGroups = await tx.groupMember.findMany({
-          where: { memberId: userId, role: MEMBER_ROLE.OWNER },
+        const ledGroups = await tx.member.findMany({
+          where: { id: userId, role: MEMBER_ROLE.OWNER },
           select: {
             group: {
               select: {
                 id: true,
                 ownerId: true,
                 tree: { select: { id: true, ownerId: true } },
-                groupMembers: {
-                  select: { id: true, memberId: true, role: true },
+                members: {
+                  select: { id: true, role: true },
                 },
               },
             },
