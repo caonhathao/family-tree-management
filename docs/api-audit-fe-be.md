@@ -30,9 +30,9 @@ _(BE da co `/albums` GET/POST, `/albums/:id` GET/DELETE)_
 _(BE da co `/media/*`; FE da align)_
 
 ## 8. Activity:
-| FE endpoint | Method | Muc dich | BE status |
-|---|---|---|---|
-| `/groups/:groupId/activity` | GET | Lich su hoat dong cua group | Thieu module |
+| FE endpoint | Method | Muc dich | BE tuong duong | BE status |
+|---|---|---|---|---|
+| `/groups/:groupId/activity` | GET | Lich su hoat dong cua group | `/activity/:id/:page/:limit` (GET) | Path mismatch (resource + pagination) |
 
 ## 9. Trash
 | FE endpoint | Method | Muc dich | BE status |
@@ -41,6 +41,6 @@ _(BE da co `/media/*`; FE da align)_
 | `/trash/:photoId` | DELETE | Xoa vinh vien anh trong trash | Thieu module |
 
 ## Tong ket
-- Thieu module: Albums, Activity, Trash.
+- Thieu module: Albums, Trash.
 - Thieu endpoint le: Auth forgot-password; Tree members/changes/assignPhoto; GroupFamily transfer-ownership.
-- Mismatch path: User change-email; GroupMember updateRole.
+- Mismatch path: User change-email; GroupMember updateRole; Activity list.
