@@ -24,21 +24,21 @@ export class MemberRemoveService {
         throw new NotFoundException(Exception.NOT_EXIST);
 
       //check validation: requester (defined by userId) and target (defined by memberId) is in the same group
-      const members = await this.prisma.groupMember.findMany({
+      const members = await this.prisma.member.findMany({
         where: {
           groupId: groupId,
-          memberId: { in: [userId, memberId] },
+          id: { in: [userId, memberId] },
         },
       });
 
       if (!members || members.length === 0)
         throw new NotFoundException(Exception.NOT_EXIST);
 
-      const target = members.find((m) => m.memberId === memberId);
+      const target = members.find((m) => m.id === memberId);
       if (target && target.role === MEMBER_ROLE.OWNER)
         throw new ForbiddenException(Exception.PEMRISSION);
 
-      return await this.prisma.groupMember.deleteMany({
+      return await this.prisma.member.deleteMany({
         where: {
           groupId: groupId,
           memberId: memberId,

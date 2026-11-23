@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { FamilyController } from './tree.controller';
-import { FamilyService } from './tree.service';
+import { TreeController } from './tree.controller';
+import { TreeService } from './tree.service';
 
 @Module({
-  controllers: [FamilyController],
-  providers: [FamilyService],
+  controllers: [TreeController],
+  providers: [TreeService],
 })
-export class FamilyModule {}
+export class TreeModule {}

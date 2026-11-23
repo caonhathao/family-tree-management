@@ -24,10 +24,10 @@ export class MemberRoleService {
     //check if member is in the same groupconst [requester, targetMember] = await Promise.all([
     try {
       const [requester, targetMember] = await Promise.all([
-        this.prisma.groupMember.findFirst({
-          where: { groupId, memberId: userId },
+        this.prisma.member.findFirst({
+          where: { groupId, id: userId },
         }),
-        this.prisma.groupMember.findFirst({
+        this.prisma.member.findFirst({
           where: { groupId, memberId: data.id },
         }),
       ]);
@@ -36,12 +36,10 @@ export class MemberRoleService {
 
       if (!requester) throw new ForbiddenException(Exception.PEMRISSION);
 
-      return await this.prisma.groupMember.update({
+      return await this.prisma.member.update({
         where: {
-          memberId_groupId: {
-            groupId: groupId,
-            memberId: data.id,
-          },
+          groupId: groupId,
+          id: data.id,
         },
         data: {
           role: data.role,
@@ -69,14 +67,14 @@ export class MemberRoleService {
     if (!isUUID(data.id)) throw new ForbiddenException(Exception.ID_MISSING);
     const [newLeader, groupMember] = await Promise.all([
       //check if new leader is exist in group
-      this.prisma.groupMember.findFirst({
+      this.prisma.member.findFirst({
         where: {
           groupId: groupId,
           memberId: data.id,
         },
       }),
       //check if requester is owner
-      this.prisma.groupMember.findFirst({
+      this.prisma.member.findFirst({
         where: {
           groupId: groupId,
           memberId: userId,
@@ -97,7 +95,7 @@ export class MemberRoleService {
     if (groupMember.role === MEMBER_ROLE.OWNER) {
       return await this.prisma.$transaction(async (tx) => {
         //demote old owner
-        await tx.groupMember.updateMany({
+        await tx.member.updateMany({
           where: {
             groupId: groupId,
             memberId: userId,
@@ -106,12 +104,10 @@ export class MemberRoleService {
             role: MEMBER_ROLE.MEMBER,
           },
         });
-        const newLeader = await tx.groupMember.update({
+        const newLeader = await tx.member.update({
           where: {
-            memberId_groupId: {
-              groupId: groupId,
-              memberId: data.id,
-            },
+            groupId: groupId,
+            id: data.id,
           },
           data: {
             role: MEMBER_ROLE.OWNER,

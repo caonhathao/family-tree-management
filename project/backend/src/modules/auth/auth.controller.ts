@@ -9,7 +9,6 @@ import {
   Headers,
   HttpCode,
   UseGuards,
-  Delete,
 } from '@nestjs/common';
 import { RegisterDto } from './dto/register.dto';
 import { ResponseFactory } from 'src/common/factories/response.factory';
@@ -35,7 +34,6 @@ import {
 import { ChangeEmailDto } from './dto/change-email.dto';
 import { UnlinkProviderDto } from './dto/unlink-provider.dto';
 import { VerifyGoogleDto } from './dto/verify-google.dto';
-import { DeleteAccountDto } from './dto/delete-account.dto';
 import {
   IAuthActionResponse,
   IAuthLoginInfoResponse,
@@ -326,26 +324,26 @@ export class AuthController {
     });
   }
 
-  @Delete('account')
-  @UseGuards(AtGuard)
-  @ApiOperation({ summary: 'Delete current user account permanently' })
-  @ApiResponse({
-    status: 200,
-    description: 'Account deleted successfully',
-  })
-  @ApiResponse({ status: 401, description: 'Unauthorized or wrong password' })
-  async deleteAccount(
-    @GetCurrentUserId() userId: string,
-    @Body() data: DeleteAccountDto,
-  ): Promise<any> {
-    const result = await this.authService.deleteAccount(userId, data);
+  // @Delete('account')
+  // @UseGuards(AtGuard)
+  // @ApiOperation({ summary: 'Delete current user account permanently' })
+  // @ApiResponse({
+  //   status: 200,
+  //   description: 'Account deleted successfully',
+  // })
+  // @ApiResponse({ status: 401, description: 'Unauthorized or wrong password' })
+  // async deleteAccount(
+  //   @GetCurrentUserId() userId: string,
+  //   @Body() data: DeleteAccountDto,
+  // ): Promise<any> {
+  //   const result = await this.authService.deleteAccount(userId, data);
 
-    return ResponseFactory.success({
-      data: result,
-      code: HttpStatus.OK,
-      message: ValidMessageResponse.DELETED,
-    });
-  }
+  //   return ResponseFactory.success({
+  //     data: result,
+  //     code: HttpStatus.OK,
+  //     message: ValidMessageResponse.DELETED,
+  //   });
+  // }
 
   @Post('logout')
   @UseGuards(RtGuard)

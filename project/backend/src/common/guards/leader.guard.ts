@@ -49,12 +49,10 @@ export class GroupLeaderGuard implements CanActivate {
     }
 
     // 2. Truy vấn DB check quyền
-    const member = await this.prisma.groupMember.findUnique({
+    const member = await this.prisma.member.findUnique({
       where: {
-        memberId_groupId: {
-          groupId: groupId as string,
-          memberId: userId,
-        },
+        groupId: groupId as string,
+        id: userId,
       },
       select: { role: true },
     });

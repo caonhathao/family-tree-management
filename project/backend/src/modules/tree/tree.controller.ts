@@ -1,41 +1,41 @@
 import {
-  Body,
   Controller,
-  Post,
   UseGuards,
+  Post,
   Param,
   Get,
   Put,
   Delete,
+  Body,
 } from '@nestjs/common';
 import {
   ApiTags,
-  ApiOperation,
-  ApiResponse,
   ApiBearerAuth,
+  ApiOperation,
   ApiParam,
+  ApiResponse,
 } from '@nestjs/swagger';
-import { FamilyService } from './tree.service';
-import { FamilyDto, IFamilyDto } from './dto/create-tree.dto';
 import { GetCurrentUserId } from 'src/common/decorators/get-user-id.decorator';
-import { ResponseFactory } from 'src/common/factories/response.factory';
-import { ValidMessageResponse } from 'src/common/messages/messages.response';
-import { RolesGuard } from 'src/common/guards/roles.guard';
-import { AtGuard } from '../auth/guards/auth.guard';
 import { Roles } from 'src/common/decorators/roles.decorator';
+import { ResponseFactory } from 'src/common/factories/response.factory';
+import { RolesGuard } from 'src/common/guards/roles.guard';
+import { ValidMessageResponse } from 'src/common/messages/messages.response';
+import { AtGuard } from '../auth/guards/auth.guard';
+import { ITreeDto, TreeDto } from './dto/create-tree.dto';
+import { TreeService } from './tree.service';
+import { ApiDataResponse } from 'src/common/constants/api';
 import {
-  DeleteFamilyResponse,
-  FamilyDetailResponse,
-  NewFamilyResponse,
-  UpdateFamilyResponse,
+  ITreeDetailData,
+  ITreeInfo,
+  ITreeSyncData,
 } from './types/tree-response.type';
 
 @ApiTags('family')
 @ApiBearerAuth()
 @Controller('family')
 @UseGuards(AtGuard, RolesGuard)
-export class FamilyController {
-  constructor(private readonly familyService: FamilyService) {}
+export class TreeController {
+  constructor(private readonly treeService: TreeService) {}
 
   @Post('/sync-data/:groupId')
   @UseGuards(AtGuard)
@@ -50,9 +50,9 @@ export class FamilyController {
   async syncFamilyData(
     @GetCurrentUserId() userId: string,
     @Param('groupId') groupId: string,
-    @Body() data: FamilyDto,
-  ): Promise<NewFamilyResponse> {
-    const syncFamily = await this.familyService.syncFamilyData(
+    @Body() data: TreeDto,
+  ): Promise<ApiDataResponse<ITreeSyncData>> {
+    const syncFamily = await this.treeService.syncTreeData(
       userId,
       groupId,
       data,
@@ -76,8 +76,8 @@ export class FamilyController {
   async getFamilyData(
     @GetCurrentUserId() userId: string,
     @Param('groupId') groupId: string,
-  ): Promise<FamilyDetailResponse> {
-    const familyData = await this.familyService.getFamilyData(userId, groupId);
+  ): Promise<ApiDataResponse<ITreeDetailData>> {
+    const familyData = await this.treeService.getTreeData(userId, groupId);
     return ResponseFactory.success({
       data: familyData,
       message: ValidMessageResponse.GETTED,
@@ -97,9 +97,9 @@ export class FamilyController {
   async updateFamilyInfo(
     @GetCurrentUserId() userId: string,
     @Param('groupId') groupId: string,
-    @Body() data: IFamilyDto,
-  ): Promise<UpdateFamilyResponse> {
-    const familyData = await this.familyService.updateFamilyInfo(
+    @Body() data: ITreeDto,
+  ): Promise<ApiDataResponse<ITreeInfo>> {
+    const familyData = await this.treeService.updateTreeInfo(
       userId,
       groupId,
       data,
@@ -125,8 +125,8 @@ export class FamilyController {
     @GetCurrentUserId() userId: string,
     @Param('groupId') groupId: string,
     @Param('familyId') familyId: string,
-  ): Promise<DeleteFamilyResponse> {
-    const familyData = await this.familyService.deleteFamilyData(
+  ): Promise<ApiDataResponse<{ id: string }>> {
+    const familyData = await this.treeService.deleteTreeData(
       userId,
       groupId,
       familyId,

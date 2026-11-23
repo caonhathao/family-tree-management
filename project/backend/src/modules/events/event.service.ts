@@ -101,7 +101,7 @@ export class EventService {
     const where: Prisma.EventWhereInput = {
       ...(groupId
         ? { groupId }
-        : { group: { groupMembers: { some: { memberId: userId } } } }),
+        : { group: { members: { some: { id: userId } } } }),
       instances: {
         some: { startTime: { gte: from, lte: to } },
       },
@@ -312,7 +312,7 @@ export class EventService {
   }
 
   private async getMembershipOrThrow(userId: string, groupId: string) {
-    const membership = await this.prisma.groupMember.findFirst({
+    const membership = await this.prisma.member.findFirst({
       where: { memberId: userId, groupId },
       select: { role: true },
     });

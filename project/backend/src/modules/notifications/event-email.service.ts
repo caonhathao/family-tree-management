@@ -84,9 +84,9 @@ export class EventEmailService {
       const event = instance.event;
 
       const [members, sentLogs] = await Promise.all([
-        this.prisma.groupMember.findMany({
+        this.prisma.member.findMany({
           where: { groupId: event.group.id },
-          select: { member: { select: { id: true, email: true } } },
+          select: { user: { select: { id: true, email: true } } },
         }),
         this.prisma.emailLog.findMany({
           where: { eventInstanceId: instance.id, kind: options.kind },
@@ -96,7 +96,7 @@ export class EventEmailService {
 
       const sentUserIds = new Set(sentLogs.map((log) => log.userId));
       const recipients = members
-        .map((membership) => membership.member)
+        .map((membership) => membership.user)
         .filter((member) => member.email && !sentUserIds.has(member.id));
 
       for (const recipient of recipients) {

@@ -6,19 +6,21 @@ import {
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { isUUID } from 'class-validator';
-import { UploadApiResponse, UploadApiErrorResponse } from 'cloudinary';
-import { CloudinaryService } from 'src/common/config/cloudinary/cloudinary.service';
+// import { UploadApiResponse, UploadApiErrorResponse } from 'cloudinary';
+// import { CloudinaryService } from 'src/common/config/cloudinary/cloudinary.service';
 import { EnvConfigService } from 'src/common/config/env/env-config.service';
 import { Exception } from 'src/common/messages/messages.response';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { UpdateUserDto } from '../dto/user-update.dto';
 import { IUserData } from '../types/user-response.type';
+import { StorageService } from 'src/common/config/storage/storage.service';
 
 @Injectable()
 export class UserUpdateService {
   constructor(
     private prisma: PrismaService,
-    private cloudinaryService: CloudinaryService,
+    // private cloudinaryService: CloudinaryService,
+    private storageService: StorageService,
     private envConfig: EnvConfigService,
   ) {}
 
@@ -50,17 +52,25 @@ export class UserUpdateService {
       }
     }
 
+    // //for cloudinary
+    // if (file) {
+    //   const upload: UploadApiResponse | UploadApiErrorResponse =
+    //     await this.cloudinaryService.uploadFile(
+    //       file,
+    //       this.envConfig.folderUserName,
+    //     );
+    //   if ('secure_url' in upload && upload.secure_url) {
+    //     profileUpdate.avatar = upload.secure_url as string;
+    //   } else {
+    //     throw new BadRequestException(Exception.UPLOAD_FAILED);
+    //   }
+    // }
+
+    //for local storage
     if (file) {
-      const upload: UploadApiResponse | UploadApiErrorResponse =
-        await this.cloudinaryService.uploadFile(
-          file,
-          this.envConfig.folderUserName,
-        );
-      if ('secure_url' in upload && upload.secure_url) {
-        profileUpdate.avatar = upload.secure_url as string;
-      } else {
-        throw new BadRequestException(Exception.UPLOAD_FAILED);
-      }
+      const url = await this.storageService.uploadMedia(file);
+      if (!url) throw new BadRequestException(Exception.UPLOAD_FAILED);
+      profileUpdate.avatar = url;
     }
     try {
       const result = await this.prisma.$transaction(async (tx) => {

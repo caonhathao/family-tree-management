@@ -15,9 +15,9 @@ import {
 } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 import { InvalidMessageResponse } from 'src/common/messages/messages.response';
-import { LINEAGE_TYPE, TYPE_RELATIONSHIP } from '@prisma/client';
+import { GENDER, LINEAGE_TYPE, TYPE_RELATIONSHIP } from '@prisma/client';
 
-export class IFamilyMemberDto {
+export class INodeDto {
   @ApiProperty({
     description: 'Local ID of family member, created by client',
     required: true,
@@ -25,7 +25,7 @@ export class IFamilyMemberDto {
   })
   @IsNotEmpty({ message: InvalidMessageResponse.ID_EMPTY })
   @IsUUID('all', { message: InvalidMessageResponse.ID_INVAILD })
-  localId: string;
+  localId: string = '';
 
   @ApiProperty({
     description: `Family member's name`,
@@ -34,7 +34,7 @@ export class IFamilyMemberDto {
   })
   @IsString({ message: InvalidMessageResponse.NAME_EMPTY })
   @IsNotEmpty({ message: InvalidMessageResponse.NAME_EMPTY })
-  fullName: string;
+  fullName: string = '';
 
   @ApiProperty({
     description: `Family member's gender`,
@@ -43,14 +43,15 @@ export class IFamilyMemberDto {
   })
   @IsString({ message: InvalidMessageResponse.GENDER_INVALID })
   @IsNotEmpty({ message: InvalidMessageResponse.GENDER_EMPTY })
-  gender: string;
+  @IsEnum(GENDER, { message: InvalidMessageResponse.GENDER_EMPTY })
+  gender: GENDER = GENDER.OTHER;
 
   @ApiProperty({
     description: `Family member's DOB`,
     required: false,
   })
   @ValidateIf(
-    (o: IFamilyMemberDto) =>
+    (o: INodeDto) =>
       o.dateOfBirth !== undefined &&
       o.dateOfBirth !== null &&
       o.dateOfBirth !== '',
@@ -63,7 +64,7 @@ export class IFamilyMemberDto {
     required: false,
   })
   @ValidateIf(
-    (o: IFamilyMemberDto) =>
+    (o: INodeDto) =>
       o.dateOfDeath !== undefined &&
       o.dateOfDeath !== null &&
       o.dateOfDeath !== '',
@@ -80,34 +81,19 @@ export class IFamilyMemberDto {
   isAlive?: boolean;
 
   @ApiProperty({
-    description: `Family member's biography`,
-    required: false,
-  })
-  @IsOptional()
-  biography?: IBiographyContent;
-
-  @ApiProperty({
     description: `Family member's generation rank`,
     required: false,
   })
   @IsOptional()
-  generation: number;
+  generation: number = 0;
 
   @ApiProperty({
-    description: `Family member's position in flow graph`,
+    description: `node's position in flow graph`,
     required: false,
   })
   @IsOptional()
   @IsNumber()
-  positionX?: number;
-
-  @ApiProperty({
-    description: `Family member's position in flow graph`,
-    required: false,
-  })
-  @IsOptional()
-  @IsNumber()
-  positionY?: number;
+  position?: { x: number; y: number };
 }
 
 export class IRelationshipDto {
@@ -118,7 +104,7 @@ export class IRelationshipDto {
   })
   @IsString({ message: InvalidMessageResponse.ID_INVAILD })
   @IsNotEmpty({ message: InvalidMessageResponse.ID_EMPTY })
-  localId: string;
+  localId: string = '';
 
   @ApiProperty({
     description: 'ID of family member, created by client',
@@ -127,7 +113,7 @@ export class IRelationshipDto {
   })
   @IsNotEmpty({ message: InvalidMessageResponse.ID_EMPTY })
   @IsUUID('all', { message: InvalidMessageResponse.ID_INVAILD })
-  fromMemberId: string;
+  fromNodeId: string = '';
 
   @ApiProperty({
     description: 'ID of family member, created by client',
@@ -136,13 +122,13 @@ export class IRelationshipDto {
   })
   @IsNotEmpty({ message: InvalidMessageResponse.ID_EMPTY })
   @IsUUID('all', { message: InvalidMessageResponse.ID_INVAILD })
-  toMemberId: string;
+  toNodeId: string = '';
 
   @IsEnum(TYPE_RELATIONSHIP, { message: InvalidMessageResponse.ROLE_EMPTY })
-  type: string;
+  type: string = TYPE_RELATIONSHIP.CHILD;
 }
 
-export class IFamilyDto {
+export class ITreeDto {
   @ApiProperty({
     description: 'ID of family, created by client',
     required: true,
@@ -150,7 +136,8 @@ export class IFamilyDto {
   })
   @IsNotEmpty({ message: InvalidMessageResponse.ID_EMPTY })
   @IsUUID('all', { message: InvalidMessageResponse.ID_INVAILD })
-  localId: string;
+  localId: string = '';
+
   @ApiProperty({
     description: 'Name of family',
     required: true,
@@ -158,7 +145,7 @@ export class IFamilyDto {
   })
   @IsString({ message: InvalidMessageResponse.NAME_EMPTY })
   @IsNotEmpty({ message: InvalidMessageResponse.NAME_EMPTY })
-  name: string;
+  name: string = '';
 
   @ApiProperty({
     description: 'Description of family',
@@ -175,28 +162,21 @@ export class IFamilyDto {
   @IsEnum(LINEAGE_TYPE, {
     message: InvalidMessageResponse.LINEAGE_TYPE_INVALID,
   })
-  lineageType: string;
+  lineageType: string = LINEAGE_TYPE.PATRIARCHAL;
 }
-export class FamilyDto {
+export class TreeDto {
   @IsArray()
   @ValidateNested({ each: true })
-  @Type(() => IFamilyMemberDto)
-  members: IFamilyMemberDto[];
+  @Type(() => INodeDto)
+  members: INodeDto[] = [];
 
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => IRelationshipDto)
-  relationships: IRelationshipDto[];
+  relationships: IRelationshipDto[] = [];
 
   @IsObject()
   @ValidateNested()
-  @Type(() => IFamilyDto)
-  family: IFamilyDto;
+  @Type(() => ITreeDto)
+  tree: ITreeDto = new ITreeDto();
 }
-
-export type IBiographyContent = {
-  education_level: string;
-  occupation: string;
-  hometown: string;
-  achievements: string;
-};

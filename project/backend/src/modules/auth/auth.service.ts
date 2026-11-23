@@ -22,7 +22,7 @@ import {
   VerifyPasswordDto,
 } from './dto/password.dto';
 import { CreateBaseAuthDto } from './dto/create-base-auth.dto';
-import { DeleteAccountDto } from './dto/delete-account.dto';
+// import { DeleteAccountDto } from './dto/delete-account.dto';
 import { ChangeEmailDto } from './dto/change-email.dto';
 import { UnlinkProviderDto } from './dto/unlink-provider.dto';
 import { VerifyGoogleDto } from './dto/verify-google.dto';
@@ -85,9 +85,9 @@ export class AuthService {
     return this.authActivities.logout(...args);
   }
 
-  deleteAccount(...args: [string, DeleteAccountDto]): Promise<IAuthStatusData> {
-    return this.authActivities.deleteAccount(...args);
-  }
+  // deleteAccount(...args: [string, DeleteAccountDto]): Promise<IAuthStatusData> {
+  //   return this.authActivities.deleteAccount(...args);
+  // }
 
   changeEmail(
     ...args: [string, ChangeEmailDto, string]

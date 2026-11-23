@@ -47,12 +47,10 @@ export class RolesGuard implements CanActivate {
 
     if (!groupId || !isUUID(groupId)) return false;
     else {
-      const member = await this.prisma.groupMember.findUnique({
+      const member = await this.prisma.member.findUnique({
         where: {
-          memberId_groupId: {
-            memberId: user.id,
-            groupId: groupId as string,
-          },
+          id: user.id,
+          groupId: groupId as string,
         },
         select: {
           role: true,
