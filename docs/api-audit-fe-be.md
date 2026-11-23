@@ -32,7 +32,7 @@ _(BE da co `/media/*`; FE da align)_
 ## 8. Activity:
 | FE endpoint | Method | Muc dich | BE tuong duong | BE status |
 |---|---|---|---|---|
-| `/groups/:groupId/activity` | GET | Lich su hoat dong cua group | `/activity/:id/:page/:limit` (GET) | Path mismatch (resource + pagination) |
+| `/groups/:groupId/activity` | GET | Lich su hoat dong cua group | `/activity/:id/:page/:limit` (GET) | Da align FE → `/activity/:id/:page/:limit` |
 
 ## 9. Trash
 | FE endpoint | Method | Muc dich | BE status |
@@ -43,4 +43,4 @@ _(BE da co `/media/*`; FE da align)_
 ## Tong ket
 - Thieu module: Albums, Trash.
 - Thieu endpoint le: Auth forgot-password; Tree members/changes/assignPhoto; GroupFamily transfer-ownership.
-- Mismatch path: User change-email; GroupMember updateRole; Activity list.
+- Mismatch path: User change-email; GroupMember updateRole.
