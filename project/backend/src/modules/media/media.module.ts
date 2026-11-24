@@ -7,4 +7,4 @@ import { MediaService } from './media.service';
   providers: [MediaService],
   exports: [MediaService],
 })
-export class MemberModule {}
+export class MediaModule {}
