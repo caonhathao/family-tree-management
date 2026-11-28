@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Hao2372004
+      POSTGRES_DB: family_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./project/backend
+      dockerfile: dockerfile
+    restart: unless-stopped
+    env_file:
+      - ./project/backend/.env
+    environment:
+      DATABASE_URL: postgresql://postgres:Hao2372004@postgres:5432/family_db?schema=public
+    ports:
+      - "3001:3001"
+    volumes:
+      # Lưu media trực tiếp sang ổ thứ 2 trên Debian
+      - /mnt/media/my-app-uploads:/app/uploads
+    depends_on:
+      - postgres
+
+  frontend:
+    build:
+      context: ./project/frontend
+      args:
+        SITE_URL: http://localhost:3000
+        BACKEND_API_URL: http://backend:3001
+        NEXT_PUBLIC_GOOGLE_CLIENT_ID: 91892850897-jd9fasokjpn9je4c0kjupno1uo8mu75e.apps.googleusercontent.com
+      dockerfile: dockerfile
+    restart: unless-stopped
+    env_file:
+      - ./project/frontend/.env
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

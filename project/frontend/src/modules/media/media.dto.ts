@@ -60,8 +60,8 @@ export interface ICreateAlbumDto {
 export interface IUploadMediaDto {
   groupId?: string;
   albumId: string;
-  userId: string;
-  type: "IMAGE" | "VIDEO";
+  userId?: string;
+  type?: "IMAGE" | "VIDEO";
   url?: string;
   imageUrl?: string;
   takenAt?: string;

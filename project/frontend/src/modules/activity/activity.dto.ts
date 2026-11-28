@@ -24,6 +24,7 @@ export interface IActivityListResponse {
 
 export interface IListActivityParams {
   cursor?: string | null;
+  page?: number;
   limit?: number;
   action?: string;
   actionType?: string;

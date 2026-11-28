@@ -86,7 +86,7 @@ export async function toggleHiddenMediaAction(id: string, hidden: boolean) {
   }
 }
 
-export async function softDeleteMediaAction(id: string, targetId: string) {
+export async function softDeleteMediaAction(id: string, targetId?: string) {
   try {
     const res = await apiRequest<IMediaDto>(
       apiClient.media.delete.url(id, targetId),

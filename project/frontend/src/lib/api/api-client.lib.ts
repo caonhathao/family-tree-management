@@ -65,83 +65,83 @@ const apiClientBase = {
   },
   tree: {
     getFamily: {
-      url: (groupId: string) => `${API_PREFIX}/tree/${groupId}`,
+      url: (groupId: string) => `${API_PREFIX}/family/${groupId}`,
       method: "GET" as HttpMethod,
     },
     updateFamily: {
-      url: (groupId: string) => `${API_PREFIX}/tree/${groupId}`,
+      url: (groupId: string) => `${API_PREFIX}/family/${groupId}`,
       method: "PUT" as HttpMethod,
     },
     applyChanges: {
-      url: (groupId: string) => `${API_PREFIX}/tree/${groupId}/changes`,
+      url: (groupId: string) => `${API_PREFIX}/family/${groupId}/changes`,
       method: "POST" as HttpMethod,
     },
     searchMembers: {
-      url: (groupId: string) => `${API_PREFIX}/tree/${groupId}/members`,
+      url: (groupId: string) => `${API_PREFIX}/family/${groupId}/members`,
       method: "GET" as HttpMethod,
     },
     assignMedia: {
       url: (groupId: string, memberId: string) =>
-        `${API_PREFIX}/tree/${groupId}/members/${memberId}/media`,
+        `${API_PREFIX}/family/${groupId}/members/${memberId}/media`,
       method: "PATCH" as HttpMethod,
     },
   },
   groupFamily: {
     createGroup: {
-      url: `${API_PREFIX}/group-family`,
+      url: `${API_PREFIX}/group`,
       method: "POST" as HttpMethod,
     },
     updateGroup: {
-      url: (groupId: string) => `${API_PREFIX}/group-family/${groupId}`,
+      url: (groupId: string) => `${API_PREFIX}/group/${groupId}`,
       method: "PATCH" as HttpMethod,
     },
 
     getAll: {
-      url: `${API_PREFIX}/group-family`,
+      url: `${API_PREFIX}/group`,
       method: "GET" as HttpMethod,
     },
     getDetail: {
-      url: (groupId: string) => `${API_PREFIX}/group-family/${groupId}`,
+      url: (groupId: string) => `${API_PREFIX}/group/${groupId}`,
       method: "GET" as HttpMethod,
     },
     deleteGroup: {
-      url: (groupId: string) => `${API_PREFIX}/group-family/${groupId}`,
+      url: (groupId: string) => `${API_PREFIX}/group/${groupId}`,
       method: "DELETE" as HttpMethod,
     },
     transferOwnership: {
       url: (groupId: string) =>
-        `${API_PREFIX}/group-family/${groupId}/transfer-ownership`,
+        `${API_PREFIX}/group/${groupId}/transfer-ownership`,
       method: "PATCH" as HttpMethod,
     },
     joinGroup: {
-      url: (token: string) => `${API_PREFIX}/group-family/join?token=${token}`,
+      url: (token: string) => `${API_PREFIX}/group/join?token=${token}`,
       method: "POST" as HttpMethod,
     },
     pinMember: {
-      url: (groupId: string) => `${API_PREFIX}/group-family/${groupId}/pin`,
+      url: (groupId: string) => `${API_PREFIX}/group/${groupId}/pin`,
       method: "PATCH" as HttpMethod,
     },
   },
   user: {
     updateUser: {
-      url: (userId: string) => `${API_PREFIX}/users/${userId}`,
+      url: (userId: string) => `${API_PREFIX}/user/${userId}`,
       method: "PATCH" as HttpMethod,
     },
     getDetail: {
-      url: (userId: string) => `${API_PREFIX}/users/${userId}`,
+      url: (userId: string) => `${API_PREFIX}/user/${userId}`,
       method: "GET" as HttpMethod,
     },
-    getAll: { url: `${API_PREFIX}/users`, method: "GET" as HttpMethod },
+    getAll: { url: `${API_PREFIX}/user`, method: "GET" as HttpMethod },
     changeEmail: {
-      url: (userId: string) => `${API_PREFIX}/users/${userId}/change-email`,
+      url: (userId: string) => `${API_PREFIX}/user/${userId}/change-email`,
       method: "POST" as HttpMethod,
     },
     getAuthProviders: {
-      url: (userId: string) => `${API_PREFIX}/users/${userId}/auth-providers`,
+      url: (userId: string) => `${API_PREFIX}/user/${userId}/auth-providers`,
       method: "GET" as HttpMethod,
     },
     getAuthLogs: {
-      url: (userId: string) => `${API_PREFIX}/users/${userId}/auth-logs`,
+      url: (userId: string) => `${API_PREFIX}/user/${userId}/auth-logs`,
       method: "GET" as HttpMethod,
     },
     deleteAccount: {

@@ -29,18 +29,12 @@ _(BE da co `/albums` GET/POST, `/albums/:id` GET/DELETE)_
 ## 7. Media (former Photos)
 _(BE da co `/media/*`; FE da align)_
 
-## 8. Activity:
-| FE endpoint | Method | Muc dich | BE tuong duong | BE status |
-|---|---|---|---|---|
-| `/groups/:groupId/activity` | GET | Lich su hoat dong cua group | `/activity/:id/:page/:limit` (GET) | Da align FE → `/activity/:id/:page/:limit` |
+## 8. Activity
+_(BE da co `/activity/:id/:page/:limit`; FE da align)_
 
 ## 9. Trash
-| FE endpoint | Method | Muc dich | BE status |
-|---|---|---|---|
-| `/groups/:groupId/trash` | GET | Danh sach anh da xoa | Thieu module |
-| `/trash/:photoId` | DELETE | Xoa vinh vien anh trong trash | Thieu module |
+_(BE da co `/trash` (GET), `/media/:id/restore` (POST), `/media/:id/:target/permanent` (DELETE); FE da/duoc align tuong ung)_
 
 ## Tong ket
-- Thieu module: Albums, Trash.
-- Thieu endpoint le: Auth forgot-password; Tree members/changes/assignPhoto; GroupFamily transfer-ownership.
-- Mismatch path: User change-email; GroupMember updateRole.
+- BE chua co (can build): Tree — `/tree/:groupId/members` (GET), `/tree/:groupId/changes` (POST), `/tree/:groupId/members/:memberId/photo` (PATCH).
+- Các mục khác (Auth, GroupFamily transfer-ownership, Albums, Media, Activity, Trash, GroupMember, User) BE đã có hoặc FE đã align — không cần build thêm.
