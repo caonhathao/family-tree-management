@@ -49,3 +49,4 @@ export const Toaster = ({
       return toast(title, options);
   }
 };
+

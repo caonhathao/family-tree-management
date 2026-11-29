@@ -1,0 +1,222 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: Wireframe — 4 luồng theo vai trò
+      - link "Mở màn cây" [ref=e6] [cursor=pointer]:
+        - /url: s07-tree.html?role=owner
+    - generic [ref=e8]:
+      - generic [ref=e9]:
+        - heading "Wireframe sau khi sửa lại — tổ chức theo luồng vai trò" [level=1] [ref=e10]
+        - paragraph [ref=e11]:
+          - text: Bốn luồng, mỗi luồng test riêng được bằng cách bấm link. Mỗi link mở màn với vai trò đặt sẵn qua
+          - code [ref=e12]: "?role="
+          - text: — vẫn đổi vai trò tay được ở góc dưới phải để xem ai bị ẩn nút, ai thấy chặng 403. Quyết định sản phẩm đã chuyển sang
+          - code [ref=e13]: PLAN.md
+          - text: ; màn hình chỉ còn layout thật.
+      - generic [ref=e14]:
+        - generic [ref=e15]:
+          - generic [ref=e16]:
+            - heading "Khách" [level=3] [ref=e17]
+            - paragraph [ref=e18]: "Vào Gia phả: đăng nhập, đăng ký, quên mật khẩu, vào nhóm qua link mời"
+            - paragraph [ref=e19]: Vai trò được tự đặt theo flow; vẫn đổi tay được ở góc dưới phải.
+          - generic [ref=e20]:
+            - link "Trang chủ Landing giới thiệu, không tự chuyển hướng ›" [ref=e21] [cursor=pointer]:
+              - /url: s01-landing.html?role=anon
+              - generic [ref=e22]:
+                - text: Trang chủ
+                - generic [ref=e23]: Landing giới thiệu, không tự chuyển hướng
+              - generic [ref=e24]: ›
+            - link "Đăng nhập Giữ nguyên token mời xuyên suốt từ luồng Vào nhóm ›" [ref=e25] [cursor=pointer]:
+              - /url: s03-login.html?role=anon
+              - generic [ref=e26]:
+                - text: Đăng nhập
+                - generic [ref=e27]: Giữ nguyên token mời xuyên suốt từ luồng Vào nhóm
+              - generic [ref=e28]: ›
+            - link "Đăng ký tài khoản Không có token mời — tạo tài khoản riêng ›" [ref=e29] [cursor=pointer]:
+              - /url: s02-register.html?role=anon
+              - generic [ref=e30]:
+                - text: Đăng ký tài khoản
+                - generic [ref=e31]: Không có token mời — tạo tài khoản riêng
+              - generic [ref=e32]: ›
+            - link "Hướng dẫn tạo cây Vào từ trang chủ — 4 bước dựng cây cho nhà bạn ›" [ref=e33] [cursor=pointer]:
+              - /url: s02-guide.html?role=anon
+              - generic [ref=e34]:
+                - text: Hướng dẫn tạo cây
+                - generic [ref=e35]: Vào từ trang chủ — 4 bước dựng cây cho nhà bạn
+              - generic [ref=e36]: ›
+            - link "Quên mật khẩu Gửi link đặt lại ›" [ref=e37] [cursor=pointer]:
+              - /url: s04-forgot.html?role=anon
+              - generic [ref=e38]:
+                - text: Quên mật khẩu
+                - generic [ref=e39]: Gửi link đặt lại
+              - generic [ref=e40]: ›
+            - link "Đã gửi link Thông báo trung tính, không lộ email đã đăng ký ›" [ref=e41] [cursor=pointer]:
+              - /url: s04-forgot-sent.html?role=anon
+              - generic [ref=e42]:
+                - text: Đã gửi link
+                - generic [ref=e43]: Thông báo trung tính, không lộ email đã đăng ký
+              - generic [ref=e44]: ›
+            - link "Đặt mật khẩu mới Cảnh báo mất phiên đăng nhập mọi thiết bị ›" [ref=e45] [cursor=pointer]:
+              - /url: s04-forgot-reset.html?role=anon
+              - generic [ref=e46]:
+                - text: Đặt mật khẩu mới
+                - generic [ref=e47]: Cảnh báo mất phiên đăng nhập mọi thiết bị
+              - generic [ref=e48]: ›
+            - link "Vào nhóm qua link mời Link còn hạn — đăng ký để vào nhóm người mời ›" [ref=e49] [cursor=pointer]:
+              - /url: s05-join.html?role=anon
+              - generic [ref=e50]:
+                - text: Vào nhóm qua link mời
+                - generic [ref=e51]: Link còn hạn — đăng ký để vào nhóm người mời
+              - generic [ref=e52]: ›
+            - link "Link mời hết hạn / không tồn tại Màn dừng chung ›" [ref=e53] [cursor=pointer]:
+              - /url: s05-join-expired.html?role=anon
+              - generic [ref=e54]:
+                - text: Link mời hết hạn / không tồn tại
+                - generic [ref=e55]: Màn dừng chung
+              - generic [ref=e56]: ›
+        - generic [ref=e57]:
+          - generic [ref=e58]:
+            - heading "Chủ nhóm" [level=3] [ref=e59]
+            - paragraph [ref=e60]: Tạo cây, sửa cây, thêm thành viên, chia sẻ, nhập xuất, hồ sơ
+            - paragraph [ref=e61]: Vai trò được tự đặt theo flow; vẫn đổi tay được ở góc dưới phải.
+          - generic [ref=e62]:
+            - link "Tạo cây mới Bạn sẽ là chủ nhóm, vào thẳng màn cây ›" [ref=e63] [cursor=pointer]:
+              - /url: s06-create.html?role=owner
+              - generic [ref=e64]:
+                - text: Tạo cây mới
+                - generic [ref=e65]: Bạn sẽ là chủ nhóm, vào thẳng màn cây
+              - generic [ref=e66]: ›
+            - link "Đã có cây (409) Chặng mâu thuẫn khi tài khoản đã có cây ›" [ref=e67] [cursor=pointer]:
+              - /url: s06-create-conflict.html?role=owner
+              - generic [ref=e68]:
+                - text: Đã có cây (409)
+                - generic [ref=e69]: Chặng mâu thuẫn khi tài khoản đã có cây
+              - generic [ref=e70]: ›
+            - 'link "Cây gia phả Màn chính: tìm, thêm, kéo thả, gắn ảnh, một nút Lưu ›" [ref=e71] [cursor=pointer]':
+              - /url: s07-tree.html?role=owner
+              - generic [ref=e72]:
+                - text: Cây gia phả
+                - generic [ref=e73]: "Màn chính: tìm, thêm, kéo thả, gắn ảnh, một nút Lưu"
+              - generic [ref=e74]: ›
+            - link "Thêm / sửa thành viên Ghim ảnh hồ sơ của mình vào node ›" [ref=e75] [cursor=pointer]:
+              - /url: s08-member-form.html?role=owner
+              - generic [ref=e76]:
+                - text: Thêm / sửa thành viên
+                - generic [ref=e77]: Ghim ảnh hồ sơ của mình vào node
+              - generic [ref=e78]: ›
+            - link "Link chia sẻ Chỉ Chủ nhóm, hạn 7 / 30 / 90 ngày, thu hồi được ›" [ref=e79] [cursor=pointer]:
+              - /url: s14-share-manage.html?role=owner
+              - generic [ref=e80]:
+                - text: Link chia sẻ
+                - generic [ref=e81]: Chỉ Chủ nhóm, hạn 7 / 30 / 90 ngày, thu hồi được
+              - generic [ref=e82]: ›
+            - link "Nhập / Xuất Xem trước trước khi ghi, bốn kiểu tệp ›" [ref=e83] [cursor=pointer]:
+              - /url: s16-import-export.html?role=owner
+              - generic [ref=e84]:
+                - text: Nhập / Xuất
+                - generic [ref=e85]: Xem trước trước khi ghi, bốn kiểu tệp
+              - generic [ref=e86]: ›
+            - link "Thùng rác ảnh Chỉ ảnh của bạn bị xoá mới nằm ở đây ›" [ref=e87] [cursor=pointer]:
+              - /url: s11-trash.html?role=owner
+              - generic [ref=e88]:
+                - text: Thùng rác ảnh
+                - generic [ref=e89]: Chỉ ảnh của bạn bị xoá mới nằm ở đây
+              - generic [ref=e90]: ›
+            - link "Lịch sử thay đổi Lọc theo hành động, đối tượng, khoảng ngày ›" [ref=e91] [cursor=pointer]:
+              - /url: s10-activity.html?role=owner
+              - generic [ref=e92]:
+                - text: Lịch sử thay đổi
+                - generic [ref=e93]: Lọc theo hành động, đối tượng, khoảng ngày
+              - generic [ref=e94]: ›
+            - link "Thông tin cá nhân Đổi vai trò, chuyển quyền sở hữu, xoá tài khoản ›" [ref=e95] [cursor=pointer]:
+              - /url: s17-profile.html?role=owner
+              - generic [ref=e96]:
+                - text: Thông tin cá nhân
+                - generic [ref=e97]: Đổi vai trò, chuyển quyền sở hữu, xoá tài khoản
+              - generic [ref=e98]: ›
+        - generic [ref=e99]:
+          - generic [ref=e100]:
+            - heading "Biên tập" [level=3] [ref=e101]
+            - paragraph [ref=e102]: Sửa cây, thêm thành viên, ảnh, sự kiện, lịch sử, nhập xuất
+            - paragraph [ref=e103]: Vai trò được tự đặt theo flow; vẫn đổi tay được ở góc dưới phải.
+          - generic [ref=e104]:
+            - link "Cây gia phả Màn chính — sửa được cây ›" [ref=e105] [cursor=pointer]:
+              - /url: s07-tree.html?role=editor
+              - generic [ref=e106]:
+                - text: Cây gia phả
+                - generic [ref=e107]: Màn chính — sửa được cây
+              - generic [ref=e108]: ›
+            - link "Thêm / sửa thành viên Ghim ảnh hồ sơ của mình vào node ›" [ref=e109] [cursor=pointer]:
+              - /url: s08-member-form.html?role=editor
+              - generic [ref=e110]:
+                - text: Thêm / sửa thành viên
+                - generic [ref=e111]: Ghim ảnh hồ sơ của mình vào node
+              - generic [ref=e112]: ›
+            - link "Mâu thuẫn khi lưu Xem khác biệt, giữ của mình, hoặc ghi đè có xác nhận ›" [ref=e113] [cursor=pointer]:
+              - /url: s09-save-conflict.html?role=editor
+              - generic [ref=e114]:
+                - text: Mâu thuẫn khi lưu
+                - generic [ref=e115]: Xem khác biệt, giữ của mình, hoặc ghi đè có xác nhận
+              - generic [ref=e116]: ›
+            - link "Ảnh Quyền theo người tạo album, ảnh ẩn vẫn hiện nhãn ›" [ref=e117] [cursor=pointer]:
+              - /url: s12-albums.html?role=editor
+              - generic [ref=e118]:
+                - text: Ảnh
+                - generic [ref=e119]: Quyền theo người tạo album, ảnh ẩn vẫn hiện nhãn
+              - generic [ref=e120]: ›
+            - link "Sự kiện Gắn với một thành viên, hoặc để là sự kiện chung ›" [ref=e121] [cursor=pointer]:
+              - /url: s13-events.html?role=editor
+              - generic [ref=e122]:
+                - text: Sự kiện
+                - generic [ref=e123]: Gắn với một thành viên, hoặc để là sự kiện chung
+              - generic [ref=e124]: ›
+            - link "Lịch sử thay đổi Lọc theo hành động, đối tượng, khoảng ngày ›" [ref=e125] [cursor=pointer]:
+              - /url: s10-activity.html?role=editor
+              - generic [ref=e126]:
+                - text: Lịch sử thay đổi
+                - generic [ref=e127]: Lọc theo hành động, đối tượng, khoảng ngày
+              - generic [ref=e128]: ›
+            - link "Nhập / Xuất Xem trước trước khi ghi, bốn kiểu tệp ›" [ref=e129] [cursor=pointer]:
+              - /url: s16-import-export.html?role=editor
+              - generic [ref=e130]:
+                - text: Nhập / Xuất
+                - generic [ref=e131]: Xem trước trước khi ghi, bốn kiểu tệp
+              - generic [ref=e132]: ›
+        - generic [ref=e133]:
+          - generic [ref=e134]:
+            - heading "Người xem" [level=3] [ref=e135]
+            - paragraph [ref=e136]: Cây chỉ đọc, xem qua link mời, ảnh của mình
+            - paragraph [ref=e137]: Vai trò được tự đặt theo flow; vẫn đổi tay được ở góc dưới phải.
+          - generic [ref=e138]:
+            - link "Vào nhóm qua link mời Đăng ký tài khoản để vào — nhận vai Người xem ›" [ref=e139] [cursor=pointer]:
+              - /url: s05-join.html?role=viewer
+              - generic [ref=e140]:
+                - text: Vào nhóm qua link mời
+                - generic [ref=e141]: Đăng ký tài khoản để vào — nhận vai Người xem
+              - generic [ref=e142]: ›
+            - link "Cây gia phả Chỉ đọc — không có nút sửa ›" [ref=e143] [cursor=pointer]:
+              - /url: s07-tree.html?role=viewer
+              - generic [ref=e144]:
+                - text: Cây gia phả
+                - generic [ref=e145]: Chỉ đọc — không có nút sửa
+              - generic [ref=e146]: ›
+            - link "Xem cây qua link Chia sẻ mã không cần tài khoản, không có một nút ghi nào ›" [ref=e147] [cursor=pointer]:
+              - /url: s15-share-readonly.html?role=viewer
+              - generic [ref=e148]:
+                - text: Xem cây qua link
+                - generic [ref=e149]: Chia sẻ mã không cần tài khoản, không có một nút ghi nào
+              - generic [ref=e150]: ›
+            - link "Ảnh của mình Quyền theo người tải lên — ẩn ảnh là người khác không thấy ›" [ref=e151] [cursor=pointer]:
+              - /url: s12-albums.html?role=viewer
+              - generic [ref=e152]:
+                - text: Ảnh của mình
+                - generic [ref=e153]: Quyền theo người tải lên — ẩn ảnh là người khác không thấy
+              - generic [ref=e154]: ›
+  - generic [ref=e155]:
+    - generic [ref=e156]: "Vai trò:"
+    - combobox [ref=e157]:
+      - option "CHỦ NHÓM" [selected]
+      - option "BIÊN TẬP VIÊN"
+      - option "NGƯỜI XEM"
+      - option "KHÁCH"
+      - option "CHƯA ĐĂNG NHẬP"

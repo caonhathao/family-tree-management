@@ -1,0 +1,15 @@
+/node_modules
+/dist
+.envnode_modules
+.pnpm-store
+.next
+out
+.turbo
+*.tsbuildinfo
+coverage
+.git
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store

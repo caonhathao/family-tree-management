@@ -1,0 +1,203 @@
+- generic [active] [ref=f12e1]:
+  - generic [ref=f12e2]:
+    - complementary [ref=f12e3]:
+      - button "N Xin chào ›" [ref=f12e5] [cursor=pointer]:
+        - generic [ref=f12e6]: "N"
+        - generic [ref=f12e8]: Xin chào
+        - generic [ref=f12e9]: ›
+      - generic [ref=f12e10]:
+        - generic [ref=f12e11]:
+          - generic [ref=f12e12]: Danh sách
+          - button "N Nhà họ Nguyễn – Trần" [ref=f12e13] [cursor=pointer]:
+            - generic [ref=f12e14]: "N"
+            - generic [ref=f12e16]: Nhà họ Nguyễn – Trần
+        - generic [ref=f12e18]:
+          - generic [ref=f12e19]: Cây
+          - link "⌥ Cây gia phả" [ref=f12e20] [cursor=pointer]:
+            - /url: s07-tree.html
+            - generic [ref=f12e21]: ⌥
+            - generic [ref=f12e22]: Cây gia phả
+          - link "▣ Ảnh" [ref=f12e23] [cursor=pointer]:
+            - /url: s12-albums.html
+            - generic [ref=f12e24]: ▣
+            - generic [ref=f12e25]: Ảnh
+          - link "◷ Sự kiện" [ref=f12e26] [cursor=pointer]:
+            - /url: s13-events.html
+            - generic [ref=f12e27]: ◷
+            - generic [ref=f12e28]: Sự kiện
+          - link "≡ Lịch sử thay đổi" [ref=f12e29] [cursor=pointer]:
+            - /url: s10-activity.html
+            - generic [ref=f12e30]: ≡
+            - generic [ref=f12e31]: Lịch sử thay đổi
+    - generic [ref=f12e32]:
+      - banner [ref=f12e33]:
+        - button "Bật hoặc tắt thanh bên" [ref=f12e34] [cursor=pointer]: ☰
+        - heading "Quản lý gia phả" [level=2] [ref=f12e36]
+        - generic [ref=f12e37]:
+          - generic [ref=f12e38]: phiên bản 42
+          - link "Danh sách màn" [ref=f12e39] [cursor=pointer]:
+            - /url: index.html
+      - main [ref=f12e40]:
+        - generic [ref=f12e41]:
+          - generic [ref=f12e42]:
+            - generic [ref=f12e45]:
+              - generic [ref=f12e47]:
+                - generic [ref=f12e48]: M
+                - generic [ref=f12e49]:
+                  - generic [ref=f12e50]: Nguyễn Văn Minh
+                  - generic [ref=f12e51]: Nam · 02/3/1925
+              - generic [ref=f12e57]:
+                - generic [ref=f12e58]: H
+                - generic [ref=f12e59]:
+                  - generic [ref=f12e60]: Trần Thị Hồng
+                  - generic [ref=f12e61]: Nữ · 19/7/1930
+              - generic [ref=f12e67]:
+                - generic [ref=f12e68]: C
+                - generic [ref=f12e69]:
+                  - generic [ref=f12e70]: Nguyễn Văn Cường
+                  - generic [ref=f12e71]: Nam · 05/11/1948
+              - generic [ref=f12e77]:
+                - generic [ref=f12e78]: L
+                - generic [ref=f12e79]:
+                  - generic [ref=f12e80]: Lê Thị Lan
+                  - generic [ref=f12e81]: Nữ · 30/1/1952
+              - generic [ref=f12e87]:
+                - generic [ref=f12e88]: M
+                - generic [ref=f12e89]:
+                  - generic [ref=f12e90]: Trần Thị Mai
+                  - generic [ref=f12e91]: Nữ · 12/9/1955
+              - generic [ref=f12e98]:
+                - generic [ref=f12e99]: H
+                - generic [ref=f12e100]:
+                  - generic [ref=f12e101]: Nguyễn Thanh Hà
+                  - generic [ref=f12e102]: Nữ · 21/6/1975 · có ảnh
+              - generic [ref=f12e108]:
+                - generic [ref=f12e109]: T
+                - generic [ref=f12e110]:
+                  - generic [ref=f12e111]: Nguyễn Văn Tuấn
+                  - generic [ref=f12e112]: Nam · 14/2/1972
+              - generic [ref=f12e118]:
+                - generic [ref=f12e119]: B
+                - generic [ref=f12e120]:
+                  - generic [ref=f12e121]: Trần Quốc Bảo
+                  - generic [ref=f12e122]: Nam · 08/5/1978
+              - generic [ref=f12e128]:
+                - generic [ref=f12e129]: K
+                - generic [ref=f12e130]:
+                  - generic [ref=f12e131]: Nguyễn Minh Khôi
+                  - generic [ref=f12e132]: Nam · 02/4/2005 · có ảnh
+              - generic [ref=f12e138]:
+                - generic [ref=f12e139]: "N"
+                - generic [ref=f12e140]:
+                  - generic [ref=f12e141]: Nguyễn Bích Ngọc
+                  - generic [ref=f12e142]: Nữ · 25/12/2010
+              - generic [ref=f12e148]:
+                - generic [ref=f12e149]: M
+                - generic [ref=f12e150]:
+                  - generic [ref=f12e151]: Trần Ngọc Mai
+                  - generic [ref=f12e152]: Nữ · 09/8/2008 · có ảnh
+              - generic [ref=f12e158]:
+                - generic [ref=f12e159]: A
+                - generic [ref=f12e160]:
+                  - generic [ref=f12e161]: Nguyễn Minh Anh
+                  - generic [ref=f12e162]: Nam · 18/3/2013
+            - generic [ref=f12e167]:
+              - button "Phóng to" [ref=f12e168] [cursor=pointer]: +
+              - button "Thu nhỏ" [ref=f12e169] [cursor=pointer]: −
+              - button "Vừa khung" [ref=f12e170] [cursor=pointer]: ⤢
+          - generic [ref=f12e171]:
+            - generic [ref=f12e172]:
+              - generic "Kéo di chuyển" [ref=f12e173]: ⋮
+              - button "Tìm người" [ref=f12e174] [cursor=pointer]: ⌕
+              - button "Menu soạn thảo" [ref=f12e175] [cursor=pointer]: ▤
+            - text: ✓ ✓ ✓
+          - generic [ref=f12e176]:
+            - generic [ref=f12e177]:
+              - generic [ref=f12e178]:
+                - generic [ref=f12e179]: Tháng 9 · 2026
+                - button "Thu gọn" [ref=f12e180] [cursor=pointer]: ▾
+              - generic [ref=f12e182]:
+                - generic [ref=f12e183]: T2
+                - generic [ref=f12e184]: T3
+                - generic [ref=f12e185]: T4
+                - generic [ref=f12e186]: T5
+                - generic [ref=f12e187]: T6
+                - generic [ref=f12e188]: T7
+                - generic [ref=f12e189]: CN
+                - generic [ref=f12e190]: "1"
+                - generic [ref=f12e191]: "2"
+                - generic [ref=f12e192]: "3"
+                - generic [ref=f12e193]: "4"
+                - generic [ref=f12e194]: "5"
+                - generic [ref=f12e195]: "6"
+                - generic [ref=f12e196]: "7"
+                - generic [ref=f12e197]: "8"
+                - generic [ref=f12e198]: "9"
+                - generic [ref=f12e199]: "10"
+                - generic [ref=f12e200]: "11"
+                - generic [ref=f12e201]: "12"
+                - generic [ref=f12e202]: "13"
+                - generic [ref=f12e203]: "14"
+                - generic [ref=f12e204]: "15"
+                - generic [ref=f12e205]: "16"
+                - generic [ref=f12e206]: "17"
+                - generic [ref=f12e207]: "18"
+                - generic [ref=f12e208]: "19"
+                - generic [ref=f12e209]: "20"
+                - generic [ref=f12e210]: "21"
+                - generic [ref=f12e211]: "22"
+                - generic [ref=f12e212]: "23"
+                - generic [ref=f12e213]: "24"
+                - generic [ref=f12e214]: "25"
+                - generic [ref=f12e215]: "26"
+                - generic [ref=f12e216]: "27"
+                - generic [ref=f12e217]: "28"
+                - generic [ref=f12e218]: "29"
+                - generic [ref=f12e219]: "30"
+                - generic [ref=f12e220]: "31"
+                - generic [ref=f12e221]: "1"
+                - generic [ref=f12e222]: "2"
+                - generic [ref=f12e223]: "3"
+                - generic [ref=f12e224]: "4"
+                - generic [ref=f12e225]: "5"
+                - generic [ref=f12e226]: "6"
+                - generic [ref=f12e227]: "7"
+                - generic [ref=f12e228]: "8"
+                - generic [ref=f12e229]: "9"
+                - generic [ref=f12e230]: "10"
+                - generic [ref=f12e231]: "11"
+                - generic [ref=f12e232]: "12"
+                - generic [ref=f12e233]: "13"
+                - generic [ref=f12e234]: "14"
+                - generic [ref=f12e235]: "15"
+                - generic [ref=f12e236]: "16"
+                - generic [ref=f12e237]: "17"
+                - generic [ref=f12e238]: "18"
+                - generic [ref=f12e239]: "19"
+                - generic [ref=f12e240]: "20"
+                - generic [ref=f12e241]: "21"
+                - generic [ref=f12e242]: "22"
+                - generic [ref=f12e243]: "23"
+                - generic [ref=f12e244]: "24"
+                - generic [ref=f12e245]: "25"
+                - generic [ref=f12e246]: "26"
+                - generic [ref=f12e247]: "27"
+                - generic [ref=f12e248]: "28"
+                - generic [ref=f12e249]: "29"
+                - generic [ref=f12e250]: "30"
+            - generic [ref=f12e252]:
+              - generic [ref=f12e253]: Thông tin gia đình
+              - button "Mở" [ref=f12e254] [cursor=pointer]: ▾
+            - generic [ref=f12e255]:
+              - generic [ref=f12e256]:
+                - generic [ref=f12e257]: Tuỳ chọn gia đình
+                - button "Mở" [ref=f12e258] [cursor=pointer]: ▾
+              - text: ✓
+  - generic [ref=f12e259]:
+    - generic [ref=f12e260]: "Vai trò:"
+    - combobox [ref=f12e261]:
+      - option "CHỦ NHÓM" [selected]
+      - option "BIÊN TẬP VIÊN"
+      - option "NGƯỜI XEM"
+      - option "KHÁCH"
+      - option "CHƯA ĐĂNG NHẬP"

@@ -3,6 +3,8 @@
 import { redirect } from "next/navigation";
 import {
   IRegisterDto,
+  IForgotPasswordDto,
+  IResetPasswordDto,
   ILoginBaseDto,
   IAuthResponseDto,
   IGoogleLoginDto,
@@ -15,6 +17,8 @@ import {
   IResponseLoginInfoDto,
   IDeleteAccountDto,
   IDeleteAccountResponseDto,
+  IMeDto,
+  IMeFlatDto,
 } from "./auth.dto";
 import { cookies, headers } from "next/headers";
 import { EnvConfig } from "@/lib/env/env-config.lib";
@@ -48,7 +52,15 @@ const setAuthCookies = async (tokens: {
   });
 };
 
-export async function registerAction(data: IRegisterDto) {
+export interface IRegisterActionResult extends ISuccessResponse {
+  /** Id của nhóm vừa được join (khi đăng ký bằng link mời hợp lệ). */
+  groupId?: string;
+}
+
+export async function registerAction(
+  data: IRegisterDto,
+  token?: string,
+): Promise<IRegisterActionResult | ApiResponse<never, unknown> | undefined> {
   try {
     let tokens:
       | {
@@ -59,13 +71,18 @@ export async function registerAction(data: IRegisterDto) {
         }
       | undefined;
 
-    const res = await apiRequest<IAuthResponseDto>(
-      apiClient.auth.register.url,
-      {
-        method: apiClient.auth.register.method,
-        body: data,
-      },
-    );
+    const inviteToken = token ?? data.token;
+
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { token: _inviteToken, ...body } = data;
+
+    const res = await apiRequest<
+      IAuthResponseDto & { group?: { id?: string; name?: string } }
+    >(apiClient.auth.register.url, {
+      method: apiClient.auth.register.method,
+      body,
+      query: inviteToken ? { token: inviteToken } : undefined,
+    });
 
     if (res && "data" in res && res.data != undefined) {
       tokens = res.data.tokens;
@@ -75,9 +92,103 @@ export async function registerAction(data: IRegisterDto) {
         return {
           success: true,
           message: "Register successfully",
-        } as ISuccessResponse;
+          groupId: res.data.group?.id,
+        } as IRegisterActionResult;
       }
     }
+  } catch (err: unknown) {
+    return ResponseFactory.handleError(err);
+  }
+}
+
+/**
+ * Đọc user hiện tại qua `apiRequest` seam.
+ *
+ * Seam này phục vụ cả 2 chế độ:
+ * - mock mode: `FEATURE_WIREFRAME_MOCKS=1` → `apiRequest` trả envelope mock
+ *   (`GET /api/auth/me` trong `src/mocks/wireframe/auth.mock.ts`).
+ * - real mode: gọi backend thật với Bearer token trong cookie `access_token`.
+ *
+ * Hàm trả `null` khi không đăng nhập (401) — không throw để page server
+ * component tự render nhánh anonymous.
+ *
+ * **Hai shape được chấp nhận:**
+ * - Mock: `{ user: { id, fullName, email, hasGroup, groupId, groupName, groupRole } }`.
+ * - Real backend: `{ id, role }` — **phẳng, không có wrapper `user`**
+ *   (`auth.controller.ts` → `getMe()`). Shape phẳng **không** cho biết user
+ *   đã có cây hay chưa → `hasGroup` mặc định `false` → màn "Tạo cây gia phả"
+ *   hiện (đúng hành vi base). Nếu user thật sự đã có cây, `POST /api/group-family`
+ *   trả `409 ONE_TREE_PER_ACCOUNT` và `create-group.tsx` chuyển họ vào cây hiện có.
+ */
+export async function getCurrentUserAction(): Promise<IMeDto | null> {
+  try {
+    const res = await apiRequest<IMeDto | IMeFlatDto>(apiClient.auth.me.url, {
+      method: apiClient.auth.me.method,
+    });
+    const data = res && "data" in res ? (res.data as unknown) : undefined;
+    if (!data || typeof data !== "object") return null;
+
+    // Shape mock: có wrapper `user`.
+    const nested = (data as IMeDto).user;
+    if (nested && nested.id) {
+      return {
+        user: {
+          ...nested,
+          hasGroup: nested.hasGroup ?? false,
+          groupId: nested.groupId ?? null,
+          groupName: nested.groupName ?? null,
+          email: nested.email ?? null,
+        },
+      };
+    }
+
+    // Shape real backend: phẳng `{ id, role }`.
+    const flat = data as IMeFlatDto;
+    if (flat.id) {
+      return {
+        user: {
+          id: flat.id,
+          role: flat.role,
+          fullName: flat.fullName,
+          email: flat.email ?? null,
+          hasGroup: flat.hasGroup ?? false,
+          groupId: flat.groupId ?? null,
+          groupName: flat.groupName ?? null,
+          groupRole: flat.groupRole ?? null,
+        },
+      };
+    }
+
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export async function forgotPasswordAction(data: IForgotPasswordDto) {
+  try {
+    const res = await apiRequest(apiClient.auth.forgotPassword.url, {
+      method: apiClient.auth.forgotPassword.method,
+      body: data,
+    });
+    return res;
+  } catch (err: unknown) {
+    return ResponseFactory.handleError(err);
+  }
+}
+
+export async function resetPasswordAction(data: IResetPasswordDto) {
+  try {
+    const res = await apiRequest(apiClient.auth.resetPassword.url, {
+      method: apiClient.auth.resetPassword.method,
+      body: data,
+    });
+
+    const cookieStore = await cookies();
+    cookieStore.delete("access_token");
+    cookieStore.delete("refresh_token");
+
+    return res;
   } catch (err: unknown) {
     return ResponseFactory.handleError(err);
   }
@@ -406,3 +517,4 @@ export async function deleteAccountAction(data: IDeleteAccountDto) {
     return ResponseFactory.handleError(err);
   }
 }
+

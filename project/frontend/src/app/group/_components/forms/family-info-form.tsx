@@ -163,3 +163,4 @@ const FamilyInfoForm = ({ data, setIsUpdate }: IFamilyInfoProps) => {
   );
 };
 export default FamilyInfoForm;
+

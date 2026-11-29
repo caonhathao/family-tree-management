@@ -19,7 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { MdOutlineContactSupport } from "react-icons/md";
 import NewGroupForm from "../forms/new-group-form";
 import { cn } from "@/lib/utils";
@@ -30,6 +30,9 @@ const SidebarGroupClient = ({
   data: IResponseGroupFamiliesDto[];
 }) => {
   const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const activeGroupId = searchParams.get("groupId");
   const getColorFromName = (name: string) => {
     const avatarColors = [
       "var(--avatar-color-1)",
@@ -123,6 +126,10 @@ const SidebarGroupClient = ({
                   "w-full h-fit p-0 justify-start items-center gap-2 hover:cursor-pointer",
                   // Khi thu nhỏ: bỏ padding mặc định, ép căn giữa tuyệt đối
                   "group-data-[state=collapsed]:p-0! group-data-[state=collapsed]:justify-center",
+                  // Highlight nhóm đang active dựa trên pathname + groupId hiện tại
+                  pathname?.startsWith("/group") &&
+                    activeGroupId === item.id &&
+                    "bg-accent text-accent-foreground",
                 )}
                 onClick={() => router.push(`/group?groupId=${item.id}`)}
               >
@@ -166,3 +173,4 @@ const SidebarGroupClient = ({
   );
 };
 export default SidebarGroupClient;
+

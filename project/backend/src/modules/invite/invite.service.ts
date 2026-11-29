@@ -5,7 +5,7 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { PrismaService } from '../../../prisma/prisma.service';
+import { PrismaService } from '../../prisma/prisma.service';
 import { CreateInviteDto } from './dto/create-invite.dto';
 import { Exception } from 'src/common/messages/messages.response';
 import { isUUID } from 'class-validator';
@@ -25,7 +25,7 @@ export class InviteService {
 
     const [user, group] = await Promise.all([
       //check if user is a member of group
-      this.prisma.groupMember.findFirst({
+      this.prisma.member.findFirst({
         where: {
           memberId: userId,
           groupId: data.groupId,
@@ -33,7 +33,7 @@ export class InviteService {
       }),
 
       //check group is existed
-      this.prisma.groupFamily.findFirst({
+      this.prisma.group.findFirst({
         where: {
           id: data.groupId,
         },
@@ -102,7 +102,7 @@ export class InviteService {
             description: true,
             _count: {
               select: {
-                groupMembers: true,
+                members: true,
               },
             },
           },
@@ -117,7 +117,7 @@ export class InviteService {
 
     return {
       ...invite.group,
-      memberCount: invite.group._count.groupMembers,
+      memberCount: invite.group._count.members,
       sender: invite.sender.userProfile ?? null,
     };
   }

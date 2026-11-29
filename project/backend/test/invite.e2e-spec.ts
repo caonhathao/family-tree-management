@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { TestApi } from './api.client';
 import { createTestApp } from './test-app';
-import { PrismaService } from '../prisma/prisma.service';
+import { PrismaService } from '../src/prisma/prisma.service';
 import { register } from './helpers/auth.helpers';
 import { createGroup, createInvite, joinGroup } from './helpers/group.helpers';
 import {

@@ -114,11 +114,16 @@ export class ResponseFactory {
     console.error("Operation failed:", error);
 
     if (error instanceof ServiceError) {
-      return ResponseFactory.error({
+      return {
+        success: false,
         message: error.message,
         code: error.statusCode,
         errors: error.errors,
-      });
+        // Giữ lại `data` của envelope lỗi (vd. 409 `ONE_TREE_PER_ACCOUNT`
+        // trả `existingGroupId` / `existingGroupName`) — nếu bỏ, frontend mất
+        // thông tin cần để dựng màn conflict.
+        data: error.data,
+      } as ApiResponse<never>;
     }
 
     if (error instanceof ZodError) {
@@ -140,3 +145,4 @@ export class ResponseFactory {
     return NextResponse.json(response, { status: response.code });
   }
 }
+

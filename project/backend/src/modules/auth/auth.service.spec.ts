@@ -409,8 +409,8 @@ describe('AuthService', () => {
             family: { id: 'family-1', ownerId: 'user-1' },
             groupMembers: [
               { id: 'gm-user1', memberId: 'user-1', role: 'OWNER' },
-              { id: 'gm-user2', memberId: 'user-2', role: 'VIEWER' },
-              { id: 'gm-user3', memberId: 'user-3', role: 'EDITOR' },
+              { id: 'gm-user2', memberId: 'user-2', role: 'MEMBER' },
+              { id: 'gm-user3', memberId: 'user-3', role: 'MEMBER' },
             ],
           },
         },

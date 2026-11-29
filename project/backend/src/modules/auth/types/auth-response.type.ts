@@ -1,54 +1,63 @@
 import { PROVIDERS, USER_ROLE } from '@prisma/client';
 import { ApiDataResponse } from 'src/common/constants/api';
 
-export interface AuthUserProfile {
+export interface IAuthUserProfile {
   fullName: string;
   avatar?: string | null;
 }
 
-export interface AuthUser {
+export interface IAuthUser {
   id: string;
   role: USER_ROLE;
-  userProfile: AuthUserProfile;
+  userProfile: IAuthUserProfile;
 }
 
-export interface AuthTokens {
+export interface IAuthTokens {
   accessToken: string;
   refreshToken: string;
   accessTokenExpiresIn: number;
   refreshTokenExpiresIn: number;
 }
 
-export interface AuthResult {
-  user: AuthUser;
-  tokens: AuthTokens;
+export interface IAuthResult {
+  user: IAuthUser;
+  tokens: IAuthTokens;
 }
 
-export type AuthResponse = ApiDataResponse<AuthResult>;
+export type IAuthResponse = ApiDataResponse<IAuthResult>;
 
-export interface AuthActionData {
+export interface IAuthActionData {
   success: boolean;
   message: string;
   alreadyLinked?: boolean;
 }
 
-export type AuthActionResponse = ApiDataResponse<AuthActionData>;
+export type IAuthActionResponse = ApiDataResponse<IAuthActionData>;
 
-export interface AuthStatusData {
+export interface IAuthStatusData {
   success: boolean;
 }
 
-export type AuthStatusResponse = ApiDataResponse<AuthStatusData>;
+export type IAuthStatusResponse = ApiDataResponse<IAuthStatusData>;
 
-export interface AuthLoginInfoAccount {
+export interface IAuthLoginInfoAccount {
   id: string;
   email: string | null;
   provider?: PROVIDERS;
   createdAt: Date;
 }
 
-export interface AuthLoginInfoData {
-  accounts: AuthLoginInfoAccount[];
+export interface IAuthLoginInfoData {
+  accounts: IAuthLoginInfoAccount[];
 }
 
-export type AuthLoginInfoResponse = ApiDataResponse<AuthLoginInfoData>;
+export type IAuthLoginInfoResponse = ApiDataResponse<IAuthLoginInfoData>;
+
+export interface IAuthResetPasswordData {
+  success: boolean;
+}
+
+export interface IAuthForgotPasswordData {
+  success: boolean;
+  email: string;
+}

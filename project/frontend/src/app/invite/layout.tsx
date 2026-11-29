@@ -6,3 +6,4 @@ const InviteLayout = ({ children }: { children: React.ReactNode }) => {
   );
 };
 export default InviteLayout;
+

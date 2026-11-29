@@ -57,3 +57,4 @@ export interface CursorMeta {
   } & (ME extends Record<string, unknown> ? ME : unknown);
   errors?: Record<string, string[] | undefined> | null | object;
 }
+

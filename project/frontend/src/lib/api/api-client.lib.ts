@@ -1,196 +1,404 @@
 import { HttpMethod } from "./http.client";
 
-export const apiClient = {
+export const API_PREFIX = "/api";
+
+const apiClientBase = {
   auth: {
-    me: { url: "/api/auth/me", method: "GET" as HttpMethod },
-    register: { url: "/api/auth/register", method: "POST" as HttpMethod },
+    me: { url: `${API_PREFIX}/auth/me`, method: "GET" as HttpMethod },
+    register: {
+      url: `${API_PREFIX}/auth/register`,
+      method: "POST" as HttpMethod,
+    },
     refresh: {
-      url: "/api/auth/refresh",
+      url: `${API_PREFIX}/auth/refresh`,
       method: "POST" as HttpMethod,
     },
-    loginBase: { url: "/api/auth/login-base", method: "POST" as HttpMethod },
+    loginBase: {
+      url: `${API_PREFIX}/auth/login-base`,
+      method: "POST" as HttpMethod,
+    },
     loginGoogle: {
-      url: "/api/auth/login-google",
+      url: `${API_PREFIX}/auth/login-google`,
       method: "POST" as HttpMethod,
     },
-    resetPassword: { url: "/api/auth/reset", method: "POST" as HttpMethod },
-    logOut: { url: "/api/auth/logout", method: "POST" as HttpMethod },
+    resetPassword: {
+      url: `${API_PREFIX}/auth/reset`,
+      method: "POST" as HttpMethod,
+    },
+    forgotPassword: {
+      url: `${API_PREFIX}/auth/forgot-password`,
+      method: "POST" as HttpMethod,
+    },
+    logOut: { url: `${API_PREFIX}/auth/logout`, method: "POST" as HttpMethod },
     createBaseAuth: {
-      url: "/api/auth/create-base-auth",
+      url: `${API_PREFIX}/auth/create-base-auth`,
       method: "POST" as HttpMethod,
     },
     changePassword: {
-      url: "/api/auth/change-password",
+      url: `${API_PREFIX}/auth/change-password`,
       method: "POST" as HttpMethod,
     },
     changeEmail: {
-      url: "/api/auth/change-email",
+      url: `${API_PREFIX}/auth/change-email`,
       method: "POST" as HttpMethod,
     },
     unlinkProvider: {
-      url: "/api/auth/unlink-provider",
+      url: `${API_PREFIX}/auth/unlink-provider`,
       method: "POST" as HttpMethod,
     },
     linkGoogle: {
-      url: "/api/auth/link-google",
+      url: `${API_PREFIX}/auth/link-google`,
       method: "POST" as HttpMethod,
     },
     verifyPassword: {
-      url: "/api/auth/verify-password",
+      url: `${API_PREFIX}/auth/verify-password`,
       method: "POST" as HttpMethod,
     },
     verifyGoogle: {
-      url: "/api/auth/verify-google",
+      url: `${API_PREFIX}/auth/verify-google`,
       method: "POST" as HttpMethod,
     },
     deleteAccount: {
-      url: "/api/auth/account",
+      url: `${API_PREFIX}/auth/account`,
       method: "DELETE" as HttpMethod,
     },
   },
-  family: {
-    syncFamily: {
-      url: (groupId: string) => `/api/family/sync-data/${groupId}`,
-      method: "POST" as HttpMethod,
-    },
+  tree: {
     getFamily: {
-      url: (groupId: string) => `/api/family/${groupId}`,
+      url: (groupId: string) => `${API_PREFIX}/family/${groupId}`,
       method: "GET" as HttpMethod,
     },
     updateFamily: {
-      url: (groupId: string) => `/api/family/${groupId}`,
+      url: (groupId: string) => `${API_PREFIX}/family/${groupId}`,
       method: "PUT" as HttpMethod,
     },
-    deleteFamily: {
-      url: (familyId: string, groupId: string) =>
-        `/api/family/${groupId}/${familyId}`,
-      method: "DELETE" as HttpMethod,
+    applyChanges: {
+      url: (groupId: string) => `${API_PREFIX}/family/${groupId}/changes`,
+      method: "POST" as HttpMethod,
+    },
+    searchMembers: {
+      url: (groupId: string) => `${API_PREFIX}/family/${groupId}/members`,
+      method: "GET" as HttpMethod,
+    },
+    assignMedia: {
+      url: (groupId: string, memberId: string) =>
+        `${API_PREFIX}/family/${groupId}/members/${memberId}/media`,
+      method: "PATCH" as HttpMethod,
     },
   },
   groupFamily: {
-    createGroup: { url: "/api/group-family", method: "POST" as HttpMethod },
+    createGroup: {
+      url: `${API_PREFIX}/group`,
+      method: "POST" as HttpMethod,
+    },
     updateGroup: {
-      url: (groupId: string) => `/api/group-family/${groupId}`,
+      url: (groupId: string) => `${API_PREFIX}/group/${groupId}`,
       method: "PATCH" as HttpMethod,
     },
 
     getAll: {
-      url: "/api/group-family",
+      url: `${API_PREFIX}/group`,
       method: "GET" as HttpMethod,
     },
     getDetail: {
-      url: (groupId: string) => `/api/group-family/${groupId}`,
+      url: (groupId: string) => `${API_PREFIX}/group/${groupId}`,
       method: "GET" as HttpMethod,
     },
     deleteGroup: {
-      url: (groupId: string) => `/api/group-family/${groupId}`,
+      url: (groupId: string) => `${API_PREFIX}/group/${groupId}`,
       method: "DELETE" as HttpMethod,
     },
-    quitGroup: {
-      url: (groupId: string) => `/api/group-family/${groupId}/quit`,
-      method: "DELETE" as HttpMethod,
+    transferOwnership: {
+      url: (groupId: string) =>
+        `${API_PREFIX}/group/${groupId}/transfer-ownership`,
+      method: "PATCH" as HttpMethod,
     },
     joinGroup: {
-      url: (token: string) => `/api/group-family/join?token=${token}`,
+      url: (token: string) => `${API_PREFIX}/group/join?token=${token}`,
       method: "POST" as HttpMethod,
     },
     pinMember: {
-      url: (groupId: string) => `/api/group-family/${groupId}/pin`,
+      url: (groupId: string) => `${API_PREFIX}/group/${groupId}/pin`,
       method: "PATCH" as HttpMethod,
     },
   },
   user: {
     updateUser: {
-      url: (userId: string) => `/api/users/${userId}`,
+      url: (userId: string) => `${API_PREFIX}/user/${userId}`,
       method: "PATCH" as HttpMethod,
     },
     getDetail: {
-      url: (userId: string) => `/api/users/${userId}`,
+      url: (userId: string) => `${API_PREFIX}/user/${userId}`,
       method: "GET" as HttpMethod,
     },
-    getAll: { url: "/api/users", method: "GET" as HttpMethod },
+    getAll: { url: `${API_PREFIX}/user`, method: "GET" as HttpMethod },
+    changeEmail: {
+      url: (userId: string) => `${API_PREFIX}/user/${userId}/change-email`,
+      method: "POST" as HttpMethod,
+    },
     getAuthProviders: {
-      url: (userId: string) => `/api/users/${userId}/auth-providers`,
+      url: (userId: string) => `${API_PREFIX}/user/${userId}/auth-providers`,
       method: "GET" as HttpMethod,
     },
     getAuthLogs: {
-      url: (userId: string) => `/api/users/${userId}/auth-logs`,
+      url: (userId: string) => `${API_PREFIX}/user/${userId}/auth-logs`,
       method: "GET" as HttpMethod,
+    },
+    deleteAccount: {
+      url: `${API_PREFIX}/auth/account`,
+      method: "DELETE" as HttpMethod,
     },
   },
   groupMember: {
     updateRole: {
-      url: (groupId: string) => `/api/group-member/${groupId}`,
-      method: "PATCH" as HttpMethod,
-    },
-    changeLeader: {
-      url: (groupId: string) => `/api/group-member/leader/${groupId}`,
+      url: (membershipId: string) =>
+        `${API_PREFIX}/member/${membershipId}`,
       method: "PATCH" as HttpMethod,
     },
     deleteGroupMember: {
       url: (groupId: string, memberId: string) =>
-        `/api/group-member/${groupId}/${memberId}`,
+        `${API_PREFIX}/member/${groupId}/${memberId}`,
       method: "DELETE" as HttpMethod,
     },
   },
   invite: {
-    createInvite: { url: "/api/invite", method: "POST" as HttpMethod },
+    createInvite: { url: `${API_PREFIX}/invite`, method: "POST" as HttpMethod },
+    create: { url: `${API_PREFIX}/invite`, method: "POST" as HttpMethod },
     getInviteInfo: {
-      url: (token: string) => `/api/invite/${token}`,
+      url: (token: string) => `${API_PREFIX}/invite/${token}`,
       method: "GET" as HttpMethod,
     },
   },
-  blog: {
-    upsert: "/api/blog",
-    list: "/api/blog/list",
-    get: (slug: string) => `/api/blog/${slug}`,
-    delete: (slug: string) => `/api/blog/${slug}`,
-  },
-  blogMedia: {
-    upload: "/api/blog-media/upload",
-    cleanup: "/api/blog-media/cleanup",
-  },
   events: {
-    createEvent: { url: "/api/events", method: "POST" as HttpMethod },
-    getAllEvents: { url: "/api/events", method: "GET" as HttpMethod },
+    createEvent: { url: `${API_PREFIX}/events`, method: "POST" as HttpMethod },
+    getAllEvents: { url: `${API_PREFIX}/events`, method: "GET" as HttpMethod },
     getEvent: {
-      url: (eventId: string) => `/api/events/${eventId}`,
+      url: (eventId: string) => `${API_PREFIX}/events/${eventId}`,
       method: "GET" as HttpMethod,
     },
     getEventInstances: {
-      url: (eventId: string) => `/api/events/${eventId}/instances`,
+      url: (eventId: string) => `${API_PREFIX}/events/${eventId}/instances`,
       method: "GET" as HttpMethod,
     },
     updateEvent: {
-      url: (eventId: string) => `/api/events/${eventId}`,
+      url: (eventId: string) => `${API_PREFIX}/events/${eventId}`,
       method: "PATCH" as HttpMethod,
     },
     cancelInstance: {
       url: (eventId: string, instanceId: string) =>
-        `/api/events/${eventId}/instances/${instanceId}`,
+        `${API_PREFIX}/events/${eventId}/instances/${instanceId}`,
       method: "PATCH" as HttpMethod,
     },
     deleteEvent: {
-      url: (eventId: string) => `/api/events/${eventId}`,
+      url: (eventId: string) => `${API_PREFIX}/events/${eventId}`,
+      method: "DELETE" as HttpMethod,
+    },
+  },
+  albums: {
+    listAlbums: { url: `${API_PREFIX}/albums`, method: "GET" as HttpMethod },
+    getAlbums: { url: `${API_PREFIX}/albums`, method: "GET" as HttpMethod },
+    list: { url: `${API_PREFIX}/albums`, method: "GET" as HttpMethod },
+    getAll: { url: `${API_PREFIX}/albums`, method: "GET" as HttpMethod },
+    getAllAlbums: { url: `${API_PREFIX}/albums`, method: "GET" as HttpMethod },
+    getAlbum: {
+      url: (id?: string) => `${API_PREFIX}/albums/${id ?? ""}`,
+      method: "GET" as HttpMethod,
+    },
+    get: {
+      url: (id?: string) => `${API_PREFIX}/albums/${id ?? ""}`,
+      method: "GET" as HttpMethod,
+    },
+    createAlbum: { url: `${API_PREFIX}/albums`, method: "POST" as HttpMethod },
+    create: { url: `${API_PREFIX}/albums`, method: "POST" as HttpMethod },
+    deleteAlbum: {
+      url: (id?: string) => `${API_PREFIX}/albums/${id ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    removeAlbum: {
+      url: (id?: string) => `${API_PREFIX}/albums/${id ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    delete: {
+      url: (id?: string) => `${API_PREFIX}/albums/${id ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+  },
+  media: {
+    uploadMedia: {
+      url: `${API_PREFIX}/media/upload`,
+      method: "POST" as HttpMethod,
+    },
+    upload: {
+      url: `${API_PREFIX}/media/upload`,
+      method: "POST" as HttpMethod,
+    },
+    updateMedia: {
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}`,
+      method: "PATCH" as HttpMethod,
+    },
+    hideMedia: {
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}`,
+      method: "PATCH" as HttpMethod,
+    },
+    toggleHidden: {
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}`,
+      method: "PATCH" as HttpMethod,
+    },
+    update: {
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}`,
+      method: "PATCH" as HttpMethod,
+    },
+    deleteMedia: {
+      url: (id?: string, target?: string) =>
+        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    softDeleteMedia: {
+      url: (id?: string, target?: string) =>
+        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    delete: {
+      url: (id?: string, target?: string) =>
+        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    restoreMedia: {
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}/restore`,
+      method: "POST" as HttpMethod,
+    },
+    restore: {
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}/restore`,
+      method: "POST" as HttpMethod,
+    },
+    deleteMediaPermanently: {
+      url: (id?: string, target?: string) =>
+        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}/permanent`,
+      method: "DELETE" as HttpMethod,
+    },
+    permanentDeleteMedia: {
+      url: (id?: string, target?: string) =>
+        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}/permanent`,
+      method: "DELETE" as HttpMethod,
+    },
+    permanentDelete: {
+      url: (id?: string, target?: string) =>
+        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}/permanent`,
+      method: "DELETE" as HttpMethod,
+    },
+    assignMedia: {
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}/assign`,
+      method: "PATCH" as HttpMethod,
+    },
+    assign: {
+      url: (id?: string) => `${API_PREFIX}/media/${id ?? ""}/assign`,
+      method: "PATCH" as HttpMethod,
+    },
+  },
+  activity: {
+    getActivity: {
+      url: (groupId: string, page: number = 1, limit: number = 10) =>
+        `${API_PREFIX}/activity/${groupId}/${page}/${limit}`,
+      method: "GET" as HttpMethod,
+    },
+    getActivities: {
+      url: (groupId: string, page: number = 1, limit: number = 10) =>
+        `${API_PREFIX}/activity/${groupId}/${page}/${limit}`,
+      method: "GET" as HttpMethod,
+    },
+    listActivity: {
+      url: (groupId: string, page: number = 1, limit: number = 10) =>
+        `${API_PREFIX}/activity/${groupId}/${page}/${limit}`,
+      method: "GET" as HttpMethod,
+    },
+    list: {
+      url: (groupId: string, page: number = 1, limit: number = 10) =>
+        `${API_PREFIX}/activity/${groupId}/${page}/${limit}`,
+      method: "GET" as HttpMethod,
+    },
+    getAll: {
+      url: (groupId: string, page: number = 1, limit: number = 10) =>
+        `${API_PREFIX}/activity/${groupId}/${page}/${limit}`,
+      method: "GET" as HttpMethod,
+    },
+  },
+  trash: {
+    getTrash: {
+      url: (groupId?: string) =>
+        groupId
+          ? `${API_PREFIX}/groups/${groupId}/trash`
+          : `${API_PREFIX}/trash`,
+      method: "GET" as HttpMethod,
+    },
+    listTrash: {
+      url: (groupId?: string) =>
+        groupId
+          ? `${API_PREFIX}/groups/${groupId}/trash`
+          : `${API_PREFIX}/trash`,
+      method: "GET" as HttpMethod,
+    },
+    list: {
+      url: (groupId?: string) =>
+        groupId
+          ? `${API_PREFIX}/groups/${groupId}/trash`
+          : `${API_PREFIX}/trash`,
+      method: "GET" as HttpMethod,
+    },
+    getAll: {
+      url: (groupId?: string) =>
+        groupId
+          ? `${API_PREFIX}/groups/${groupId}/trash`
+          : `${API_PREFIX}/trash`,
+      method: "GET" as HttpMethod,
+    },
+    deleteTrash: {
+      url: (mediaId?: string) => `${API_PREFIX}/trash/${mediaId ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    permanentDeleteTrash: {
+      url: (mediaId?: string) => `${API_PREFIX}/trash/${mediaId ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    permanentDelete: {
+      url: (mediaId?: string) => `${API_PREFIX}/trash/${mediaId ?? ""}`,
+      method: "DELETE" as HttpMethod,
+    },
+    delete: {
+      url: (mediaId?: string) => `${API_PREFIX}/trash/${mediaId ?? ""}`,
       method: "DELETE" as HttpMethod,
     },
   },
   notifications: {
     getAllNotifications: {
-      url: "/api/notifications",
+      url: `${API_PREFIX}/notifications`,
       method: "GET" as HttpMethod,
     },
     markRead: {
       url: (notificationId: string) =>
-        `/api/notifications/${notificationId}/read`,
+        `${API_PREFIX}/notifications/${notificationId}/read`,
       method: "PATCH" as HttpMethod,
     },
     readAll: {
-      url: "/api/notifications/read-all",
+      url: `${API_PREFIX}/notifications/read-all`,
       method: "PATCH" as HttpMethod,
     },
   },
   health: {
-    check: "/api/health-check",
+    check: `${API_PREFIX}/health-check`,
   },
+} as const;
+
+export type ApiClient = typeof apiClientBase & {
+  tree: (typeof apiClientBase)["tree"];
+  node: (typeof apiClientBase)["tree"];
+  nodes: (typeof apiClientBase)["tree"];
 };
+
+export const apiClient: ApiClient = apiClientBase as ApiClient;
+
+const _apiClientAny = apiClient as Record<string, unknown>;
+const _familyAny = apiClient.tree as unknown;
+_apiClientAny.tree = _familyAny;
+_apiClientAny.node = _familyAny;
+_apiClientAny.nodes = _familyAny;
+

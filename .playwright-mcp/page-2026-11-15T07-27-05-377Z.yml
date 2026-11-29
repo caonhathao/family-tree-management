@@ -1,0 +1,32 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - button "‹ Quay lại" [ref=e5] [cursor=pointer]
+    - generic [ref=e8]:
+      - generic [ref=e11]:
+        - generic [ref=e12]:
+          - generic [ref=e13]: Đăng nhập vào tài khoản
+          - generic [ref=e14]: Điền thông tin đăng nhập vào bên dưới để tiếp tục
+        - generic [ref=e17]:
+          - group [ref=e18]:
+            - generic [ref=e19]: Email
+            - textbox "Email" [ref=e20]:
+              - /placeholder: Email của bạn
+          - group [ref=e21]:
+            - generic [ref=e22]: Mật khẩu
+            - generic [ref=e23]:
+              - textbox "Mật khẩu" [ref=e24]:
+                - /placeholder: ••••••••
+              - button "Hiện mật khẩu" [ref=e25] [cursor=pointer]
+            - link "Quên mật khẩu?" [ref=e27] [cursor=pointer]:
+              - /url: /auth/forgot-password
+          - group [ref=e28]:
+            - button "Đăng nhập" [ref=e29] [cursor=pointer]
+            - generic [ref=e30]: hoặc
+            - paragraph [ref=e34]:
+              - text: Chưa có tài khoản?
+              - button "Đăng ký ngay" [ref=e35] [cursor=pointer]
+      - generic [ref=e36]:
+        - heading "Chào bạn!" [level=2] [ref=e37]
+        - paragraph [ref=e38]: Nhập thông tin để tiếp tục
+  - region "Notifications alt+T"
+  - alert [ref=e39]

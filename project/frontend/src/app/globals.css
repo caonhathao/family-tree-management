@@ -7,79 +7,230 @@
 @theme inline {
   --font-sans: var(--font-sans);
 
-  --color-background: var(--bg-page);
-  --color-foreground: var(--text);
+  /* ===== Color tokens (DESIGN.md / Material 3) ===== */
+  --color-background: var(--surface);
+  --color-foreground: var(--on-surface);
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--text-inverse);
-  --color-secondary: var(--accent);
-  --color-secondary-foreground: var(--text-inverse);
-  --color-card: var(--bg-card);
-  --color-card-foreground: var(--text);
-  --color-popover: var(--bg-popover);
-  --color-popover-foreground: var(--text);
-  --color-muted: var(--bg-muted);
-  --color-muted-foreground: var(--text-muted);
-  --color-border: var(--border);
-  --color-input: var(--border);
-  --color-ring: var(--ring);
-  --color-footer: var(--bg-footer);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-inverse-primary: var(--inverse-primary);
+  --color-primary-fixed: var(--primary-fixed);
+  --color-primary-fixed-dim: var(--primary-fixed-dim);
+  --color-on-primary-fixed: var(--on-primary-fixed);
+  --color-on-primary-fixed-variant: var(--on-primary-fixed-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+  --color-surface-tint: var(--surface-tint);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-destructive: var(--destructive);
+  /* String tương thích với các component cũ (muted, border, input, ring, card, popover...) */
+  --color-card: var(--surface-container-lowest);
+  --color-card-foreground: var(--on-surface);
+  --color-popover: var(--surface-container-high);
+  --color-popover-foreground: var(--on-surface);
+  --color-muted: var(--surface-container-low);
+  --color-muted-foreground: var(--on-surface-variant);
+  --color-border: var(--outline-variant);
+  --color-input: var(--outline-variant);
+  --color-ring: var(--primary);
+  --color-destructive: var(--error);
+  --color-footer: var(--surface-container-highest);
+
+  /* ===== Spacing tokens ===== */
+  --spacing-container-padding-desktop: 2rem;
+  --spacing-container-padding-mobile: 1rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-card-gap: 1.25rem;
+
+  /* ===== Typography tokens (Be Vietnam Pro) ===== */
+  --text-display-lg: 3rem;
+  --text-display-lg--line-height: 3.75rem;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg-mobile: 2rem;
+  --text-display-lg-mobile--line-height: 2.5rem;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-display-lg-mobile--letter-spacing: -0.01em;
+  --text-headline-lg: 2rem;
+  --text-headline-lg--line-height: 2.5rem;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 2rem;
+  --text-headline-md--font-weight: 600;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 1rem;
+  --text-body-md--line-height: 1.5rem;
+  --text-body-md--font-weight: 400;
+  --text-label-md: 0.875rem;
+  --text-label-md--line-height: 1.25rem;
+  --text-label-md--font-weight: 500;
+  --text-label-md--letter-spacing: 0.01em;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--font-weight: 500;
+  --text-label-sm--letter-spacing: 0.02em;
+
+  /* ===== Rounded tokens ===== */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
 }
 
 :root {
   --radius: 0.75rem;
-  /* Cập nhật tăng độ tương phản Light Mode */
-  --primary: #3e6b2f;
-  --primary-hover: #315425;
-  --accent: #54360b;
-  --accent-hover: #3f2807;
-  --bg-page: #ffffff;
-  --bg-footer: #f4ede2;
+
+  /* ===== Light Mode (DESIGN.md) ===== */
+  --primary: #154212;
+  --on-primary: #ffffff;
+  --primary-container: #2d5a27;
+  --on-primary-container: #9dd090;
+  --inverse-primary: #a1d494;
+  --primary-fixed: #bcf0ae;
+  --primary-fixed-dim: #a1d494;
+  --on-primary-fixed: #002201;
+  --on-primary-fixed-variant: #23501e;
+  --surface-tint: #3b6934;
+
+  --secondary: #586059;
+  --on-secondary: #ffffff;
+  --secondary-container: #dde5db;
+  --on-secondary-container: #5e665f;
+
+  --tertiary: #4a3600;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #664c06;
+  --on-tertiary-container: #e2be70;
+
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+
+  --surface: #f8faf8;
+  --surface-dim: #d8dad9;
+  --surface-bright: #f8faf8;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f2f4f2;
+  --surface-container: #eceeec;
+  --surface-container-high: #e6e9e7;
+  --surface-container-highest: #e1e3e1;
+  --on-surface: #191c1b;
+  --on-surface-variant: #42493e;
+  --inverse-surface: #2e3130;
+  --inverse-on-surface: #eff1ef;
+  --surface-variant: #e1e3e1;
+  --background: #f8faf8;
+  --on-background: #191c1b;
+
+  --outline: #72796e;
+  --outline-variant: #c2c9bb;
+
+  /* Legacy handlers */
+  --primary-hover: #23501e;
+  --bg-page: #f8faf8;
+  --bg-footer: #e1e3e1;
   --bg-card: #ffffff;
-  --bg-popover: #ffffff;
-  --bg-muted: #eef3ec;
-  --bg-section-1: #ffffff;
-  --bg-section-2: #f6f3ec;
-  --text: #111111;
-  --text-muted: #4b4b4b; /* Đảm bảo chuẩn WCAG AA cho văn bản nhỏ */
+  --bg-popover: #e6e9e7;
+  --bg-muted: #f2f4f2;
+  --bg-section-1: #f8faf8;
+  --bg-section-2: #eceeec;
+  --text: #191c1b;
+  --text-muted: #42493e;
   --text-inverse: #ffffff;
-  --border: #cccbc4; /* Đường viền rõ ràng hơn */
-  --input: #000000;
-  --ring: color-mix(in srgb, var(--primary) 50%, white);
   --glass: rgba(255, 255, 255, 0.75);
   --glass-border: rgba(0, 0, 0, 0.12);
-  --shadow: 0 10px 30px rgb(0 0 0 / 0.08);
-  --destructive: oklch(57.349% 0.23474 28.427);
+  --shadow: 0 4px 20px rgb(21 66 18 / 0.04);
+  --destructive: #ba1a1a;
 }
 
 .dark {
-  /* Cập nhật Dark Mode theo hướng Dracula - nền #2B2B2B dịu mắt, đồng bộ */
-  --primary: #82ce6e;
-  --primary-hover: #9eeb8a;
-  --accent: #c99c65;
-  --accent-hover: #e2b37a;
-  --bg-page: #2b2b2b; /* Nền chính dịu mắt hơn */
-  --bg-footer: #252525;
-  --bg-card: #333333;
-  --bg-popover: #383838;
-  --bg-muted: #3d3d3d;
-  --bg-section-1: #2e2e2e;
-  --bg-section-2: #303030;
-  --text: #f5f5f5; /* Trắng mềm, dịu hơn */
-  --text-muted: #bcbcbc; /* Vẫn đạt WCAG AA trên nền #2B2B2B */
-  --text-inverse: #2b2b2b;
-  --border: #4a4a4a; /* Đường viền phân cách rõ hơn */
-  --input: #4a4a4a;
-  --ring: color-mix(in srgb, var(--primary) 65%, white);
-  --glass: rgba(43, 43, 43, 0.75);
+  /* ===== Dark Mode (Material 3, derived from primary #154212) ===== */
+  --primary: #a1d494;
+  --on-primary: #0b3909;
+  --primary-container: #23501e;
+  --on-primary-container: #bcf0ae;
+  --inverse-primary: #154212;
+  --primary-fixed: #bcf0ae;
+  --primary-fixed-dim: #a1d494;
+  --on-primary-fixed: #002201;
+  --on-primary-fixed-variant: #23501e;
+  --surface-tint: #a1d494;
+
+  --secondary: #c1c9bf;
+  --on-secondary: #2b322b;
+  --secondary-container: #414942;
+  --on-secondary-container: #dde5db;
+
+  --tertiary: #e6c274;
+  --on-tertiary: #3c2d00;
+  --tertiary-container: #5b4300;
+  --on-tertiary-container: #ffdf9d;
+
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+
+  --surface: #101413;
+  --surface-dim: #101413;
+  --surface-bright: #363a39;
+  --surface-container-lowest: #0b0f0e;
+  --surface-container-low: #181c1b;
+  --surface-container: #1c201f;
+  --surface-container-high: #272b2a;
+  --surface-container-highest: #313635;
+  --on-surface: #e2e3e1;
+  --on-surface-variant: #c2c9bb;
+  --inverse-surface: #e2e3e1;
+  --inverse-on-surface: #2e3130;
+  --surface-variant: #42493e;
+  --background: #101413;
+  --on-background: #e2e3e1;
+
+  --outline: #8c9387;
+  --outline-variant: #42493e;
+
+  --primary-hover: #bcf0ae;
+  --bg-page: #101413;
+  --bg-footer: #1c201f;
+  --bg-card: #181c1b;
+  --bg-popover: #272b2a;
+  --bg-muted: #181c1b;
+  --bg-section-1: #101413;
+  --bg-section-2: #1c201f;
+  --text: #e2e3e1;
+  --text-muted: #c2c9bb;
+  --text-inverse: #101413;
+  --glass: rgba(16, 20, 19, 0.75);
   --glass-border: rgba(255, 255, 255, 0.15);
-  --shadow: 0 12px 35px rgb(0 0 0 / 0.4);
-  --destructive: #e5534b; /* Đỏ dịu, dễ nhìn trên nền tối */
+  --shadow: 0 4px 20px rgb(0 0 0 / 0.4);
+  --destructive: #ffb4ab;
 }
 
 .react-flow__edge {
@@ -97,6 +248,13 @@
   backdrop-filter: blur(20px);
   background: var(--glass);
   border: 1px solid var(--glass-border);
+}
+.dot-grid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--outline-variant) 60%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 32px 32px;
 }
 .section-1 {
   background: var(--bg-section-1);

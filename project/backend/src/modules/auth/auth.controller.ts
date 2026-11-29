@@ -9,7 +9,6 @@ import {
   Headers,
   HttpCode,
   UseGuards,
-  Delete,
 } from '@nestjs/common';
 import { RegisterDto } from './dto/register.dto';
 import { ResponseFactory } from 'src/common/factories/response.factory';
@@ -20,25 +19,27 @@ import {
   ApiResponse as ApiResponseType,
   HttpStatus,
 } from 'src/common/constants/api';
-import {
-  AuthActionResponse,
-  AuthLoginInfoResponse,
-  AuthResponse,
-  AuthStatusResponse,
-} from './types/auth-response.type';
 import { AtGuard, RtGuard } from './guards/auth.guard';
 import { GetCurrentUserId } from 'src/common/decorators/get-user-id.decorator';
 import { GetCurrentUser } from 'src/common/decorators/get-user.decorator';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { ResetPasswordDto } from './dto/reset-password.dto';
 import { GoogleLoginDto } from './dto/google-login.dto';
 import { CreateBaseAuthDto } from './dto/create-base-auth.dto';
-import { ChangePasswordDto } from './dto/change-password.dto';
+import {
+  ChangePasswordDto,
+  ForgotPasswordDto,
+  ResetPasswordDto,
+  VerifyPasswordDto,
+} from './dto/password.dto';
 import { ChangeEmailDto } from './dto/change-email.dto';
 import { UnlinkProviderDto } from './dto/unlink-provider.dto';
-import { VerifyPasswordDto } from './dto/verify-password.dto';
 import { VerifyGoogleDto } from './dto/verify-google.dto';
-import { DeleteAccountDto } from './dto/delete-account.dto';
+import {
+  IAuthActionResponse,
+  IAuthLoginInfoResponse,
+  IAuthResponse,
+  IAuthStatusResponse,
+} from './types/auth-response.type';
 
 // Verifies the username and password.
 
@@ -74,7 +75,7 @@ export class AuthController {
   async refresh(
     @GetCurrentUserId() userId: string,
     @GetCurrentUser('refreshToken') refreshToken: string,
-  ): Promise<AuthResponse> {
+  ): Promise<IAuthResponse> {
     const auth = await this.authService.refresh(userId, refreshToken);
     return ResponseFactory.success({
       data: auth,
@@ -91,7 +92,7 @@ export class AuthController {
     @Body() registerDto: RegisterDto,
     @Ip() ip: string, // NestJS tự động lấy IP (xử lý luôn cả proxy)
     @Headers('user-agent') userAgent: string, // Lấy trực tiếp User-Agent từ header
-  ): Promise<AuthResponse> {
+  ): Promise<IAuthResponse> {
     const user = await this.authService.register(registerDto, {
       ipAddress: ip,
       userAgent: userAgent,
@@ -113,7 +114,7 @@ export class AuthController {
     @Body() loginBase: LoginBaseDto,
     @Ip() ip: string,
     @Headers('user-agent') userAgent: string,
-  ): Promise<AuthResponse> {
+  ): Promise<IAuthResponse> {
     const user = await this.authService.loginBase(loginBase, {
       ipAddress: ip,
       userAgent: userAgent,
@@ -135,7 +136,7 @@ export class AuthController {
     @Body() data: GoogleLoginDto,
     @Ip() ip: string,
     @Headers('user-agent') userAgent: string,
-  ): Promise<AuthResponse> {
+  ): Promise<IAuthResponse> {
     const user = await this.authService.loginGoogle(data, {
       ipAddress: ip,
       userAgent: userAgent,
@@ -155,13 +156,30 @@ export class AuthController {
   @ApiResponse({ status: 404, description: 'User not found' })
   async resetPassword(
     @Body() resetData: ResetPasswordDto,
-  ): Promise<ApiResponseType<void>> {
+  ): Promise<ApiResponseType<any>> {
     const user = await this.authService.resetPassword(resetData);
 
     return ResponseFactory.success({
       data: user,
       code: HttpStatus.OK,
-      message: ValidMessageResponse.LOGIN,
+      message: ValidMessageResponse.UPDATED,
+    });
+  }
+
+  @Post('forgot-password')
+  @ApiOperation({ summary: 'Forgot password' })
+  @ApiResponse({ status: 200, description: 'Forgot password successful' })
+  @ApiResponse({ status: 401, description: 'Invalid credentials' })
+  @ApiResponse({ status: 404, description: 'User not found' })
+  async forgotPassword(
+    @Body() forgotData: ForgotPasswordDto,
+  ): Promise<ApiResponseType<any>> {
+    const user = await this.authService.forgotPassword(forgotData);
+
+    return ResponseFactory.success({
+      data: user,
+      code: HttpStatus.OK,
+      message: ValidMessageResponse.GETTED,
     });
   }
 
@@ -173,8 +191,8 @@ export class AuthController {
   async createBaseAuth(
     @GetCurrentUserId() userId: string,
     @Body() data: CreateBaseAuthDto,
-  ): Promise<AuthActionResponse> {
-    const result = await this.authService.createBaseAuth(data, userId);
+  ): Promise<IAuthActionResponse> {
+    const result = await this.authService.createBaseAuth(userId, data);
 
     return ResponseFactory.success({
       data: result,
@@ -192,7 +210,7 @@ export class AuthController {
     @GetCurrentUserId() userId: string,
     @Body() data: ChangePasswordDto,
     @Headers('x-session-token') currentToken: string,
-  ): Promise<AuthActionResponse> {
+  ): Promise<IAuthActionResponse> {
     const result = await this.authService.changePassword(
       userId,
       data,
@@ -215,7 +233,7 @@ export class AuthController {
     @GetCurrentUserId() userId: string,
     @Body() data: ChangeEmailDto,
     @Headers('x-session-token') currentToken: string,
-  ): Promise<AuthActionResponse> {
+  ): Promise<IAuthActionResponse> {
     const result = await this.authService.changeEmail(
       userId,
       data,
@@ -237,7 +255,7 @@ export class AuthController {
   async unlinkProvider(
     @GetCurrentUserId() userId: string,
     @Body() data: UnlinkProviderDto,
-  ): Promise<AuthActionResponse> {
+  ): Promise<IAuthActionResponse> {
     const result = await this.authService.unlinkProvider(userId, data);
 
     return ResponseFactory.success({
@@ -255,7 +273,7 @@ export class AuthController {
   async linkGoogle(
     @GetCurrentUserId() userId: string,
     @Body() data: GoogleLoginDto,
-  ): Promise<AuthActionResponse> {
+  ): Promise<IAuthActionResponse> {
     const result = await this.authService.linkGoogle(userId, data);
 
     return ResponseFactory.success({
@@ -273,7 +291,7 @@ export class AuthController {
   async verifyPassword(
     @GetCurrentUserId() userId: string,
     @Body() data: VerifyPasswordDto,
-  ): Promise<AuthLoginInfoResponse> {
+  ): Promise<IAuthLoginInfoResponse> {
     const result = await this.authService.verifyPassword(userId, data);
 
     return ResponseFactory.success({
@@ -296,7 +314,7 @@ export class AuthController {
   async verifyGoogle(
     @GetCurrentUserId() userId: string,
     @Body() data: VerifyGoogleDto,
-  ): Promise<AuthLoginInfoResponse> {
+  ): Promise<IAuthLoginInfoResponse> {
     const result = await this.authService.verifyGoogle(userId, data);
 
     return ResponseFactory.success({
@@ -306,26 +324,26 @@ export class AuthController {
     });
   }
 
-  @Delete('account')
-  @UseGuards(AtGuard)
-  @ApiOperation({ summary: 'Delete current user account permanently' })
-  @ApiResponse({
-    status: 200,
-    description: 'Account deleted successfully',
-  })
-  @ApiResponse({ status: 401, description: 'Unauthorized or wrong password' })
-  async deleteAccount(
-    @GetCurrentUserId() userId: string,
-    @Body() data: DeleteAccountDto,
-  ): Promise<AuthStatusResponse> {
-    const result = await this.authService.deleteAccount(userId, data);
+  // @Delete('account')
+  // @UseGuards(AtGuard)
+  // @ApiOperation({ summary: 'Delete current user account permanently' })
+  // @ApiResponse({
+  //   status: 200,
+  //   description: 'Account deleted successfully',
+  // })
+  // @ApiResponse({ status: 401, description: 'Unauthorized or wrong password' })
+  // async deleteAccount(
+  //   @GetCurrentUserId() userId: string,
+  //   @Body() data: DeleteAccountDto,
+  // ): Promise<any> {
+  //   const result = await this.authService.deleteAccount(userId, data);
 
-    return ResponseFactory.success({
-      data: result,
-      code: HttpStatus.OK,
-      message: ValidMessageResponse.DELETED,
-    });
-  }
+  //   return ResponseFactory.success({
+  //     data: result,
+  //     code: HttpStatus.OK,
+  //     message: ValidMessageResponse.DELETED,
+  //   });
+  // }
 
   @Post('logout')
   @UseGuards(RtGuard)
@@ -336,7 +354,7 @@ export class AuthController {
   async logout(
     @GetCurrentUserId() userId: string,
     @GetCurrentUser('refreshToken') refreshToken: string,
-  ): Promise<AuthStatusResponse> {
+  ): Promise<IAuthStatusResponse> {
     const user = await this.authService.logout(userId, refreshToken);
 
     return ResponseFactory.success({

@@ -40,7 +40,7 @@ Located at `app/admin/_components/sidebar/admin-sidebar-client.tsx`, this sideba
 | Phản hồi người dùng | "Phản hồi" | `/admin/user_feedbacks` | **No page** | Admin view of user feedback submissions |
 | Hỗ trợ | "Hỗ trợ" | `/admin/supports` | **No page** | Admin support ticket management |
 
-**Bug detected:** Line 155 of `admin-sidebar-client.tsx` references `data.genetal` instead of `data.general`, which would cause the "Tổng quan" (Dashboard) section to fail rendering.
+**Bug fixed:** ~~Line 155 of `admin-sidebar-client.tsx` referenced `data.genetal` instead of `data.general`~~ — This has been corrected.
 
 **Functional items** in this sidebar:
 - "Tổng quan" → `/admin` (implemented)

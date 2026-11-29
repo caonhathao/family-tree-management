@@ -20,3 +20,4 @@ export const eventsSlice = createSlice({
 
 export const { refreshEvents } = eventsSlice.actions;
 export default eventsSlice.reducer;
+

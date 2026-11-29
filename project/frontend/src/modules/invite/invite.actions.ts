@@ -20,14 +20,28 @@ export async function CreateInviteLinkAction(
     );
 
     if (res && "data" in res && res.data != undefined) {
-      const raw = res.data.inviteLink;
-      const inviteLink = /^https?:\/\//.test(raw)
-        ? raw.replace(/^https?:\/\/[^/]+/, "")
-        : raw;
-      return { inviteLink: inviteLink };
+      const data = res.data as unknown as Record<string, unknown>;
+      const raw = (data.inviteLink ?? data.inviteUrl) as string | undefined;
+      const inviteLink = raw
+        ? /^https?:\/\//.test(raw)
+          ? raw.replace(/^https?:\/\/[^/]+/, "")
+          : raw
+        : "";
+      return {
+        inviteLink:
+          inviteLink || (data.token ? `/invite?token=${data.token}` : ""),
+        inviteUrl: (data.inviteUrl as string | undefined) ?? inviteLink,
+        token: data.token as string | undefined,
+        id: data.id as string | undefined,
+        groupId: data.groupId as string | undefined,
+        senderId: data.senderId as string | undefined,
+        targetId: (data.targetId as string | null | undefined) ?? null,
+        expiresAt: data.expiresAt as string | Date | undefined,
+      };
     }
     return res as ApiResponse<IResponseCreateInviteDto, unknown>;
   } catch (err) {
     return ResponseFactory.handleError(err);
   }
 }
+

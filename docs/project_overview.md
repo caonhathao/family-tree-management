@@ -32,7 +32,7 @@ The project uses a **dual-Prisma schema** architecture — both frontend and bac
 | **Styling** | Tailwind CSS | ^4 | Utility-first CSS with `tw-animate-css` |
 | **UI Components** | shadcn/ui (Radix UI) | ^1.4.3 | Accessible, composable UI primitives |
 | **State Management** | Redux Toolkit | ^2.11.2 | Global state (family draft, user profile, blog) |
-| **ORM** | Prisma | ^7.4.0 | Database access via `@prisma/adapter-pg` + `pg` pool |
+| **ORM** | Prisma (adapter only) | ^7.2.0 | Database access via `@prisma/adapter-pg` + `pg` pool (no `@prisma/client`) |
 | **Forms** | React Hook Form + Zod | ^7.71.0 / ^4.3.5 | Form management and validation |
 | **Auth (Client)** | `@react-oauth/google` | ^0.13.5 | Google OAuth2 sign-in |
 | **Auth (Server)** | `jose` | ^6.1.3 | JWT creation and verification (HS256) |
@@ -67,7 +67,7 @@ The project uses a **dual-Prisma schema** architecture — both frontend and bac
 
 ### Shared (`project/shared/`)
 
-Reserved for shared types and constants between frontend and backend (currently empty).
+Reserved for shared types and constants between frontend and backend (not yet created).
 
 ---
 

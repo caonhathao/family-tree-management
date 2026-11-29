@@ -231,3 +231,4 @@ export const DayEventsDialog = ({
     </Dialog>
   );
 };
+

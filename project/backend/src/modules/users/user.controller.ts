@@ -20,23 +20,25 @@ import {
 } from '@nestjs/swagger';
 import { AtGuard } from '../auth/guards/auth.guard';
 import { UserService } from './user.service';
-import { UpdateUserDto } from './dto/update-user.dto';
+import { UpdateUserDto } from './dto/user-update.dto';
 import { ResponseFactory } from 'src/common/factories/response.factory';
 import { ValidMessageResponse } from 'src/common/messages/messages.response';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { GetCurrentUserId } from 'src/common/decorators/get-user-id.decorator';
 import { CustomFileExtensionValidator } from 'src/common/validators/file-type.validator';
+import 'multer';
+import { ApiDataResponse } from 'src/common/constants/api';
 import {
-  AuthLogListResponse,
-  UserListResponse,
-  UserProvidersResponse,
-  UserResponse,
+  IAuthLogListData,
+  IAuthProviderData,
+  IUserData,
+  IUserListData,
 } from './types/user-response.type';
 const maxFileSize = Number(process.env.MAX_FILE_SIZE) || 2;
 
-@ApiTags('users')
+@ApiTags('user')
 @ApiBearerAuth()
-@Controller('users')
+@Controller('user')
 @UseGuards(AtGuard)
 export class UserController {
   constructor(private readonly userService: UserService) {}
@@ -64,7 +66,7 @@ export class UserController {
       }),
     )
     file?: Express.Multer.File,
-  ): Promise<UserResponse> {
+  ): Promise<ApiDataResponse<IUserData>> {
     const user = await this.userService.update(id, userId, data, file);
     return ResponseFactory.success({
       data: user,
@@ -83,7 +85,7 @@ export class UserController {
     @Query('limit') limit?: number,
     @Query('filter') filter?: string,
     @Query('filterType') filterType?: string,
-  ): Promise<UserListResponse> {
+  ): Promise<ApiDataResponse<IUserListData>> {
     const users = await this.userService.getAll(
       userId,
       page,
@@ -105,7 +107,9 @@ export class UserController {
   })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 404, description: 'User not found' })
-  async getMe(@GetCurrentUserId() userId: string): Promise<UserResponse> {
+  async getMe(
+    @GetCurrentUserId() userId: string,
+  ): Promise<ApiDataResponse<IUserData>> {
     const user = await this.userService.get(userId, userId, 'self');
     return ResponseFactory.success({
       data: user,
@@ -123,7 +127,7 @@ export class UserController {
     @Param('targetId') id: string,
     @GetCurrentUserId() userId: string,
     @Query('type') type?: string,
-  ): Promise<UserResponse> {
+  ): Promise<ApiDataResponse<IUserData>> {
     const user = await this.userService.get(id, userId, type);
     return ResponseFactory.success({
       data: user,
@@ -140,7 +144,7 @@ export class UserController {
   async getAuthProviders(
     @Param('targetId') id: string,
     @GetCurrentUserId() userId: string,
-  ): Promise<UserProvidersResponse> {
+  ): Promise<ApiDataResponse<IAuthProviderData[]>> {
     const providers = await this.userService.getAuthProviders(id, userId);
     return ResponseFactory.success({
       data: providers,
@@ -159,7 +163,7 @@ export class UserController {
     @GetCurrentUserId() userId: string,
     @Query('page') page?: number,
     @Query('limit') limit?: number,
-  ): Promise<AuthLogListResponse> {
+  ): Promise<ApiDataResponse<IAuthLogListData>> {
     const logs = await this.userService.getAuthLogs(id, userId, page, limit);
     return ResponseFactory.success({
       data: logs,

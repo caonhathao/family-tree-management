@@ -17,7 +17,3 @@ coverage/
 *.log
 npm-debug.log*
 .vscode
-.codegraph
-.opencode
-opencode.json
-.playwright-mcp

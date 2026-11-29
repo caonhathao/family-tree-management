@@ -1,22 +1,61 @@
-import { IFamilyMemberDto } from "@/modules/family-member/family-member.dto";
+import React from "react";
+import { ITreeMember } from "@/types/tree.types";
 import { Handle, Position } from "@xyflow/react";
+import { mockDb } from "@/mocks/wireframe/db";
 
 interface FamilyMemberNodeProps {
   id: string;
-  data: IFamilyMemberDto & {
+  data: ITreeMember & {
+    placeholder?: boolean;
+    showHidden?: boolean;
     relationshipLabel?: string | null;
     isPinned?: boolean;
+    highlighted?: boolean;
   };
 }
 
+class HandleBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
+
 export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
-  const nameParts = data.fullName.trim().split(/\s+/);
+  const showHidden = Boolean(data.showHidden);
+  const isPlaceholder = Boolean(data.placeholder) && !showHidden;
+
+  const displayName = isPlaceholder
+    ? "Chưa rõ"
+    : data.placeholder && showHidden
+      ? data.fullName
+      : data.fullName;
+
+  const nameParts = (isPlaceholder ? "Chưa rõ" : data.fullName)
+    .trim()
+    .split(/\s+/);
   const lastName = nameParts[nameParts.length - 1];
   const tempAvatar = lastName ? lastName[0].toUpperCase() : "?";
 
+  const [imgError, setImgError] = React.useState(false);
+  const mediaUrl = data.mediaId
+    ? (mockDb.media.find((p) => p.id === data.mediaId)?.url ??
+      `https://media.mock/${data.mediaId}.png`)
+    : null;
+
   return (
     <div
-      className={`relative px-4 py-2 shadow-md rounded-md border-2 bg-white transition-shadow hover:shadow-lg ${data.gender === "MALE" ? "border-blue-400" : "border-pink-400"}`}
+      className={`relative px-4 py-2 shadow-md rounded-md border-2 bg-white transition-shadow hover:shadow-lg ${data.gender === "MALE" ? "border-blue-400" : "border-pink-400"} ${data.highlighted ? "ring-4 ring-amber-400" : ""}`}
     >
       {data.isPinned && (
         <div
@@ -26,48 +65,67 @@ export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
         />
       )}
       <div className={"flex items-center"}>
-        <div
-          className={
-            "rounded-full w-8 h-8 flex items-center justify-center bg-gray-100 mr-2 text-xs font-bold"
-          }
-        >
-          {tempAvatar}
-        </div>
+        {mediaUrl && !imgError ? (
+          <img
+            src={mediaUrl}
+            alt={data.fullName}
+            className={"rounded-full w-8 h-8 object-cover mr-2"}
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <div
+            className={
+              "rounded-full w-8 h-8 flex items-center justify-center bg-gray-100 mr-2 text-xs font-bold"
+            }
+          >
+            {tempAvatar}
+          </div>
+        )}
         <div className={"ml-2"}>
-          <div className={"text-sm font-bold"}>{data.fullName}</div>
+          <div className={"text-sm font-bold"}>{displayName}</div>
+          {data.placeholder && showHidden && (
+            <div className={"text-xs font-semibold text-amber-600"}>
+              Chưa rõ
+            </div>
+          )}
           {data.relationshipLabel && (
             <div className={"text-xs font-semibold text-amber-600"}>
               {data.relationshipLabel}
             </div>
           )}
-          <div className={"text-gray-500 text-xs"}>{data.gender}</div>
+          {!isPlaceholder && (
+            <div className={"text-gray-500 text-xs"}>{data.gender}</div>
+          )}
         </div>
       </div>
 
-      <Handle
-        type={"source"}
-        position={Position.Bottom}
-        id={"b"}
-        className={"w-5 h-5 !bg-foreground border-2 border-background"}
-      />
-      <Handle
-        type={"source"}
-        position={Position.Right}
-        id={"r"}
-        className={"w-5 h-5 !bg-foreground border-2 border-background"}
-      />
-      <Handle
-        type={"target"}
-        position={Position.Top}
-        id={"t"}
-        className={"w-5 h-5 !bg-foreground border-2 border-background"}
-      />
-      <Handle
-        type={"target"}
-        position={Position.Left}
-        id={"l"}
-        className={"w-5 h-5 !bg-foreground border-2 border-background"}
-      />
+      <HandleBoundary>
+        <Handle
+          type={"source"}
+          position={Position.Bottom}
+          id={"b"}
+          className={"w-5 h-5 !bg-foreground border-2 border-background"}
+        />
+        <Handle
+          type={"source"}
+          position={Position.Right}
+          id={"r"}
+          className={"w-5 h-5 !bg-foreground border-2 border-background"}
+        />
+        <Handle
+          type={"target"}
+          position={Position.Top}
+          id={"t"}
+          className={"w-5 h-5 !bg-foreground border-2 border-background"}
+        />
+        <Handle
+          type={"target"}
+          position={Position.Left}
+          id={"l"}
+          className={"w-5 h-5 !bg-foreground border-2 border-background"}
+        />
+      </HandleBoundary>
     </div>
   );
 };
+

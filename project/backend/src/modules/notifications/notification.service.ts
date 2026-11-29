@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
-import { PrismaService } from '../../../prisma/prisma.service';
+import { PrismaService } from '../../prisma/prisma.service';
 import { Exception } from 'src/common/messages/messages.response';
 import { QueryNotificationsDto } from './dto/query-notifications.dto';
 

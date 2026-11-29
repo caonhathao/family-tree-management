@@ -7,3 +7,4 @@ export interface IDraftFamilyData {
   relationships: IRelationshipDto[] | [];
   family: IFamilyDto;
 }
+

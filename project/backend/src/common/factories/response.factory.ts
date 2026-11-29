@@ -44,7 +44,7 @@ export class ResponseFactory {
     total,
     message = 'success',
     code = HttpStatus.OK,
-  }: PaginatedOptions<T>): ApiResponse<T> {
+  }: PaginatedOptions<T>): ApiDataResponse<T> {
     const totalPages = Math.ceil(total / (limit || 1));
 
     return ResponseFactory.success({

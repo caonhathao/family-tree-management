@@ -1,0 +1,158 @@
+- generic [active] [ref=f11e1]:
+  - generic [ref=f11e2]:
+    - complementary [ref=f11e3]:
+      - link "N Xin chào ›" [ref=f11e5] [cursor=pointer]:
+        - /url: s17-profile.html
+        - generic [ref=f11e6]: "N"
+        - generic [ref=f11e8]: Xin chào
+        - generic [ref=f11e9]: ›
+      - generic [ref=f11e11]:
+        - generic [ref=f11e12]: Cây
+        - link "⌥ Cây gia phả" [ref=f11e13] [cursor=pointer]:
+          - /url: s07-tree.html
+          - generic [ref=f11e14]: ⌥
+          - generic [ref=f11e15]: Cây gia phả
+        - link "▣ Ảnh" [ref=f11e16] [cursor=pointer]:
+          - /url: s12-albums.html
+          - generic [ref=f11e17]: ▣
+          - generic [ref=f11e18]: Ảnh
+        - link "◷ Sự kiện" [ref=f11e19] [cursor=pointer]:
+          - /url: s13-events.html
+          - generic [ref=f11e20]: ◷
+          - generic [ref=f11e21]: Sự kiện
+        - link "≡ Lịch sử thay đổi" [ref=f11e22] [cursor=pointer]:
+          - /url: s10-activity.html
+          - generic [ref=f11e23]: ≡
+          - generic [ref=f11e24]: Lịch sử thay đổi
+    - generic [ref=f11e25]:
+      - banner [ref=f11e26]:
+        - button "Bật hoặc tắt thanh bên" [ref=f11e27] [cursor=pointer]: ☰
+        - heading "Lịch sử thay đổi" [level=2] [ref=f11e29]
+      - main [ref=f11e30]:
+        - generic [ref=f11e32]:
+          - generic [ref=f11e33]:
+            - heading "Lịch sử thay đổi" [level=1] [ref=f11e34]
+            - paragraph [ref=f11e35]: Nhà họ Nguyễn – Trần · 22 thay đổi gần nhất
+          - generic [ref=f11e37]:
+            - generic [ref=f11e38]:
+              - generic [ref=f11e39]: Hành động
+              - combobox "Hành động" [ref=f11e40]:
+                - option "Tất cả" [selected]
+                - option "Thêm thành viên"
+                - option "Sửa thành viên"
+                - option "Xoá thành viên"
+                - option "Gắn ảnh cho node"
+                - option "Thêm quan hệ"
+                - option "Sửa quan hệ"
+                - option "Xoá quan hệ"
+                - option "Đổi tên cây"
+                - option "Lưu bố cục"
+                - option "Tạo album"
+                - option "Thêm ảnh"
+                - option "Xoá ảnh"
+                - option "Ẩn ảnh"
+                - option "Bỏ ẩn ảnh"
+                - option "Tạo sự kiện"
+                - option "Sửa sự kiện"
+                - option "Xoá sự kiện"
+                - option "Đổi vai trò"
+                - option "Chuyển quyền sở hữu"
+            - generic [ref=f11e41]:
+              - generic [ref=f11e42]: Đối tượng
+              - combobox "Đối tượng" [ref=f11e43]:
+                - option "Tất cả" [selected]
+                - option "Cây gia đình"
+                - option "Thành viên"
+                - option "Quan hệ"
+                - option "Album"
+                - option "Ảnh"
+                - option "Sự kiện"
+                - option "Nhóm"
+            - generic [ref=f11e44]:
+              - generic [ref=f11e45]:
+                - generic [ref=f11e46]: Từ ngày
+                - textbox "Từ ngày" [ref=f11e47]: 2026-09-01
+              - generic [ref=f11e48]:
+                - generic [ref=f11e49]: Đến ngày
+                - textbox "Đến ngày" [ref=f11e50]: 2026-09-27
+            - generic [ref=f11e51]:
+              - button "Lọc" [ref=f11e52] [cursor=pointer]
+              - button "Xoá lọc" [ref=f11e53] [cursor=pointer]
+          - generic [ref=f11e54]:
+            - table [ref=f11e56]:
+              - rowgroup [ref=f11e57]:
+                - row [ref=f11e58]:
+                  - columnheader "Thời điểm" [ref=f11e59]
+                  - columnheader "Người thực hiện" [ref=f11e60]
+                  - columnheader "Việc" [ref=f11e61]
+                  - columnheader "Đối tượng" [ref=f11e62]
+              - rowgroup [ref=f11e63]:
+                - row [ref=f11e64]:
+                  - cell "27/9/2026 03:11" [ref=f11e65]
+                  - cell "Nguyễn Thanh Hà" [ref=f11e66]
+                  - cell "Xoá thành viên Phạm Thị Dung ảnh chụp dữ liệu tại lúc xoá" [ref=f11e67]:
+                    - text: Xoá thành viên Phạm Thị Dung
+                    - generic [ref=f11e68]: ảnh chụp dữ liệu tại lúc xoá
+                  - cell "Thành viên" [ref=f11e69]
+                - row [ref=f11e71]:
+                  - cell "27/9/2026 03:11" [ref=f11e72]
+                  - cell "Nguyễn Thanh Hà" [ref=f11e73]
+                  - cell "↳ Xoá quan hệ Quan hệ kéo theo khi xoá Phạm Thị Dung" [ref=f11e74]
+                  - cell "Quan hệ" [ref=f11e75]
+                - row [ref=f11e77]:
+                  - cell "27/9/2026 02:40" [ref=f11e78]
+                  - cell "Trần Quốc Bảo" [ref=f11e79]
+                  - cell "Ẩn ảnh ba-ngoai-01.jpg ph4" [ref=f11e80]:
+                    - text: Ẩn ảnh ba-ngoai-01.jpg
+                    - generic [ref=f11e81]: ph4
+                  - cell "Ảnh" [ref=f11e82]
+                - row [ref=f11e84]:
+                  - cell "27/9/2026 01:02" [ref=f11e85]
+                  - cell "Nguyễn Thanh Hà" [ref=f11e86]
+                  - cell "Lưu bố cục Sắp xếp sơ đồ + lưu" [ref=f11e87]
+                  - cell "Cây gia đình" [ref=f11e88]
+                - row [ref=f11e90]:
+                  - cell "26/9/2026 04:15" [ref=f11e91]
+                  - cell "Nguyễn Thanh Hà" [ref=f11e92]
+                  - 'cell "Sửa thành viên fullName: Nguyễn Thanh Hà Nguyễn Thanh Hà (Hà)" [ref=f11e93]'
+                  - cell "Thành viên" [ref=f11e94]
+                - row [ref=f11e96]:
+                  - cell "26/9/2026 03:48" [ref=f11e97]
+                  - cell "Lê Minh Linh" [ref=f11e98]
+                  - cell "Thêm thành viên Lê Minh Khôi" [ref=f11e99]
+                  - cell "Thành viên" [ref=f11e100]
+                - row [ref=f11e102]:
+                  - cell "25/9/2026 16:30" [ref=f11e103]
+                  - cell "Trần Quốc Bảo" [ref=f11e104]
+                  - cell "Thêm ảnh scan-trang-04.jpg ph5" [ref=f11e105]:
+                    - text: Thêm ảnh scan-trang-04.jpg
+                    - generic [ref=f11e106]: ph5
+                  - cell "Ảnh" [ref=f11e107]
+                - row [ref=f11e109]:
+                  - cell "24/9/2026 23:20" [ref=f11e110]
+                  - cell "Nguyễn Thanh Hà" [ref=f11e111]
+                  - cell "Sửa sự kiện Tết Bính Ngọ" [ref=f11e112]
+                  - cell "Sự kiện" [ref=f11e113]
+                - row [ref=f11e115]:
+                  - cell "24/9/2026 18:05" [ref=f11e116]
+                  - cell "Nguyễn Thanh Hà" [ref=f11e117]
+                  - cell "Gắn ảnh cho node Nguyễn Minh Khôi ← khoai-1.jpg ph2" [ref=f11e118]:
+                    - text: Gắn ảnh cho node Nguyễn Minh Khôi ← khoai-1.jpg
+                    - generic [ref=f11e119]: ph2
+                  - cell "Thành viên" [ref=f11e120]
+                - row [ref=f11e122]:
+                  - cell "24/9/2026 05:14" [ref=f11e123]
+                  - cell "Nguyễn Thanh Hà" [ref=f11e124]
+                  - cell "Tạo album Họp mặt dòng họ 2025" [ref=f11e125]
+                  - cell "Album" [ref=f11e126]
+            - generic [ref=f11e128]:
+              - generic [ref=f11e129]: Hiện 10 / 22 thay đổi
+              - button "Xem thêm" [ref=f11e130] [cursor=pointer]
+  - generic [ref=f11e131]:
+    - generic [ref=f11e132]: "Vai trò:"
+    - combobox [ref=f11e133]:
+      - option "CHỦ NHÓM" [selected]
+      - option "BIÊN TẬP VIÊN"
+      - option "NGƯỜI XEM"
+      - option "KHÁCH"
+      - option "CHƯA ĐĂNG NHẬP"

@@ -6,3 +6,4 @@ const AuthLayout = ({
   return <div className={"w-screen h-screen"}>{children}</div>;
 };
 export default AuthLayout;
+

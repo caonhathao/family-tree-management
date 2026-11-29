@@ -1,21 +1,24 @@
 import { motion } from "framer-motion";
 import { Button } from "../ui/button";
+import { cn } from "@/lib/utils";
 
 interface ShowHideButtonProps {
   isPasswordVisible: boolean;
   setIsPasswordVisible: React.Dispatch<React.SetStateAction<boolean>>;
+  className?: string;
 }
 
 export const ShowHideButton = ({
   isPasswordVisible,
   setIsPasswordVisible,
+  className,
 }: ShowHideButtonProps) => {
   return (
     <Button
       type={"button"}
       variant={"outline"}
       size={"icon"}
-      className={"hover:cursor-pointer"}
+      className={cn("hover:cursor-pointer", className)}
       onClick={() => setIsPasswordVisible(!isPasswordVisible)}
     >
       <motion.div
@@ -54,3 +57,4 @@ export const ShowHideButton = ({
     </Button>
   );
 };
+

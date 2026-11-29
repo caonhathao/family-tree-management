@@ -165,3 +165,4 @@ const AddNewAuthForm = ({ data }: { data: IResponseLinkProvidersDto[] }) => {
   );
 };
 export default AddNewAuthForm;
+

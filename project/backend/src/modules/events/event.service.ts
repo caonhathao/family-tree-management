@@ -11,7 +11,7 @@ import {
   MEMBER_ROLE,
   Prisma,
 } from '@prisma/client';
-import { PrismaService } from '../../../prisma/prisma.service';
+import { PrismaService } from '../../prisma/prisma.service';
 import { Exception } from 'src/common/messages/messages.response';
 import { CreateEventDto } from './dto/create-event.dto';
 import { UpdateEventDto } from './dto/update-event.dto';
@@ -101,7 +101,7 @@ export class EventService {
     const where: Prisma.EventWhereInput = {
       ...(groupId
         ? { groupId }
-        : { group: { groupMembers: { some: { memberId: userId } } } }),
+        : { group: { members: { some: { id: userId } } } }),
       instances: {
         some: { startTime: { gte: from, lte: to } },
       },
@@ -312,7 +312,7 @@ export class EventService {
   }
 
   private async getMembershipOrThrow(userId: string, groupId: string) {
-    const membership = await this.prisma.groupMember.findFirst({
+    const membership = await this.prisma.member.findFirst({
       where: { memberId: userId, groupId },
       select: { role: true },
     });
@@ -321,7 +321,7 @@ export class EventService {
   }
 
   private assertCanManage(role: MEMBER_ROLE) {
-    if (role !== MEMBER_ROLE.OWNER && role !== MEMBER_ROLE.EDITOR) {
+    if (role !== MEMBER_ROLE.OWNER && role !== MEMBER_ROLE.MEMBER) {
       throw new ForbiddenException(Exception.PEMRISSION);
     }
   }

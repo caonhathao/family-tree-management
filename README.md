@@ -8,6 +8,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white)](https://cloudinary.com/)
+[![Resend](https://img.shields.io/badge/Resend-000000?style=for-the-badge&logo=resend&logoColor=white)](https://resend.com/)
 
 A full-stack family genealogy management system that lets users create, manage, and visualize family trees. Users can organize into **family groups**, invite members, model relationships between relatives, schedule **recurring events**, and receive **in-app & email notifications**.
 
@@ -79,7 +80,7 @@ pnpm dev
 | `pnpm dev` | Both | Start development server |
 | `pnpm build` | Both | Production build |
 | `pnpm lint` | Both | Run ESLint |
-| `pnpm test` | Both | Run unit tests (Vitest/Jest) |
+| `pnpm test` | Both | Run unit tests (Jest backend / Vitest frontend) |
 | `pnpm typecheck` | Frontend | TypeScript type check |
 | `pnpm test:e2e` | Backend | End-to-end tests |
 | `pnpm format` | Backend | Format with Prettier |

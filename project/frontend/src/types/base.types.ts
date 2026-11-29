@@ -1,4 +1,4 @@
-import { IconType } from "react-icons";
+import type { IconType } from "react-icons";
 
 export interface ResponseDataBase<T> {
   data: T;
@@ -34,3 +34,4 @@ export interface dataProps {
     url: string;
   }[];
 }
+

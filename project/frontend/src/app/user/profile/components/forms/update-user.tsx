@@ -56,8 +56,11 @@ const UpdateUserForm = ({
     defaultValues: {
       fullName: data && "userProfile" in data ? data.userProfile.fullName : "",
       memorableName:
-        data && "userProfile" in data ? data.userProfile.memorableName : "",
-      address: data && "userProfile" in data ? data.userProfile.address : "",
+        data && "userProfile" in data
+          ? (data.userProfile.memorableName ?? "")
+          : "",
+      address:
+        data && "userProfile" in data ? (data.userProfile.address ?? "") : "",
     },
   });
 
@@ -83,7 +86,9 @@ const UpdateUserForm = ({
     return (
       bioOverride ??
       (safeJsonParse(
-        data && "userProfile" in data ? data.userProfile.biography : null,
+        data && "userProfile" in data
+          ? (data.userProfile.biography ?? null)
+          : null,
       ) ||
         [])
     );
@@ -302,3 +307,4 @@ const UpdateUserForm = ({
   );
 };
 export default UpdateUserForm;
+

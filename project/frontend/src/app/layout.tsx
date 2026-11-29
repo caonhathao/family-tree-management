@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
 import { Toaster as SonnerToaster } from "sonner";
 import ReduxProvider from "@/components/providers/redux-provider";
@@ -9,10 +9,11 @@ import { ThemeProvider } from "next-themes";
 import { EnvConfig } from "@/lib/env/env-config.lib";
 import { cn } from "@/lib/utils";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["vietnamese"],
   variable: "--font-sans",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 const siteUrl = EnvConfig.siteUrl;
@@ -50,11 +51,11 @@ export default function RootLayout({
         "h-full",
         "antialiased",
         "font-sans",
-        plusJakartaSans.variable,
+        beVietnamPro.variable,
       )}
       suppressHydrationWarning
     >
-      <body className={"min-h-full w-screen flex flex-col"}>
+      <body className={"min-h-full w-full flex flex-col"}>
         <ThemeProvider
           attribute={"class"}
           defaultTheme={"system"}
@@ -74,3 +75,4 @@ export default function RootLayout({
     </html>
   );
 }
+

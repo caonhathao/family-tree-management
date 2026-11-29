@@ -10,7 +10,7 @@ import { MEMBER_ROLE } from '@prisma/client';
 import { ROLES_KEY } from '../decorators/roles.decorator';
 import { Exception } from '../messages/messages.response';
 import { JwtRequest } from 'src/modules/auth/types/jwt-payload.type';
-import { PrismaService } from '../../../prisma/prisma.service';
+import { PrismaService } from '../../prisma/prisma.service';
 import { Request } from 'express';
 import { isUUID } from 'class-validator';
 interface AuthenticatedRequest extends Request {
@@ -47,16 +47,13 @@ export class RolesGuard implements CanActivate {
 
     if (!groupId || !isUUID(groupId)) return false;
     else {
-      const member = await this.prisma.groupMember.findUnique({
+      const member = await this.prisma.member.findUnique({
         where: {
-          memberId_groupId: {
-            memberId: user.id,
-            groupId: groupId as string,
-          },
+          id: user.id,
+          groupId: groupId as string,
         },
         select: {
           role: true,
-          isLeader: true,
         },
       });
 
@@ -64,7 +61,7 @@ export class RolesGuard implements CanActivate {
         throw new ForbiddenException(Exception.NOT_EXIST);
       }
 
-      if (member.isLeader) return true;
+      if (member.role === MEMBER_ROLE.OWNER) return true;
 
       const hasPermission = requiredRoles.includes(member.role);
 

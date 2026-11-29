@@ -1,0 +1,81 @@
+- generic [active] [ref=f13e1]:
+  - generic [ref=f13e2]:
+    - complementary [ref=f13e3]:
+      - link "N Xin chào ›" [ref=f13e5] [cursor=pointer]:
+        - /url: s17-profile.html
+        - generic [ref=f13e6]: "N"
+        - generic [ref=f13e8]: Xin chào
+        - generic [ref=f13e9]: ›
+      - generic [ref=f13e10]:
+        - generic [ref=f13e11]:
+          - generic [ref=f13e12]: Danh sách
+          - link "N Nhà họ Nguyễn – Trần" [ref=f13e13] [cursor=pointer]:
+            - /url: s07-tree.html
+            - generic [ref=f13e14]: "N"
+            - generic [ref=f13e16]: Nhà họ Nguyễn – Trần
+        - generic [ref=f13e17]:
+          - generic [ref=f13e18]: Cây
+          - link "⌥ Cây gia phả" [ref=f13e19] [cursor=pointer]:
+            - /url: s07-tree.html
+            - generic [ref=f13e20]: ⌥
+            - generic [ref=f13e21]: Cây gia phả
+          - link "▣ Ảnh" [ref=f13e22] [cursor=pointer]:
+            - /url: s12-albums.html
+            - generic [ref=f13e23]: ▣
+            - generic [ref=f13e24]: Ảnh
+          - link "◷ Sự kiện" [ref=f13e25] [cursor=pointer]:
+            - /url: s13-events.html
+            - generic [ref=f13e26]: ◷
+            - generic [ref=f13e27]: Sự kiện
+          - link "≡ Lịch sử thay đổi" [ref=f13e28] [cursor=pointer]:
+            - /url: s10-activity.html
+            - generic [ref=f13e29]: ≡
+            - generic [ref=f13e30]: Lịch sử thay đổi
+    - generic [ref=f13e31]:
+      - banner [ref=f13e32]:
+        - button "Bật hoặc tắt thanh bên" [ref=f13e33] [cursor=pointer]: ☰
+        - heading "Nhập / Xuất" [level=2] [ref=f13e35]
+        - generic [ref=f13e36]: bản 43
+      - main [ref=f13e38]:
+        - generic [ref=f13e39]:
+          - generic [ref=f13e40]:
+            - heading "Nhập / Xuất" [level=1] [ref=f13e41]
+            - paragraph [ref=f13e42]: Bản sao lưu để khôi phục khi cần. Nhập là đường ghi dữ liệu hàng loạt, không thay thế nút Lưu.
+          - tablist [ref=f13e43]:
+            - tab "Xuất JSON" [ref=f13e44] [cursor=pointer]
+            - tab "Khôi phục" [ref=f13e45] [cursor=pointer]
+            - tab "Nhập GEDCOM" [ref=f13e46] [cursor=pointer]
+            - tab "Xuất ảnh" [ref=f13e47] [cursor=pointer]
+          - tabpanel [ref=f13e48]:
+            - generic [ref=f13e49]:
+              - generic [ref=f13e50]:
+                - heading "Xuất cây ra tệp" [level=3] [ref=f13e51]
+                - paragraph [ref=f13e52]: Tệp JSON, mở lại được để khôi phục nguyên trạng
+              - generic [ref=f13e53]:
+                - generic [ref=f13e54]:
+                  - generic [ref=f13e55]: Phạm vi
+                  - generic [ref=f13e56]:
+                    - generic [ref=f13e57] [cursor=pointer]:
+                      - generic [ref=f13e58]: ✓
+                      - generic [ref=f13e59]: Toàn bộ cây — 12 thành viên, 19 quan hệ
+                    - generic [ref=f13e60] [cursor=pointer]:
+                      - generic [ref=f13e61]: ✓
+                      - generic [ref=f13e62]: Kèm lịch sử thay đổi — 22 dòng
+                    - generic [ref=f13e63] [cursor=pointer]: Kèm bố cục cây
+                    - generic [ref=f13e66] [cursor=pointer]: Kèm tệp ảnh — khoảng 24 MB
+                - generic [ref=f13e69]:
+                  - generic [ref=f13e70]:
+                    - generic [ref=f13e71]: Ước tính
+                    - generic [ref=f13e72]: 184 KB
+                  - generic [ref=f13e73]:
+                    - generic [ref=f13e74]: Định dạng
+                    - generic [ref=f13e75]: .json · 1 bản ghi mỗi thành viên và quan hệ
+                - button "Tải tệp xuống" [ref=f13e76] [cursor=pointer]
+  - generic [ref=f13e77]:
+    - generic [ref=f13e78]: "Vai trò:"
+    - combobox [ref=f13e79]:
+      - option "CHỦ NHÓM" [selected]
+      - option "BIÊN TẬP VIÊN"
+      - option "NGƯỜI XEM"
+      - option "KHÁCH"
+      - option "CHƯA ĐĂNG NHẬP"

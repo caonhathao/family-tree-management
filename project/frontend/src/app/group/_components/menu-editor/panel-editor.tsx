@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import { LoaderModule } from "@/components/shared/loader-module";
 import { Toaster } from "@/components/shared/toast";
@@ -13,7 +14,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { AppDispatch, RootState } from "@/store";
-import { deleteFamily, saveFamilyDraft } from "@/store/family/familyThunk";
+import {
+  saveStarted,
+  saveCompleted,
+  saveConflict,
+  saveFailed,
+} from "@/store/family/familySlice";
+import { selectDirty, selectRole } from "@/store/family/familySelectors";
 import { motion, useDragControls } from "framer-motion";
 import isEqual from "lodash.isequal";
 import {
@@ -29,13 +36,15 @@ import { IoCreateOutline, IoLink } from "react-icons/io5";
 import { LuLayoutPanelTop, LuGripVertical, LuEraser } from "react-icons/lu";
 import { MdOutlineGrid4X4 } from "react-icons/md";
 import { RiDragMoveFill } from "react-icons/ri";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector, useStore } from "react-redux";
 import { useRouter } from "next/navigation";
+import { buildOperations } from "@/lib/family/derive";
+import { applyChangesAction } from "@/modules/family/tree.actions";
 import { IDraftFamilyData } from "@/types/draft.types";
 export interface IPanelEditorProps {
   groupId: string;
   constraintsRef: React.RefObject<HTMLDivElement | null>;
-  setOpenFamilyMemberForm: Dispatch<SetStateAction<boolean>>;
+  setOpenFamilyMemberForm?: Dispatch<SetStateAction<boolean>>;
   setOpenFamilyForm: Dispatch<SetStateAction<boolean>>;
   setOpenRelationshipForm: Dispatch<SetStateAction<boolean>>;
   showGrid: boolean;
@@ -45,48 +54,6 @@ export interface IPanelEditorProps {
   setNodesDraggable: Dispatch<SetStateAction<boolean>>;
 }
 
-export const handleSaveFamilyDraft = async ({
-  startTransition,
-  dispatch,
-  groupId,
-}: {
-  startTransition: (callback: () => void) => void;
-  dispatch: AppDispatch;
-  groupId: string;
-}) => {
-  startTransition(async () => {
-    try {
-      // unwrap() sẽ ném lỗi vào catch nếu Thunk bị rejected
-      await dispatch(saveFamilyDraft(groupId)).unwrap();
-
-      Toaster({
-        title: "Thành công",
-        description: "Bản nháp gia đình đã được lưu.",
-        type: "success",
-        cancel: { label: "OK", onClick: () => {} },
-      });
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (error: any) {
-      if (
-        error?.message === "Unauthorized" ||
-        error?.message?.includes("401")
-      ) {
-        const router = useRouter();
-        const callbackUrl = encodeURIComponent(window.location.href);
-        router.push(`/auth?mode=login&callbackUrl=${callbackUrl}`);
-        return;
-      }
-
-      Toaster({
-        title: "Lỗi",
-        description: error?.message || "Không thể lưu bản nháp.",
-        type: "error",
-        cancel: { label: "OK", onClick: () => {} },
-      });
-    }
-  });
-};
-
 export const handleOpenFamilyMemberForm = ({
   draft,
   setOpenFamilyMemberForm,
@@ -94,7 +61,7 @@ export const handleOpenFamilyMemberForm = ({
   draft: IDraftFamilyData;
   setOpenFamilyMemberForm: Dispatch<SetStateAction<boolean>>;
 }) => {
-  if (draft.family.localId === "") {
+  if (draft?.family && draft.family.localId === "") {
     Toaster({
       title: "Lỗi",
       description: "Vui lòng tạo sơ đồ trước khi thêm thành viên.",
@@ -106,41 +73,38 @@ export const handleOpenFamilyMemberForm = ({
   }
 };
 
-export const handleDeleteAll = async ({
-  startTransition,
-  dispatch,
-  groupId,
-}: {
-  startTransition: (callback: () => void) => void;
-  dispatch: AppDispatch;
-  groupId: string;
-}) => {
-  startTransition(async () => {
-    try {
-      await dispatch(deleteFamily(groupId)).unwrap();
-
-      Toaster({
-        title: "Thành công",
-        description: "Sơ đồ gia đình đã được xóa.",
-        type: "success",
-        cancel: { label: "OK", onClick: () => {} },
-      });
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    } catch (error: any) {
-      Toaster({
-        title: "Lỗi",
-        description: error?.message || "Không thể xóa bản nháp.",
-        type: "error",
-        cancel: { label: "OK", onClick: () => {} },
-      });
-    }
+export async function handleSaveTree(
+  dispatch: AppDispatch,
+  getState: () => RootState,
+  groupId: string,
+): Promise<unknown> {
+  const state = getState();
+  const origin = state.family.origin;
+  if (!origin) return null;
+  const dirty = selectDirty(state);
+  const ops = buildOperations(origin, dirty);
+  dispatch(saveStarted());
+  const result = await applyChangesAction(groupId, {
+    familyId: origin.familyId,
+    baseGeneration: origin.generation,
+    operations: ops,
   });
-};
+  if (result && (result as { ok?: boolean }).ok) {
+    dispatch(saveCompleted((result as { tree: any }).tree));
+  } else if (result && (result as { kind?: string }).kind === "conflict") {
+    dispatch(
+      saveConflict((result as { currentGeneration: number }).currentGeneration),
+    );
+  } else {
+    dispatch(saveFailed((result as { message?: string })?.message));
+  }
+  return result;
+}
 
 export const PanelEditor = ({
   groupId,
   constraintsRef,
-  setOpenFamilyMemberForm,
+  setOpenFamilyMemberForm = (() => {}) as Dispatch<SetStateAction<boolean>>,
   setOpenFamilyForm,
   setOpenRelationshipForm,
   showGrid,
@@ -153,8 +117,12 @@ export const PanelEditor = ({
   const controls = useDragControls();
   const isDragging = useRef(false);
   const dispatch = useDispatch<AppDispatch>();
-  const { draft, origin } = useSelector((state: RootState) => state.family);
-  const isDirty = !isEqual(draft, origin);
+  const store = useStore();
+  const router = useRouter();
+  const { origin, status } = useSelector((state: RootState) => state.family);
+  const draft = (origin ?? {}) as any;
+  const isDirty = status === "dirty";
+  const role = useSelector((state: RootState) => selectRole(state));
   const startDrag = (e: React.PointerEvent) => {
     controls.start(e);
   };
@@ -239,15 +207,42 @@ export const PanelEditor = ({
             <DropdownMenuLabel className={"text-xs sm:text-sm lg:text-base"}>
               Hiển thị
             </DropdownMenuLabel>
-            <DropdownMenuItem
-              onClick={onLayout}
-              className={
-                "hover:cursor-pointer text-sm sm:text-base lg:text-base"
-              }
-            >
-              <FaSort />
-              Sắp xếp sơ đồ
-            </DropdownMenuItem>
+            {role !== "VIEWER" && (
+              <DropdownMenuItem
+                onClick={() =>
+                  startTransition(async () => {
+                    dispatch(saveStarted());
+                    try {
+                      const res = await applyChangesAction(groupId, {
+                        familyId: origin?.familyId ?? "",
+                        baseGeneration: origin?.generation ?? 1,
+                        operations: [
+                          { type: "LAYOUT_SAVE", positions: [] } as any,
+                        ],
+                      });
+                      if (res.ok) dispatch(saveCompleted(res.tree));
+                      else if (res.kind === "conflict")
+                        dispatch(saveConflict(res.currentGeneration));
+                      else dispatch(saveFailed(res.message));
+                    } catch {
+                      router.push(
+                        `/auth?mode=login&callbackUrl=${encodeURIComponent(
+                          typeof window !== "undefined"
+                            ? window.location.pathname
+                            : "/group",
+                        )}`,
+                      );
+                    }
+                  })
+                }
+                className={
+                  "hover:cursor-pointer text-sm sm:text-base lg:text-base"
+                }
+              >
+                <FaSort />
+                Sắp xếp sơ đồ
+              </DropdownMenuItem>
+            )}
             <DropdownMenuCheckboxItem
               checked={showGrid}
               onCheckedChange={setShowGrid}
@@ -277,60 +272,53 @@ export const PanelEditor = ({
               Chi tiết
             </DropdownMenuCheckboxItem>
           </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuGroup>
-            <DropdownMenuLabel className={"text-xs sm:text-sm lg:text-base"}>
-              Hành động
-            </DropdownMenuLabel>
-            <DropdownMenuItem
-              className={
-                "hover:cursor-pointer text-sm sm:text-base lg:text-base"
-              }
-              disabled={draft.family.localId !== "" ? true : false}
-              onClick={() => setOpenFamilyForm(true)}
-            >
-              <IoCreateOutline />
-              Tạo sơ đồ
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              className={
-                "hover:cursor-pointer text-sm sm:text-base lg:text-base"
-              }
-              disabled={!isDirty}
-              onClick={() =>
-                handleSaveFamilyDraft({
-                  dispatch: dispatch,
-                  groupId: groupId,
-                  startTransition: startTransition,
-                })
-              }
-            >
-              {isPending ? (
-                <LoaderModule className={"w-1 h-1"} />
-              ) : (
-                <FaRegSave />
-              )}
-              Lưu
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              disabled={draft.family.localId === "" ? true : false}
-              className={
-                "hover:cursor-pointer text-sm sm:text-base lg:text-base"
-              }
-              onClick={() =>
-                handleDeleteAll({
-                  dispatch: dispatch,
-                  groupId: groupId,
-                  startTransition: startTransition,
-                })
-              }
-            >
-              <LuEraser />
-              Xóa toàn bộ
-            </DropdownMenuItem>
-          </DropdownMenuGroup>
+          {role !== "VIEWER" && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuLabel
+                  className={"text-xs sm:text-sm lg:text-base"}
+                >
+                  Hành động
+                </DropdownMenuLabel>
+                <DropdownMenuItem
+                  className={
+                    "hover:cursor-pointer text-sm sm:text-base lg:text-base"
+                  }
+                  disabled={!isDirty}
+                  onClick={() =>
+                    startTransition(async () => {
+                      try {
+                        await handleSaveTree(
+                          dispatch,
+                          () => store.getState() as RootState,
+                          groupId,
+                        );
+                      } catch {
+                        router.push(
+                          `/auth?mode=login&callbackUrl=${encodeURIComponent(
+                            typeof window !== "undefined"
+                              ? window.location.pathname
+                              : "/group",
+                          )}`,
+                        );
+                      }
+                    })
+                  }
+                >
+                  {isPending ? (
+                    <LoaderModule className={"w-1 h-1"} />
+                  ) : (
+                    <FaRegSave />
+                  )}
+                  Lưu
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+            </>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
     </motion.div>
   );
 };
+

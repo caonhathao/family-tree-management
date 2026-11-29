@@ -10,25 +10,24 @@ enum USER_ROLE {
 }
 
 model User {
-    id              String         @id @default(uuid()) @db.Uuid
-    email           String         @unique
-    emailVerified   Boolean        @default(false)
-    createdAt       DateTime       @default(now())
-    updatedAt       DateTime       @updatedAt
-    role            USER_ROLE      @default(USER)
-    accounts        Account[]
-    userProfile     UserProfile?
-    families        Family[]
-    albums          Album[]
-    events          Event[]
-    activityLogs    ActivityLog[]
+    id                 String              @id @default(uuid()) @db.Uuid
+    email              String              @unique
+    emailVerified      Boolean             @default(false)
+    createdAt          DateTime            @default(now())
+    updatedAt          DateTime            @updatedAt
+    role               USER_ROLE           @default(USER)
+    accounts           Account[]
+    userProfile        UserProfile?
+    albums             Album[]
+    medias             Media[]
+    events             Event[]
+    activityLogs       ActivityLog[]
     groupNotifications GroupNotification[]
     emailLogs          EmailLog[]
-    groupMembers       GroupMember[]
-    sentInvites     Invite[]       @relation("SentInvites")
-    receivedInvites Invite[]       @relation("ReceivedInvites")
-    blogs           Blog[]
-    sessions        Session[]
+    members            Member[]
+    sentInvites        Invite[]            @relation("SentInvites")
+    sessions           Session[]
+    groups             Group[]
 
     @@index([email])
     @@map("user")
@@ -37,12 +36,12 @@ model User {
 //storing sign in infomation and token
 model Account {
     id        String   @id @default(uuid()) @db.Uuid
-    userId    String   @db.Uuid
-    user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    userId    String   @unique @db.Uuid
     password  String?
     email     String?
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
+    users     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
     authProvider AuthProvider?
 

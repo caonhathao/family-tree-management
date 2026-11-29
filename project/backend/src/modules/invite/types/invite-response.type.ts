@@ -16,7 +16,7 @@ export interface InviteInfoData {
   name: string;
   description: string | null;
   _count: {
-    groupMembers: number;
+    members: number;
   };
   memberCount: number;
   sender: InviteSenderProfile | null;

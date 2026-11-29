@@ -13,3 +13,4 @@ export const validator = async <T>(
   if (!result) throw new Error(Exception.NOT_EXIST);
   return result;
 };
+

@@ -1,5 +1,15 @@
 import { cookies, headers } from "next/headers";
 import { EnvConfig } from "@/lib/env/env-config.lib";
+import { matchMockRequest } from "@/mocks/wireframe/registry";
+
+let wireframeMocksInstalled = false;
+async function ensureWireframeMocks(): Promise<void> {
+  if (!wireframeMocksInstalled) {
+    const m = await import("@/mocks/wireframe");
+    m.installWireframeMocks();
+    wireframeMocksInstalled = true;
+  }
+}
 import { ServiceError } from "@/lib/res/service-error";
 import { ApiResponse, HttpStatus, StatusCode } from "@/types/api.types";
 
@@ -96,6 +106,33 @@ export async function apiRequest<T = unknown>(
     // Edge runtime (middleware) — skip forwarding
   }
 
+  if (EnvConfig.wireframeMocks) {
+    await ensureWireframeMocks();
+    const mocked = await matchMockRequest(
+      method,
+      url.toString(),
+      body,
+      requestHeaders,
+    );
+    if (mocked) {
+      if (!isApiResponse(mocked)) {
+        throw new ServiceError(
+          "Backend trả về response không đúng chuẩn ApiResponse",
+          HttpStatus.INTERNAL_SERVER_ERROR,
+        );
+      }
+      if (mocked.success === false) {
+        throw new ServiceError(
+          mocked.message || "Request failed",
+          mocked.code || HttpStatus.INTERNAL_SERVER_ERROR,
+          mocked.errors,
+          mocked.data,
+        );
+      }
+      return mocked as ApiResponse<T>;
+    }
+  }
+
   let response: Response;
   try {
     response = await fetch(url, {
@@ -135,8 +172,10 @@ export async function apiRequest<T = unknown>(
         (response.status as StatusCode) ||
         HttpStatus.INTERNAL_SERVER_ERROR,
       payload.errors,
+      payload.data,
     );
   }
 
   return payload as ApiResponse<T>;
 }
+

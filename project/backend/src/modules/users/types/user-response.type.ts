@@ -1,7 +1,6 @@
 import { AUTH_TYPE, GENDERS, PROVIDERS } from '@prisma/client';
-import { ApiDataResponse } from 'src/common/constants/api';
 
-export interface UserProfileResponse {
+export interface IUserProfileData {
   fullName: string;
   avatar?: string | null;
   dateOfBirth?: string | null;
@@ -11,17 +10,15 @@ export interface UserProfileResponse {
   gender?: GENDERS;
 }
 
-export interface UserResponseData {
+export interface IUserData {
   id: string;
   email?: string;
-  userProfile: UserProfileResponse;
+  userProfile: IUserProfileData;
   groups?: number;
   invites?: number;
 }
 
-export type UserResponse = ApiDataResponse<UserResponseData>;
-
-export interface UserListEntry {
+export interface IUserListEntry {
   id: string;
   email: string;
   userProfile: {
@@ -31,28 +28,24 @@ export interface UserListEntry {
   createdAt: Date;
 }
 
-export interface UserPagination {
+export interface IUserPagination {
   currentPage: number;
   totalItems: number;
   pageSize: number;
   totalPages: number;
 }
 
-export interface UserListData {
-  data: UserListEntry[];
-  pagination: UserPagination;
+export interface IUserListData {
+  data: IUserListEntry[];
+  pagination: IUserPagination;
 }
 
-export type UserListResponse = ApiDataResponse<UserListData>;
-
-export interface AuthProviderData {
+export interface IAuthProviderData {
   id?: string;
   provider?: PROVIDERS;
 }
 
-export type UserProvidersResponse = ApiDataResponse<AuthProviderData[]>;
-
-export interface AuthLogData {
+export interface IAuthLogData {
   id: string;
   accountId: string;
   authBy: PROVIDERS;
@@ -62,9 +55,7 @@ export interface AuthLogData {
   createdAt: Date;
 }
 
-export interface AuthLogListData {
-  data: AuthLogData[];
-  pagination: UserPagination;
+export interface IAuthLogListData {
+  data: IAuthLogData[];
+  pagination: IUserPagination;
 }
-
-export type AuthLogListResponse = ApiDataResponse<AuthLogListData>;

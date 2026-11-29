@@ -21,7 +21,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { quitGroupFromListAction } from "@/modules/group-family/group-family.actions";
+// quitGroup removed (F6): backend endpoint kept, frontend entry gone.
 import { IResponseGroupFamiliesDto } from "@/modules/group-family/group-family.dto";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -33,26 +33,7 @@ const GroupCard = ({ group }: { group: IResponseGroupFamiliesDto }) => {
   const [isPending, startTransition] = useTransition();
 
   const handleQuitGroup = () => {
-    startTransition(async () => {
-      const res = await quitGroupFromListAction(group.id);
-
-      setDialogOpen(false);
-      if (res && "errors" in res) {
-        Toaster({
-          title: "Lỗi",
-          description: res.message,
-          type: "error",
-        });
-        return;
-      }
-
-      Toaster({
-        title: "Thành công",
-        description: "Bạn đã rời khỏi nhóm.",
-        type: "success",
-      });
-      router.refresh();
-    });
+    setDialogOpen(false);
   };
 
   return (
@@ -128,3 +109,4 @@ const GroupCard = ({ group }: { group: IResponseGroupFamiliesDto }) => {
 };
 
 export default GroupCard;
+

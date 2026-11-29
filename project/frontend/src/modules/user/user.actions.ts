@@ -144,6 +144,8 @@ export const getAllLinkedAuthProviders = cache(async () => {
   }
 });
 
+export const updateUserAction = UpdateUserInfoAction;
+
 export const getAllAuthLogs = cache(async (page: number, limit: number) => {
   try {
     const headerList = await headers();
@@ -174,3 +176,4 @@ export const getAllAuthLogs = cache(async (page: number, limit: number) => {
     return ResponseFactory.handleError(err);
   }
 });
+

@@ -108,7 +108,7 @@ export const SideBarProfile = () => {
                     <AvatarImage
                       src={
                         profile && profile.id !== ""
-                          ? profile.userProfile.avatar
+                          ? (profile.userProfile.avatar ?? "")
                           : ""
                       }
                       alt={"@shadcn"}
@@ -146,3 +146,4 @@ export const SideBarProfile = () => {
     </Sidebar>
   );
 };
+

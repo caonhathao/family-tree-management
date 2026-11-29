@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { MEMBER_ROLE } from '@prisma/client';
 import { TestApi } from './api.client';
 import { createTestApp } from './test-app';
-import { PrismaService } from '../prisma/prisma.service';
+import { PrismaService } from '../src/prisma/prisma.service';
 import { ApiDataResponse } from 'src/common/constants/api';
 import { createTestUser } from './helpers/auth.helpers';
 import { createGroup as apiCreateGroup } from './helpers/group.helpers';

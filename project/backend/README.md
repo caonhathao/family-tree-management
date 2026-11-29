@@ -11,7 +11,7 @@ The REST API backend of the Family-Tree Management System, built with NestJS, Pr
 
 ## Highlights
 
-- Controller–Service architecture with `src/modules/*` feature layout (14 modules)
+- Controller–Service architecture with `src/modules/*` feature layout (12 modules)
 - JWT authentication (access/refresh tokens) via Passport strategies + Google OAuth
 - Role-based access control: `owner` / `editor` / `viewer` with 3-layer guard chain
 - Family-tree sync API: upsert entire tree in a transaction (`family` + `members` + `relationships`)

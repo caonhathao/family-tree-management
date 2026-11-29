@@ -1,6 +1,6 @@
 import { MEMBER_ROLE } from '@prisma/client';
 import { TestApi } from '../api.client';
-import { PrismaService } from '../../prisma/prisma.service';
+import { PrismaService } from '../../src/prisma/prisma.service';
 import { CreateGroupFamilyDto } from 'src/modules/group-family/dto/create-group-family.dto';
 import { CreateInviteDto } from 'src/modules/invite/dto/create-invite.dto';
 import {

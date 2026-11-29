@@ -6,10 +6,8 @@ model Invite {
     targetId  String?  @db.Uuid()
     expiresAt DateTime
     createdAt DateTime @default(now())
-
-    group  GroupFamily @relation(fields: [groupId], references: [id], onDelete: Cascade)
-    sender User        @relation("SentInvites", fields: [senderId], references: [id], onDelete: Cascade)
-    target User?       @relation("ReceivedInvites", fields: [targetId], references: [id], onDelete: Cascade)
+    group     Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+    sender    User     @relation("SentInvites", fields: [senderId], references: [id], onDelete: Cascade)
 
     @@index([token])
     @@map("invite")
