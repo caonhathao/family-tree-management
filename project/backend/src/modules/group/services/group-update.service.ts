@@ -11,7 +11,7 @@ import { UpdateGroupFamilyDto } from '../dto/update-group.dto';
 import { IGroupData } from '../types/group-response.type';
 
 @Injectable()
-export class GroupCreateService {
+export class GroupUpdateService {
   constructor(private prisma: PrismaService) {}
   async update(
     userId: string,

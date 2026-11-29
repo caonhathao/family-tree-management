@@ -1,37 +1,34 @@
-# stage 1: install dependencies and build nextjs
-FROM node:24.12.0 AS builder
+FROM node:24.12.0 AS base
 WORKDIR /app
-
-COPY package*.json ./
-COPY pnpm-lock.yaml ./
-
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm i -g pnpm@10.27.0
-RUN pnpm install --frozen-lockfile
+
+# Stage 1: install dependencies and build Next.js
+FROM base AS builder
+COPY package.json pnpm-lock.yaml ./
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 COPY . .
-
 ARG SITE_URL
 ARG BACKEND_API_URL
 ARG NEXT_PUBLIC_GOOGLE_CLIENT_ID
-
-ENV NEXT_TELEMETRY_DISABLED=1
 ENV SITE_URL=$SITE_URL
 ENV BACKEND_API_URL=$BACKEND_API_URL
 ENV NEXT_PUBLIC_GOOGLE_CLIENT_ID=$NEXT_PUBLIC_GOOGLE_CLIENT_ID
 
 RUN pnpm run build
 
-# Stage 2: run Next.js
-FROM node:24.12.0 AS runner
-WORKDIR /app
+# Stage 2: run Next.js production
+FROM base AS runner
 ENV NODE_ENV=production
-ENV NEXT_TELEMETRY_DISABLED=1
 
-COPY --from=builder /app/package*.json ./
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/.pnpm ./pnpm
+COPY package.json pnpm-lock.yaml ./
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --prod --frozen-lockfile
+
 COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/public ./public
 
 EXPOSE 3000
-CMD ["npm", "run", "start"]
+CMD ["pnpm", "run", "start"]

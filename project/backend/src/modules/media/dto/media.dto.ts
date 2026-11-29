@@ -12,10 +12,15 @@ export class UploadMediaDto {
   @IsUUID('all', { message: InvalidMessageResponse.ID_EMPTY })
   userId: string = '';
 
-  @ApiProperty({ description: 'image url', example: 'http://abc.com' })
+  @ApiProperty({
+    description: 'media type',
+    type: String,
+    enum: MEDIA_TYPE,
+    example: MEDIA_TYPE.IMAGE,
+  })
   @IsNotEmpty({ message: InvalidMessageResponse.FIELD_EMPTY })
   @IsEnum(MEDIA_TYPE, { message: InvalidMessageResponse.FIELD_EMPTY })
-  type: MEDIA_TYPE = MEDIA_TYPE.IMAGE;
+  type!: MEDIA_TYPE;
 
   @ApiProperty({
     description: 'time when image created',

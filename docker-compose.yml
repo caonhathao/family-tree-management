@@ -10,6 +10,7 @@ services:
       - pgdata:/var/lib/postgresql/data
 
   backend:
+    image: back-end:0.0.1
     build:
       context: ./project/backend
       dockerfile: dockerfile
@@ -27,6 +28,7 @@ services:
       - postgres
 
   frontend:
+    image: front-end:0.0.1
     build:
       context: ./project/frontend
       args:

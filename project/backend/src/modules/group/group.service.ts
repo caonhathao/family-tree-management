@@ -7,7 +7,7 @@ import {
   IJoinGroupData,
 } from './types/group-response.type';
 import { GroupNewService } from './services/group-new.service';
-import { GroupCreateService } from './services/group-update.service';
+import { GroupUpdateService } from './services/group-update.service';
 import { UpdateGroupFamilyDto } from './dto/update-group.dto';
 import { GroupGetService } from './services/group-get.service';
 import { GroupActivitiesService } from './services/group-activities.service';
@@ -17,7 +17,7 @@ export class GroupService {
   constructor(
     private prisma: PrismaService,
     private groupNewService: GroupNewService,
-    private groupUpdateService: GroupCreateService,
+    private groupUpdateService: GroupUpdateService,
     private groupGetService: GroupGetService,
     private groupActivitiesService: GroupActivitiesService,
   ) {}

@@ -1,33 +1,35 @@
-# stage 1: install dependencies and generate Prisma Client
-FROM node:24.12.0 AS builder
+# stage 0: base image with pnpm pre-installed
+FROM node:24.12.0 AS base
 WORKDIR /app
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+RUN npm i -g pnpm@10.27.0
 
-COPY package*.json ./
-COPY prisma ./prisma/
-COPY pnpm-lock.yaml ./
+# stage 1: install all dependencies, generate Prisma Client, and build
+FROM base AS builder
+COPY package.json pnpm-lock.yaml ./
+COPY prisma ./prisma
 COPY prisma.config.ts ./
 
-RUN npm i -g pnpm@10.27.0
-RUN pnpm install --frozen-lockfile
-RUN npx prisma generate
+RUN pwd && ls -la /app/prisma /app/prisma/schema
 
-# Copy add codebase
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
+RUN pnpm exec prisma generate --schema=./prisma/schema
+
 COPY . .
 RUN pnpm run build
 
-# stage 2: image run lightweight prod
-FROM node:24.12.0 AS runner
-WORKDIR /app
+# stage 2: lightweight production runtime
+FROM base AS runner
 ENV NODE_ENV=production
 
-COPY package*.json pnpm-lock.yaml ./
-RUN npm i -g pnpm@10.27.0 && pnpm install --prod --frozen-lockfile
-
-COPY --from=builder /app/dist ./dist
+COPY package.json pnpm-lock.yaml ./
 COPY --from=builder /app/prisma ./prisma
+COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
+COPY --from=builder /app/dist ./dist
 
-# create folder contains local media in image
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --prod --frozen-lockfile
+
 RUN mkdir -p /app/uploads
-
 EXPOSE 3001
-CMD ["node","dist/main.js"]
+CMD ["node", "dist/main.js"]

@@ -3,7 +3,7 @@ import { AppModule } from './app.module';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
-import 'tsconfig-paths/register';
+// import 'tsconfig-paths/register';
 import { NestExpressApplication } from '@nestjs/platform-express';
 process.env.TZ = 'Asia/Ho_Chi_Minh';
 
