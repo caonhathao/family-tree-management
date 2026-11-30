@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chia sẻ &amp; link mời — Gia phả</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+  </head>
+  <body data-shell="app" data-screen="share" data-title="Chia sẻ &amp; link mời" data-role="owner">
+    <div id="wf-main-content" class="wf-page">
+      <div class="page-head">
+        <div class="page-head-copy">
+          <span class="eyebrow">Quản trị · Tuỳ chọn gia đình</span>
+          <h1 class="page-title">Chia sẻ &amp; link mời</h1>
+        </div>
+        <div class="page-actions">
+          <a class="btn" data-variant="outline" data-size="sm" href="share-view.html?role=guest"><svg class="ico"><use href="#i-external"></use></svg> Xem thử dạng khách</a>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Link mời -->
+        <div class="card">
+          <div class="card-header">
+            <div class="flex items-center gap-2"><span class="feature-icon" style="width: 2rem; height: 2rem"><svg class="ico"><use href="#i-gift"></use></svg></span><span class="card-title" data-size="lg">Link mời vào nhóm</span></div>
+          </div>
+          <div class="card-content">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-sm muted">Thời hạn</span>
+              <span class="badge" data-tone="primary">7 ngày</span>
+            </div>
+            <div class="confirm-box">
+              <div class="flex items-center gap-2 flex-wrap">
+                <code class="flex-1" style="min-width: 12rem">https://giapha.vn/invite?token=inv_9c41f2</code>
+                <button class="btn" data-variant="outline" data-size="sm" data-copy="https://giapha.vn/invite?token=inv_9c41f2"><svg class="ico"><use href="#i-copy"></use></svg> Sao chép</button>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 flex-wrap text-xs muted">
+              <span>Hết hạn: <strong>02/12/2026</strong></span>
+              <span>Đã có 4 người vào</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn" data-variant="outline" data-size="sm" data-toast="Đã tạo link mời mới" data-perm="invite.create"><svg class="ico"><use href="#i-refresh"></use></svg> Tạo link mới</button>
+          </div>
+        </div>
+
+        <!-- Link chia sẻ -->
+        <div class="card">
+          <div class="card-header">
+            <div class="flex items-center gap-2"><span class="feature-icon" data-tone="tertiary" style="width: 2rem; height: 2rem"><svg class="ico"><use href="#i-share"></use></svg></span><span class="card-title" data-size="lg">Link chia sẻ chỉ đọc</span></div>
+          </div>
+          <div class="card-content">
+            <div class="field">
+              <label class="field-label" for="share-expiry">Thời hạn link</label>
+              <select class="select" id="share-expiry"><option>7 ngày</option><option selected>30 ngày</option><option>90 ngày</option></select>
+            </div>
+            <div class="confirm-box">
+              <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
+                <span class="badge" data-tone="success"><svg class="ico"><use href="#i-check-circle"></use></svg> Còn hiệu lực</span>
+                <span class="text-xs muted">18 lượt mở · hết hạn 29/12/2026</span>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <code class="flex-1" style="min-width: 12rem">https://giapha.vn/share/sh_72be10</code>
+                <button class="btn" data-variant="outline" data-size="sm" data-copy="https://giapha.vn/share/sh_72be10"><svg class="ico"><use href="#i-copy"></use></svg> Sao chép</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a class="btn" data-variant="default" data-size="sm" href="share-view.html?role=guest"><svg class="ico"><use href="#i-external"></use></svg> Mở thử</a>
+              <button class="btn" data-variant="outline" data-size="sm" data-dialog-open="dlg-revoke" data-perm="share.manage"><svg class="ico"><use href="#i-x"></use></svg> Thu hồi</button>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn" data-variant="default" data-size="sm" data-toast="Đã tạo link chia sẻ mới" data-perm="share.manage"><svg class="ico"><use href="#i-plus"></use></svg> Tạo link chia sẻ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Link đang hoạt động</div></div>
+        <div class="card-content">
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Loại</th><th>Token</th><th>Tạo ngày</th><th>Hết hạn</th><th>Lượt mở / người vào</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><span class="badge" data-tone="primary">Mời vào nhóm</span></td><td><code>inv_9c41f2</code></td><td>25/11/2026</td><td>02/12/2026</td><td>4 người vào</td><td class="table-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-copy="https://giapha.vn/invite?token=inv_9c41f2" aria-label="Sao chép"><svg class="ico"><use href="#i-copy"></use></svg></button></td></tr>
+                <tr><td><span class="badge" data-tone="tertiary">Chia sẻ chỉ đọc</span></td><td><code>sh_72be10</code></td><td>29/11/2026</td><td>29/12/2026</td><td>18 lượt mở</td><td class="table-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-dialog-open="dlg-revoke" aria-label="Thu hồi"><svg class="ico"><use href="#i-x"></use></svg></button></td></tr>
+                <tr><td><span class="badge" data-tone="muted">Chia sẻ · đã thu hồi</span></td><td><code>sh_11aa83</code></td><td>01/11/2026</td><td>—</td><td>62 lượt mở</td><td class="table-actions"><span class="text-xs muted">Vô hiệu</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thu hồi -->
+    <div class="overlay" data-dialog="dlg-revoke"></div>
+    <div class="dialog" data-dialog="dlg-revoke" role="dialog" aria-label="Thu hồi link chia sẻ">
+      <div class="dialog-header">
+        <div class="dialog-title">Thu hồi link chia sẻ?</div>
+        <p class="dialog-description">Link cũ sẽ không mở được nữa.</p>
+        <button class="icon-btn dialog-close" data-dialog-close aria-label="Đóng"><svg class="ico"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn" data-variant="outline" data-dialog-close>Huỷ</button>
+        <button class="btn" data-variant="destructive" data-dialog-close data-toast="Đã thu hồi link" data-toast-type="warning"><svg class="ico"><use href="#i-x"></use></svg> Thu hồi</button>
+      </div>
+    </div>
+
+    <script src="assets/ui.js"></script>
+  </body>
+</html>

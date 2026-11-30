@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tạo cây gia phả — Gia phả</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+  </head>
+  <body data-shell="none">
+    <div class="center-screen">
+      <div style="width: 100%; max-width: 36rem; display: flex; flex-direction: column; gap: 14px">
+        <div class="flex items-center justify-between gap-2">
+          <a class="wf-corner" href="auth-register.html"><svg class="ico"><use href="#i-arrow-left"></use></svg> Quay lại đăng ký</a>
+          <div class="flex items-center gap-2">
+            <button class="icon-btn" data-theme-toggle aria-label="Đổi giao diện sáng/tối"><svg class="ico"><use href="#i-sun"></use></svg></button>
+            <a class="wf-corner" href="index.html"><svg class="ico"><use href="#i-grid"></use></svg> Danh mục</a>
+          </div>
+        </div>
+
+        <div class="card" data-pad="lg">
+          <div class="card-header">
+            <span class="eyebrow">Bước cuối cùng</span>
+            <div class="card-title" data-size="lg">Đặt tên cho nhà bạn</div>
+          </div>
+
+          <div class="steps" aria-hidden="true">
+            <div class="step" data-state="done"><span class="step-num"><svg class="ico"><use href="#i-check"></use></svg></span><span class="step-label">Đăng ký</span></div>
+            <span class="step-line"></span>
+            <div class="step" data-state="active"><span class="step-num">2</span><span class="step-label">Tạo cây</span></div>
+            <span class="step-line"></span>
+            <div class="step"><span class="step-num">3</span><span class="step-label">Thêm người</span></div>
+            <span class="step-line"></span>
+            <div class="step"><span class="step-num">4</span><span class="step-label">Mời người thân</span></div>
+          </div>
+
+          <form class="card-content" data-wireframe-form data-goto="group-tree.html?role=owner">
+            <div class="field">
+              <label class="field-label" for="group-name">Tên nhóm <span class="req">*</span></label>
+              <input class="input" id="group-name" type="text" placeholder="Ví dụ: Nhà họ Nguyễn – Trần" value="Nhà họ Nguyễn – Trần" data-preview-input />
+
+            </div>
+
+            <div class="confirm-box">
+              <div class="flex items-center gap-3">
+                <span class="avatar" data-shape="square" data-color="1" style="width: 2.25rem; height: 2.25rem">N</span>
+                <div class="min-w-0">
+                  <div class="text-sm font-semibold truncate" data-preview-output data-preview-empty="Tên nhóm của bạn" data-preview-prefix=""></div>
+                  <div class="text-xs muted">Cây gia phả · 0 thành viên</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field-label">Màu nhận diện</span>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="radio" data-toggle data-checked="true" data-group="group-color" style="background: var(--avatar-1)"></span>
+                <span class="radio" data-toggle data-checked="false" data-group="group-color" style="background: var(--avatar-2)"></span>
+                <span class="radio" data-toggle data-checked="false" data-group="group-color" style="background: var(--avatar-3)"></span>
+                <span class="radio" data-toggle data-checked="false" data-group="group-color" style="background: var(--avatar-4)"></span>
+                <span class="radio" data-toggle data-checked="false" data-group="group-color" style="background: var(--avatar-5)"></span>
+                <span class="radio" data-toggle data-checked="false" data-group="group-color" style="background: var(--avatar-6)"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="group-desc">Mô tả ngắn</label>
+              <textarea class="textarea" id="group-desc" placeholder="Vài dòng về gốc gác, quê hương hoặc câu chuyện của nhà bạn"></textarea>
+            </div>
+
+            <button class="btn w-full" data-variant="default" data-size="lg" type="submit">
+              <svg class="ico"><use href="#i-tree"></use></svg> Tạo cây và vào sơ đồ
+            </button>
+          </form>
+        </div>
+
+        <div class="card" data-variant="flat" data-pad="sm">
+          <div class="banner" data-tone="warn">
+            <svg class="ico"><use href="#i-alert"></use></svg>
+            <span>Đã có cây? <a class="btn" data-variant="link" href="group-tree.html?role=owner">Vào cây hiện có</a></span>
+          </div>
+        </div>
+
+        <p class="text-center text-xs muted">
+          Có link mời thay vì tạo riêng? <a class="btn" data-variant="link" href="invite-join.html">Mở lời mời</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="assets/ui.js"></script>
+  </body>
+</html>

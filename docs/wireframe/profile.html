@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hồ sơ cá nhân — Gia phả</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+  </head>
+  <body data-shell="app" data-screen="profile" data-title="Hồ sơ cá nhân" data-role="owner">
+    <div id="wf-main-content" class="wf-page">
+      <div class="page-head">
+        <div class="page-head-copy">
+          <span class="eyebrow">Tài khoản</span>
+          <h1 class="page-title">Hồ sơ cá nhân</h1>
+        </div>
+        <div class="page-actions">
+          <a class="btn" data-variant="outline" data-size="sm" href="share.html?role=owner"><svg class="ico"><use href="#i-share"></use></svg> Mời người mới</a>
+        </div>
+      </div>
+
+      <div class="grid-side">
+        <!-- Cột trái -->
+        <div class="stack">
+          <div class="card">
+            <div class="flex flex-col items-center text-center gap-3">
+              <span class="avatar" data-size="xl" data-color="1">A</span>
+              <div>
+                <div class="text-lg font-bold">Nguyễn Văn An</div>
+                <div class="text-sm muted">an.nguyen@nha-ho.vn</div>
+              </div>
+              <span class="badge" data-tone="primary"><svg class="ico"><use href="#i-shield-check"></use></svg> Chủ nhóm</span>
+              <button class="btn" data-variant="outline" data-size="sm" data-toast="Chọn ảnh đại diện"><svg class="ico"><use href="#i-camera"></use></svg> Đổi ảnh đại diện</button>
+            </div>
+            <div class="sep-h"></div>
+            <div class="stack">
+              <div class="flex items-center justify-between gap-2 text-sm"><span class="muted">Nhóm</span><span class="font-semibold">Nhà họ Nguyễn – Trần</span></div>
+              <div class="flex items-center justify-between gap-2 text-sm"><span class="muted">Tham gia</span><span>11/11/2026</span></div>
+              <div class="flex items-center justify-between gap-2 text-sm"><span class="muted">Đóng góp</span><span>37 thay đổi · 12 ảnh</span></div>
+            </div>
+          </div>
+
+          <div class="card" style="border-color: color-mix(in srgb, var(--destructive) 35%, var(--border))">
+            <div class="card-header"><div class="card-title">Vùng nguy hiểm</div><p class="card-description">Không thể hoàn tác.</p></div>
+            <button class="btn" data-variant="destructive" data-size="sm" data-dialog-open="dlg-delete-account"><svg class="ico"><use href="#i-trash"></use></svg> Xoá tài khoản</button>
+          </div>
+        </div>
+
+        <!-- Cột phải -->
+        <div class="card" data-tabs data-tab-default="info">
+          <div class="tabs-list">
+            <button class="tabs-trigger" data-tab="info"><svg class="ico"><use href="#i-user"></use></svg> Thông tin</button>
+            <button class="tabs-trigger" data-tab="security"><svg class="ico"><use href="#i-lock"></use></svg> Bảo mật</button>
+            <button class="tabs-trigger" data-tab="group"><svg class="ico"><use href="#i-users"></use></svg> Nhóm &amp; vai trò</button>
+          </div>
+
+          <!-- Thông tin -->
+          <div class="tabs-panel" data-panel="info">
+            <form class="stack" data-wireframe-form data-toast-title="Đã lưu hồ sơ">
+              <div class="field-row">
+                <div class="field"><label class="field-label" for="pf-name">Họ và tên</label><input class="input" id="pf-name" value="Nguyễn Văn An" /></div>
+                <div class="field"><label class="field-label" for="pf-dob">Ngày sinh</label><input class="input" id="pf-dob" type="date" value="1975-03-18" /></div>
+              </div>
+              <div class="field"><label class="field-label" for="pf-email">Email đăng nhập</label><input class="input" id="pf-email" type="email" value="an.nguyen@nha-ho.vn" /></div>
+              <div class="field-row">
+                <div class="field"><label class="field-label" for="pf-phone">Số điện thoại</label><input class="input" id="pf-phone" value="0912 345 678" /></div>
+                <div class="field"><label class="field-label" for="pf-city">Quê quán</label><input class="input" id="pf-city" value="Hải Dương" /></div>
+              </div>
+              <div class="field"><label class="field-label" for="pf-bio">Tiểu sử ngắn</label><textarea class="textarea" id="pf-bio">Con trai cả của ông Nguyễn Văn Cường và bà Trần Thị Lan. Hiện đang giữ cuốn gia phả bản giấy của nhà.</textarea></div>
+              <div class="flex justify-end"><button class="btn" data-variant="default" type="submit"><svg class="ico"><use href="#i-save"></use></svg> Lưu thay đổi</button></div>
+            </form>
+          </div>
+
+          <!-- Bảo mật -->
+          <div class="tabs-panel" data-panel="security">
+            <div class="stack">
+              <div class="flex items-center justify-between gap-3 flex-wrap p-3" style="border: 1px solid var(--border); border-radius: var(--radius-lg)">
+                <div class="flex items-start gap-3"><svg class="ico ico-lg mt-1"><use href="#i-key"></use></svg><div><div class="text-sm font-semibold">Mật khẩu</div><div class="text-xs muted">Đổi lần cuối 11/11/2026</div></div></div>
+                <button class="btn" data-variant="outline" data-size="sm" data-toast="Mở form đổi mật khẩu">Đổi mật khẩu</button>
+              </div>
+              <div class="flex items-center justify-between gap-3 flex-wrap p-3" style="border: 1px solid var(--border); border-radius: var(--radius-lg)">
+                <div class="flex items-start gap-3"><svg class="ico ico-lg mt-1"><use href="#i-mail"></use></svg><div><div class="text-sm font-semibold">Email đăng nhập</div><div class="text-xs muted">an.nguyen@nha-ho.vn · đã xác thực</div></div></div>
+                <button class="btn" data-variant="outline" data-size="sm" data-toast="Đã gửi link xác thực email mới">Đổi email</button>
+              </div>
+              <div class="flex items-center justify-between gap-3 flex-wrap p-3" style="border: 1px solid var(--border); border-radius: var(--radius-lg)">
+                <div class="flex items-start gap-3"><svg class="ico ico-lg mt-1"><use href="#i-shield-check"></use></svg><div><div class="text-sm font-semibold">Đăng nhập Google</div><div class="text-xs muted">Đã liên kết</div></div></div>
+                <span class="badge" data-tone="success"><svg class="ico"><use href="#i-check-circle"></use></svg> Đã liên kết</span>
+              </div>
+              <div class="flex items-center justify-between gap-3 flex-wrap p-3" style="border: 1px solid var(--border); border-radius: var(--radius-lg)">
+                <div class="flex items-start gap-3"><svg class="ico ico-lg mt-1"><use href="#i-logout"></use></svg><div><div class="text-sm font-semibold">Phiên đăng nhập</div><div class="text-xs muted">3 thiết bị đang hoạt động</div></div></div>
+                <button class="btn" data-variant="outline" data-size="sm" data-toast="Đã đăng xuất mọi thiết bị" data-toast-type="warning">Đăng xuất tất cả</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nhóm & vai trò -->
+          <div class="tabs-panel" data-panel="group">
+            <div class="card-head-row">
+              <div><div class="card-title">Người cùng nhóm · 5</div></div>
+              <a class="btn" data-variant="default" data-size="sm" href="share.html?role=owner" data-perm="invite.create"><svg class="ico"><use href="#i-user-plus"></use></svg> Mời người mới</a>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Thành viên</th><th>Email</th><th>Vai trò</th><th>Tham gia</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td><div class="flex items-center gap-2"><span class="avatar" data-size="sm" data-color="1">A</span><span class="cell-strong">Nguyễn Văn An <span class="text-xs muted">(bạn)</span></span></div></td><td class="cell-sub">an.nguyen@nha-ho.vn</td><td><span class="badge" data-tone="primary">Chủ nhóm</span></td><td>11/11/2026</td><td></td></tr>
+                  <tr><td><div class="flex items-center gap-2"><span class="avatar" data-size="sm" data-color="4">B</span><span class="cell-strong">Trần Văn Bình</span></div></td><td class="cell-sub">binh.tran@nha-ho.vn</td><td><select class="select" style="height: 2rem; width: auto" aria-label="Vai trò Trần Văn Bình"><option>Biên tập viên</option><option>Người xem</option></select></td><td>14/11/2026</td><td class="table-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Đã lưu vai trò" aria-label="Lưu"><svg class="ico"><use href="#i-check"></use></svg></button></td></tr>
+                  <tr><td><div class="flex items-center gap-2"><span class="avatar" data-size="sm" data-color="5">H</span><span class="cell-strong">Lê Thị Hoa</span></div></td><td class="cell-sub">hoa.le@nha-ho.vn</td><td><span class="badge" data-tone="muted">Người xem</span></td><td>18/11/2026</td><td class="table-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Đổi vai trò" aria-label="Đổi"><svg class="ico"><use href="#i-edit"></use></svg></button></td></tr>
+                  <tr><td><div class="flex items-center gap-2"><span class="avatar" data-size="sm" data-color="3">T</span><span class="cell-strong">Phạm Thu Thuỷ</span></div></td><td class="cell-sub">thuy.pham@nha-ho.vn</td><td><span class="badge" data-tone="muted">Người xem</span></td><td>20/11/2026</td><td class="table-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Đổi vai trò" aria-label="Đổi"><svg class="ico"><use href="#i-edit"></use></svg></button></td></tr>
+                  <tr><td><div class="flex items-center gap-2"><span class="avatar" data-size="sm" data-color="6">M</span><span class="cell-strong">Nguyễn Khánh My</span></div></td><td class="cell-sub">my.nguyen@nha-ho.vn</td><td><span class="badge" data-tone="muted">Người xem</span></td><td>25/11/2026</td><td class="table-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Đổi vai trò" aria-label="Đổi"><svg class="ico"><use href="#i-edit"></use></svg></button></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-head-row">
+              <div><div class="card-title">Chuyển quyền sở hữu</div></div>
+              <button class="btn" data-variant="outline" data-size="sm" data-dialog-open="dlg-transfer" data-perm="transfer"><svg class="ico"><use href="#i-refresh"></use></svg> Chuyển quyền</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chuyển quyền -->
+    <div class="overlay" data-dialog="dlg-transfer"></div>
+    <div class="dialog" data-dialog="dlg-transfer" role="dialog" aria-label="Chuyển quyền sở hữu">
+      <div class="dialog-header">
+        <div class="dialog-title">Chuyển quyền sở hữu nhóm</div>
+        <p class="dialog-description">Sau khi chuyển, bạn không còn là Chủ nhóm nữa.</p>
+        <button class="icon-btn dialog-close" data-dialog-close aria-label="Đóng"><svg class="ico"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="field"><label class="field-label" for="tr-to">Người nhận</label><select class="select" id="tr-to"><option>Trần Văn Bình (Biên tập viên)</option><option>Lê Thị Hoa (Người xem)</option><option>Phạm Thu Thuỷ (Người xem)</option></select></div>
+      <div class="banner" data-tone="warn"><svg class="ico"><use href="#i-alert"></use></svg><span>Không thể hoàn tác.</span></div>
+      <div class="dialog-footer">
+        <button class="btn" data-variant="outline" data-dialog-close>Huỷ</button>
+        <button class="btn" data-variant="default" data-dialog-close data-toast="Đã chuyển quyền sở hữu" data-toast-type="warning"><svg class="ico"><use href="#i-check"></use></svg> Xác nhận chuyển</button>
+      </div>
+    </div>
+
+    <!-- Xoá tài khoản -->
+    <div class="overlay" data-dialog="dlg-delete-account"></div>
+    <div class="dialog" data-dialog="dlg-delete-account" role="dialog" aria-label="Xoá tài khoản">
+      <div class="dialog-header">
+        <div class="dialog-title">Xoá tài khoản của bạn?</div>
+        <p class="dialog-description">Xoá tài khoản sẽ xoá cả cây gia phả.</p>
+        <button class="icon-btn dialog-close" data-dialog-close aria-label="Đóng"><svg class="ico"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="banner" data-tone="danger"><svg class="ico"><use href="#i-alert"></use></svg><span>Không thể hoàn tác.</span></div>
+      <div class="field"><label class="field-label" for="da-confirm">Gõ <strong>XOÁ TÀI KHOẢN</strong> để xác nhận</label><input class="input" id="da-confirm" placeholder="Viết chính xác cụm trên" /></div>
+      <div class="dialog-footer">
+        <button class="btn" data-variant="outline" data-dialog-close>Huỷ</button>
+        <button class="btn" data-variant="destructive" data-dialog-close data-toast="Đã xoá tài khoản" data-toast-type="warning"><svg class="ico"><use href="#i-trash"></use></svg> Xoá tài khoản</button>
+      </div>
+    </div>
+
+    <script src="assets/ui.js"></script>
+  </body>
+</html>

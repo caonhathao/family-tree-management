@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thư viện component — Gia phả</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+    <style>
+      /* ====================================================================
+         Chỉ bổ sung lớp còn thiếu + mô phỏng trạng thái TĨNH cho trang duyệt.
+         Mọi màu lấy từ token trong assets/ui.css, không định nghĩa màu mới.
+         ==================================================================== */
+      .cmp-main { max-width: 76rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+      .cmp-hero { padding: 2.5rem 0 0.5rem; }
+      .cmp-hero h1 { font-size: 1.875rem; line-height: 2.4rem; font-weight: 800; letter-spacing: -0.02em; }
+      @media (min-width: 768px) { .cmp-hero h1 { font-size: 2.25rem; line-height: 2.75rem; } }
+      .cmp-hero p { margin-top: 10px; max-width: 48rem; color: var(--muted-foreground); line-height: 1.8; }
+      .cmp-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+      .cmp-logo-short { display: none; }
+      @media (max-width: 480px) {
+        .cmp-logo-full { display: none; }
+        .cmp-logo-short { display: inline; }
+        .cmp-back-label { display: none; }
+        .landing-nav-actions .btn[data-size="sm"] { padding: 0 0.5rem; }
+      }
+      .cmp-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+      .cmp-nav a { padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); font-size: 0.75rem; font-weight: 500; color: var(--muted-foreground); }
+      .cmp-nav a:hover { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+      .cmp-section { padding-top: 2.25rem; scroll-margin-top: 5rem; }
+      .cmp-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+      @media (min-width: 900px) { .cmp-grid[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      .cmp-card { gap: 14px; }
+      .cmp-card .card-header { gap: 2px; }
+      .cmp-card .card-content { gap: 14px; }
+      .cmp-sub { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); }
+      .cmp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+      .cmp-row[data-tight="true"] { gap: 8px; }
+      .cmp-spec { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+      .cmp-spec > .cmp-state { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-foreground); }
+      .cmp-spec .field { min-width: 12rem; }
+      .cmp-stack { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+      .cmp-hint { font-size: 0.75rem; color: var(--muted-foreground); }
+      .cmp-sep { height: 1px; background: var(--border); }
+      .cmp-choice { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+
+      /* Spinner dùng chung cho mọi trạng thái "Đang tải". */
+      .cmp-spin { display: inline-block; width: 1rem; height: 1rem; flex: none; border: 2px solid currentColor; border-right-color: transparent; border-radius: 999px; animation: cmp-rotate 0.7s linear infinite; }
+      .cmp-spin[data-size="sm"] { width: 0.75rem; height: 0.75rem; border-width: 1.5px; }
+      @keyframes cmp-rotate { to { transform: rotate(360deg); } }
+
+      /* Trạng thái tĩnh: cùng giá trị với pseudo-class thật trong ui.css. */
+      .is-disabled { opacity: 0.5; pointer-events: none; }
+
+      /* --- Nút --- */
+      .is-hover.btn[data-variant="default"] { background: color-mix(in srgb, var(--primary) 88%, black); }
+      .is-hover.btn[data-variant="secondary"] { background: color-mix(in srgb, var(--secondary-container) 85%, var(--on-secondary-container)); }
+      .is-hover.btn[data-variant="outline"], .is-hover.btn[data-variant="ghost"] { background: var(--muted); }
+      .is-hover.btn[data-variant="destructive"] { background: color-mix(in srgb, var(--destructive) 88%, black); }
+      .is-hover.btn[data-variant="tertiary"] { background: color-mix(in srgb, var(--tertiary-container) 85%, var(--on-tertiary-container)); }
+      .is-hover.btn[data-variant="link"] { color: color-mix(in srgb, var(--primary) 80%, black); }
+      .is-focus.btn { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 35%, transparent); }
+      .is-active.btn { transform: scale(0.98); }
+      .btn[aria-busy="true"] { pointer-events: none; opacity: 0.85; }
+
+      /* --- Ô nhập --- */
+      .is-hover.input, .is-hover.select, .is-hover.textarea { border-color: var(--outline); }
+      .is-focus.input, .is-focus.select, .is-focus.textarea { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 22%, transparent); }
+      .is-error.input, .is-error.select, .is-error.textarea { border-color: var(--destructive); box-shadow: 0 0 0 3px color-mix(in srgb, var(--destructive) 18%, transparent); }
+      .cmp-input-wrap { position: relative; min-width: 0; }
+      .cmp-input-wrap[data-loading="true"] > .select { background-image: none; }
+      .cmp-input-wrap[data-loading="true"] > .input, .cmp-input-wrap[data-loading="true"] > .select, .cmp-input-wrap[data-loading="true"] > .textarea { padding-right: 2.25rem; }
+
+      /* --- Checkbox / radio / switch --- */
+      .is-hover.checkbox, .is-hover.radio { border-color: var(--primary); }
+      .is-focus.checkbox, .is-focus.radio, .is-focus.switch { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent); }
+      .is-error.checkbox, .is-error.radio, .is-error.switch { border-color: var(--destructive); }
+
+      /* --- Thẻ / tab / chip / bảng / phân trang --- */
+      .is-hover.card { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); box-shadow: 0 12px 28px rgb(26 153 26 / 0.12); transform: translateY(-2px); }
+      .is-focus.card { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent); }
+      .is-error.card { border-color: var(--destructive); }
+      .is-hover.tabs-trigger { color: var(--foreground); }
+      .is-focus.tabs-trigger, .is-focus.segmented > button { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent); }
+      .is-hover.segmented > button { color: var(--foreground); }
+      .is-hover.chip { background: color-mix(in srgb, var(--muted) 78%, var(--foreground)); }
+      .is-focus.chip { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent); }
+      .is-error.chip { color: var(--destructive); border: 1px solid var(--destructive); background: var(--error-container); }
+      .cmp-chip-x { display: inline-grid; place-items: center; width: 0.875rem; height: 0.875rem; flex: none; border-radius: 999px; color: inherit; }
+      .cmp-chip-x:hover { background: color-mix(in srgb, currentColor 20%, transparent); }
+      .cmp-chip-x .ico { width: 0.625rem; height: 0.625rem; }
+      .table tbody tr.is-hover { background: color-mix(in srgb, var(--muted) 60%, transparent); }
+      .table tbody tr.is-selected { background: color-mix(in srgb, var(--primary) 8%, transparent); box-shadow: inset 3px 0 0 var(--primary); }
+      .table tbody tr.is-error { background: color-mix(in srgb, var(--error-container) 40%, transparent); }
+      .table td .skeleton { height: 0.875rem; }
+      .cmp-pages { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+      .cmp-page { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 6px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); font-size: 0.8125rem; font-weight: 500; color: var(--foreground); }
+      .cmp-page.is-hover { background: var(--muted); }
+      .cmp-page.is-focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent); }
+      .cmp-page.is-error { border-color: var(--destructive); color: var(--destructive); }
+      .cmp-page.is-disabled { opacity: 0.5; }
+      .cmp-page[data-state="active"] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+      .cmp-page-ellipsis { display: inline-grid; place-items: center; min-width: 1.5rem; height: 2rem; color: var(--muted-foreground); font-size: 0.8125rem; }
+
+      /* --- Tooltip --- */
+      .cmp-tip-stage { position: relative; display: grid; place-items: center; min-height: 9rem; padding: 1.5rem 1rem; border: 1px dashed var(--border); border-radius: var(--radius-lg); background: var(--surface-container-low); }
+      .cmp-tip { position: relative; display: inline-flex; }
+      .cmp-tip-bubble { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--popover); color: var(--popover-foreground); box-shadow: 0 8px 24px rgb(0 0 0 / 0.14); font-size: 0.75rem; white-space: nowrap; }
+      .cmp-tip-bubble .ico { width: 0.75rem; height: 0.75rem; }
+      .cmp-tip[data-side="top"] .cmp-tip-bubble { bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+      .cmp-tip[data-side="bottom"] .cmp-tip-bubble { top: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+      .cmp-tip[data-side="left"] .cmp-tip-bubble { right: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+      .cmp-tip[data-side="right"] .cmp-tip-bubble { left: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+      .cmp-tip-bubble[data-tone="error"] { border-color: var(--destructive); color: var(--destructive); }
+      .cmp-tip-bubble[data-tone="loading"] { color: var(--muted-foreground); }
+      @media (max-width: 640px) {
+        .cmp-tip[data-side="left"] .cmp-tip-bubble, .cmp-tip[data-side="right"] .cmp-tip-bubble { top: auto; bottom: calc(100% + 8px); left: 50%; right: auto; transform: translateX(-50%); }
+      }
+
+      /* --- Khung xem trước dialog / sheet / toast (không fixed, không che trang) --- */
+      .cmp-stage { position: relative; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-container-low); }
+      .cmp-stage[data-dim="true"] { background: color-mix(in srgb, var(--inverse-surface) 62%, transparent); }
+      .cmp-dialog-stage { display: grid; place-items: center; min-height: 23rem; padding: 1.25rem; }
+      .cmp-dialog-stage .dialog { position: relative; top: auto; left: auto; z-index: auto; transform: none; display: flex; width: 100%; max-width: 26rem; max-height: none; box-shadow: 0 24px 64px rgb(0 0 0 / 0.24); }
+      .cmp-dialog-stage .dialog[data-wide="true"] { max-width: 100%; }
+      .cmp-dialog-stage .dialog-footer { position: static; margin: 0; padding: 12px 0 0; background: transparent; }
+      .cmp-alert-icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: none; border-radius: 999px; background: var(--error-container); color: var(--on-error-container); }
+      .cmp-alert-icon .ico { width: 1.25rem; height: 1.25rem; }
+      .cmp-sheet-stage { height: 34rem; padding: 0; }
+      .cmp-sheet-stage .sheet { position: absolute; top: 0; right: 0; bottom: 0; z-index: auto; width: 72%; display: flex; border-radius: var(--radius-lg) 0 0 var(--radius-lg); box-shadow: none; }
+      @media (max-width: 640px) { .cmp-sheet-stage .sheet { width: 100%; border-radius: 0; } }
+      .cmp-toast-stage { display: flex; flex-direction: column; gap: 8px; }
+      .cmp-toast-stage .toaster { position: static; width: 100%; max-width: 100%; pointer-events: auto; }
+      .toast[data-type="info"] { border-left-color: var(--outline); }
+      .toast[data-type="loading"] { border-left-color: var(--tertiary); }
+      .cmp-toast-action { margin-left: auto; align-self: center; flex: none; }
+
+      /* --- Skeleton / empty / banner --- */
+      .cmp-sk-line { height: 0.75rem; }
+      .cmp-sk-row { display: flex; align-items: center; gap: 10px; }
+      .cmp-sk-avatar { width: 2.25rem; height: 2.25rem; flex: none; border-radius: 999px; }
+      .cmp-empty-box { border: 1px dashed var(--border); border-radius: var(--radius-lg); background: var(--card); }
+      .empty[data-tone="error"] .empty-icon { background: var(--error-container); color: var(--on-error-container); }
+      .banner[data-tone="loading"] { border-left-color: var(--outline); background: var(--muted); }
+      .banner[data-tone="error"] { border-left-color: var(--destructive); background: color-mix(in srgb, var(--error-container) 45%, var(--card)); }
+      .banner[data-tone="error"] > .ico { color: var(--destructive); }
+      .cmp-banner-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+      /* --- Snippet shell --- */
+      .cmp-shell { border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-container-low); }
+      .cmp-shell .wf-topbar { position: static; z-index: auto; }
+      .cmp-shell .wf-topbar-search { display: none; }
+      .cmp-shell-body { display: flex; min-height: 15rem; }
+      .cmp-shell .wf-sidebar { position: static; width: 12.5rem; height: auto; border-right: 1px solid var(--border); }
+      .cmp-shell-main { flex: 1; min-width: 0; padding: 1rem; background: var(--background); display: flex; flex-direction: column; gap: 10px; }
+      .cmp-nav-list { display: flex; flex-direction: column; gap: 4px; }
+      .cmp-nav-list .wf-nav-item { width: 100%; }
+      .is-focus.wf-nav-item { box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent); }
+      .is-error.wf-nav-item { color: var(--destructive); }
+      @media (max-width: 640px) { .cmp-shell .wf-sidebar, .cmp-shell .crumbs { display: none; } }
+    </style>
+  </head>
+  <body data-shell="none">
+    <header class="landing-header">
+      <div class="landing-inner">
+        <a class="landing-logo" href="index.html">
+          <span class="wf-brand-mark"><svg class="ico"><use href="#i-grid"></use></svg></span>
+          <span class="cmp-logo-full">Thư viện component</span><span class="cmp-logo-short">Component</span>
+        </a>
+        <nav class="landing-nav">
+          <a href="#btn">Nút &amp; nhập liệu</a>
+          <a href="#overlay">Lớp phủ</a>
+          <a href="#nen-tang">Nền tảng</a>
+          <a href="index.html">Danh mục</a>
+        </nav>
+        <div class="landing-nav-actions">
+          <button class="icon-btn" data-theme-toggle aria-label="Đổi giao diện sáng/tối"><svg class="ico"><use href="#i-sun"></use></svg></button>
+          <a class="btn" data-variant="default" data-size="sm" href="index.html" aria-label="Về danh mục">
+            <svg class="ico"><use href="#i-arrow-left"></use></svg> <span class="cmp-back-label">Về danh mục</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="cmp-main">
+      <section class="cmp-hero">
+        <div class="eyebrow">Thiết kế dùng chung · mọi màn hình</div>
+        <h1>Thư viện component</h1>
+        <p>
+          Mọi thành phần dùng chung, thể hiện đủ trạng thái để duyệt thiết kế. Hover, focus và đang tải
+          được mô phỏng tĩnh bằng class, không cần tương tác. Màu lấy thẳng từ token
+          <code>assets/ui.css</code>, có cả giao diện sáng và tối.
+        </p>
+        <div class="cmp-legend">
+          <span class="badge" data-tone="muted">Mặc định</span>
+          <span class="badge" data-tone="primary">Hover</span>
+          <span class="badge" data-tone="primary">Focus</span>
+          <span class="badge" data-tone="tertiary">Đang bấm</span>
+          <span class="badge" data-tone="outline">Vô hiệu</span>
+          <span class="badge" data-tone="danger">Lỗi</span>
+          <span class="badge" data-tone="success">Đang tải</span>
+        </div>
+        <nav class="cmp-nav" aria-label="Mục component">
+          <a href="#btn">Nút</a>
+          <a href="#field">Ô nhập</a>
+          <a href="#choice">Chọn</a>
+          <a href="#card">Thẻ</a>
+          <a href="#badge">Nhãn</a>
+          <a href="#avatar">Avatar</a>
+          <a href="#tabs">Tab</a>
+          <a href="#overlay">Dialog / Sheet</a>
+          <a href="#toast">Toast</a>
+          <a href="#tooltip">Tooltip</a>
+          <a href="#skeleton">Skeleton</a>
+          <a href="#empty">Trống</a>
+          <a href="#pagination">Phân trang</a>
+          <a href="#crumb">Breadcrumb</a>
+          <a href="#shell">Sidebar / Topbar</a>
+          <a href="#table">Bảng</a>
+          <a href="#banner">Banner</a>
+          <a href="#chip">Chip / Tag</a>
+        </nav>
+      </section>
+
+      <!-- 1 · Nút ---------------------------------------------------------- -->
+      <section class="cmp-section" id="btn">
+        <div class="divider-label">1 · Nút</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header">
+              <div class="cmp-sub">Biến thể</div>
+              <div class="card-title">Kiểu nút</div>
+              <p class="card-description">Primary, secondary, outline, ghost, destructive, tertiary, link.</p>
+            </div>
+            <div class="card-content">
+              <div class="cmp-row" data-tight="true">
+                <button class="btn" data-variant="default" type="button">Chính</button>
+                <button class="btn" data-variant="secondary" type="button">Phụ</button>
+                <button class="btn" data-variant="outline" type="button">Viền</button>
+                <button class="btn" data-variant="ghost" type="button">Mờ</button>
+                <button class="btn" data-variant="destructive" type="button">Xoá</button>
+                <button class="btn" data-variant="tertiary" type="button">Nhấn mạnh</button>
+                <button class="btn" data-variant="link" type="button">Liên kết</button>
+              </div>
+              <div class="cmp-sep"></div>
+              <div class="cmp-row" data-tight="true">
+                <span class="cmp-spec"><span class="cmp-state">Có icon</span><button class="btn" data-variant="default" type="button"><svg class="ico"><use href="#i-plus"></use></svg> Thêm thành viên</button></span>
+                <span class="cmp-spec"><span class="cmp-state">Chỉ icon</span><button class="btn" data-variant="outline" data-size="icon" type="button" aria-label="Tuỳ chọn"><svg class="ico"><use href="#i-more"></use></svg></button></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card cmp-card">
+            <div class="card-header">
+              <div class="cmp-sub">Kích thước</div>
+              <div class="card-title">xs · sm · md · lg · icon</div>
+            </div>
+            <div class="card-content">
+              <div class="cmp-row" data-tight="true">
+                <span class="cmp-spec"><span class="cmp-state">xs</span><button class="btn" data-variant="secondary" data-size="xs" type="button">Nhỏ nhất</button></span>
+                <span class="cmp-spec"><span class="cmp-state">sm</span><button class="btn" data-variant="secondary" data-size="sm" type="button">Nhỏ</button></span>
+                <span class="cmp-spec"><span class="cmp-state">md</span><button class="btn" data-variant="secondary" type="button">Vừa</button></span>
+                <span class="cmp-spec"><span class="cmp-state">lg</span><button class="btn" data-variant="secondary" data-size="lg" type="button">Lớn</button></span>
+                <span class="cmp-spec"><span class="cmp-state">icon-sm</span><button class="btn" data-variant="outline" data-size="icon-sm" type="button" aria-label="Sửa"><svg class="ico"><use href="#i-edit"></use></svg></button></span>
+              </div>
+              <div class="cmp-sep"></div>
+              <div class="cmp-row" data-tight="true">
+                <span class="cmp-spec"><span class="cmp-state">Nhóm nút</span><span class="btn-group" data-tight="true"><button class="btn" data-variant="outline" data-size="sm" type="button">Huỷ</button><button class="btn" data-variant="default" data-size="sm" type="button">Lưu</button></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Nút icon thường</span><span class="icon-btn"><svg class="ico"><use href="#i-bell"></use></svg></span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card cmp-card">
+            <div class="card-header">
+              <div class="cmp-sub">Ma trận trạng thái</div>
+              <div class="card-title">Nút chính</div>
+              <p class="card-description">Sáu trạng thái trên cùng một kiểu nút.</p>
+            </div>
+            <div class="card-content">
+              <div class="cmp-row" data-tight="true">
+                <span class="cmp-spec"><span class="cmp-state">Mặc định</span><button class="btn" data-variant="default" type="button">Lưu thay đổi</button></span>
+                <span class="cmp-spec"><span class="cmp-state">Hover</span><button class="btn is-hover" data-variant="default" type="button">Lưu thay đổi</button></span>
+                <span class="cmp-spec"><span class="cmp-state">Focus</span><button class="btn is-focus" data-variant="default" type="button">Lưu thay đổi</button></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang bấm</span><button class="btn is-active" data-variant="default" type="button">Lưu thay đổi</button></span>
+                <span class="cmp-spec"><span class="cmp-state">Vô hiệu</span><button class="btn" data-variant="default" type="button" disabled>Lưu thay đổi</button></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang tải</span><button class="btn" data-variant="default" type="button" aria-busy="true"><span class="cmp-spin" data-size="sm"></span> Đang lưu…</button></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card cmp-card">
+            <div class="card-header">
+              <div class="cmp-sub">Lỗi &amp; tải</div>
+              <div class="card-title">Biến thể còn lại</div>
+            </div>
+            <div class="card-content">
+              <div class="cmp-row" data-tight="true">
+                <span class="cmp-spec"><span class="cmp-state">Lỗi · destructive</span><button class="btn" data-variant="destructive" type="button"><svg class="ico"><use href="#i-trash"></use></svg> Xoá vĩnh viễn</button></span>
+                <span class="cmp-spec"><span class="cmp-state">Lỗi · hover</span><button class="btn is-hover" data-variant="destructive" type="button">Xoá vĩnh viễn</button></span>
+                <span class="cmp-spec"><span class="cmp-state">Ghost · hover</span><button class="btn is-hover" data-variant="ghost" type="button">Bỏ qua</button></span>
+                <span class="cmp-spec"><span class="cmp-state">Ghost · vô hiệu</span><button class="btn" data-variant="ghost" type="button" disabled>Bỏ qua</button></span>
+                <span class="cmp-spec"><span class="cmp-state">Phụ · đang tải</span><button class="btn" data-variant="secondary" type="button" aria-busy="true"><span class="cmp-spin" data-size="sm"></span> Đang gửi…</button></span>
+                <span class="cmp-spec"><span class="cmp-state">Link · focus</span><button class="btn is-focus" data-variant="link" type="button">Xem chi tiết</button></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · Ô nhập ------------------------------------------------------- -->
+      <section class="cmp-section" id="field">
+        <div class="divider-label">2 · Ô nhập, văn bản dài, chọn</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header">
+              <div class="cmp-sub">Input</div>
+              <div class="card-title">Trạng thái ô nhập</div>
+            </div>
+            <div class="card-content">
+              <div class="cmp-row">
+                <span class="cmp-spec"><span class="cmp-state">Mặc định</span><label class="field"><span class="field-label">Họ và tên</span><input class="input" type="text" placeholder="Nguyễn Văn An" /><span class="field-desc">Dùng để hiển thị trên cây.</span></label></span>
+                <span class="cmp-spec"><span class="cmp-state">Hover</span><label class="field"><span class="field-label">Họ và tên</span><input class="input is-hover" type="text" placeholder="Nguyễn Văn An" /></label></span>
+                <span class="cmp-spec"><span class="cmp-state">Focus</span><label class="field"><span class="field-label">Họ và tên</span><input class="input is-focus" type="text" value="Nguyễn Văn An" /></label></span>
+                <span class="cmp-spec"><span class="cmp-state">Đã điền</span><label class="field"><span class="field-label">Họ và tên</span><input class="input" type="text" value="Trần Thị Lan" /></label></span>
+              </div>
+              <div class="cmp-sep"></div>
+              <div class="cmp-row">
+                <span class="cmp-spec"><span class="cmp-state">Vô hiệu</span><label class="field"><span class="field-label">Mã thành viên</span><input class="input" type="text" value="GP-0012" disabled /></label></span>
+                <span class="cmp-spec"><span class="cmp-state">Chỉ đọc</span><label class="field"><span class="field-label">Email đã xác thực</span><input class="input" type="text" value="an@example.com" readonly /></label></span>
+                <span class="cmp-spec"><span class="cmp-state">Lỗi</span><label class="field"><span class="field-label">Email <span class="req">*</span></span><input class="input is-error" type="text" value="an@" aria-invalid="true" aria-describedby="e-email" /><span class="field-error" id="e-email"><svg class="ico"><use href="#i-alert"></use></svg> Email chưa đúng định dạng.</span></label></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang tải</span><label class="field"><span class="field-label">Tìm thành viên</span><span class="cmp-input-wrap" data-loading="true"><input class="input" type="text" value="Nguyễn" /><span class="input-suffix"><span class="cmp-spin" data-size="sm"></span></span></span><span class="field-desc">Đang kiểm tra…</span></label></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card cmp-card">
+            <div class="card-header">
+              <div class="cmp-sub">Input nâng cao</div>
+              <div class="card-title">Icon, mật khẩu, thước đo</div>
+            </div>
+            <div class="card-content">
+              <div class="cmp-stack">
+                <span class="cmp-spec"><span class="cmp-state">Có icon tìm kiếm</span><label class="field"><span class="field-label">Tìm kiếm</span><span class="input-icon"><svg class="ico"><use href="#i-search"></use></svg><input class="input" type="search" placeholder="Tên, album, sự kiện…" /></span></label></span>
+                <span class="cmp-spec"><span class="cmp-state">Mật khẩu · focus</span><label class="field"><span class="field-label">Mật khẩu mới</span><span class="input-icon"><svg class="ico"><use href="#i-lock"></use></svg><input class="input is-focus" type="password" value="12345678" /><span class="input-suffix"><span class="icon-btn" data-size="sm" aria-label="Hiện mật khẩu"><svg class="ico"><use href="#i-eye"></use></svg></span></span></span><span class="password-meter"><i data-on="true"></i><i data-on="true"></i><i data-on="true"></i><i></i></span></label></span>
+                <span class="cmp-spec"><span class="cmp-state">Mật khẩu · lỗi</span><label class="field"><span class="field-label">Xác nhận mật khẩu</span><input class="input is-error" type="password" value="123" aria-invalid="true" /><span class="field-error"><svg class="ico"><use href="#i-alert"></use></svg> Mật khẩu chưa khớp.</span></label></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card cmp-card">
+            <div class="card-header">
+              <div class="cmp-sub">Textarea</div>
+              <div class="card-title">Văn bản dài</div>
+            </div>
+            <div class="card-content">
+              <div class="cmp-stack">
+                <span class="cmp-spec"><span class="cmp-state">Mặc định</span><label class="field"><span class="field-label">Ghi chú</span><textarea class="textarea" placeholder="Thêm thông tin về thành viên…"></textarea><span class="field-desc">Tối đa 500 ký tự.</span></label></span>
+                <div class="cmp-row">
+                  <span class="cmp-spec"><span class="cmp-state">Focus</span><label class="field"><span class="field-label">Ghi chú</span><textarea class="textarea is-focus">Sinh năm 1952 tại Hà Nội.</textarea></label></span>
+                </div>
+                <div class="cmp-row">
+                  <span class="cmp-spec"><span class="cmp-state">Vô hiệu</span><label class="field"><span class="field-label">Ghi chú</span><textarea class="textarea" disabled>Đã khoá bởi chủ nhóm.</textarea></label></span>
+                  <span class="cmp-spec"><span class="cmp-state">Lỗi</span><label class="field"><span class="field-label">Ghi chú</span><textarea class="textarea is-error" aria-invalid="true">Nội dung chứa ký tự không hợp lệ.</textarea><span class="field-error"><svg class="ico"><use href="#i-alert"></use></svg> Vui lòng sửa trước khi lưu.</span></label></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card cmp-card">
+            <div class="card-header">
+              <div class="cmp-sub">Select</div>
+              <div class="card-title">Danh sách chọn</div>
+            </div>
+            <div class="card-content">
+              <div class="cmp-stack">
+                <span class="cmp-spec"><span class="cmp-state">Mặc định</span><label class="field"><span class="field-label">Vai trò</span><select class="select"><option>Chọn vai trò</option><option>Biên tập viên</option><option>Người xem</option></select></label></span>
+                <div class="cmp-row">
+                  <span class="cmp-spec"><span class="cmp-state">Hover</span><label class="field"><span class="field-label">Vai trò</span><select class="select is-hover"><option>Người xem</option></select></label></span>
+                  <span class="cmp-spec"><span class="cmp-state">Focus</span><label class="field"><span class="field-label">Vai trò</span><select class="select is-focus"><option>Biên tập viên</option></select></label></span>
+                </div>
+                <div class="cmp-row">
+                  <span class="cmp-spec"><span class="cmp-state">Vô hiệu</span><label class="field"><span class="field-label">Vai trò</span><select class="select" disabled><option>Chủ nhóm</option></select></label></span>
+                  <span class="cmp-spec"><span class="cmp-state">Lỗi</span><label class="field"><span class="field-label">Vai trò <span class="req">*</span></span><select class="select is-error" aria-invalid="true"><option>Chưa chọn</option></select><span class="field-error"><svg class="ico"><use href="#i-alert"></use></svg> Bắt buộc chọn một vai trò.</span></label></span>
+                </div>
+                <span class="cmp-spec"><span class="cmp-state">Đang tải</span><label class="field"><span class="field-label">Nhóm</span><span class="cmp-input-wrap" data-loading="true"><select class="select"><option>Đang tải nhóm…</option></select><span class="input-suffix"><span class="cmp-spin" data-size="sm"></span></span></span></label></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · Checkbox / Radio / Switch ------------------------------------ -->
+      <section class="cmp-section" id="choice">
+        <div class="divider-label">3 · Checkbox / Radio / Switch</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header">
+              <div class="cmp-sub">Checkbox</div>
+              <div class="card-title">Chọn nhiều</div>
+            </div>
+            <div class="card-content">
+              <div class="cmp-choice">
+                <span class="cmp-spec"><span class="cmp-state">Mặc định</span><label class="checkbox-row"><span class="checkbox" aria-hidden="true"></span> Gửi email mời</label></span>
+                <span class="cmp-spec"><span class="cmp-state">Đã chọn</span><label class="checkbox-row"><span class="checkbox" data-checked="true" aria-hidden="true"></span> Gửi email mời</label></span>
+                <span class="cmp-spec"><span class="cmp-state">Hover</span><label class="checkbox-row"><span class="checkbox is-hover" aria-hidden="true"></span> Gửi email mời</label></span>
+                <span class="cmp-spec"><span class="cmp-state">Focus</span><label class="checkbox-row"><span class="checkbox is-focus" aria-hidden="true"></span> Gửi email mời</label></span>
+                <span class="cmp-spec"><span class="cmp-state">Lỗi</span><label class="checkbox-row"><span class="checkbox is-error" aria-hidden="true"></span> Đồng ý điều khoản</label></span>
+                <span class="cmp-spec"><span class="cmp-state">Vô hiệu</span><label class="checkbox-row is-disabled"><span class="checkbox" aria-hidden="true"></span> Khoá bởi quản trị</label></span>
+              </div>
+              <div class="cmp-sep"></div>
+              <div class="cmp-row" data-tight="true">
+                <span class="cmp-state">Lỗi dòng</span>
+                <span class="field-error"><svg class="ico"><use href="#i-alert"></use></svg> Bạn phải đồng ý điều khoản.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card cmp-card">
+            <div class="card-header">
+              <div class="cmp-sub">Radio</div>
+              <div class="card-title">Chọn một</div>
+            </div>
+            <div class="card-content">
+              <div class="cmp-choice">
+                <span class="cmp-spec"><span class="cmp-state">Mặc định</span><label class="checkbox-row"><span class="radio" aria-hidden="true"></span> 7 ngày</label></span>
+                <span class="cmp-spec"><span class="cmp-state">Đã chọn</span><label class="checkbox-row"><span class="radio" data-checked="true" aria-hidden="true"></span> 30 ngày</label></span>
+                <span class="cmp-spec"><span class="cmp-state">Hover</span><label class="checkbox-row"><span class="radio is-hover" aria-hidden="true"></span> 90 ngày</label></span>
+                <span class="cmp-spec"><span class="cmp-state">Focus</span><label class="checkbox-row"><span class="radio is-focus" aria-hidden="true"></span> 90 ngày</label></span>
+                <span class="cmp-spec"><span class="cmp-state">Lỗi</span><label class="checkbox-row"><span class="radio is-error" aria-hidden="true"></span> Chọn hạn link</label></span>
+                <span class="cmp-spec"><span class="cmp-state">Vô hiệu</span><label class="checkbox-row is-disabled"><span class="radio" aria-hidden="true"></span> Không hết hạn</label></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card cmp-card">
+            <div class="card-header">
+              <div class="cmp-sub">Switch</div>
+              <div class="card-title">Bật / tắt</div>
+            </div>
+            <div class="card-content">
+              <div class="cmp-choice">
+                <span class="cmp-spec"><span class="cmp-state">Tắt</span><span class="switch" aria-label="Tắt"></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Bật</span><span class="switch" data-checked="true" aria-label="Bật"></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Hover</span><span class="switch is-hover" aria-label="Hover"></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Focus</span><span class="switch is-focus" aria-label="Focus"></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Lỗi</span><span class="switch is-error" aria-label="Lỗi"></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Vô hiệu</span><span class="switch is-disabled" data-checked="true" aria-label="Vô hiệu"></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang tải</span><span class="cmp-row" data-tight="true"><span class="switch" aria-hidden="true"></span><span class="cmp-spin" data-size="sm"></span></span></span>
+              </div>
+              <div class="cmp-sep"></div>
+              <div class="cmp-stack">
+                <label class="checkbox-row"><span class="switch" data-checked="true" aria-hidden="true"></span><span>Thông báo sự kiện<br /><span class="field-desc">Gửi email trước 1 ngày.</span></span></label>
+                <label class="checkbox-row is-disabled"><span class="switch" aria-hidden="true"></span><span>Cho phép khách tải ảnh</span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card cmp-card">
+            <div class="card-header">
+              <div class="cmp-sub">Field</div>
+              <div class="card-title">Nhãn, mô tả, lỗi</div>
+            </div>
+            <div class="card-content">
+              <div class="cmp-stack">
+                <span class="cmp-spec"><span class="cmp-state">Bắt buộc</span><label class="field"><span class="field-label">Tên nhóm <span class="req">*</span></span><input class="input" type="text" value="Nhà họ Nguyễn – Trần" /><span class="field-desc">Dùng chung cho tên cây gia phả.</span></label></span>
+                <span class="cmp-spec"><span class="cmp-state">Lỗi</span><label class="field"><span class="field-label">Tên nhóm <span class="req">*</span></span><input class="input is-error" type="text" value="" aria-invalid="true" placeholder="Bắt buộc" /><span class="field-error"><svg class="ico"><use href="#i-alert"></use></svg> Tên nhóm không được để trống.</span></label></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang tải</span><label class="field"><span class="field-label">Tên nhóm</span><div class="skeleton cmp-sk-line" style="width:100%;height:2.5rem"></div></label></span>
+                <span class="cmp-spec"><span class="cmp-state">Hai cột</span><span class="field-row"><label class="field"><span class="field-label">Năm sinh</span><input class="input" type="text" value="1952" /></label><label class="field"><span class="field-label">Năm mất</span><input class="input" type="text" placeholder="Còn sống" /></label></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · Card --------------------------------------------------------- -->
+      <section class="cmp-section" id="card">
+        <div class="divider-label">4 · Thẻ (Card)</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header">
+              <div class="cmp-sub">Kiểu thẻ</div>
+              <div class="card-title">Mặc định · phẳng · viền</div>
+            </div>
+            <div class="card-content">
+              <div class="cmp-grid" data-cols="2">
+                <div class="card" data-pad="sm" data-variant="flat"><div class="card-header"><div class="card-title">Phẳng</div><p class="card-description">Nền cùng cấp surface.</p></div><div class="card-content"><span class="cmp-hint">Dùng cho nhóm nội dung phụ.</span></div></div>
+                <div class="card" data-pad="sm" data-variant="outline"><div class="card-header"><div class="card-title">Chỉ viền</div><p class="card-description">Không có nền, không bóng.</p></div><div class="card-content"><span class="cmp-hint">Dùng trong khung đã có nền.</span></div></div>
+              </div>
+              <div class="card" data-pad="sm">
+                <div class="card-head-row"><div class="card-header"><div class="card-title">Thẻ đầy đủ</div><p class="card-description">Header, nội dung, footer.</p></div><span class="badge" data-tone="success">Đã lưu</span></div>
+                <div class="card-content"><span class="cmp-hint">12 thành viên · 4 thế hệ</span></div>
+                <div class="card-footer"><button class="btn" data-variant="ghost" data-size="sm" type="button">Huỷ</button><button class="btn" data-variant="default" data-size="sm" type="button">Lưu</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card cmp-card">
+            <div class="card-header">
+              <div class="cmp-sub">Trạng thái</div>
+              <div class="card-title">Tương tác, lỗi, tải</div>
+            </div>
+            <div class="card-content">
+              <div class="cmp-grid" data-cols="2">
+                <div class="card is-hover" data-pad="sm"><div class="card-header"><div class="card-title">Hover</div><p class="card-description">Nhấc nhẹ, viền đậm.</p></div></div>
+                <div class="card is-focus" data-pad="sm"><div class="card-header"><div class="card-title">Focus</div><p class="card-description">Vòng focus từ --ring.</p></div></div>
+                <div class="card is-error" data-pad="sm"><div class="card-header"><div class="card-title">Lỗi</div><p class="card-description">Viền destructive.</p></div></div>
+                <div class="card is-disabled" data-pad="sm"><div class="card-header"><div class="card-title">Vô hiệu</div><p class="card-description">Mờ 50%.</p></div></div>
+              </div>
+              <div class="card" data-pad="sm">
+                <div class="cmp-sub">Đang tải</div>
+                <div class="cmp-sk-row"><span class="skeleton cmp-sk-avatar"></span><span class="cmp-stack" style="flex:1;gap:8px"><span class="skeleton cmp-sk-line" style="width:60%"></span><span class="skeleton cmp-sk-line" style="width:85%"></span></span></div>
+                <div class="skeleton cmp-sk-line" style="width:100%;height:4.5rem"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 · Badge -------------------------------------------------------- -->
+      <section class="cmp-section" id="badge">
+        <div class="divider-label">5 · Nhãn trạng thái (Badge)</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Tone</div><div class="card-title">Sáu sắc thái</div></div>
+            <div class="card-content">
+              <div class="cmp-row" data-tight="true">
+                <span class="cmp-spec"><span class="cmp-state">Mặc định</span><span class="badge">Nháp</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Chính</span><span class="badge" data-tone="primary"><svg class="ico"><use href="#i-tree"></use></svg> Chủ nhóm</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Nhấn mạnh</span><span class="badge" data-tone="tertiary">Sắp diễn ra</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Trung tính</span><span class="badge" data-tone="muted">Người xem</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Nguy hiểm / lỗi</span><span class="badge" data-tone="danger"><svg class="ico"><use href="#i-alert"></use></svg> Hết hạn</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Thành công</span><span class="badge" data-tone="success"><svg class="ico"><use href="#i-check"></use></svg> Đã duyệt</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Chỉ viền</span><span class="badge" data-tone="outline">Bản nháp</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Trạng thái</div><div class="card-title">Hover, focus, vô hiệu, tải</div></div>
+            <div class="card-content">
+              <div class="cmp-row" data-tight="true">
+                <span class="cmp-spec"><span class="cmp-state">Hover</span><span class="badge" data-tone="primary" style="border-color:var(--primary)">Chủ nhóm</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Focus</span><span class="badge is-focus" data-tone="success" style="box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 30%,transparent)">Đã duyệt</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Vô hiệu</span><span class="badge is-disabled">Nháp</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang tải</span><span class="skeleton" style="width:5rem;height:1.5rem;border-radius:var(--radius-md)"></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Có icon + số</span><span class="badge" data-tone="primary"><svg class="ico"><use href="#i-bell"></use></svg> 3 mới</span></span>
+              </div>
+              <div class="cmp-sep"></div>
+              <div class="cmp-row" data-tight="true">
+                <span class="cmp-hint">Phím tắt</span>
+                <span class="kbd">Ctrl</span><span class="kbd">S</span>
+                <span class="sep-v"></span>
+                <span class="wf-tag">Bản tĩnh</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 · Avatar ------------------------------------------------------- -->
+      <section class="cmp-section" id="avatar">
+        <div class="divider-label">6 · Ảnh đại diện (Avatar)</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Kích thước &amp; màu</div><div class="card-title">Suy từ token có sẵn</div></div>
+            <div class="card-content">
+              <div class="cmp-row" data-tight="true">
+                <span class="cmp-spec"><span class="cmp-state">sm</span><span class="avatar" data-size="sm" data-color="1">A</span></span>
+                <span class="cmp-spec"><span class="cmp-state">md</span><span class="avatar" data-color="2">L</span></span>
+                <span class="cmp-spec"><span class="cmp-state">lg</span><span class="avatar" data-size="lg" data-color="3">B</span></span>
+                <span class="cmp-spec"><span class="cmp-state">xl</span><span class="avatar" data-size="xl" data-color="4">N</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Vuông</span><span class="avatar" data-shape="square" data-color="5">T</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Dự phòng</span><span class="avatar" data-color="6">?</span></span>
+              </div>
+              <div class="cmp-sep"></div>
+              <div class="cmp-row" data-tight="true">
+                <span class="avatar" data-color="1">A</span><span class="avatar" data-color="2">L</span><span class="avatar" data-color="3">B</span><span class="avatar" data-color="4">N</span><span class="avatar" data-color="5">T</span><span class="avatar" data-color="6">M</span>
+              </div>
+            </div>
+          </div>
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Trạng thái</div><div class="card-title">Chồng, hover, lỗi, tải</div></div>
+            <div class="card-content">
+              <div class="cmp-choice">
+                <span class="cmp-spec"><span class="cmp-state">Chồng</span><span class="avatar-stack"><span class="avatar" data-size="sm" data-color="1">A</span><span class="avatar" data-size="sm" data-color="2">L</span><span class="avatar" data-size="sm" data-color="3">B</span><span class="avatar" data-size="sm" data-color="4">+5</span></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Focus</span><span class="avatar is-focus" data-color="1" style="box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 35%,transparent)">A</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Hover</span><span class="avatar" data-color="2" style="box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 25%,transparent)">L</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Vô hiệu</span><span class="avatar is-disabled" data-color="3">B</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Lỗi tải ảnh</span><span class="avatar" data-color="5" style="border-color:var(--destructive);color:var(--destructive)">!</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang tải</span><span class="skeleton cmp-sk-avatar"></span></span>
+              </div>
+              <div class="cmp-sep"></div>
+              <div class="cmp-row" data-tight="true">
+                <span class="avatar" data-size="sm" data-color="1">A</span>
+                <span class="cmp-stack" style="gap:2px"><span class="text-sm font-semibold">Nguyễn Văn An</span><span class="text-xs muted">Chủ nhóm</span></span>
+                <span class="badge" data-tone="success">Trực tuyến</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 · Tabs --------------------------------------------------------- -->
+      <section class="cmp-section" id="tabs">
+        <div class="divider-label">7 · Tab &amp; phân đoạn</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Tabs</div><div class="card-title">Trạng thái trigger</div></div>
+            <div class="card-content">
+              <div class="tabs">
+                <div class="tabs-list" role="tablist" aria-label="Trạng thái tab">
+                  <span class="tabs-trigger" data-state="active" role="tab" aria-selected="true">Đang chọn</span>
+                  <span class="tabs-trigger" data-state="inactive" role="tab">Mặc định</span>
+                  <span class="tabs-trigger is-hover" data-state="inactive" role="tab">Hover</span>
+                  <span class="tabs-trigger is-focus" data-state="inactive" role="tab">Focus</span>
+                  <span class="tabs-trigger is-disabled" data-state="inactive" role="tab">Vô hiệu</span>
+                </div>
+                <div class="tabs-panel" data-state="active"><span class="cmp-hint">Nội dung tab đang chọn.</span></div>
+              </div>
+              <div class="cmp-sep"></div>
+              <div class="tabs">
+                <div class="tabs-list" role="tablist" aria-label="Tab lỗi">
+                  <span class="tabs-trigger" data-state="inactive" role="tab">Thông tin</span>
+                  <span class="tabs-trigger" data-state="active" role="tab" aria-selected="true">Bảo mật <span class="badge" data-tone="danger">1 lỗi</span></span>
+                  <span class="tabs-trigger" data-state="inactive" role="tab">Nhóm</span>
+                </div>
+                <div class="tabs-panel" data-state="active"><span class="field-error"><svg class="ico"><use href="#i-alert"></use></svg> Mật khẩu hiện tại chưa đúng.</span></div>
+              </div>
+              <div class="tabs">
+                <div class="tabs-list" role="tablist" aria-label="Tab đang tải">
+                  <span class="tabs-trigger" data-state="active" role="tab" aria-selected="true">Lịch sử <span class="cmp-spin" data-size="sm"></span></span>
+                </div>
+                <div class="tabs-panel" data-state="active"><span class="skeleton cmp-sk-line" style="width:100%"></span><span class="skeleton cmp-sk-line" style="width:75%"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Segmented</div><div class="card-title">Chuyển chế độ xem</div></div>
+            <div class="card-content">
+              <div class="cmp-stack">
+                <span class="cmp-spec"><span class="cmp-state">Mặc định</span><span class="segmented"><button data-state="active" type="button">Cây</button><button data-state="inactive" type="button">Danh sách</button><button data-state="inactive" type="button">Lưới</button></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Hover</span><span class="segmented"><button data-state="active" type="button">Cây</button><button class="is-hover" data-state="inactive" type="button">Danh sách</button><button type="button">Lưới</button></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Focus</span><span class="segmented"><button data-state="active" type="button">Cây</button><button class="is-focus" data-state="inactive" type="button">Danh sách</button><button type="button">Lưới</button></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Vô hiệu</span><span class="segmented"><button data-state="active" type="button">Cây</button><button class="is-disabled" data-state="inactive" type="button">Danh sách</button><button type="button">Lưới</button></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Lỗi</span><span class="segmented" style="border-color:var(--destructive)"><button data-state="active" type="button">Cây</button><button data-state="inactive" type="button" style="color:var(--destructive)">Danh sách</button></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang tải</span><span class="segmented"><button data-state="active" type="button">Cây</button><button data-state="inactive" type="button"><span class="cmp-spin" data-size="sm"></span> Lưới</button></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 · Dialog / Sheet / Alert-dialog -------------------------------- -->
+      <section class="cmp-section" id="overlay">
+        <div class="divider-label">8 · Dialog / Sheet / Alert-dialog</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Dialog</div><div class="card-title">Mặc định · có thể đóng</div><p class="card-description">Khung xem trước trên nền mờ, không che trang.</p></div>
+            <div class="card-content">
+              <div class="cmp-stage cmp-dialog-stage" data-dim="true">
+                <div class="dialog" data-open="true" role="dialog" aria-label="Thêm thành viên">
+                  <span class="icon-btn dialog-close" aria-label="Đóng"><svg class="ico"><use href="#i-x"></use></svg></span>
+                  <div class="dialog-header"><div class="dialog-title">Thêm thành viên</div><div class="dialog-description">Điền thông tin cơ bản, có thể sửa sau.</div></div>
+                  <div class="stack">
+                    <label class="field"><span class="field-label">Họ và tên <span class="req">*</span></span><input class="input" type="text" placeholder="Nguyễn Văn An" /></label>
+                    <label class="field"><span class="field-label">Quan hệ với</span><select class="select"><option>Cha / Mẹ</option><option>Con</option><option>Vợ / Chồng</option></select></label>
+                  </div>
+                  <div class="dialog-footer"><button class="btn" data-variant="ghost" type="button">Huỷ</button><button class="btn" data-variant="default" type="button">Thêm vào cây</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Alert-dialog</div><div class="card-title">Xác nhận không hoàn tác</div></div>
+            <div class="card-content">
+              <div class="cmp-stage cmp-dialog-stage" data-dim="true">
+                <div class="dialog" data-open="true" role="alertdialog" aria-label="Xoá vĩnh viễn">
+                  <span class="icon-btn dialog-close" aria-label="Đóng"><svg class="ico"><use href="#i-x"></use></svg></span>
+                  <div class="cmp-row" data-tight="true">
+                    <span class="cmp-alert-icon"><svg class="ico"><use href="#i-alert"></use></svg></span>
+                    <div class="dialog-header"><div class="dialog-title">Xoá vĩnh viễn?</div><div class="dialog-description">Thao tác này không thể hoàn tác.</div></div>
+                  </div>
+                  <div class="confirm-box"><span class="text-sm">Ảnh <strong>Ngày cưới 1998.jpg</strong> và mọi bản sao sẽ bị xoá khỏi thùng rác.</span></div>
+                  <label class="field"><span class="field-label">Gõ <strong>XOÁ</strong> để xác nhận</span><input class="input" type="text" placeholder="XOÁ" /></label>
+                  <div class="dialog-footer"><button class="btn" data-variant="outline" type="button">Giữ lại</button><button class="btn" data-variant="destructive" type="button"><svg class="ico"><use href="#i-trash"></use></svg> Xoá vĩnh viễn</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Dialog · trạng thái</div><div class="card-title">Lỗi và đang tải</div></div>
+            <div class="card-content">
+              <div class="cmp-stage cmp-dialog-stage" data-dim="true">
+                <div class="dialog" data-open="true" data-wide="true" role="dialog" aria-label="Đổi email">
+                  <span class="icon-btn dialog-close" aria-label="Đóng"><svg class="ico"><use href="#i-x"></use></svg></span>
+                  <div class="dialog-header"><div class="dialog-title">Đổi email</div><div class="dialog-description">Cần xác thực lại địa chỉ mới.</div></div>
+                  <div class="banner" data-tone="danger"><svg class="ico"><use href="#i-alert"></use></svg><span><span class="banner-title">Không gửi được mã.</span> Kiểm tra kết nối rồi thử lại.</span></div>
+                  <label class="field"><span class="field-label">Email mới <span class="req">*</span></span><input class="input is-error" type="text" value="an@" aria-invalid="true" /><span class="field-error"><svg class="ico"><use href="#i-alert"></use></svg> Email chưa đúng định dạng.</span></label>
+                  <div class="field-row"><label class="field"><span class="field-label">Mã xác thực</span><input class="input" type="text" placeholder="6 chữ số" disabled /></label><label class="field"><span class="field-label">Mật khẩu</span><div class="skeleton cmp-sk-line" style="width:100%;height:2.5rem"></div></label></div>
+                  <div class="dialog-footer"><button class="btn" data-variant="ghost" type="button" disabled>Huỷ</button><button class="btn" data-variant="default" type="button" aria-busy="true"><span class="cmp-spin" data-size="sm"></span> Đang gửi…</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Sheet</div><div class="card-title">Panel bên phải, footer dính</div></div>
+            <div class="card-content">
+              <div class="cmp-stage cmp-sheet-stage" data-dim="true">
+                <div class="sheet" data-open="true" role="dialog" aria-label="Sửa thành viên">
+                  <div class="sheet-header"><div><div class="sheet-title">Sửa thành viên</div><div class="text-xs muted">Nguyễn Văn An · đời 2</div></div><span class="icon-btn" aria-label="Đóng"><svg class="ico"><use href="#i-x"></use></svg></span></div>
+                  <div class="sheet-body">
+                    <label class="field"><span class="field-label">Họ và tên</span><input class="input is-focus" type="text" value="Nguyễn Văn An" /></label>
+                    <label class="field"><span class="field-label">Năm sinh</span><input class="input is-error" type="text" value="19" aria-invalid="true" /><span class="field-error"><svg class="ico"><use href="#i-alert"></use></svg> Năm sinh gồm 4 chữ số.</span></label>
+                    <label class="checkbox-row"><span class="switch" data-checked="true" aria-hidden="true"></span> Ghim lên đầu cây</label>
+                    <div class="cmp-hint">Đang tải gợi ý cha / mẹ… <span class="cmp-spin" data-size="sm"></span></div>
+                  </div>
+                  <div class="sheet-footer"><button class="btn" data-variant="ghost" type="button">Huỷ</button><button class="btn" data-variant="default" type="button" disabled>Lưu thay đổi</button></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9 · Toast -------------------------------------------------------- -->
+      <section class="cmp-section" id="toast">
+        <div class="divider-label">9 · Thông báo nhanh (Toast)</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Loại</div><div class="card-title">Thành công · lỗi · cảnh báo · tin</div></div>
+            <div class="card-content">
+              <div class="cmp-toast-stage">
+                <div class="toaster">
+                  <div class="toast" data-type="success"><svg class="ico ico-lg"><use href="#i-check-circle"></use></svg><div><div class="toast-title">Đã lưu thay đổi</div><div class="toast-desc">Cây gia phả được cập nhật.</div></div><button class="icon-btn cmp-toast-action" data-size="sm" aria-label="Đóng"><svg class="ico"><use href="#i-x"></use></svg></button></div>
+                  <div class="toast" data-type="error"><svg class="ico ico-lg"><use href="#i-alert"></use></svg><div><div class="toast-title">Không lưu được</div><div class="toast-desc">Mất kết nối. Vui lòng thử lại.</div></div></div>
+                  <div class="toast" data-type="warning"><svg class="ico ico-lg"><use href="#i-info"></use></svg><div><div class="toast-title">Link sắp hết hạn</div><div class="toast-desc">Còn 2 ngày để sử dụng link mời.</div></div></div>
+                  <div class="toast" data-type="info"><svg class="ico ico-lg"><use href="#i-info"></use></svg><div><div class="toast-title">Có 3 thành viên mới</div><div class="toast-desc">Vừa tham gia nhóm hôm nay.</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Trạng thái</div><div class="card-title">Tải, hành động, hover, vô hiệu</div></div>
+            <div class="card-content">
+              <div class="cmp-toast-stage">
+                <div class="toaster">
+                  <div class="toast" data-type="loading"><span class="cmp-spin"></span><div><div class="toast-title">Đang tải ảnh lên…</div><div class="toast-desc">2 / 5 tệp đã xong.</div></div></div>
+                  <div class="toast" data-type="error"><svg class="ico ico-lg"><use href="#i-alert"></use></svg><div><div class="toast-title">Tải lên thất bại</div><div class="toast-desc">Tệp vượt quá 10 MB.</div></div><button class="btn cmp-toast-action" data-variant="outline" data-size="xs" type="button">Thử lại</button></div>
+                  <div class="toast" data-type="success" style="border-color:var(--primary)"><svg class="ico ico-lg"><use href="#i-check-circle"></use></svg><div><div class="toast-title">Hover</div><div class="toast-desc">Viền đậm khi trỏ chuột.</div></div></div>
+                  <div class="toast is-disabled" data-type="info"><svg class="ico ico-lg"><use href="#i-info"></use></svg><div><div class="toast-title">Vô hiệu</div><div class="toast-desc">Không cho tương tác.</div></div></div>
+                </div>
+              </div>
+              <div class="cmp-row" data-tight="true"><span class="cmp-hint">Bấm để hiện toast thật:</span><button class="btn" data-variant="outline" data-size="sm" type="button" data-toast="Toast hoạt động" data-toast-desc="Bản minh hoạ tĩnh, dữ liệu không gửi đi."><svg class="ico"><use href="#i-bell"></use></svg> Thử toast</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 · Tooltip ----------------------------------------------------- -->
+      <section class="cmp-section" id="tooltip">
+        <div class="divider-label">10 · Chú thích (Tooltip)</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Hướng</div><div class="card-title">Trên · dưới · trái · phải</div></div>
+            <div class="card-content">
+              <div class="cmp-grid" data-cols="2">
+                <span class="cmp-spec"><span class="cmp-state">Trên</span><span class="cmp-tip-stage"><span class="cmp-tip" data-side="top"><span class="btn" data-variant="outline" data-size="sm" type="button">Trỏ vào</span><span class="cmp-tip-bubble"><svg class="ico"><use href="#i-info"></use></svg> Xem chi tiết</span></span></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Dưới</span><span class="cmp-tip-stage"><span class="cmp-tip" data-side="bottom"><span class="btn" data-variant="outline" data-size="sm" type="button">Trỏ vào</span><span class="cmp-tip-bubble">Sửa ngay</span></span></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Trái</span><span class="cmp-tip-stage"><span class="cmp-tip" data-side="left"><span class="icon-btn" aria-label="Trợ giúp"><svg class="ico"><use href="#i-help"></use></svg></span><span class="cmp-tip-bubble">Trợ giúp</span></span></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Phải</span><span class="cmp-tip-stage"><span class="cmp-tip" data-side="right"><span class="icon-btn" aria-label="Thêm"><svg class="ico"><use href="#i-plus"></use></svg></span><span class="cmp-tip-bubble">Thêm mới</span></span></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Trạng thái</div><div class="card-title">Lỗi, tải, focus, vô hiệu</div></div>
+            <div class="card-content">
+              <div class="cmp-grid" data-cols="2">
+                <span class="cmp-spec"><span class="cmp-state">Lỗi</span><span class="cmp-tip-stage"><span class="cmp-tip" data-side="top"><span class="btn is-focus" data-variant="outline" data-size="sm" type="button">Focus</span><span class="cmp-tip-bubble" data-tone="error"><svg class="ico"><use href="#i-alert"></use></svg> Bắt buộc</span></span></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang tải</span><span class="cmp-tip-stage"><span class="cmp-tip" data-side="top"><span class="icon-btn" aria-label="Đang tải"><span class="cmp-spin" data-size="sm"></span></span><span class="cmp-tip-bubble" data-tone="loading"><span class="cmp-spin" data-size="sm"></span> Đang kiểm tra…</span></span></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Có phím tắt</span><span class="cmp-tip-stage"><span class="cmp-tip" data-side="bottom"><span class="btn" data-variant="ghost" data-size="sm" type="button">Lưu</span><span class="cmp-tip-bubble">Lưu <span class="kbd">Ctrl</span> <span class="kbd">S</span></span></span></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Vô hiệu</span><span class="cmp-tip-stage"><span class="cmp-tip" data-side="top"><span class="btn is-disabled" data-variant="outline" data-size="sm" type="button">Khoá</span><span class="cmp-tip-bubble" data-tone="loading">Chưa có quyền</span></span></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 · Skeleton ---------------------------------------------------- -->
+      <section class="cmp-section" id="skeleton">
+        <div class="divider-label">11 · Khung tải (Skeleton)</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Dòng &amp; khối</div><div class="card-title">Đang tải nội dung</div></div>
+            <div class="card-content">
+              <div class="cmp-stack">
+                <span class="cmp-spec"><span class="cmp-state">Dòng văn bản</span><span class="cmp-stack" style="gap:8px"><span class="skeleton cmp-sk-line" style="width:100%"></span><span class="skeleton cmp-sk-line" style="width:88%"></span><span class="skeleton cmp-sk-line" style="width:62%"></span></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Hồ sơ</span><span class="cmp-sk-row"><span class="skeleton cmp-sk-avatar"></span><span class="cmp-stack" style="flex:1;gap:8px"><span class="skeleton cmp-sk-line" style="width:45%"></span><span class="skeleton cmp-sk-line" style="width:70%"></span></span></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Ảnh / thumbnail</span><span class="skeleton" style="width:100%;height:7rem;border-radius:var(--radius-lg)"></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Nút</span><span class="skeleton" style="width:7rem;height:2.25rem;border-radius:var(--radius-md)"></span></span>
+              </div>
+            </div>
+          </div>
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Thanh tiến độ</div><div class="card-title">Phản hồi khi chờ</div></div>
+            <div class="card-content">
+              <div class="cmp-stack">
+                <span class="cmp-spec"><span class="cmp-state">Đang tải 65%</span><div class="progress"><div style="width:65%"></div></div></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang tải · không xác định</span><div class="banner" data-tone="loading"><span class="cmp-spin" data-size="sm"></span><span>Đang đồng bộ cây gia phả…</span></div></span>
+                <span class="cmp-spec"><span class="cmp-state">Lỗi tải</span><div class="banner" data-tone="error"><svg class="ico"><use href="#i-alert"></use></svg><span><span class="banner-title">Không tải được dữ liệu.</span> Kiểm tra kết nối rồi thử lại.</span><span class="cmp-banner-actions"><button class="btn" data-variant="outline" data-size="xs" type="button"><svg class="ico"><use href="#i-refresh"></use></svg> Thử lại</button></span></div></span>
+                <span class="cmp-spec"><span class="cmp-state">Tải xong</span><div class="banner"><svg class="ico"><use href="#i-check-circle"></use></svg><span><span class="banner-title">Đồng bộ xong.</span> 12 thành viên, 4 thế hệ.</span></div></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 · Empty state ------------------------------------------------- -->
+      <section class="cmp-section" id="empty">
+        <div class="divider-label">12 · Trạng thái rỗng &amp; lỗi</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Rỗng</div><div class="card-title">Chưa có dữ liệu</div></div>
+            <div class="card-content">
+              <div class="cmp-empty-box">
+                <div class="empty"><span class="empty-icon"><svg class="ico"><use href="#i-users"></use></svg></span><span class="empty-title">Chưa có thành viên</span><span class="cmp-hint">Thêm người đầu tiên để bắt đầu vẽ cây.</span><button class="btn" data-variant="default" data-size="sm" type="button"><svg class="ico"><use href="#i-user-plus"></use></svg> Thêm thành viên</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Tìm kiếm &amp; lỗi</div><div class="card-title">Không có kết quả / tải lỗi</div></div>
+            <div class="card-content">
+              <div class="cmp-empty-box">
+                <div class="empty"><span class="empty-icon"><svg class="ico"><use href="#i-search"></use></svg></span><span class="empty-title">Không tìm thấy kết quả</span><span class="cmp-hint">Thử đổi từ khoá hoặc xoá bộ lọc.</span><button class="btn" data-variant="outline" data-size="sm" type="button"><svg class="ico"><use href="#i-x"></use></svg> Xoá bộ lọc</button></div>
+              </div>
+              <div class="cmp-empty-box">
+                <div class="empty" data-tone="error"><span class="empty-icon"><svg class="ico"><use href="#i-alert"></use></svg></span><span class="empty-title">Không tải được danh sách</span><span class="cmp-hint">Máy chủ tạm thời không phản hồi.</span><button class="btn" data-variant="outline" data-size="sm" type="button"><svg class="ico"><use href="#i-refresh"></use></svg> Thử lại</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13 · Pagination -------------------------------------------------- -->
+      <section class="cmp-section" id="pagination">
+        <div class="divider-label">13 · Phân trang</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Dãy trang</div><div class="card-title">Mặc định, chọn, hover, focus</div></div>
+            <div class="card-content">
+              <div class="cmp-stack">
+                <span class="cmp-spec"><span class="cmp-state">Mặc định</span><span class="cmp-pages"><span class="cmp-page" aria-label="Trang trước"><svg class="ico"><use href="#i-chevron-left"></use></svg></span><span class="cmp-page" data-state="active">1</span><span class="cmp-page">2</span><span class="cmp-page">3</span><span class="cmp-page-ellipsis">…</span><span class="cmp-page">12</span><span class="cmp-page" aria-label="Trang sau"><svg class="ico"><use href="#i-chevron-right"></use></svg></span></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Hover</span><span class="cmp-pages"><span class="cmp-page is-hover">1</span><span class="cmp-page is-hover">2</span><span class="cmp-page" data-state="active">3</span><span class="cmp-page is-hover">4</span></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Focus</span><span class="cmp-pages"><span class="cmp-page">1</span><span class="cmp-page is-focus">2</span><span class="cmp-page" data-state="active">3</span><span class="cmp-page">4</span></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang chọn</span><span class="cmp-pages"><span class="cmp-page">3</span><span class="cmp-page" data-state="active">4</span><span class="cmp-page">5</span></span><span class="cmp-hint">Trang 4 / 12 · 12 thành viên</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Giới hạn</div><div class="card-title">Đầu/cuối, lỗi, tải, vô hiệu</div></div>
+            <div class="card-content">
+              <div class="cmp-stack">
+                <span class="cmp-spec"><span class="cmp-state">Ở trang đầu</span><span class="cmp-pages"><span class="cmp-page is-disabled" aria-label="Trang trước"><svg class="ico"><use href="#i-chevron-left"></use></svg></span><span class="cmp-page" data-state="active">1</span><span class="cmp-page">2</span><span class="cmp-page" aria-label="Trang sau"><svg class="ico"><use href="#i-chevron-right"></use></svg></span></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Vô hiệu hoàn toàn</span><span class="cmp-pages is-disabled"><span class="cmp-page">1</span><span class="cmp-page" data-state="active">2</span><span class="cmp-page">3</span></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Lỗi tải trang</span><span class="cmp-pages"><span class="cmp-page is-error">1</span><span class="cmp-page is-error">2</span><span class="cmp-page is-error"><svg class="ico"><use href="#i-alert"></use></svg></span></span><span class="field-error"><svg class="ico"><use href="#i-alert"></use></svg> Không tải được trang 3.</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang tải</span><span class="cmp-pages"><span class="cmp-page">1</span><span class="cmp-page" data-state="active">2</span><span class="cmp-page"><span class="cmp-spin" data-size="sm"></span></span><span class="cmp-page-ellipsis">…</span></span><span class="cmp-hint">Đang lấy thêm thành viên…</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14 · Breadcrumb -------------------------------------------------- -->
+      <section class="cmp-section" id="crumb">
+        <div class="divider-label">14 · Breadcrumb</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Dẫn đường</div><div class="card-title">Đầy đủ, rút gọn, lỗi</div></div>
+            <div class="card-content">
+              <div class="cmp-stack">
+                <span class="cmp-spec"><span class="cmp-state">Đầy đủ</span><nav class="crumbs" aria-label="Đường dẫn"><span>Nhà họ Nguyễn – Trần</span><svg class="ico"><use href="#i-chevron-right"></use></svg><span>Ảnh &amp; album</span><svg class="ico"><use href="#i-chevron-right"></use></svg><strong>Đám cưới 1998</strong></nav></span>
+                <span class="cmp-spec"><span class="cmp-state">Rút gọn</span><nav class="crumbs" aria-label="Đường dẫn rút gọn"><span>Gia phả</span><svg class="ico"><use href="#i-chevron-right"></use></svg><span>…</span><svg class="ico"><use href="#i-chevron-right"></use></svg><strong>Sửa thành viên</strong></nav></span>
+                <span class="cmp-spec"><span class="cmp-state">Có icon</span><nav class="crumbs" aria-label="Đường dẫn có icon"><svg class="ico"><use href="#i-home"></use></svg><span>Trang chủ</span><svg class="ico"><use href="#i-chevron-right"></use></svg><strong>Hồ sơ cá nhân</strong></nav></span>
+                <span class="cmp-spec"><span class="cmp-state">Lỗi / không tồn tại</span><nav class="crumbs" aria-label="Đường dẫn lỗi"><span>Gia phả</span><svg class="ico"><use href="#i-chevron-right"></use></svg><strong style="color:var(--destructive)">Không tìm thấy trang</strong></nav></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang tải</span><nav class="crumbs" aria-label="Đang tải"><span class="skeleton cmp-sk-line" style="width:8rem"></span><svg class="ico"><use href="#i-chevron-right"></use></svg><span class="skeleton cmp-sk-line" style="width:5rem"></span></nav></span>
+                <span class="cmp-spec"><span class="cmp-state">Mobile · quay lại</span><button class="btn" data-variant="link" type="button"><svg class="ico"><use href="#i-arrow-left"></use></svg> Quay lại album</button></span>
+              </div>
+            </div>
+          </div>
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Trạng thái liên kết</div><div class="card-title">Mặc định, hover, focus, vô hiệu</div></div>
+            <div class="card-content">
+              <div class="cmp-stack">
+                <span class="cmp-spec"><span class="cmp-state">Mặc định</span><nav class="crumbs"><a href="#crumb">Gia phả</a><svg class="ico"><use href="#i-chevron-right"></use></svg><strong>Sự kiện</strong></nav></span>
+                <span class="cmp-spec"><span class="cmp-state">Hover</span><nav class="crumbs"><a href="#crumb" style="color:var(--primary);text-decoration:underline;text-underline-offset:3px">Gia phả</a><svg class="ico"><use href="#i-chevron-right"></use></svg><strong>Sự kiện</strong></nav></span>
+                <span class="cmp-spec"><span class="cmp-state">Focus</span><nav class="crumbs"><a href="#crumb" class="is-focus" style="box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 30%,transparent);border-radius:var(--radius-sm)">Gia phả</a><svg class="ico"><use href="#i-chevron-right"></use></svg><strong>Sự kiện</strong></nav></span>
+                <span class="cmp-spec"><span class="cmp-state">Vô hiệu</span><nav class="crumbs is-disabled"><span>Gia phả</span><svg class="ico"><use href="#i-chevron-right"></use></svg><strong>Sự kiện</strong></nav></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15 · Sidebar / Topbar -------------------------------------------- -->
+      <section class="cmp-section" id="shell">
+        <div class="divider-label">15 · Sidebar / Topbar</div>
+        <div class="cmp-grid">
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Khung ứng dụng</div><div class="card-title">Topbar + sidebar + vùng nội dung</div><p class="card-description">Dưới 640px sidebar ẩn, chuyển sang điều hướng đáy.</p></div>
+            <div class="card-content">
+              <div class="cmp-shell">
+                <header class="wf-topbar">
+                  <div class="wf-topbar-brand"><span class="icon-btn" aria-label="Mở thanh điều hướng"><svg class="ico"><use href="#i-menu"></use></svg></span><span class="wf-brand-mark"><svg class="ico"><use href="#i-tree"></use></svg></span><span class="wf-brand-name">Gia phả</span></div>
+                  <span class="sep-v"></span>
+                  <div class="crumbs"><span>Nhà họ Nguyễn – Trần</span><svg class="ico"><use href="#i-chevron-right"></use></svg><strong>Cây gia phả</strong></div>
+                  <div class="ml-auto flex items-center gap-2">
+                    <button class="icon-btn" data-theme-toggle aria-label="Đổi giao diện sáng/tối"><svg class="ico"><use href="#i-sun"></use></svg></button>
+                    <span class="icon-btn" aria-label="Thông báo"><svg class="ico"><use href="#i-bell"></use></svg><span class="wf-notif-dot"></span></span>
+                    <span class="wf-avatar-btn"><span class="avatar" data-size="sm" data-color="1">A</span></span>
+                  </div>
+                </header>
+                <div class="cmp-shell-body">
+                  <aside class="wf-sidebar">
+                    <div class="wf-group-switch"><span class="avatar" data-shape="square" data-color="1">N</span><div class="min-w-0 flex-1"><div class="text-sm font-semibold truncate">Nhà họ Nguyễn – Trần</div><div class="text-xs muted">12 thành viên</div><div class="text-xs muted">4 thế hệ</div></div><svg class="ico"><use href="#i-chevron-down"></use></svg></div>
+                    <nav class="flex-1">
+                      <div class="wf-sidebar-group"><div class="wf-sidebar-label">Gia phả</div><a class="wf-nav-item" data-active="true" href="#shell"><svg class="ico"><use href="#i-tree"></use></svg> Cây gia phả <span class="nav-count">12</span></a><a class="wf-nav-item" href="#shell"><svg class="ico"><use href="#i-users"></use></svg> Thành viên &amp; quan hệ</a></div>
+                      <div class="wf-sidebar-group"><div class="wf-sidebar-label">Kho lưu trữ</div><a class="wf-nav-item" href="#shell"><svg class="ico"><use href="#i-images"></use></svg> Ảnh &amp; album <span class="nav-count">3</span></a><a class="wf-nav-item" href="#shell"><svg class="ico"><use href="#i-calendar"></use></svg> Sự kiện</a><a class="wf-nav-item" href="#shell"><svg class="ico"><use href="#i-trash"></use></svg> Thùng rác</a></div>
+                      <div class="wf-sidebar-group"><div class="wf-sidebar-label">Quản trị</div><a class="wf-nav-item" href="#shell"><svg class="ico"><use href="#i-clock"></use></svg> Lịch sử thay đổi</a><a class="wf-nav-item" href="#shell"><svg class="ico"><use href="#i-share"></use></svg> Chia sẻ &amp; link mời</a></div>
+                    </nav>
+                    <div class="wf-sidebar-foot"><a class="wf-nav-item" href="index.html"><svg class="ico"><use href="#i-grid"></use></svg> Danh mục wireframe</a></div>
+                  </aside>
+                  <div class="cmp-shell-main">
+                    <div class="crumbs"><span>Gia phả</span><svg class="ico"><use href="#i-chevron-right"></use></svg><strong>Cây gia phả</strong></div>
+                    <div class="page-head"><div class="page-head-copy"><div class="eyebrow">Không gian nhóm</div><div class="page-title">Cây gia phả</div></div><button class="btn" data-variant="default" data-size="sm" type="button"><svg class="ico"><use href="#i-user-plus"></use></svg> Thêm thành viên</button></div>
+                    <div class="stat-grid"><div class="stat"><span class="stat-icon"><svg class="ico"><use href="#i-users"></use></svg></span><span><div class="stat-value">12</div><div class="stat-label">Thành viên</div></span></div><div class="stat"><span class="stat-icon" data-tone="tertiary"><svg class="ico"><use href="#i-layers"></use></svg></span><span><div class="stat-value">4</div><div class="stat-label">Thế hệ</div></span></div></div>
+                    <div class="banner"><svg class="ico"><use href="#i-info"></use></svg><span>Bấm vào một node để xem thông tin chi tiết.</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Mục điều hướng</div><div class="card-title">Trạng thái nav item</div></div>
+            <div class="card-content">
+              <div class="cmp-nav-list">
+                <span class="cmp-spec"><span class="cmp-state">Đang chọn</span><a class="wf-nav-item" data-active="true" href="#shell"><svg class="ico"><use href="#i-tree"></use></svg> Cây gia phả</a></span>
+                <span class="cmp-spec"><span class="cmp-state">Mặc định</span><a class="wf-nav-item" href="#shell"><svg class="ico"><use href="#i-images"></use></svg> Ảnh &amp; album</a></span>
+                <span class="cmp-spec"><span class="cmp-state">Hover</span><a class="wf-nav-item" href="#shell" style="background:var(--surface-container);color:var(--foreground)"><svg class="ico"><use href="#i-calendar"></use></svg> Sự kiện</a></span>
+                <span class="cmp-spec"><span class="cmp-state">Focus</span><a class="wf-nav-item is-focus" href="#shell"><svg class="ico"><use href="#i-clock"></use></svg> Lịch sử thay đổi</a></span>
+                <span class="cmp-spec"><span class="cmp-state">Lỗi</span><a class="wf-nav-item is-error" href="#shell"><svg class="ico"><use href="#i-alert"></use></svg> Đồng bộ lỗi</a></span>
+                <span class="cmp-spec"><span class="cmp-state">Vô hiệu</span><a class="wf-nav-item is-disabled" href="#shell"><svg class="ico"><use href="#i-shield"></use></svg> Quản trị</a></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang tải</span><a class="wf-nav-item" href="#shell"><span class="cmp-spin" data-size="sm"></span> Đang tải nhóm…</a></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 16 · Table ------------------------------------------------------- -->
+      <section class="cmp-section" id="table">
+        <div class="divider-label">16 · Bảng dữ liệu (hàng)</div>
+        <div class="cmp-grid">
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Hàng</div><div class="card-title">Mọi trạng thái của một dòng</div><p class="card-description">Bảng tự cuộn ngang trong khung riêng trên màn nhỏ.</p></div>
+            <div class="card-content">
+              <div class="table-wrap">
+                <table class="table">
+                  <thead><tr><th>Trạng thái</th><th>Thành viên</th><th>Vai trò</th><th>Cập nhật</th><th class="text-right">Thao tác</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="badge" data-tone="muted">Mặc định</span></td><td><div class="cell-strong">Nguyễn Văn An</div><div class="cell-sub">an@example.com</div></td><td><span class="badge" data-tone="primary">Chủ nhóm</span></td><td class="cell-sub">30/11/2026</td><td><div class="table-actions"><span class="icon-btn" data-size="sm" aria-label="Sửa"><svg class="ico"><use href="#i-edit"></use></svg></span><span class="icon-btn" data-size="sm" aria-label="Xoá"><svg class="ico"><use href="#i-trash"></use></svg></span></div></td></tr>
+                    <tr class="is-hover"><td><span class="badge" data-tone="primary">Hover</span></td><td><div class="cell-strong">Trần Thị Lan</div><div class="cell-sub">lan@example.com</div></td><td><span class="badge" data-tone="tertiary">Biên tập</span></td><td class="cell-sub">29/11/2026</td><td><div class="table-actions"><span class="icon-btn" data-size="sm" aria-label="Sửa"><svg class="ico"><use href="#i-edit"></use></svg></span></div></td></tr>
+                    <tr class="is-selected"><td><span class="badge" data-tone="success">Đã chọn</span></td><td><div class="cell-strong">Nguyễn Văn Bình</div><div class="cell-sub">binh@example.com</div></td><td><span class="badge">Người xem</span></td><td class="cell-sub">28/11/2026</td><td><div class="table-actions"><span class="icon-btn" data-size="sm" aria-label="Bỏ chọn"><svg class="ico"><use href="#i-check"></use></svg></span></div></td></tr>
+                    <tr class="is-error"><td><span class="badge" data-tone="danger">Lỗi</span></td><td><div class="cell-strong">Lê Văn Cường</div><div class="cell-sub" style="color:var(--destructive)">Email chưa xác thực</div></td><td><span class="badge" data-tone="danger">Chờ duyệt</span></td><td class="cell-sub">27/11/2026</td><td><div class="table-actions"><button class="btn" data-variant="outline" data-size="xs" type="button">Gửi lại</button></div></td></tr>
+                    <tr class="is-disabled"><td><span class="badge">Vô hiệu</span></td><td><div class="cell-strong">Phạm Thị Dung</div><div class="cell-sub">Đã rời nhóm</div></td><td><span class="badge">Khách</span></td><td class="cell-sub">01/10/2026</td><td><div class="table-actions"><span class="icon-btn" data-size="sm" aria-label="Khoá"><svg class="ico"><use href="#i-lock"></use></svg></span></div></td></tr>
+                    <tr><td><span class="badge" data-tone="success">Đang tải</span></td><td><div class="skeleton cmp-sk-line" style="width:9rem"></div></td><td><div class="skeleton cmp-sk-line" style="width:5rem"></div></td><td><div class="skeleton cmp-sk-line" style="width:6rem"></div></td><td><div class="skeleton" style="width:4rem;height:2rem;margin-left:auto"></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="cmp-row" data-tight="true"><span class="cmp-hint">Hiện 6 / 12 thành viên</span><span class="ml-auto"></span><span class="cmp-pages"><span class="cmp-page is-disabled"><svg class="ico"><use href="#i-chevron-left"></use></svg></span><span class="cmp-page" data-state="active">1</span><span class="cmp-page">2</span><span class="cmp-page"><svg class="ico"><use href="#i-chevron-right"></use></svg></span></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 17 · Banner ------------------------------------------------------ -->
+      <section class="cmp-section" id="banner">
+        <div class="divider-label">17 · Banner / Alert</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Tone</div><div class="card-title">Thông tin · cảnh báo · nguy hiểm</div></div>
+            <div class="card-content">
+              <div class="cmp-stack">
+                <div class="banner"><svg class="ico"><use href="#i-info"></use></svg><span><span class="banner-title">Mẹo:</span> Bấm vào node trên cây để sửa thông tin.</span></div>
+                <div class="banner" data-tone="warn"><svg class="ico"><use href="#i-alert"></use></svg><span><span class="banner-title">Link mời sắp hết hạn.</span> Còn 2 ngày, hãy gia hạn trước khi chia sẻ tiếp.</span></div>
+                <div class="banner" data-tone="danger"><svg class="ico"><use href="#i-alert"></use></svg><span><span class="banner-title">Không thể hoàn tác.</span> Ảnh đã xoá vĩnh viễn khỏi thùng rác.</span></div>
+                <div class="banner" data-tone="neutral"><svg class="ico"><use href="#i-clock"></use></svg><span><span class="banner-title">Chế độ chỉ đọc.</span> Bạn đang xem qua link chia sẻ.</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Trạng thái</div><div class="card-title">Hành động, đóng, hover, tải, vô hiệu</div></div>
+            <div class="card-content">
+              <div class="cmp-stack">
+                <div class="banner"><svg class="ico"><use href="#i-info"></use></svg><span>Có bản cập nhật mới cho cây gia phả.</span><span class="cmp-banner-actions"><button class="btn" data-variant="outline" data-size="xs" type="button">Xem</button><span class="icon-btn" data-size="sm" aria-label="Đóng"><svg class="ico"><use href="#i-x"></use></svg></span></span></div>
+                <div class="banner" style="border-color:var(--primary)"><svg class="ico"><use href="#i-info"></use></svg><span><span class="banner-title">Hover.</span> Viền đậm khi trỏ chuột.</span></div>
+                <div class="banner is-focus" style="box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 30%,transparent)"><svg class="ico"><use href="#i-info"></use></svg><span><span class="banner-title">Focus.</span> Vòng focus từ --ring.</span></div>
+                <div class="banner" data-tone="loading"><span class="cmp-spin" data-size="sm"></span><span>Đang đồng bộ thay đổi…</span><span class="cmp-banner-actions"><div class="progress" style="width:5rem"><div style="width:70%"></div></div></span></div>
+                <div class="banner" data-tone="error"><svg class="ico"><use href="#i-alert"></use></svg><span><span class="banner-title">Lỗi:</span> Không lưu được thay đổi.</span><span class="cmp-banner-actions"><button class="btn" data-variant="outline" data-size="xs" type="button"><svg class="ico"><use href="#i-refresh"></use></svg> Thử lại</button></span></div>
+                <div class="banner is-disabled"><svg class="ico"><use href="#i-info"></use></svg><span><span class="banner-title">Vô hiệu.</span> Không cho tương tác.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 18 · Chip / Tag -------------------------------------------------- -->
+      <section class="cmp-section" id="chip">
+        <div class="divider-label">18 · Chip / Tag</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Kiểu</div><div class="card-title">Chip, tag, badge, phím tắt</div></div>
+            <div class="card-content">
+              <div class="cmp-row" data-tight="true">
+                <span class="cmp-spec"><span class="cmp-state">Mặc định</span><span class="chip">Đời 3</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang chọn</span><span class="chip" data-active="true">Tất cả</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Bộ lọc</span><span class="btn-group" data-tight="true"><span class="chip" data-active="true">Tất cả</span><span class="chip">Ảnh</span><span class="chip">Sự kiện</span><span class="chip">Thành viên</span></span></span>
+              </div>
+              <div class="cmp-sep"></div>
+              <div class="cmp-row" data-tight="true">
+                <span class="cmp-spec"><span class="cmp-state">Có thể gỡ</span><span class="chip">Hà Nội <span class="cmp-chip-x" aria-label="Gỡ"><svg class="ico"><use href="#i-x"></use></svg></span></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Có icon</span><span class="chip"><svg class="ico"><use href="#i-tag"></use></svg> Gia đình</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Tag gạch đứt</span><span class="wf-tag">Bản tĩnh</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Badge</span><span class="badge" data-tone="success">Đã duyệt</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Phím tắt</span><span class="kbd">Esc</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Trạng thái</div><div class="card-title">Hover, focus, lỗi, tải, vô hiệu</div></div>
+            <div class="card-content">
+              <div class="cmp-row" data-tight="true">
+                <span class="cmp-spec"><span class="cmp-state">Hover</span><span class="chip is-hover">Ảnh</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Focus</span><span class="chip is-focus">Sự kiện</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Lỗi</span><span class="chip is-error">Bộ lọc sai</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Vô hiệu</span><span class="chip is-disabled">Đã khoá</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang tải</span><span class="skeleton" style="width:4.5rem;height:1.5rem;border-radius:999px"></span></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang tải chip</span><span class="chip"><span class="cmp-spin" data-size="sm"></span> Đang lọc…</span></span>
+                <span class="cmp-spec"><span class="cmp-state">Đang chọn · focus</span><span class="chip is-focus" data-active="true" style="box-shadow:0 0 0 3px color-mix(in srgb,var(--ring) 30%,transparent)">Tất cả</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nền tảng --------------------------------------------------------- -->
+      <section class="cmp-section" id="nen-tang">
+        <div class="divider-label">19 · Nền tảng</div>
+        <div class="cmp-grid" data-cols="2">
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Token</div><div class="card-title">Bảng màu (4 mã gốc)</div></div>
+            <div class="card-content">
+              <div class="token-row"><span class="token-swatch" style="background:var(--brand-primary)"></span><span class="token-name">--brand-primary</span><span class="token-value">#1a991a</span></div>
+              <div class="token-row"><span class="token-swatch" style="background:var(--brand-secondary)"></span><span class="token-name">--brand-secondary</span><span class="token-value">#7a9972</span></div>
+              <div class="token-row"><span class="token-swatch" style="background:var(--brand-surface)"></span><span class="token-name">--brand-surface</span><span class="token-value">#f5fbf2</span></div>
+              <div class="token-row"><span class="token-swatch" style="background:var(--brand-warm)"></span><span class="token-name">--brand-warm</span><span class="token-value">#f6edd9</span></div>
+              <div class="token-row"><span class="token-swatch" style="background:var(--primary)"></span><span class="token-name">--primary</span><span class="token-value">= --brand-primary</span></div>
+              <div class="token-row"><span class="token-swatch" style="background:var(--tertiary-container)"></span><span class="token-name">--tertiary-container</span><span class="token-value">= --brand-warm</span></div>
+              <div class="token-row"><span class="token-swatch" style="background:var(--surface-container)"></span><span class="token-name">--surface-container</span><span class="token-value">color-mix()</span></div>
+              <div class="token-row"><span class="token-swatch" style="background:var(--error)"></span><span class="token-name">--error</span><span class="token-value">#ba1a1a</span></div>
+            </div>
+          </div>
+          <div class="card cmp-card">
+            <div class="card-header"><div class="cmp-sub">Đối chiếu</div><div class="card-title">Mirror component new-york</div><p class="card-description">Mỗi lớp trong <code>ui.css</code> ánh xạ một component trong app.</p></div>
+            <div class="card-content">
+              <div class="cmp-stack">
+                <div class="token-row"><span class="token-name">.btn</span><span class="token-value">button.tsx</span></div>
+                <div class="token-row"><span class="token-name">.field / .input / .select</span><span class="token-value">field, input, select</span></div>
+                <div class="token-row"><span class="token-name">.card / .table / .tabs</span><span class="token-value">card, table, tabs</span></div>
+                <div class="token-row"><span class="token-name">.dialog / .sheet / .toast</span><span class="token-value">dialog, sheet, sonner</span></div>
+                <div class="token-row"><span class="token-name">.badge / .banner / .skeleton</span><span class="token-value">badge, alert, skeleton</span></div>
+                <div class="token-row"><span class="token-name">.wf-topbar / .wf-sidebar</span><span class="token-value">layout nhóm</span></div>
+              </div>
+              <div class="cmp-sep"></div>
+              <div class="cmp-row" data-tight="true">
+                <a class="btn" data-variant="outline" data-size="sm" href="README.md">Ghi chú</a>
+                <a class="btn" data-variant="outline" data-size="sm" href="index.html">Danh mục 16 màn hình</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="cat-footer">
+        <p>Gia phả · Thư viện component dùng chung · HTML tĩnh, mở trực tiếp bằng <code>file://</code>.</p>
+        <p class="mt-2">Bộ 4 mã màu mới, các token còn lại suy ra bằng <code>color-mix()</code>.</p>
+      </footer>
+    </main>
+
+    <script src="assets/ui.js"></script>
+  </body>
+</html>

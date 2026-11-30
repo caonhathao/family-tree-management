@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tham gia nhóm — Gia phả</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+  </head>
+  <body data-shell="none">
+    <div class="center-screen">
+      <div style="width: 100%; max-width: 34rem; display: flex; flex-direction: column; gap: 14px">
+        <div class="flex items-center justify-between gap-2">
+          <a class="wf-corner" href="landing.html"><svg class="ico"><use href="#i-arrow-left"></use></svg> Về trang chủ</a>
+          <div class="flex items-center gap-2">
+            <button class="icon-btn" data-theme-toggle aria-label="Đổi giao diện sáng/tối"><svg class="ico"><use href="#i-sun"></use></svg></button>
+            <a class="wf-corner" href="index.html"><svg class="ico"><use href="#i-grid"></use></svg> Danh mục</a>
+          </div>
+        </div>
+
+        <div class="card" data-pad="lg">
+          <div class="card-header">
+            <span class="eyebrow">Lời mời vào nhóm</span>
+            <div class="flex items-center gap-3 mt-2">
+              <span class="avatar" data-size="lg" data-color="1">A</span>
+              <div class="min-w-0">
+                <div class="card-title" data-size="lg">Nguyễn Văn An mời bạn vào nhóm</div>
+                <p class="card-description">Nhà họ Nguyễn – Trần · 12 thành viên · 4 thế hệ</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-content">
+            <div class="table-wrap">
+              <table class="table">
+                <tbody>
+                  <tr>
+                    <td class="muted" style="width: 40%">Vai trò khi vào</td>
+                    <td><span class="badge" data-tone="primary"><svg class="ico"><use href="#i-eye"></use></svg> Người xem</span></td>
+                  </tr>
+                  <tr>
+                    <td class="muted">Link hết hạn</td>
+                    <td class="cell-strong">02/12/2026</td>
+                  </tr>
+                  <tr>
+                    <td class="muted">Link này</td>
+                    <td>Dùng chung cho nhiều người</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="text-base font-semibold">Bạn có muốn tham gia nhóm này không?</div>
+
+            <form data-wireframe-form data-goto="auth-login.html?token=inv_9c41f2">
+              <button class="btn w-full" data-variant="default" data-size="lg" type="submit">
+                <svg class="ico"><use href="#i-lock"></use></svg> Đăng nhập và tham gia
+              </button>
+            </form>
+            <div class="auth-foot">
+              Chưa có tài khoản?
+              <a class="btn" data-variant="link" href="auth-register.html?token=inv_9c41f2">Đăng ký và tham gia</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-center text-xs muted">
+          Không phải lời mời của bạn? <a class="btn" data-variant="link" href="invite-expired.html">Xem khi link không còn hiệu lực</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="assets/ui.js"></script>
+  </body>
+</html>

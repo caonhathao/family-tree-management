@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ảnh &amp; album — Gia phả</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+  </head>
+  <body data-shell="app" data-screen="albums" data-title="Ảnh &amp; album" data-role="owner">
+    <div id="wf-main-content" class="wf-page">
+      <div class="page-head">
+        <div class="page-head-copy">
+          <span class="eyebrow">Kho lưu trữ · Nhà họ Nguyễn – Trần</span>
+          <h1 class="page-title">Ảnh &amp; album</h1>
+        </div>
+        <div class="page-actions">
+          <button class="btn" data-variant="outline" data-size="sm" data-toast="Chọn ảnh để tải lên" data-perm="media.upload"><svg class="ico"><use href="#i-upload"></use></svg> Tải ảnh lên</button>
+          <button class="btn" data-variant="default" data-size="sm" data-dialog-open="dlg-album"><svg class="ico"><use href="#i-plus"></use></svg> Tạo album</button>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat"><span class="stat-icon"><svg class="ico"><use href="#i-folder"></use></svg></span><div><div class="stat-value">3</div><div class="stat-label">Album</div></div></div>
+        <div class="stat"><span class="stat-icon" data-tone="tertiary"><svg class="ico"><use href="#i-images"></use></svg></span><div><div class="stat-value">48</div><div class="stat-label">Ảnh</div></div></div>
+        <div class="stat"><span class="stat-icon" data-tone="muted"><svg class="ico"><use href="#i-eye-off"></use></svg></span><div><div class="stat-value">2</div><div class="stat-label">Đang ẩn</div></div></div>
+        <div class="stat"><span class="stat-icon" data-tone="muted"><svg class="ico"><use href="#i-user"></use></svg></span><div><div class="stat-value">4</div><div class="stat-label">Người đóng góp</div></div></div>
+      </div>
+
+      <div class="card" data-tabs data-tab-default="albums">
+        <div class="card-head-row">
+          <div class="tabs-list">
+            <button class="tabs-trigger" data-tab="albums">Album</button>
+            <button class="tabs-trigger" data-tab="photos">Tất cả ảnh</button>
+            <button class="tabs-trigger" data-tab="hidden">Đã ẩn · 2</button>
+          </div>
+          <div class="input-icon" style="width: min(16rem, 100%)"><svg class="ico"><use href="#i-search"></use></svg><input class="input" type="search" placeholder="Tìm ảnh theo tên…" /></div>
+        </div>
+
+        <!-- Album -->
+        <div class="tabs-panel" data-panel="albums">
+          <div class="grid-3">
+            <div class="card album-card">
+              <div class="album-cover"><div class="thumb" data-tone="2"><svg class="ico"><use href="#i-image"></use></svg></div><div class="thumb"><svg class="ico"><use href="#i-image"></use></svg></div><div class="thumb" data-tone="3"><svg class="ico"><use href="#i-image"></use></svg></div></div>
+              <div class="album-meta">
+                <div class="card-head-row"><span class="font-semibold text-sm">Giỗ ông 2025</span><span class="badge" data-tone="muted">18 ảnh</span></div>
+                <span class="text-xs muted">Của bạn · tạo 12/11/2026</span>
+                <div class="flex gap-2 flex-wrap mt-2"><button class="btn" data-variant="outline" data-size="xs" data-toast="Mở album Giỗ ông 2025"><svg class="ico"><use href="#i-eye"></use></svg> Mở</button><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Tuỳ chọn album" aria-label="Tuỳ chọn"><svg class="ico"><use href="#i-more"></use></svg></button></div>
+              </div>
+            </div>
+            <div class="card album-card">
+              <div class="album-cover"><div class="thumb" data-tone="4"><svg class="ico"><use href="#i-image"></use></svg></div><div class="thumb" data-tone="2"><svg class="ico"><use href="#i-image"></use></svg></div><div class="thumb"><svg class="ico"><use href="#i-image"></use></svg></div></div>
+              <div class="album-meta">
+                <div class="card-head-row"><span class="font-semibold text-sm">Tết Nguyên Đán 2024</span><span class="badge" data-tone="muted">21 ảnh</span></div>
+                <span class="text-xs muted">Của Lê Thị Hoa · tạo 02/02/2024</span>
+                <div class="flex gap-2 flex-wrap mt-2"><button class="btn" data-variant="outline" data-size="xs" data-toast="Mở album Tết 2024"><svg class="ico"><use href="#i-eye"></use></svg> Mở</button></div>
+              </div>
+            </div>
+            <div class="card album-card">
+              <div class="album-cover"><div class="thumb" data-tone="3"><svg class="ico"><use href="#i-image"></use></svg></div><div class="thumb"><svg class="ico"><use href="#i-image"></use></svg></div><div class="thumb" data-tone="2"><svg class="ico"><use href="#i-image"></use></svg></div></div>
+              <div class="album-meta">
+                <div class="card-head-row"><span class="font-semibold text-sm">Ảnh gia đình 2010</span><span class="badge" data-tone="muted">9 ảnh</span></div>
+                <span class="text-xs muted">Của Phạm Thu Thuỷ · tạo 08/2010</span>
+                <div class="flex gap-2 flex-wrap mt-2"><button class="btn" data-variant="outline" data-size="xs" data-toast="Mở album Ảnh gia đình 2010"><svg class="ico"><use href="#i-eye"></use></svg> Mở</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider-label">Thêm ảnh nhanh</div>
+          <div class="dropzone">
+            <svg class="ico"><use href="#i-image-plus"></use></svg>
+            <div class="text-sm font-medium">Kéo thả ảnh vào đây</div>
+            <div class="text-xs">JPG / WEBP · tối đa 2 MB</div>
+            <button class="btn mt-2" data-variant="outline" data-size="sm" data-toast="Chọn tệp ảnh" data-perm="media.upload"><svg class="ico"><use href="#i-upload"></use></svg> Chọn ảnh</button>
+          </div>
+        </div>
+
+        <!-- Tất cả ảnh -->
+        <div class="tabs-panel" data-panel="photos">
+          <div class="media-grid">
+            <div class="media-card"><div class="thumb" data-tone="2"><svg class="ico"><use href="#i-image"></use></svg></div><div class="media-info"><span class="media-title">Bàn thờ ngày giỗ.jpg</span><span class="media-sub">Bạn · Giỗ ông 2025</span></div><div class="media-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Ẩn ảnh" aria-label="Ẩn"><svg class="ico"><use href="#i-eye-off"></use></svg></button><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Chuyển ảnh vào thùng rác" aria-label="Xoá"><svg class="ico"><use href="#i-trash"></use></svg></button></div></div>
+            <div class="media-card"><div class="thumb"><svg class="ico"><use href="#i-image"></use></svg></div><div class="media-info"><span class="media-title">Cả nhà chụp chung.webp</span><span class="media-sub">Bạn · Tết 2024</span></div><div class="media-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Ẩn ảnh" aria-label="Ẩn"><svg class="ico"><use href="#i-eye-off"></use></svg></button><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Chuyển ảnh vào thùng rác" aria-label="Xoá"><svg class="ico"><use href="#i-trash"></use></svg></button></div></div>
+            <div class="media-card"><div class="thumb" data-tone="3"><svg class="ico"><use href="#i-image"></use></svg></div><div class="media-info"><span class="media-title">Bánh chưng nhà bà.jpg</span><span class="media-sub">Lê Thị Hoa · Tết 2024</span></div><div class="media-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Ẩn ảnh" aria-label="Ẩn"><svg class="ico"><use href="#i-eye-off"></use></svg></button><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Chuyển ảnh vào thùng rác" aria-label="Xoá"><svg class="ico"><use href="#i-trash"></use></svg></button></div></div>
+            <div class="media-card"><div class="thumb" data-tone="4"><svg class="ico"><use href="#i-image"></use></svg></div><div class="media-info"><span class="media-title">Sân nhà cũ.webp</span><span class="media-sub">Bạn · Ảnh gia đình 2010</span></div><div class="media-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Ẩn ảnh" aria-label="Ẩn"><svg class="ico"><use href="#i-eye-off"></use></svg></button><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Chuyển ảnh vào thùng rác" aria-label="Xoá"><svg class="ico"><use href="#i-trash"></use></svg></button></div></div>
+            <div class="media-card"><div class="thumb"><svg class="ico"><use href="#i-image"></use></svg></div><div class="media-info"><span class="media-title">Ông bà năm 1998.jpg</span><span class="media-sub">Phạm Thu Thuỷ · Ảnh gia đình 2010</span></div><div class="media-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Ẩn ảnh" aria-label="Ẩn"><svg class="ico"><use href="#i-eye-off"></use></svg></button><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Chuyển ảnh vào thùng rác" aria-label="Xoá"><svg class="ico"><use href="#i-trash"></use></svg></button></div></div>
+            <div class="media-card"><div class="thumb" data-tone="2"><svg class="ico"><use href="#i-image"></use></svg></div><div class="media-info"><span class="media-title">Lễ cưới Bình &amp; Thu.jpg</span><span class="media-sub">Bạn · Giỗ ông 2025</span></div><div class="media-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Ẩn ảnh" aria-label="Ẩn"><svg class="ico"><use href="#i-eye-off"></use></svg></button><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Chuyển ảnh vào thùng rác" aria-label="Xoá"><svg class="ico"><use href="#i-trash"></use></svg></button></div></div>
+            <div class="media-card"><div class="thumb" data-tone="3"><svg class="ico"><use href="#i-image"></use></svg></div><div class="media-info"><span class="media-title">Bé Min đầu năm.webp</span><span class="media-sub">Bạn · Tết 2024</span></div><div class="media-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Ẩn ảnh" aria-label="Ẩn"><svg class="ico"><use href="#i-eye-off"></use></svg></button><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Chuyển ảnh vào thùng rác" aria-label="Xoá"><svg class="ico"><use href="#i-trash"></use></svg></button></div></div>
+            <div class="media-card"><div class="thumb" data-tone="4"><svg class="ico"><use href="#i-image"></use></svg></div><div class="media-info"><span class="media-title">Mâm cỗ tết.jpg</span><span class="media-sub">Lê Thị Hoa · Tết 2024</span></div><div class="media-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Ẩn ảnh" aria-label="Ẩn"><svg class="ico"><use href="#i-eye-off"></use></svg></button><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Chuyển ảnh vào thùng rác" aria-label="Xoá"><svg class="ico"><use href="#i-trash"></use></svg></button></div></div>
+          </div>
+        </div>
+
+        <!-- Đã ẩn -->
+        <div class="tabs-panel" data-panel="hidden">
+          <div class="media-grid">
+            <div class="media-card"><div class="thumb" data-tone="2" style="opacity: .65"><svg class="ico"><use href="#i-eye-off"></use></svg></div><div class="media-info"><span class="media-title">Giấy tờ cũ.jpg</span><span class="media-sub">Bạn · ẩn 26/11/2026</span></div><span class="badge" data-tone="muted">Đã ẩn</span><div class="media-actions"><button class="btn" data-variant="outline" data-size="xs" data-toast="Đã hiện lại ảnh"><svg class="ico"><use href="#i-eye"></use></svg> Hiện lại</button></div></div>
+            <div class="media-card"><div class="thumb" data-tone="3" style="opacity: .65"><svg class="ico"><use href="#i-eye-off"></use></svg></div><div class="media-info"><span class="media-title">Ảnh riêng gia đình.webp</span><span class="media-sub">Bạn · ẩn 20/11/2026</span></div><span class="badge" data-tone="muted">Đã ẩn</span><div class="media-actions"><button class="btn" data-variant="outline" data-size="xs" data-toast="Đã hiện lại ảnh"><svg class="ico"><use href="#i-eye"></use></svg> Hiện lại</button></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tạo album -->
+    <div class="overlay" data-dialog="dlg-album"></div>
+    <div class="dialog" data-dialog="dlg-album" role="dialog" aria-label="Tạo album mới">
+      <div class="dialog-header">
+        <div class="dialog-title">Tạo album mới</div>
+        <button class="icon-btn dialog-close" data-dialog-close aria-label="Đóng"><svg class="ico"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="stack">
+        <div class="field"><label class="field-label" for="album-name">Tên album <span class="req">*</span></label><input class="input" id="album-name" placeholder="Ví dụ: Giỗ ông 2026" /></div>
+        <div class="field"><label class="field-label" for="album-desc">Mô tả</label><textarea class="textarea" id="album-desc" placeholder="Vài dòng về dịp này"></textarea></div>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn" data-variant="outline" data-dialog-close>Huỷ</button>
+        <button class="btn" data-variant="default" data-dialog-close data-toast="Đã tạo album"><svg class="ico"><use href="#i-check"></use></svg> Lưu album</button>
+      </div>
+    </div>
+
+    <script src="assets/ui.js"></script>
+  </body>
+</html>

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Danh mục wireframe — Gia phả</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+  </head>
+  <body data-shell="none">
+    <!-- Header -->
+    <header class="landing-header">
+      <div class="landing-inner">
+        <a class="landing-logo" href="index.html">
+          <span class="wf-brand-mark"><svg class="ico"><use href="#i-tree"></use></svg></span>
+          Gia phả
+        </a>
+        <nav class="landing-nav">
+          <a href="#danh-muc">Danh mục màn hình</a>
+          <a href="#cai-tien">Cải tiến UX/UI</a>
+          <a href="#nen-tang">Nền tảng thiết kế</a>
+          <a href="landing-component.html">Thư viện component</a>
+          <a href="README.md">Ghi chú</a>
+        </nav>
+        <div class="landing-nav-actions">
+          <button class="icon-btn" data-theme-toggle aria-label="Đổi giao diện sáng/tối"><svg class="ico"><use href="#i-sun"></use></svg></button>
+          <a class="btn" data-variant="default" data-size="sm" href="group-tree.html?role=owner">
+            <svg class="ico"><use href="#i-tree"></use></svg> <span class="label-wide">Mở màn chính</span><span class="label-narrow">Mở cây</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="landing-section">
+      <!-- Hero -->
+      <section class="cat-hero">
+        <div class="eyebrow">Bộ giao diện đề xuất · 16 màn hình</div>
+        <h1>Gia phả, nhưng dễ dùng hơn<br />ở mọi thiết bị</h1>
+        <p>Bộ wireframe 16 màn hình, mở trực tiếp bằng <code>file://</code>.</p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <a class="btn" data-variant="default" data-size="lg" href="group-tree.html?role=owner">
+            Xem cây gia phả <svg class="ico"><use href="#i-arrow-right"></use></svg>
+          </a>
+          <a class="btn" data-variant="outline" data-size="lg" href="landing.html">
+            <svg class="ico"><use href="#i-home"></use></svg> Bắt đầu từ trang chủ
+          </a>
+        </div>
+      </section>
+
+      <!-- Cải tiến -->
+      <section class="cat-section" id="cai-tien">
+        <div class="cat-section-head">
+          <span class="cat-section-num">A</span>
+          <div>
+            <h2>Điểm cải thiện UX/UI</h2>
+          </div>
+        </div>
+        <div class="cat-grid" data-cols="3">
+          <div class="improve-card">
+            <span class="improve-num">01 · TOKEN</span>
+            <h3>Bộ 4 mã màu mới</h3>
+            <p>Xanh <code>#1a991a</code>, rêu <code>#7a9972</code>, nền <code>#f5fbf2</code>, kem ấm <code>#f6edd9</code>. Token Light/Dark còn lại suy ra bằng <code>color-mix()</code>.</p>
+          </div>
+          <div class="improve-card">
+            <span class="improve-num">02 · ĐIỀU HƯỚNG</span>
+            <h3>Topbar + sidebar phân nhóm</h3>
+            <p>Breadcrumb, ô tìm kiếm toàn cục, thông báo, đổi theme. Sidebar chia 3 cụm (Gia phả / Kho lưu trữ / Quản trị), có badge đếm, thu gọn được và nhớ trạng thái active.</p>
+          </div>
+          <div class="improve-card">
+            <span class="improve-num">03 · MOBILE</span>
+            <h3>Không còn tràn ngang</h3>
+            <p>Dưới 900px sidebar thành drawer có lớp mờ, bottom nav 5 mục, bảng tự cuộn trong khung riêng. Mọi grid dùng <code>minmax(0, 1fr)</code>.</p>
+          </div>
+          <div class="improve-card">
+            <span class="improve-num">04 · TRẠNG THÁI</span>
+            <h3>Phản hồi đầy đủ</h3>
+            <p>Thêm empty state, skeleton tải, banner theo tone, toast, dialog xác nhận 2 bước cho thao tác không hoàn tác, thanh "có thay đổi chưa lưu" trên cây.</p>
+          </div>
+          <div class="improve-card">
+            <span class="improve-num">05 · FORM</span>
+            <h3>Nhập liệu có ngữ cảnh</h3>
+            <p>Helper text, lỗi inline, hiện/ẩn mật khẩu, thước đo độ mạnh, đồng bộ trực tiếp "Tên nhóm → Tên cây", combobox có gợi ý tìm cha/mẹ.</p>
+          </div>
+          <div class="improve-card">
+            <span class="improve-num">06 · CÂY</span>
+            <h3>Node giàu thông tin hơn</h3>
+            <p>Node dạng card: avatar, năm sinh–mất, nhãn quan hệ, cờ sự kiện. Thêm legend màu, thanh zoom, panel "Hôm nay" và số liệu 4 thế hệ.</p>
+          </div>
+          <div class="improve-card">
+            <span class="improve-num">07 · PHÂN QUYỀN</span>
+            <h3>Ẩn đúng chỗ, không giả vờ</h3>
+            <p><code>data-perm</code> ẩn nút theo 5 vai trò. Hai luồng link (mời vào nhóm / chia sẻ chỉ đọc) được tách bảng riêng, hết nhầm lẫn.</p>
+          </div>
+          <div class="improve-card">
+            <span class="improve-num">08 · A11Y</span>
+            <h3>Tiếp cận cơ bản</h3>
+            <p>Focus ring dùng <code>--ring</code>, aria-label cho nút icon, tương phản AA của token, <code>prefers-reduced-motion</code>, điều hướng bàn phím cho tab và dialog.</p>
+          </div>
+          <div class="improve-card">
+            <span class="improve-num">09 · TĨNH</span>
+            <h3>Không phụ thuộc gì</h3>
+            <p>Icon là SVG sprite nhúng trong <code>ui.js</code>, ảnh là khối suy từ token bằng <code>color-mix()</code>. Không CDN, không font tải, không fetch.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Danh mục -->
+      <section class="cat-section" id="danh-muc">
+        <div class="cat-section-head">
+          <span class="cat-section-num">B</span>
+          <div>
+            <h2>Danh mục màn hình</h2>
+          </div>
+        </div>
+
+        <div class="mb-4 divider-label">1 · Khách &amp; xác thực</div>
+        <div class="cat-grid" data-cols="3">
+          <a class="cat-card" href="landing.html">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-home"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Trang chủ</span>
+              <span class="cat-card-route">/ · landing.html</span>
+              <span class="cat-card-desc">Header kính, hero có preview cây thật, 3 nhóm tính năng, 4 bước thẻ hoá, CTA và footer.</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+          <a class="cat-card" href="auth-login.html">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-lock"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Đăng nhập</span>
+              <span class="cat-card-route">/auth · auth-login.html</span>
+              <span class="cat-card-desc">Khung 2 cánh, banner giữ token mời, hiện/ẩn mật khẩu, lỗi inline trung tính, Google + lối tắt đăng ký.</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+          <a class="cat-card" href="auth-register.html">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-user-plus"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Đăng ký tài khoản</span>
+              <span class="cat-card-route">/auth?mode=register · auth-register.html</span>
+              <span class="cat-card-desc">Thước đo mật khẩu, xác nhận mật khẩu, điều khoản, biến thể khi đi từ link mời.</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+          <a class="cat-card" href="auth-forgot.html">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-key"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Quên mật khẩu</span>
+              <span class="cat-card-route">/auth/forgot-password · auth-forgot.html</span>
+              <span class="cat-card-desc">3 trạng thái: nhập email → đã gửi → đặt lại.</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+        </div>
+
+        <div class="mt-6 mb-4 divider-label">2 · Tham gia &amp; khởi tạo</div>
+        <div class="cat-grid" data-cols="3">
+          <a class="cat-card" href="invite-join.html">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-gift"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Vào nhóm bằng link mời</span>
+              <span class="cat-card-route">/invite?token= · invite-join.html</span>
+              <span class="cat-card-desc">Màn xác nhận: người mời, tên nhóm, vai trò Người xem, hạn link. Đúng một nút chính + một lối tắt đăng ký.</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+          <a class="cat-card" href="invite-expired.html">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-hourglass"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Link mời hết hạn</span>
+              <span class="cat-card-route">/invite?token= · invite-expired.html</span>
+              <span class="cat-card-desc">Màn dừng chung cho link hết hạn hoặc không tồn tại.</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+          <a class="cat-card" href="invite-create.html">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-plus"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Tạo cây gia phả</span>
+              <span class="cat-card-route">/invite · invite-create.html</span>
+              <span class="cat-card-desc">Một ô tên nhóm dùng chung cho tên cây, chọn màu, 3 bước.</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+        </div>
+
+        <div class="mt-6 mb-4 divider-label">3 · Không gian nhóm</div>
+        <div class="cat-grid" data-cols="3">
+          <a class="cat-card" href="group-tree.html?role=owner">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-tree"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Cây gia phả · màn chính</span>
+              <span class="cat-card-route">/group · group-tree.html</span>
+              <span class="cat-card-desc">Số liệu 4 chỉ số, sơ đồ ReactFlow, thanh công cụ nổi, tìm người, legend, zoom, panel sự kiện hôm nay, thanh chưa lưu.</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+          <a class="cat-card" href="member-form.html?role=owner">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-users"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Thêm / sửa thành viên</span>
+              <span class="cat-card-route">/group (Sheet) · member-form.html</span>
+              <span class="cat-card-desc">Sheet bên phải thay dialog, footer dính đáy, cha/mẹ dạng combobox, ghim ảnh của tôi, xoá hẳn có gõ tên xác nhận.</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+          <a class="cat-card" href="activity.html?role=owner">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-clock"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Lịch sử thay đổi</span>
+              <span class="cat-card-route">/group/activity · activity.html</span>
+              <span class="cat-card-desc">Timeline nhóm theo ngày, diff "A → B", bộ lọc hành động/đối tượng/ngày.</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+          <a class="cat-card" href="trash.html?role=owner">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-trash"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Thùng rác ảnh</span>
+              <span class="cat-card-route">/group/trash · trash.html</span>
+              <span class="cat-card-desc">Chỉ ảnh, lưới thẻ, lọc "Của tôi / Tất cả", khôi phục và xoá vĩnh viễn có xác nhận không hoàn tác.</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+          <a class="cat-card" href="albums.html?role=owner">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-images"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Ảnh &amp; album</span>
+              <span class="cat-card-route">/group/media · albums.html</span>
+              <span class="cat-card-desc">Album dạng collage, lưới ảnh có nhãn "Đã ẩn", dropzone tải lên, dialog tạo album, quyền sửa theo người tải.</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+          <a class="cat-card" href="events.html?role=owner">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-calendar"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Sự kiện</span>
+              <span class="cat-card-route">/group/events · events.html</span>
+              <span class="cat-card-desc">Lịch tháng có chấm sự kiện, danh sách sắp tới, dialog thêm sự kiện gắn tối đa 1 thành viên + khách mời.</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+          <a class="cat-card" href="share.html?role=owner">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-share"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Chia sẻ &amp; link mời</span>
+              <span class="cat-card-route">/group (Tuỳ chọn) · share.html</span>
+              <span class="cat-card-desc">Hai bảng tách bạch: link mời vào nhóm (7 ngày) và link chia sẻ chỉ đọc (7/30/90, đếm lượt mở, thu hồi).</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+          <a class="cat-card" href="share-view.html?role=guest">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-eye"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Xem cây qua link (khách)</span>
+              <span class="cat-card-route">/share/:token · share-view.html</span>
+              <span class="cat-card-desc">Topbar khách, cây không kéo được, không có nút ghi.</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+          <a class="cat-card" href="profile.html?role=owner">
+            <span class="cat-card-icon"><svg class="ico"><use href="#i-user"></use></svg></span>
+            <span class="cat-card-body">
+              <span class="cat-card-title">Hồ sơ cá nhân</span>
+              <span class="cat-card-route">/user/profile · profile.html</span>
+              <span class="cat-card-desc">Thẻ nhận diện + 3 tab: thông tin, bảo mật, nhóm &amp; vai trò. Đổi vai trò, chuyển quyền, mời người mới, xoá tài khoản.</span>
+            </span>
+            <svg class="ico cat-card-arrow"><use href="#i-chevron-right"></use></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- Nền tảng -->
+      <section class="cat-section" id="nen-tang">
+        <div class="cat-section-head">
+          <span class="cat-section-num">C</span>
+          <div>
+            <h2>Nền tảng thiết kế</h2>
+            <p>Bộ 4 mã màu mới, các token còn lại suy ra bằng <code>color-mix()</code>.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Bảng màu (4 mã gốc)</div>
+            </div>
+            <div class="card-content">
+              <div class="token-row"><span class="token-swatch" style="background:var(--brand-primary)"></span><span class="token-name">--brand-primary</span><span class="token-value">#1a991a</span></div>
+              <div class="token-row"><span class="token-swatch" style="background:var(--brand-secondary)"></span><span class="token-name">--brand-secondary</span><span class="token-value">#7a9972</span></div>
+              <div class="token-row"><span class="token-swatch" style="background:var(--brand-surface)"></span><span class="token-name">--brand-surface</span><span class="token-value">#f5fbf2</span></div>
+              <div class="token-row"><span class="token-swatch" style="background:var(--brand-warm)"></span><span class="token-name">--brand-warm</span><span class="token-value">#f6edd9</span></div>
+              <div class="token-row"><span class="token-swatch" style="background:var(--primary)"></span><span class="token-name">--primary</span><span class="token-value">= --brand-primary</span></div>
+              <div class="token-row"><span class="token-swatch" style="background:var(--tertiary-container)"></span><span class="token-name">--tertiary-container</span><span class="token-value">= --brand-warm</span></div>
+              <div class="token-row"><span class="token-swatch" style="background:var(--surface-container)"></span><span class="token-name">--surface-container</span><span class="token-value">color-mix()</span></div>
+              <div class="token-row"><span class="token-swatch" style="background:var(--error)"></span><span class="token-name">--error</span><span class="token-value">#ba1a1a</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Component mới-york &amp; hạ tầng tĩnh</div>
+              <p class="card-description">Xem bảng ánh xạ đầy đủ trong <a class="btn" data-variant="link" href="README.md">README.md</a>.</p>
+            </div>
+            <div class="card-content">
+              <div class="sep-h"></div>
+              <div class="flex flex-wrap gap-2">
+                <a class="btn" data-variant="default" data-size="sm" href="landing-component.html"><svg class="ico"><use href="#i-grid"></use></svg> Xem thư viện component</a>
+                <a class="btn" data-variant="outline" data-size="sm" href="auth-forgot.html"><svg class="ico"><use href="#i-key"></use></svg> Thử 3 trạng thái tab</a>
+                <button class="btn" data-variant="outline" data-size="sm" data-toast="Toast hoạt động"><svg class="ico"><use href="#i-bell"></use></svg> Thử toast</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="cat-footer">
+        <p class="mt-2">Gia phả · 16 màn hình HTML tĩnh.</p>
+      </footer>
+    </main>
+
+    <script src="assets/ui.js"></script>
+  </body>
+</html>

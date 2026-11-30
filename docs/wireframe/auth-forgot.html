@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quên mật khẩu — Gia phả</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+  </head>
+  <body data-shell="none">
+    <div class="auth-shell">
+      <aside class="auth-brand">
+        <div class="auth-brand-top">
+          <div class="auth-brand-mark"><svg class="ico"><use href="#i-tree"></use></svg> Gia phả</div>
+        </div>
+        <div class="auth-brand-bottom">
+          <h2>Đừng lo, cây vẫn nguyên.</h2>
+          <div class="auth-mini-tree">
+            <div class="auth-mini-row"><span class="auth-mini-node"><svg class="ico"><use href="#i-lock"></use></svg> Tài khoản</span></div>
+            <div class="auth-mini-line"></div>
+            <div class="auth-mini-row"><span class="auth-mini-node"><svg class="ico"><use href="#i-shield-check"></use></svg> Cây &amp; ảnh giữ nguyên</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="auth-panel">
+        <div class="auth-panel-top">
+          <a class="wf-corner" href="auth-login.html"><svg class="ico"><use href="#i-arrow-left"></use></svg> Quay lại đăng nhập</a>
+          <div class="flex items-center gap-2">
+            <button class="icon-btn" data-theme-toggle aria-label="Đổi giao diện sáng/tối"><svg class="ico"><use href="#i-sun"></use></svg></button>
+            <a class="wf-corner" href="index.html"><svg class="ico"><use href="#i-grid"></use></svg> Danh mục</a>
+          </div>
+        </div>
+
+        <div class="auth-panel-body">
+          <div class="auth-card" data-tabs data-tab-default="form">
+            <div class="auth-card-head">
+              <span class="eyebrow">Khôi phục truy cập</span>
+              <h1>Quên mật khẩu</h1>
+            </div>
+
+            <div class="steps" aria-hidden="true">
+              <div class="step" data-state="active"><span class="step-num">1</span><span class="step-label">Nhập email</span></div>
+              <span class="step-line"></span>
+              <div class="step"><span class="step-num">2</span><span class="step-label">Đã gửi link</span></div>
+              <span class="step-line"></span>
+              <div class="step"><span class="step-num">3</span><span class="step-label">Đặt lại</span></div>
+            </div>
+
+            <div class="tabs-list" role="tablist">
+              <button class="tabs-trigger" data-tab="form" role="tab"><svg class="ico"><use href="#i-mail"></use></svg> 1 · Nhập email</button>
+              <button class="tabs-trigger" data-tab="sent" role="tab"><svg class="ico"><use href="#i-send"></use></svg> 2 · Đã gửi</button>
+              <button class="tabs-trigger" data-tab="reset" role="tab"><svg class="ico"><use href="#i-key"></use></svg> 3 · Đặt lại</button>
+            </div>
+
+            <!-- Bước 1 -->
+            <div class="tabs-panel auth-form" data-panel="form">
+              <div class="field">
+                <label class="field-label" for="forgot-email">Email tài khoản</label>
+                <div class="input-icon">
+                  <svg class="ico"><use href="#i-mail"></use></svg>
+                  <input class="input" id="forgot-email" type="email" autocomplete="email" placeholder="Email của bạn" value="an.nguyen@nha-ho.vn" />
+                </div>
+              </div>
+              <button class="btn w-full" data-variant="default" data-size="lg" type="button" data-goto-tab="sent">
+                Gửi link đặt lại <svg class="ico"><use href="#i-arrow-right"></use></svg>
+              </button>
+              <div class="auth-foot">Nhớ ra rồi? <a class="btn" data-variant="link" href="auth-login.html">Đăng nhập ngay</a></div>
+            </div>
+
+            <!-- Bước 2 -->
+            <div class="tabs-panel" data-panel="sent">
+              <div class="empty" style="padding: 1.5rem 0">
+                <span class="empty-icon" style="background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary)"><svg class="ico"><use href="#i-check-circle"></use></svg></span>
+                <span class="empty-title">Kiểm tra hộp thư của bạn</span>
+                <span class="text-sm muted">Đã gửi link đặt lại tới <strong>an.nguyen@nha-ho.vn</strong>.</span>
+              </div>
+              <div class="banner" data-tone="warn">
+                <svg class="ico"><use href="#i-hourglass"></use></svg>
+                <span>Link chỉ dùng một lần, hết hạn sau vài phút.</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button class="btn flex-1" data-variant="outline" data-toast="Đã gửi lại link">Gửi lại link</button>
+                <button class="btn flex-1" data-variant="ghost" data-goto-tab="form">Dùng email khác</button>
+              </div>
+              <button class="btn w-full" data-variant="link" data-goto-tab="reset">Mở link đặt lại <svg class="ico"><use href="#i-arrow-right"></use></svg></button>
+            </div>
+
+            <!-- Bước 3 -->
+            <div class="tabs-panel auth-form" data-panel="reset">
+              <div class="banner" data-tone="warn">
+                <svg class="ico"><use href="#i-alert"></use></svg>
+                <span>Đổi mật khẩu sẽ đăng xuất mọi thiết bị.</span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="reset-password">Mật khẩu mới <span class="req">*</span></label>
+                <div class="input-icon">
+                  <svg class="ico"><use href="#i-lock"></use></svg>
+                  <input class="input" id="reset-password" type="password" autocomplete="new-password" placeholder="Ít nhất 8 ký tự" style="padding-right: 2.75rem" />
+                  <span class="input-suffix">
+                    <button class="icon-btn" data-size="sm" type="button" data-password-toggle="#reset-password" aria-label="Hiện mật khẩu"><svg class="ico"><use href="#i-eye"></use></svg></button>
+                  </span>
+                </div>
+                <div class="password-meter"><i data-on="true"></i><i data-on="true"></i><i></i><i></i></div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="reset-confirm">Nhập lại mật khẩu mới <span class="req">*</span></label>
+                <input class="input" id="reset-confirm" type="password" autocomplete="new-password" placeholder="Nhập lại" />
+              </div>
+              <button class="btn w-full" data-variant="default" data-size="lg" data-toast="Đã đặt lại mật khẩu">
+                Đặt mật khẩu mới <svg class="ico"><use href="#i-check"></use></svg>
+              </button>
+              <div class="auth-foot"><a class="btn" data-variant="link" href="auth-login.html">Về trang đăng nhập</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-legal">
+          <a href="landing.html">Điều khoản</a><a href="landing.html">Quyền riêng tư</a>
+          <span>© 2026 Gia phả</span>
+        </div>
+      </section>
+    </div>
+
+    <script src="assets/ui.js"></script>
+  </body>
+</html>
