@@ -6,6 +6,20 @@ import { PanelLeftIcon } from "lucide-react";
 import { Slot } from "radix-ui";
 
 import { useIsMobile } from "@/hooks/use-mobile";
+import { usePathname } from "next/navigation";
+import { useTheme } from "next-themes";
+import {
+  Menu,
+  Search,
+  Sun,
+  Moon,
+  ChevronRight,
+  TreePine,
+  Images,
+  CalendarDays,
+  Share2,
+  User,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,8 +41,8 @@ import {
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
-const SIDEBAR_WIDTH = "16rem";
-const SIDEBAR_WIDTH_MOBILE = "18rem";
+const SIDEBAR_WIDTH = "12.5rem";
+const SIDEBAR_WIDTH_MOBILE = "12.5rem";
 const SIDEBAR_WIDTH_ICON = "3rem";
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
 
@@ -704,6 +718,152 @@ function SidebarMenuSubButton({
   );
 }
 
+function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isPublicRoute =
+    !pathname ||
+    pathname === "/" ||
+    pathname.startsWith("/auth") ||
+    pathname.startsWith("/invite") ||
+    pathname.startsWith("/landing");
+
+  const showShell = !isPublicRoute;
+
+  const titleMap: Record<string, string> = {
+    "/group": "Cây gia phả",
+    "/group/activity": "Lịch sử thay đổi",
+    "/group/events": "Sự kiện",
+    "/group/media": "Ảnh & album",
+    "/group/trash": "Thùng rác",
+    "/user/profile": "Hồ sơ cá nhân",
+    "/user/groups": "Danh sách nhóm",
+    "/user/secure": "Bảo mật",
+  };
+
+  const currentTitle = titleMap[pathname ?? ""] ?? "Gia phả";
+
+  const bottomNavItems = [
+    { label: "Cây", icon: TreePine, href: "/group" },
+    { label: "Ảnh", icon: Images, href: "/group/media" },
+    { label: "Sự kiện", icon: CalendarDays, href: "/group/events" },
+    { label: "Chia sẻ", icon: Share2, href: "/group" },
+    { label: "Hồ sơ", icon: User, href: "/user/profile" },
+  ];
+
+  return (
+    <div
+      className={
+        "flex min-h-screen w-full flex-col bg-background text-foreground"
+      }
+    >
+      {showShell ? (
+        <header
+          className={
+            "flex h-14 shrink-0 items-center gap-3 border-b border-border bg-card px-3 md:px-4"
+          }
+        >
+          <button
+            type={"button"}
+            className={
+              "inline-flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-accent-foreground md:hidden"
+            }
+            aria-label={"Mở điều hướng"}
+          >
+            <Menu className={"size-5"} />
+          </button>
+          <div className={"flex items-center gap-2"}>
+            <span
+              className={
+                "flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"
+              }
+            >
+              <TreePine className={"size-4"} />
+            </span>
+            <span className={"hidden text-sm font-semibold sm:inline"}>
+              Gia phả
+            </span>
+          </div>
+          <span className={"hidden text-muted-foreground md:inline"}>
+            <ChevronRight className={"size-4"} />
+          </span>
+          <div className={"hidden items-center gap-1 text-sm md:flex"}>
+            <span className={"text-muted-foreground"}>Nhà họ</span>
+            <ChevronRight className={"size-4 text-muted-foreground"} />
+            <strong className={"font-semibold"}>{currentTitle}</strong>
+          </div>
+          <div className={"ml-auto flex items-center gap-2"}>
+            <div
+              className={
+                "hidden w-64 items-center gap-2 rounded-md border border-transparent bg-muted px-2 py-1.5 md:flex"
+              }
+            >
+              <Search className={"size-4 text-muted-foreground"} />
+              <input
+                type={"search"}
+                placeholder={"Tìm thành viên, album, sự kiện..."}
+                aria-label={"Tìm kiếm toàn cục"}
+                className={
+                  "w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                }
+              />
+            </div>
+            <button
+              type={"button"}
+              aria-label={"Đổi giao diện sáng/tối"}
+              className={
+                "inline-flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+              }
+              onClick={() =>
+                setTheme(resolvedTheme === "dark" ? "light" : "dark")
+              }
+            >
+              {mounted && resolvedTheme === "dark" ? (
+                <Moon className={"size-5"} />
+              ) : (
+                <Sun className={"size-5"} />
+              )}
+            </button>
+          </div>
+        </header>
+      ) : null}
+      <div className={"flex flex-1 min-h-0"}>{children}</div>
+      {showShell ? (
+        <nav
+          className={
+            "fixed inset-x-0 bottom-0 z-50 flex h-14 items-stretch border-t border-border bg-card md:hidden"
+          }
+          aria-label={"Điều hướng chính"}
+        >
+          {bottomNavItems.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                className={`flex flex-1 flex-col items-center justify-center gap-0.5 text-[11px] ${
+                  isActive ? "text-primary" : "text-muted-foreground"
+                }`}
+              >
+                <item.icon className={"size-4"} />
+                <span>{item.label}</span>
+              </a>
+            );
+          })}
+        </nav>
+      ) : null}
+    </div>
+  );
+}
+
+export { AppShell };
+
 export {
   Sidebar,
   SidebarContent,
@@ -730,4 +890,3 @@ export {
   SidebarTrigger,
   useSidebar,
 };
-
