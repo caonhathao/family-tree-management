@@ -112,4 +112,3 @@ describe("JoinCard", () => {
     expect(push).not.toHaveBeenCalled();
   });
 });
-
