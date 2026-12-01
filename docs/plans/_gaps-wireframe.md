@@ -24,3 +24,7 @@ _(điền khi làm từng module)_
 ### Group tree (0e920b0)
 - Restyle visual-first; edge-hit accessibility selector not present in current codebase (no edge-hit element) -> kept existing keyboard handlers.
 - Mobile bottom nav added as simple labels; full routing wired in later modules.
+
+### Member form (7086418)
+- "Đồng bộ tên nhóm với tên cây gia phả" checkbox/helper chưa có logic/API trong FE; chưa thêm, ghi GAP chờ BE/decision.
+- Confirm đóng khi dirty implemented via Dialog "Bỏ thay đổi?" (Huỷ/Bỏ).
