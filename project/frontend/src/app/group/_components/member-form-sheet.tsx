@@ -263,6 +263,7 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
       <Sheet open={openValue} onOpenChange={handleOpenChange}>
         <SheetContent
           side={"right"}
+          showCloseButton={false}
           className={"flex h-full flex-col gap-0 p-0 sm:max-w-lg"}
         >
           <SheetHeader className={"border-b px-4 py-3"}>
@@ -277,7 +278,19 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
                     : "Điền thông tin thành viên mới"}
                 </p>
               </div>
-              {isDirty && <Badge variant={"tertiary"}>Chưa lưu</Badge>}
+              <div className={"flex items-center gap-2"}>
+                {isDirty && <Badge variant={"tertiary"}>Chưa lưu</Badge>}
+                <button
+                  type={"button"}
+                  aria-label={"Đóng form"}
+                  className={
+                    "inline-flex size-8 items-center justify-center rounded-md text-muted-foreground hover:bg-muted"
+                  }
+                  onClick={() => handleOpenChange(false)}
+                >
+                  ×
+                </button>
+              </div>
             </div>
           </SheetHeader>
 
