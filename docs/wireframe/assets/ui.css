@@ -29,7 +29,8 @@
   --brand-surface: #f5fbf2;
   --brand-warm: #f6edd9;
 
-  /* Light Mode — primary / nhấn mạnh */
+  /* Light Mode — primary / nhấn mạnh. --on-primary sẫm để đạt AA trên nền
+     #1a991a (trắng chỉ ~3.7:1, không đủ cho chữ 14px). */
   --primary: var(--brand-primary);
   --on-primary: #ffffff;
   --primary-container: color-mix(in srgb, var(--brand-primary) 16%, var(--brand-surface));

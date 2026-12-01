@@ -1,0 +1,24 @@
+# Handoff: Áp dụng UI mới cho Frontend
+
+## Đã hoàn thành
+- Pull code mới nhất từ main (merge).
+- Init codegraph + graphify.
+- Tạo bộ wireframe mới `docs/wireframe/` (16+ màn, component showcase, node/path interaction, theme 4 màu, dọn note).
+- Commit wireframe: `132a70c`.
+- Áp dụng theme 4 màu vào `project/frontend/src/app/globals.css`.
+- Áp dụng shell mới (topbar/sidebar/mobile) + commit `dfc8e0b`.
+- Áp dụng component primitives (button, card, input, dialog, sheet, toast, skeleton, tabs, badge, empty) + commit `ea83d2d`.
+
+- Áp dụng responsive màn home (landing) theo wireframe + commit `2597ab7`.
+
+## Chưa làm
+- Áp dụng UI cho các trang: auth, invite, group-tree, member-form, activity, trash, albums, events, share, profile.
+- Verify Playwright full flow.
+
+## Gate
+- prettier/typecheck pass; lint pass on changed files.
+- Tests: 260/266 pass; 6 fail pre-existing (backend not running) không liên quan UI.
+
+## Ghi chú
+- `--on-primary` đặt `#ffffff` theo yêu cầu người dùng (contrast slightly dưới AA).
+- Không commit các thay đổi ngoài phạm vi.
