@@ -248,7 +248,7 @@ const RelationshipForm = ({
   return (
     <div className={`absolute z-10`}>
       <Dialog open={openState} onOpenChange={setOpenState}>
-        <DialogContent className={"sm:max-w-sm"}>
+        <DialogContent className={"sm:max-w-md gap-4"}>
           <form onSubmit={handleSubmit(onSubmit)}>
             <DialogHeader>
               <DialogTitle className={"text-base sm:text-lg lg:text-xl"}>
@@ -397,4 +397,3 @@ const RelationshipForm = ({
   );
 };
 export default RelationshipForm;
-
