@@ -51,9 +51,7 @@ export default async function InvitePage({
 
     if (existingGroupId) {
       return (
-        <div
-          className={"w-full min-h-screen flex justify-center items-center p-4"}
-        >
+        <div className={"w-full flex justify-center p-4"}>
           <Card className={"w-full max-w-[34rem]"}>
             <CardContent className={"flex flex-col gap-4 p-6"}>
               <h3 className={"text-lg font-semibold"}>Bạn đã có một cây rồi</h3>
@@ -89,9 +87,7 @@ export default async function InvitePage({
 
   if (!isValid) {
     return (
-      <div
-        className={"w-full min-h-screen flex justify-center items-center p-4"}
-      >
+      <div className={"w-full flex justify-center p-4"}>
         <Card className={"w-full max-w-sm text-center"}>
           <CardContent className={"flex flex-col items-center gap-3 p-6"}>
             <Hourglass className={"size-8"} aria-hidden={"true"} />
@@ -120,7 +116,7 @@ export default async function InvitePage({
     : "";
 
   return (
-    <div className={"w-full min-h-screen flex justify-center items-center p-4"}>
+    <div className={"w-full flex justify-center p-4"}>
       <Card className={"w-full max-w-sm"}>
         <CardContent className={"flex flex-col gap-4 p-6"}>
           <div className={"flex items-center gap-3"}>
@@ -197,4 +193,3 @@ export default async function InvitePage({
     </div>
   );
 }
-
