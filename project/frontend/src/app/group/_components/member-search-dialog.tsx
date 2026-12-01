@@ -85,7 +85,7 @@ export function MemberSearchDialog(props: MemberSearchDialogProps) {
 
   return (
     <Dialog open={openValue} onOpenChange={setOpen}>
-      <DialogContent>
+      <DialogContent className={"sm:max-w-md gap-4"}>
         <DialogHeader>
           <DialogTitle>Tìm người trên cây</DialogTitle>
         </DialogHeader>
@@ -134,4 +134,3 @@ export function MemberSearchDialog(props: MemberSearchDialogProps) {
 }
 
 export default MemberSearchDialog;
-

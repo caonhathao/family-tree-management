@@ -96,7 +96,7 @@ export function TreeConflictDialog(props: TreeConflictDialogProps) {
 
   return (
     <Dialog open={openValue} onOpenChange={setOpen}>
-      <DialogContent>
+      <DialogContent className={"sm:max-w-md gap-4"}>
         <DialogHeader>
           <DialogTitle>Dữ liệu đã thay đổi</DialogTitle>
           <DialogDescription>
@@ -127,4 +127,3 @@ export function TreeConflictDialog(props: TreeConflictDialogProps) {
 }
 
 export default TreeConflictDialog;
-
