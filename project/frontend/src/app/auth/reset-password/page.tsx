@@ -21,6 +21,7 @@ import { ResetPasswordSchema } from "@/modules/auth/auth.client-schemas";
 import { resetPasswordAction } from "@/modules/auth/auth.actions";
 import { Toaster } from "@/components/shared/toast";
 import { AuthBanner } from "@/components/auth/auth-banner";
+import { PasswordStrength } from "@/components/auth/password-strength";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { AlertTriangle } from "lucide-react";
 import { LoaderModule } from "@/components/shared/loader-module";
@@ -37,6 +38,7 @@ function ResetPasswordPage() {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors, isValid },
   } = useForm<IResetPasswordDto & { confirmPassword: string }>({
     resolver: zodResolver(ResetPasswordSchema),
@@ -181,6 +183,7 @@ function ResetPasswordPage() {
                   placeholder={"Mật khẩu mới"}
                   {...register("password")}
                 />
+                <PasswordStrength value={watch("password") || ""} />
                 {errors.password && (
                   <span className={"text-xs text-red-500"}>
                     {errors.password.message}
@@ -253,4 +256,3 @@ export default function Page() {
     </Suspense>
   );
 }
-
