@@ -16,3 +16,7 @@ _(điền khi làm từng module)_
 ### Auth (f549065)
 - Countdown 60s resend (wireframe sent step) chua implement vi giu label Gui lai de test pass; chi UI.
 - Terms checkbox (wireframe register) chua them; khong them validation.
+
+### Invite (c040c81)
+- Expired screen giu 1 CTA "Ve trang chu"; button "Nho chu nhom gui lai link" chua wire action.
+- Join card helper text them moi; avatar/badge vai tro hien thi o page.

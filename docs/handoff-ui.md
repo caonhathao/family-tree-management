@@ -13,8 +13,10 @@
 
 - A?p d���ng UI auth (login/register/forgot/reset) + PasswordStrength + commit f549065.
 
+- Áp dụng UI invite (join/expired/create) + commit c040c81.
+
 ## Chưa làm
-- Áp dụng UI cho các trang: invite, group-tree, member-form, activity, trash, albums, events, share, profile.
+- Áp dụng UI cho các trang: group-tree, member-form, activity, trash, albums, events, share, profile.
 - Verify Playwright full flow.
 
 ## Gate
