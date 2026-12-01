@@ -106,8 +106,10 @@ const SidebarGroupClient = ({
         </SidebarMenu>
       </SidebarHeader>
       <SidebarGroup>
-        <SidebarGroupLabel className={"text-xs sm:text-base lg:text-lg"}>
-          Danh sách
+        <SidebarGroupLabel
+          className={"text-xs font-semibold uppercase tracking-wide sm:text-sm"}
+        >
+          Danh sách nhóm
         </SidebarGroupLabel>
         <SidebarContent>
           {data && data.length === 0 ? (
