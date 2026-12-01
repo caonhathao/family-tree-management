@@ -155,6 +155,7 @@ export function LoginForm({
               <Field>
                 <Button
                   type={"submit"}
+                  size={"lg"}
                   disabled={isPending}
                   className={
                     "w-full cursor-pointer border border-primary/20 text-sm hover:shadow-md active:scale-[0.98] sm:text-base"
@@ -225,4 +226,3 @@ export function LoginForm({
     </div>
   );
 }
-
