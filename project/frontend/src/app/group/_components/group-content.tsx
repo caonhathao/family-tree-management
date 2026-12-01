@@ -390,6 +390,35 @@ export const GroupContentPage = ({
             </ReactFlow>
           </ReactFlowProvider>
         </div>
+        {nodes.length === 0 && (
+          <div
+            className={
+              "absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 text-center"
+            }
+          >
+            <div className={"text-lg font-semibold"}>Chưa có thành viên</div>
+            <button
+              type={"button"}
+              className={
+                "rounded-md bg-primary px-3 py-1 text-sm text-primary-foreground"
+              }
+              onClick={() => setOpenMemberForm(true)}
+            >
+              Thêm thành viên
+            </button>
+          </div>
+        )}
+        <nav
+          className={
+            "md:hidden fixed bottom-0 left-0 right-0 z-50 flex justify-around border-t bg-background p-2 text-xs"
+          }
+        >
+          <span>Cây</span>
+          <span>Media</span>
+          <span>Sự kiện</span>
+          <span>Hoạt động</span>
+          <span>Thùng rác</span>
+        </nav>
         {saveState === "conflict" ? (
           <TreeConflictDialog
             groupId={group && "id" in group ? group.id : undefined}
