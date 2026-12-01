@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Images, Eye, EyeOff, Trash2, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -9,6 +10,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  Empty,
+  EmptyMedia,
+  EmptyTitle,
+  EmptyDescription,
+  EmptyContent,
+} from "@/components/ui/empty";
 import {
   getAlbumAction,
   uploadMediaAction,
@@ -49,6 +57,7 @@ export function AlbumDialog({
   const [loading, setLoading] = React.useState(false);
   const [assigning, setAssigning] = React.useState<string | null>(null);
   const [memberId, setMemberId] = React.useState("");
+  const [lightbox, setLightbox] = React.useState<IMediaDto | null>(null);
 
   const refresh = React.useCallback(async () => {
     setLoading(true);
@@ -105,94 +114,191 @@ export function AlbumDialog({
   };
 
   return (
-    <Dialog open={open} onOpenChange={(v) => (v ? setOpen(true) : close())}>
-      <DialogContent className={"max-w-3xl"}>
-        <DialogHeader>
-          <DialogTitle>{data.title ?? data.name}</DialogTitle>
-        </DialogHeader>
-        <div className={"flex flex-col gap-3"}>
-          <MediaUpload onUpload={handleUpload} />
-          {loading ? (
-            <p className={"text-sm text-muted-foreground"}>Đang tải...</p>
-          ) : null}
-          <div className={"grid grid-cols-2 gap-3 sm:grid-cols-3"}>
-            {media.map((media) => (
+    <>
+      <Dialog open={open} onOpenChange={(v) => (v ? setOpen(true) : close())}>
+        <DialogContent className={"max-w-4xl"}>
+          <DialogHeader>
+            <DialogTitle>{data.title ?? data.name}</DialogTitle>
+          </DialogHeader>
+          <div className={"flex flex-col gap-4"}>
+            <MediaUpload onUpload={handleUpload} albumId={album.id} />
+
+            {loading ? (
+              <p className={"text-sm text-muted-foreground"}>Đang tải...</p>
+            ) : null}
+
+            {!loading && media.length === 0 ? (
+              <Empty>
+                <EmptyMedia>
+                  <Images className={"size-6"} aria-hidden={"true"} />
+                </EmptyMedia>
+                <EmptyTitle>Chưa có ảnh nào</EmptyTitle>
+                <EmptyDescription>
+                  Tải ảnh lên để thêm vào album này.
+                </EmptyDescription>
+                <EmptyContent>
+                  <Button type={"button"} size={"sm"} variant={"outline"}>
+                    Tải ảnh lên
+                  </Button>
+                </EmptyContent>
+              </Empty>
+            ) : (
               <div
-                key={media.id}
-                className={"flex flex-col gap-1 rounded border p-2"}
+                className={
+                  "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
+                }
               >
-                <img
-                  src={media.url}
-                  alt={media.id}
-                  className={"h-24 w-full object-cover"}
-                />
-                <div className={"flex flex-wrap gap-1"}>
-                  <Button
-                    type={"button"}
-                    size={"sm"}
-                    variant={"outline"}
-                    onClick={() => handleToggleHidden(media)}
-                  >
-                    {media.hidden ? "Hiện" : "Ẩn"}
-                  </Button>
-                  <Button
-                    type={"button"}
-                    size={"sm"}
-                    variant={"outline"}
-                    onClick={() => handleDeleteMedia(media)}
-                  >
-                    Xoá
-                  </Button>
-                  <Button
-                    type={"button"}
-                    size={"sm"}
-                    variant={"outline"}
-                    onClick={() =>
-                      setAssigning(assigning === media.id ? null : media.id)
+                {media.map((item) => (
+                  <div
+                    key={item.id}
+                    className={
+                      "group relative flex flex-col overflow-hidden rounded-lg border bg-card"
                     }
                   >
-                    Gán
-                  </Button>
-                </div>
-                {assigning === media.id ? (
-                  <div className={"flex gap-1"}>
-                    <Input
-                      value={memberId}
-                      onChange={(e) => setMemberId(e.target.value)}
-                      placeholder={"Member id"}
-                      aria-label={"Member id"}
-                    />
-                    <Button
-                      type={"button"}
-                      size={"sm"}
-                      onClick={() => handleAssign(media.id)}
+                    <div
+                      className={
+                        "relative aspect-[4/3] w-full overflow-hidden bg-muted"
+                      }
                     >
-                      OK
-                    </Button>
+                      <button
+                        type={"button"}
+                        onClick={() => setLightbox(item)}
+                        className={"h-full w-full"}
+                        aria-label={"Xem ảnh " + item.id}
+                      >
+                        <img
+                          src={item.url || item.imageUrl}
+                          alt={item.id}
+                          className={
+                            "h-full w-full object-cover transition group-hover:scale-105"
+                          }
+                        />
+                      </button>
+                      {item.hidden ? (
+                        <span
+                          className={
+                            "absolute left-2 top-2 rounded-full bg-background/80 px-2 py-0.5 text-[0.65rem] text-muted-foreground"
+                          }
+                        >
+                          Đã ẩn
+                        </span>
+                      ) : null}
+                      <div
+                        className={
+                          "absolute inset-0 flex items-center justify-center gap-2 bg-black/40 opacity-0 transition group-hover:opacity-100"
+                        }
+                      >
+                        <Button
+                          type={"button"}
+                          size={"icon-sm"}
+                          variant={"secondary"}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            handleToggleHidden(item);
+                          }}
+                          aria-label={item.hidden ? "Hiện" : "Ẩn"}
+                        >
+                          {item.hidden ? (
+                            <Eye className={"size-4"} />
+                          ) : (
+                            <EyeOff className={"size-4"} />
+                          )}
+                        </Button>
+                        <Button
+                          type={"button"}
+                          size={"icon-sm"}
+                          variant={"secondary"}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            handleDeleteMedia(item);
+                          }}
+                          aria-label={"Xoá"}
+                        >
+                          <Trash2 className={"size-4"} />
+                        </Button>
+                        <Button
+                          type={"button"}
+                          size={"icon-sm"}
+                          variant={"secondary"}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setAssigning(
+                              assigning === item.id ? null : item.id,
+                            );
+                          }}
+                          aria-label={"Gán"}
+                        >
+                          <UserPlus className={"size-4"} />
+                        </Button>
+                      </div>
+                    </div>
+                    <div className={"flex flex-col gap-1 px-2 py-2"}>
+                      <span className={"truncate text-xs font-medium"}>
+                        {item.id}
+                      </span>
+                      {item.pinnedMemberId ? (
+                        <span className={"text-xs text-muted-foreground"}>
+                          Đã gán: {item.pinnedMemberId}
+                        </span>
+                      ) : null}
+                      {assigning === item.id ? (
+                        <div className={"flex gap-1"}>
+                          <Input
+                            value={memberId}
+                            onChange={(e) => setMemberId(e.target.value)}
+                            placeholder={"Member id"}
+                            aria-label={"Member id"}
+                          />
+                          <Button
+                            type={"button"}
+                            size={"sm"}
+                            onClick={() => handleAssign(item.id)}
+                          >
+                            OK
+                          </Button>
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
-                ) : null}
-                {media.pinnedMemberId ? (
-                  <span className={"text-xs text-muted-foreground"}>
-                    Đã gán: {media.pinnedMemberId}
-                  </span>
-                ) : null}
+                ))}
               </div>
-            ))}
+            )}
+
+            <div className={"flex justify-end"}>
+              <Button
+                type={"button"}
+                variant={"destructive"}
+                size={"sm"}
+                onClick={handleDeleteAlbum}
+              >
+                Xoá album
+              </Button>
+            </div>
           </div>
-          <div className={"flex justify-end"}>
-            <Button
-              type={"button"}
-              variant={"destructive"}
-              onClick={handleDeleteAlbum}
-            >
-              Xoá album
-            </Button>
-          </div>
-        </div>
-      </DialogContent>
-    </Dialog>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={lightbox !== null}
+        onOpenChange={(v) => {
+          if (!v) setLightbox(null);
+        }}
+      >
+        <DialogContent className={"max-w-3xl"}>
+          <DialogHeader>
+            <DialogTitle>{lightbox?.id ?? "Ảnh"}</DialogTitle>
+          </DialogHeader>
+          {lightbox ? (
+            <img
+              src={lightbox.url || lightbox.imageUrl}
+              alt={lightbox.id}
+              className={"max-h-[70vh] w-full object-contain"}
+            />
+          ) : null}
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
 
 export default AlbumDialog;
-
