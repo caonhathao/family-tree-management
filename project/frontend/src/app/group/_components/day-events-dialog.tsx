@@ -115,13 +115,18 @@ export const DayEventsDialog = ({
               Đang tải...
             </p>
           ) : events.length === 0 ? (
-            <p
+            <div
               className={
-                "w-full text-sm italic text-muted-foreground sm:text-base"
+                "flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed p-6 text-center"
               }
             >
-              Chưa có sự kiện trong ngày
-            </p>
+              <p className={"text-sm font-medium"}>
+                Chưa có sự kiện trong ngày
+              </p>
+              <p className={"text-xs text-muted-foreground"}>
+                Nhấn &quot;Tạo sự kiện mới&quot; để thêm.
+              </p>
+            </div>
           ) : (
             events.map((event) => {
               const occurrence = event.instances[0];
@@ -130,24 +135,33 @@ export const DayEventsDialog = ({
                 <div
                   key={event.id}
                   className={
-                    "w-full flex flex-col gap-1 rounded-lg border p-3 shadow-sm"
+                    "flex w-full flex-col gap-1.5 rounded-lg border bg-card p-3 shadow-sm"
                   }
                 >
-                  <div
-                    className={
-                      "w-full flex flex-row justify-between items-center gap-2"
-                    }
-                  >
-                    <div className={"flex items-center gap-2"}>
-                      <p className={"text-sm font-medium sm:text-base"}>
-                        {event.title}
-                      </p>
-                      {event.isRecurring ? (
-                        <FaRepeat className={"text-muted-foreground"} />
+                  <div className={"flex items-start justify-between gap-2"}>
+                    <div className={"min-w-0"}>
+                      <div className={"flex items-center gap-2"}>
+                        <p className={"truncate text-sm font-semibold"}>
+                          {event.title}
+                        </p>
+                        {event.isRecurring ? (
+                          <FaRepeat
+                            className={"shrink-0 text-muted-foreground"}
+                          />
+                        ) : null}
+                      </div>
+                      {event.description ? (
+                        <p
+                          className={
+                            "mt-0.5 line-clamp-1 text-xs text-muted-foreground"
+                          }
+                        >
+                          {event.description}
+                        </p>
                       ) : null}
                     </div>
                     {canManage ? (
-                      <div className={"flex items-center gap-1"}>
+                      <div className={"flex shrink-0 items-center gap-1"}>
                         <Button
                           type={"button"}
                           variant={"ghost"}
@@ -176,7 +190,7 @@ export const DayEventsDialog = ({
                   </div>
                   <div
                     className={
-                      "w-full flex flex-row justify-between items-center text-xs text-muted-foreground sm:text-sm"
+                      "flex items-center justify-between text-xs text-muted-foreground"
                     }
                   >
                     <span>{EVENT_TYPE_LABEL[event.type]}</span>
@@ -197,7 +211,7 @@ export const DayEventsDialog = ({
                 setFormDate(date);
               }}
               className={
-                "hover:cursor-pointer active:scale-[0.98] hover:shadow-md"
+                "w-full hover:cursor-pointer active:scale-[0.98] hover:shadow-md sm:w-auto"
               }
             >
               <Plus /> Tạo sự kiện mới
@@ -231,4 +245,3 @@ export const DayEventsDialog = ({
     </Dialog>
   );
 };
-
