@@ -15,8 +15,10 @@
 
 - Áp dụng UI invite (join/expired/create) + commit c040c81.
 
+- Áp dụng UI group-tree (topbar/sidebar/canvas/node/sheet/dialog/empty) + commit 0e920b0.
+
 ## Chưa làm
-- Áp dụng UI cho các trang: group-tree, member-form, activity, trash, albums, events, share, profile.
+- Áp dụng UI cho các trang: member-form, activity, trash, albums, events, share, profile.
 - Verify Playwright full flow.
 
 ## Gate

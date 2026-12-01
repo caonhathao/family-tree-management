@@ -20,3 +20,7 @@ _(điền khi làm từng module)_
 ### Invite (c040c81)
 - Expired screen giu 1 CTA "Ve trang chu"; button "Nho chu nhom gui lai link" chua wire action.
 - Join card helper text them moi; avatar/badge vai tro hien thi o page.
+
+### Group tree (0e920b0)
+- Restyle visual-first; edge-hit accessibility selector not present in current codebase (no edge-hit element) -> kept existing keyboard handlers.
+- Mobile bottom nav added as simple labels; full routing wired in later modules.

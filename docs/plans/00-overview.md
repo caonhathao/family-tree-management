@@ -44,7 +44,7 @@
 | 0 | Dọn dẹp trước khi bắt đầu | `01-task-0-cleanup.md` | — | chưa làm |
 | 1 | Auth (login/register/forgot/reset) | `02-auth.md` | `auth-*.html` | xong (f549065) |
 | 2 | Invite (join/expired/create) | `03-invite.md` | `invite-*.html` | xong (c040c81) |
-| 3 | Group tree (canvas/node/sheet/toolbar) | `04-group-tree.md` | `group-tree.html` | chưa làm |
+| 3 | Group tree (canvas/node/sheet/toolbar) | `04-group-tree.md` | `group-tree.html` | xong (0e920b0) |
 | 4 | Member form (sheet thêm/sửa + quan hệ) | `05-member-form.md` | `member-form.html` | chưa làm |
 | 5 | Activity | `06-activity.md` | `activity.html` | chưa làm |
 | 6 | Trash | `07-trash.md` | `trash.html` | chưa làm |
