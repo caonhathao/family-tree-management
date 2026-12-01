@@ -249,17 +249,23 @@ const apiClientBase = {
     },
     deleteMedia: {
       url: (id?: string, target?: string) =>
-        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}`,
+        target
+          ? `${API_PREFIX}/media/${id ?? ""}/${target}`
+          : `${API_PREFIX}/media/${id ?? ""}`,
       method: "DELETE" as HttpMethod,
     },
     softDeleteMedia: {
       url: (id?: string, target?: string) =>
-        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}`,
+        target
+          ? `${API_PREFIX}/media/${id ?? ""}/${target}`
+          : `${API_PREFIX}/media/${id ?? ""}`,
       method: "DELETE" as HttpMethod,
     },
     delete: {
       url: (id?: string, target?: string) =>
-        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}`,
+        target
+          ? `${API_PREFIX}/media/${id ?? ""}/${target}`
+          : `${API_PREFIX}/media/${id ?? ""}`,
       method: "DELETE" as HttpMethod,
     },
     restoreMedia: {
