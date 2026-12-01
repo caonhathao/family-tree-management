@@ -32,3 +32,7 @@ _(Ä‘iá»n khi lÃ m tá»«ng module)_
 ## Activity (b576f63)
 - Xu?t l?ch s? chua có endpoint BE (?n nút disabled).
 - Diff/cascade chua có data c?u trúc; ch? hi?n th? targetLabel.
+## Trash (f5d21da)
+- No bulk select/restore/permanent-delete API or logic in FE -> single actions only; checkbox + sticky bulk bar not built (GAP).
+- "Don clean" (purge all) not wired (no bulk endpoint) -> button disabled.
+- Badge "Xoa X ngay truoc" computed from deletedAt (mock).

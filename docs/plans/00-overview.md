@@ -47,7 +47,7 @@
 | 3 | Group tree (canvas/node/sheet/toolbar) | `04-group-tree.md` | `group-tree.html` | xong (0e920b0) |
 | 4 | Member form (sheet thêm/sửa + quan hệ) | `05-member-form.md` | `member-form.html` | xong (7086418) |
 | 5 | Activity | `06-activity.md` | `activity.html` | xong (b576f63) |
-| 6 | Trash | `07-trash.md` | `trash.html` | chưa làm |
+| 6 | Trash | `07-trash.md` | `trash.html` | xong (f5d21da) |
 | 7 | Albums / media | `08-albums.md` | `albums.html` | chưa làm |
 | 8 | Events | `09-events.md` | `events.html` | chưa làm |
 | 9 | Profile (hồ sơ / nhóm / bảo mật / xoá tài khoản) | `10-profile.md` | `profile.html` | chưa làm |

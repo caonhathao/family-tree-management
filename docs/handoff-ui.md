@@ -18,9 +18,10 @@
 - Áp dụng UI group-tree (topbar/sidebar/canvas/node/sheet/dialog/empty) + commit 0e920b0.
 - Áp dụng UI member-form (sheet header/fields/unsaved bar/close confirm/relationship form) + commit 7086418.
 - A?p d���ng UI activity (filter header/tabs/timeline/badge/empty/skeleton/pagination) + commit b576f63.
+- Áp dụng UI trash (grid ảnh đã xoá, confirm 2 bước, empty state) + commit f5d21da.
 
 ## Chưa làm
-- Áp dụng UI cho các trang: trash, albums, events, share, profile.
+- Áp dụng UI cho các trang: albums, events, share, profile.
 - Verify Playwright full flow.
 
 ## Gate
