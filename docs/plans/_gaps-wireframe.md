@@ -28,3 +28,7 @@ _(điền khi làm từng module)_
 ### Member form (7086418)
 - "Đồng bộ tên nhóm với tên cây gia phả" checkbox/helper chưa có logic/API trong FE; chưa thêm, ghi GAP chờ BE/decision.
 - Confirm đóng khi dirty implemented via Dialog "Bỏ thay đổi?" (Huỷ/Bỏ).
+
+## Activity (b576f63)
+- Xu?t l?ch s? chua c� endpoint BE (?n n�t disabled).
+- Diff/cascade chua c� data c?u tr�c; ch? hi?n th? targetLabel.
