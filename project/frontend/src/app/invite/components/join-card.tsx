@@ -1,5 +1,6 @@
 "use client";
 
+import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AuthBanner } from "@/components/auth/auth-banner";
 import { useRouter } from "next/navigation";
@@ -83,9 +84,21 @@ export function JoinCard({ token }: { token: string }) {
         disabled={isPending}
         className={"w-full cursor-pointer"}
       >
-        {isPending ? "Đang tham gia..." : "Tham gia"}
+        {isPending ? (
+          <>
+            <Loader2
+              className={"mr-2 size-4 animate-spin"}
+              aria-hidden={"true"}
+            />
+            Đang tham gia...
+          </>
+        ) : (
+          "Tham gia"
+        )}
       </Button>
+      <p className={"text-center text-xs text-muted-foreground"}>
+        Tham gia nhóm để xem cây gia phả cùng mọi người.
+      </p>
     </div>
   );
 }
-
