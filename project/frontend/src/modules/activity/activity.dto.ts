@@ -33,4 +33,3 @@ export interface IListActivityParams {
   from?: string;
   to?: string;
 }
-
