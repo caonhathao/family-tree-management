@@ -355,7 +355,17 @@ export const GroupContentPage = ({
             }
           }}
         />
-        <div className={"w-full h-full border bg-slate-50"}>
+        <div className={"relative w-full h-full border bg-background"}>
+          <div
+            className={
+              "pointer-events-none absolute bottom-3 right-3 z-10 rounded-md border bg-background/80 p-2 text-xs text-foreground"
+            }
+          >
+            <div className={"flex items-center gap-2"}>
+              <span className={"size-2 rounded-full bg-primary"} />
+              <span>Thành viên</span>
+            </div>
+          </div>
           <ReactFlowProvider>
             <FlowBridge flowRef={flowRef} />
             <FlowFitView layoutVersion={layoutVersion} nodes={nodes} />
@@ -389,4 +399,3 @@ export const GroupContentPage = ({
     );
   }
 };
-

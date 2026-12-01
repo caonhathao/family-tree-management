@@ -69,6 +69,7 @@ export const FlowCanvas = ({
     <ReactFlowProvider>
       <FlowFitView layoutVersion={layoutVersion} nodes={nodes} />
       <ReactFlow
+        className={"bg-background"}
         nodes={nodes}
         edges={edges}
         onNodesChange={onNodesChange}
@@ -88,4 +89,3 @@ export const FlowCanvas = ({
     </ReactFlowProvider>
   );
 };
-
