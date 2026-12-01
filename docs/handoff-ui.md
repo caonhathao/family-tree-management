@@ -20,9 +20,10 @@
 - A?p d���ng UI activity (filter header/tabs/timeline/badge/empty/skeleton/pagination) + commit b576f63.
 - Áp dụng UI trash (grid ảnh đã xoá, confirm 2 bước, empty state) + commit f5d21da.
 - Áp dụng UI albums (collage album, dropzone, grid ảnh, lightbox, empty state) + commit 17589e6.
+- Áp dụng UI events (calendar, list, day dialog, form, delete confirm, empty state) + commit 87c0cdc.
 
 ## Chưa làm
-- Áp dụng UI cho các trang: events, share, profile.
+- Áp dụng UI cho các trang: share, profile.
 - Verify Playwright full flow.
 
 ## Gate

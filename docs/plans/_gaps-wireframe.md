@@ -42,3 +42,10 @@ _(điền khi làm từng module)_
 - Dropzone uses client-side object URL mock; real upload endpoint unchanged.
 - Lightbox built as Dialog; no keyboard prev/next navigation.
 - Stat grid and search field from wireframe omitted (no data source).
+
+### Events (87c0cdc)
+- Calendar rendered as popover button (not full month grid) per existing logic; full month grid/legend from wireframe not built.
+- Events page reuses FamilyEventsList (upcoming 30 days) for empty state; no full events table view.
+- Delete dialog is single confirm (no second typed confirmation) due to no extra API.
+- Event form long; restyled only, logic unchanged.
+

@@ -49,7 +49,7 @@
 | 5 | Activity | `06-activity.md` | `activity.html` | xong (b576f63) |
 | 6 | Trash | `07-trash.md` | `trash.html` | xong (f5d21da) |
 | 7 | Albums / media | `08-albums.md` | `albums.html` | xong (17589e6) |
-| 8 | Events | `09-events.md` | `events.html` | chưa làm |
+| 8 | Events | `09-events.md` | `events.html` | xong (87c0cdc) |
 | 9 | Profile (hồ sơ / nhóm / bảo mật / xoá tài khoản) | `10-profile.md` | `profile.html` | chưa làm |
 
 Thứ tự theo phụ thuộc: shell + primitives đã xong (`dfc8e0b`, `ea83d2d`), tree là nền của member-form; activity/trash/albums/events dùng chung table/badge/empty-state nên làm sau khi primitives được kiểm chứng ở tree + member-form.
