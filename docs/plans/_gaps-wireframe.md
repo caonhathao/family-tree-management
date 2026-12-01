@@ -36,3 +36,9 @@ _(điền khi làm từng module)_
 - No bulk select/restore/permanent-delete API or logic in FE -> single actions only; checkbox + sticky bulk bar not built (GAP).
 - "Don clean" (purge all) not wired (no bulk endpoint) -> button disabled.
 - Badge "Xoa X ngay truoc" computed from deletedAt (mock).
+
+### Albums (17589e6)
+- Wireframe tabs (Album/Tat ca anh/Da an) not fully wired: no group media list API, only album-scoped media shown in album dialog.
+- Dropzone uses client-side object URL mock; real upload endpoint unchanged.
+- Lightbox built as Dialog; no keyboard prev/next navigation.
+- Stat grid and search field from wireframe omitted (no data source).

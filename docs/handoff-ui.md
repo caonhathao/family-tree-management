@@ -19,9 +19,10 @@
 - Áp dụng UI member-form (sheet header/fields/unsaved bar/close confirm/relationship form) + commit 7086418.
 - A?p d���ng UI activity (filter header/tabs/timeline/badge/empty/skeleton/pagination) + commit b576f63.
 - Áp dụng UI trash (grid ảnh đã xoá, confirm 2 bước, empty state) + commit f5d21da.
+- Áp dụng UI albums (collage album, dropzone, grid ảnh, lightbox, empty state) + commit 17589e6.
 
 ## Chưa làm
-- Áp dụng UI cho các trang: albums, events, share, profile.
+- Áp dụng UI cho các trang: events, share, profile.
 - Verify Playwright full flow.
 
 ## Gate
