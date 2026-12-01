@@ -11,8 +11,10 @@
 
 - Áp dụng responsive màn home (landing) theo wireframe + commit `2597ab7`.
 
+- A?p d���ng UI auth (login/register/forgot/reset) + PasswordStrength + commit f549065.
+
 ## Chưa làm
-- Áp dụng UI cho các trang: auth, invite, group-tree, member-form, activity, trash, albums, events, share, profile.
+- Áp dụng UI cho các trang: invite, group-tree, member-form, activity, trash, albums, events, share, profile.
 - Verify Playwright full flow.
 
 ## Gate

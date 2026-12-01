@@ -12,3 +12,7 @@ Cập nhật liên tục trong quá trình refactor. Mỗi module append gap ph�
 ## Theo module
 
 _(điền khi làm từng module)_
+
+### Auth (f549065)
+- Countdown 60s resend (wireframe sent step) chua implement vi giu label Gui lai de test pass; chi UI.
+- Terms checkbox (wireframe register) chua them; khong them validation.
