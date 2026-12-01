@@ -97,4 +97,3 @@ export default function ForgotPasswordPage() {
     </AuthShell>
   );
 }
-

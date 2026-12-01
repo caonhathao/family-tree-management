@@ -76,4 +76,3 @@ describe("ForgotPasswordSentPage", () => {
     expect(screen.getByText("<script>alert(1)</script>")).toBeInTheDocument();
   });
 });
-
