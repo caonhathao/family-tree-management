@@ -5,6 +5,7 @@ if (typeof Element !== "undefined" && !Element.prototype.scrollIntoView) {
 }
 
 import React from "react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -24,6 +25,15 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Field, FieldGroup } from "@/components/ui/field";
 import { AppDispatch, RootState } from "@/store";
 import {
   memberTagged,
@@ -120,6 +130,7 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
     editing?.mediaId ?? media[0]?.id ?? "",
   );
   const [pinned, setPinned] = React.useState<boolean>(false);
+  const [confirmOpen, setConfirmOpen] = React.useState<boolean>(false);
 
   const defaultValues: MemberFormValues = {
     fullName: editing?.fullName ?? "",
@@ -140,7 +151,7 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
     reset,
     watch,
     setValue,
-    formState: { errors },
+    formState: { errors, isDirty, isSubmitting },
   } = useForm<MemberFormValues>({
     resolver: zodResolver(memberFormSchema),
     defaultValues,
@@ -152,6 +163,24 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
   React.useEffect(() => {
     if (isAlive) setValue("dateOfDeath", "");
   }, [isAlive, setValue]);
+
+  const handleOpenChange = React.useCallback(
+    (next: boolean) => {
+      if (!next && isDirty) {
+        setConfirmOpen(true);
+        return;
+      }
+      if (!next) reset();
+      setOpen(next);
+    },
+    [isDirty, reset, setOpen],
+  );
+
+  const discardChanges = () => {
+    reset();
+    setConfirmOpen(false);
+    setOpen(false);
+  };
 
   const onSubmit = (values: MemberFormValues) => {
     const reduxState = store.getState() as RootState;
@@ -230,314 +259,404 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
   };
 
   return (
-    <Sheet open={openValue} onOpenChange={setOpen}>
-      <SheetContent side={"right"}>
-        <SheetHeader>
-          <SheetTitle>
-            {editing ? "Cập nhật thành viên" : "Thêm thành viên"}
-          </SheetTitle>
-        </SheetHeader>
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className={"flex flex-col gap-4 p-4"}
+    <>
+      <Sheet open={openValue} onOpenChange={handleOpenChange}>
+        <SheetContent
+          side={"right"}
+          className={"flex h-full flex-col gap-0 p-0 sm:max-w-lg"}
         >
-          <div className={"flex flex-col gap-1"}>
-            <Label htmlFor={"fullName"}>Họ và tên*</Label>
-            <Input
-              id={"fullName"}
-              {...register("fullName")}
-              placeholder={"Nhập họ tên"}
-            />
-            {errors.fullName && (
-              <span className={"text-xs text-red-500"}>
-                {errors.fullName.message}
-              </span>
+          <SheetHeader className={"border-b px-4 py-3"}>
+            <div className={"flex items-start justify-between gap-3"}>
+              <div className={"min-w-0"}>
+                <SheetTitle>
+                  {editing ? "Sửa thành viên" : "Thêm thành viên"}
+                </SheetTitle>
+                <p className={"text-sm text-muted-foreground"}>
+                  {editing
+                    ? `${editing.fullName} · cập nhật thông tin`
+                    : "Điền thông tin thành viên mới"}
+                </p>
+              </div>
+              {isDirty && <Badge variant={"tertiary"}>Chưa lưu</Badge>}
+            </div>
+          </SheetHeader>
+
+          <div className={"flex-1 overflow-y-auto px-4 py-4"}>
+            {isDirty && (
+              <div
+                className={
+                  "mb-4 flex items-center gap-2 rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm"
+                }
+              >
+                <span className={"font-medium"}>Có thay đổi chưa lưu</span>
+              </div>
             )}
-          </div>
 
-          <div className={"flex flex-col gap-1"}>
-            <Label htmlFor={"gender"}>Giới tính</Label>
-            <Controller
-              name={"gender"}
-              control={control}
-              render={({ field }) => (
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
-                  <SelectTrigger id={"gender"} aria-label={"Giới tính"}>
-                    <SelectValue placeholder={"Chọn"} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      <SelectItem value={"MALE"}>Nam</SelectItem>
-                      <SelectItem value={"FEMALE"}>Nữ</SelectItem>
-                      <SelectItem value={"OTHER"}>Khác</SelectItem>
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              )}
-            />
-          </div>
+            <form
+              id={"member-form"}
+              onSubmit={handleSubmit(onSubmit)}
+              className={"flex flex-col gap-4"}
+            >
+              <FieldGroup>
+                <Field>
+                  <Label htmlFor={"fullName"}>Họ và tên*</Label>
+                  <Input
+                    id={"fullName"}
+                    {...register("fullName")}
+                    placeholder={"Nhập họ tên"}
+                  />
+                  {errors.fullName && (
+                    <span className={"text-xs text-red-500"}>
+                      {errors.fullName.message}
+                    </span>
+                  )}
+                </Field>
 
-          <div className={"grid grid-cols-2 gap-4"}>
-            <div className={"flex flex-col gap-1"}>
-              <Label htmlFor={"dateOfBirth"}>Ngày sinh</Label>
-              <Input
-                id={"dateOfBirth"}
-                type={"date"}
-                {...register("dateOfBirth")}
-              />
-              {errors.dateOfBirth && (
-                <span className={"text-xs text-red-500"}>
-                  {errors.dateOfBirth.message}
-                </span>
-              )}
-            </div>
-            <div className={"flex flex-col gap-1"}>
-              <Label htmlFor={"dateOfDeath"}>Ngày mất</Label>
-              <Input
-                id={"dateOfDeath"}
-                type={"date"}
-                disabled={isAlive}
-                {...register("dateOfDeath")}
-              />
-              {errors.dateOfDeath && (
-                <span className={"text-xs text-red-500"}>
-                  {errors.dateOfDeath.message}
-                </span>
-              )}
-            </div>
-          </div>
+                <Field>
+                  <Label htmlFor={"gender"}>Giới tính</Label>
+                  <Controller
+                    name={"gender"}
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                      >
+                        <SelectTrigger
+                          id={"gender"}
+                          aria-label={"Giới tính"}
+                          className={"w-full"}
+                        >
+                          <SelectValue placeholder={"Chọn"} />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectGroup>
+                            <SelectItem value={"MALE"}>Nam</SelectItem>
+                            <SelectItem value={"FEMALE"}>Nữ</SelectItem>
+                            <SelectItem value={"OTHER"}>Khác</SelectItem>
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
+                    )}
+                  />
+                </Field>
 
-          <div className={"flex items-center gap-2"}>
-            <Controller
-              name={"isAlive"}
-              control={control}
-              render={({ field }) => (
-                <Checkbox
-                  id={"isAlive"}
-                  checked={field.value ?? true}
-                  onCheckedChange={(v) => field.onChange(Boolean(v))}
-                />
-              )}
-            />
-            <Label htmlFor={"isAlive"}>Còn sống</Label>
-          </div>
+                <div className={"grid grid-cols-1 gap-4 sm:grid-cols-2"}>
+                  <Field>
+                    <Label htmlFor={"dateOfBirth"}>Ngày sinh</Label>
+                    <Input
+                      id={"dateOfBirth"}
+                      type={"date"}
+                      {...register("dateOfBirth")}
+                    />
+                    {errors.dateOfBirth && (
+                      <span className={"text-xs text-red-500"}>
+                        {errors.dateOfBirth.message}
+                      </span>
+                    )}
+                  </Field>
+                  <Field>
+                    <Label htmlFor={"dateOfDeath"}>Ngày mất</Label>
+                    <Input
+                      id={"dateOfDeath"}
+                      type={"date"}
+                      disabled={isAlive}
+                      {...register("dateOfDeath")}
+                    />
+                    {errors.dateOfDeath && (
+                      <span className={"text-xs text-red-500"}>
+                        {errors.dateOfDeath.message}
+                      </span>
+                    )}
+                  </Field>
+                </div>
 
-          <div className={"flex flex-col gap-1"}>
-            <Label htmlFor={"biography"}>Tiểu sử</Label>
-            <Textarea id={"biography"} {...register("biography")} />
-          </div>
+                <div className={"flex items-center gap-2"}>
+                  <Controller
+                    name={"isAlive"}
+                    control={control}
+                    render={({ field }) => (
+                      <Checkbox
+                        id={"isAlive"}
+                        checked={field.value ?? true}
+                        onCheckedChange={(v) => field.onChange(Boolean(v))}
+                      />
+                    )}
+                  />
+                  <Label htmlFor={"isAlive"}>Còn sống</Label>
+                </div>
 
-          <div className={"flex flex-col gap-1"}>
-            <Label htmlFor={"fatherId"}>Cha</Label>
-            <Controller
-              name={"fatherId"}
-              control={control}
-              render={({ field }) => (
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
-                  <SelectTrigger id={"fatherId"} aria-label={"Cha"}>
-                    <SelectValue placeholder={"Chọn"} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      {members.map((m) => (
-                        <SelectItem key={m.id} value={m.id}>
-                          {m.fullName}
-                        </SelectItem>
+                <Field>
+                  <Label htmlFor={"biography"}>Tiểu sử</Label>
+                  <Textarea id={"biography"} {...register("biography")} />
+                </Field>
+
+                <div className={"grid grid-cols-1 gap-4 sm:grid-cols-2"}>
+                  <Field>
+                    <Label htmlFor={"fatherId"}>Cha</Label>
+                    <Controller
+                      name={"fatherId"}
+                      control={control}
+                      render={({ field }) => (
+                        <Select
+                          onValueChange={field.onChange}
+                          defaultValue={field.value}
+                        >
+                          <SelectTrigger
+                            id={"fatherId"}
+                            aria-label={"Cha"}
+                            className={"w-full"}
+                          >
+                            <SelectValue placeholder={"Chọn"} />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectGroup>
+                              {members.map((m) => (
+                                <SelectItem key={m.id} value={m.id}>
+                                  {m.fullName}
+                                </SelectItem>
+                              ))}
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+                      )}
+                    />
+                  </Field>
+                  <Field>
+                    <Label htmlFor={"motherId"}>Mẹ</Label>
+                    <Controller
+                      name={"motherId"}
+                      control={control}
+                      render={({ field }) => (
+                        <Select
+                          onValueChange={field.onChange}
+                          defaultValue={field.value}
+                        >
+                          <SelectTrigger
+                            id={"motherId"}
+                            aria-label={"Mẹ"}
+                            className={"w-full"}
+                          >
+                            <SelectValue placeholder={"Chọn"} />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectGroup>
+                              {members.map((m) => (
+                                <SelectItem key={m.id} value={m.id}>
+                                  {m.fullName}
+                                </SelectItem>
+                              ))}
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+                      )}
+                    />
+                  </Field>
+                </div>
+
+                <Field>
+                  <Label>Ảnh</Label>
+                  {role === "OWNER" || role === "EDITOR" ? (
+                    <div className={"grid grid-cols-4 gap-2"}>
+                      {media.map((ph) => (
+                        <button
+                          key={ph.id}
+                          type={"button"}
+                          onClick={() => {
+                            setSelectedMedia(ph.id);
+                            setValue("mediaId", ph.id);
+                            if (editing?.id && groupId) {
+                              void assignMediaAction(
+                                groupId,
+                                editing.id,
+                                ph.id,
+                              ).then((res) => {
+                                if (
+                                  res &&
+                                  (res as { success?: boolean }).success !==
+                                    false
+                                ) {
+                                  Toaster({
+                                    title: "Thành công",
+                                    description: "Đã gán ảnh",
+                                    type: "success",
+                                  });
+                                } else {
+                                  Toaster({
+                                    title: "Lỗi",
+                                    description: "Không thể gán ảnh",
+                                    type: "error",
+                                  });
+                                }
+                              });
+                            }
+                          }}
+                          className={
+                            "border rounded p-1 " +
+                            (selectedMedia === ph.id ? "border-blue-500" : "")
+                          }
+                        >
+                          <img
+                            src={ph.url}
+                            alt={ph.id}
+                            className={"w-full h-12 object-cover"}
+                          />
+                        </button>
                       ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              )}
-            />
-          </div>
-
-          <div className={"flex flex-col gap-1"}>
-            <Label htmlFor={"motherId"}>Mẹ</Label>
-            <Controller
-              name={"motherId"}
-              control={control}
-              render={({ field }) => (
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
-                  <SelectTrigger id={"motherId"} aria-label={"Mẹ"}>
-                    <SelectValue placeholder={"Chọn"} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      {members.map((m) => (
-                        <SelectItem key={m.id} value={m.id}>
-                          {m.fullName}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              )}
-            />
-          </div>
-
-          <div className={"flex flex-col gap-1"}>
-            <Label>Ảnh</Label>
-            {role === "OWNER" || role === "EDITOR" ? (
-              <div className={"grid grid-cols-4 gap-2"}>
-                {media.map((ph) => (
-                  <button
-                    key={ph.id}
-                    type={"button"}
-                    onClick={() => {
-                      setSelectedMedia(ph.id);
-                      setValue("mediaId", ph.id);
-                      if (editing?.id && groupId) {
-                        void assignMediaAction(groupId, editing.id, ph.id).then(
-                          (res) => {
+                    </div>
+                  ) : null}
+                  <div className={"flex items-center gap-2 mt-2"}>
+                    <Checkbox
+                      id={"pinMedia"}
+                      checked={pinned}
+                      onCheckedChange={(v) => {
+                        setPinned(Boolean(v));
+                        if (Boolean(v)) {
+                          void (async () => {
+                            const memberId =
+                              editing?.id ?? props.member?.id ?? null;
+                            if (!memberId || !groupId) {
+                              Toaster({
+                                title: "Lỗi",
+                                description: "Không thể gắn ảnh",
+                                type: "error",
+                              });
+                              return;
+                            }
+                            const res = await pinSelfAction(
+                              groupId,
+                              memberId,
+                              selectedMedia || media[0]?.id || "",
+                            );
                             if (
                               res &&
                               (res as { success?: boolean }).success !== false
                             ) {
-                              Toaster({
-                                title: "Thành công",
-                                description: "Đã gán ảnh",
-                                type: "success",
-                              });
+                              const reduxState = store.getState() as RootState;
+                              const dirty = selectDirty(reduxState);
+                              const hasDirty =
+                                (dirty.created?.size ?? 0) > 0 ||
+                                (dirty.updated?.size ?? 0) > 0 ||
+                                (dirty.createdRelations instanceof Map
+                                  ? dirty.createdRelations.size
+                                  : 0) > 0 ||
+                                (dirty.deletedRelations instanceof Set
+                                  ? dirty.deletedRelations.size
+                                  : 0) > 0;
+                              if (!hasDirty && groupId) {
+                                const tree = await getFamilyTreeAction(groupId);
+                                if (tree) dispatch(treeLoaded(tree));
+                              } else if (editing) {
+                                dispatch(
+                                  memberUpserted({
+                                    ...editing,
+                                    mediaId: selectedMedia || media[0]?.id,
+                                  } as ITreeMember),
+                                );
+                              }
                             } else {
                               Toaster({
                                 title: "Lỗi",
-                                description: "Không thể gán ảnh",
+                                description: "Không thể gắn ảnh",
                                 type: "error",
                               });
                             }
-                          },
-                        );
-                      }
-                    }}
-                    className={
-                      "border rounded p-1 " +
-                      (selectedMedia === ph.id ? "border-blue-500" : "")
-                    }
-                  >
-                    <img
-                      src={ph.url}
-                      alt={ph.id}
-                      className={"w-full h-12 object-cover"}
-                    />
-                  </button>
-                ))}
-              </div>
-            ) : null}
-            <div className={"flex items-center gap-2 mt-2"}>
-              <Checkbox
-                id={"pinMedia"}
-                checked={pinned}
-                onCheckedChange={(v) => {
-                  setPinned(Boolean(v));
-                  if (Boolean(v)) {
-                    void (async () => {
-                      const memberId = editing?.id ?? props.member?.id ?? null;
-                      if (!memberId || !groupId) {
-                        Toaster({
-                          title: "Lỗi",
-                          description: "Không thể gắn ảnh",
-                          type: "error",
-                        });
-                        return;
-                      }
-                      const res = await pinSelfAction(
-                        groupId,
-                        memberId,
-                        selectedMedia || media[0]?.id || "",
-                      );
-                      if (
-                        res &&
-                        (res as { success?: boolean }).success !== false
-                      ) {
-                        const reduxState = store.getState() as RootState;
-                        const dirty = selectDirty(reduxState);
-                        const hasDirty =
-                          (dirty.created?.size ?? 0) > 0 ||
-                          (dirty.updated?.size ?? 0) > 0 ||
-                          (dirty.createdRelations instanceof Map
-                            ? dirty.createdRelations.size
-                            : 0) > 0 ||
-                          (dirty.deletedRelations instanceof Set
-                            ? dirty.deletedRelations.size
-                            : 0) > 0;
-                        if (!hasDirty && groupId) {
-                          const tree = await getFamilyTreeAction(groupId);
-                          if (tree) dispatch(treeLoaded(tree));
-                        } else if (editing) {
-                          dispatch(
-                            memberUpserted({
-                              ...editing,
-                              mediaId: selectedMedia || media[0]?.id,
-                            } as ITreeMember),
-                          );
+                          })();
+                        } else {
+                          Toaster({
+                            title: "Thông báo",
+                            description: "Đã bỏ gắn ảnh",
+                            type: "info",
+                          });
                         }
-                      } else {
-                        Toaster({
-                          title: "Lỗi",
-                          description: "Không thể gắn ảnh",
-                          type: "error",
-                        });
+                      }}
+                    />
+                    <Label htmlFor={"pinMedia"}>
+                      Gắn ảnh của tôi vào node này
+                    </Label>
+                  </div>
+                </Field>
+              </FieldGroup>
+
+              {editing && (
+                <div className={"flex gap-2"}>
+                  {editing.status === "UNKNOWN" ? (
+                    <Button
+                      type={"button"}
+                      variant={"outline"}
+                      onClick={() =>
+                        dispatch(memberTagged(editing.id, "ACTIVE"))
                       }
-                    })();
-                  } else {
-                    Toaster({
-                      title: "Thông báo",
-                      description: "Đã bỏ gắn ảnh",
-                      type: "info",
-                    });
-                  }
-                }}
-              />
-              <Label htmlFor={"pinMedia"}>Gắn ảnh của tôi vào node này</Label>
-            </div>
+                    >
+                      Bỏ đánh dấu
+                    </Button>
+                  ) : (
+                    <Button
+                      type={"button"}
+                      variant={"outline"}
+                      onClick={() =>
+                        dispatch(memberTagged(editing.id, "UNKNOWN"))
+                      }
+                    >
+                      Đánh dấu không rõ
+                    </Button>
+                  )}
+                </div>
+              )}
+            </form>
           </div>
 
-          {editing && (
-            <div className={"flex gap-2"}>
-              {editing.status === "UNKNOWN" ? (
-                <Button
-                  type={"button"}
-                  variant={"outline"}
-                  onClick={() => dispatch(memberTagged(editing.id, "ACTIVE"))}
-                >
-                  Bỏ đánh dấu
-                </Button>
-              ) : (
-                <Button
-                  type={"button"}
-                  variant={"outline"}
-                  onClick={() => dispatch(memberTagged(editing.id, "UNKNOWN"))}
-                >
-                  Đánh dấu không rõ
-                </Button>
-              )}
-            </div>
-          )}
-
-          <div className={"flex gap-2"}>
-            <Button type={"submit"}>{editing ? "Cập nhật" : "Tạo"}</Button>
+          <div
+            className={
+              "sticky bottom-0 flex items-center justify-end gap-2 border-t bg-background px-4 py-3"
+            }
+          >
             <Button
               type={"button"}
               variant={"outline"}
-              onClick={() => setOpen(false)}
+              onClick={() => handleOpenChange(false)}
             >
-              Hủy
+              Huỷ
+            </Button>
+            <Button
+              type={"submit"}
+              form={"member-form"}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Đang lưu…" : editing ? "Cập nhật" : "Tạo"}
             </Button>
           </div>
-        </form>
-      </SheetContent>
-    </Sheet>
+        </SheetContent>
+      </Sheet>
+
+      <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+        <DialogContent className={"sm:max-w-md"}>
+          <DialogHeader>
+            <DialogTitle>Bỏ thay đổi?</DialogTitle>
+            <DialogDescription>
+              Các thay đổi chưa lưu sẽ bị mất.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              type={"button"}
+              variant={"outline"}
+              onClick={() => setConfirmOpen(false)}
+            >
+              Huỷ
+            </Button>
+            <Button
+              type={"button"}
+              variant={"destructive"}
+              onClick={discardChanges}
+            >
+              Bỏ
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
 
 export default MemberFormSheet;
-
