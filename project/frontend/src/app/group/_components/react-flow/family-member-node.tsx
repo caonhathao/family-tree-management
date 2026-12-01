@@ -55,7 +55,7 @@ export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
 
   return (
     <div
-      className={`relative px-4 py-2 shadow-md rounded-md border-2 bg-white transition-shadow hover:shadow-lg ${data.gender === "MALE" ? "border-blue-400" : "border-pink-400"} ${data.highlighted ? "ring-4 ring-amber-400" : ""}`}
+      className={`relative px-4 py-3 shadow-sm rounded-xl border-2 bg-card transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring ${data.gender === "MALE" ? "border-blue-400" : "border-pink-400"} ${data.highlighted ? "ring-4 ring-amber-400" : ""}`}
     >
       {data.isPinned && (
         <div
@@ -128,4 +128,3 @@ export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
     </div>
   );
 };
-
