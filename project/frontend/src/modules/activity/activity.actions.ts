@@ -13,12 +13,23 @@ export async function listActivityAction(
   params: IListActivityParams = {},
 ): Promise<IActivityListResponse> {
   try {
-    const page = params.page ?? 1;
     const limit = params.limit ?? 10;
+    const query: Record<string, string | number | undefined> = {
+      limit,
+    };
+    if (params.cursor) query.cursor = String(params.cursor);
+    if (params.action) query.action = params.action;
+    if (params.actionType) query.actionType = params.actionType;
+    if (params.target) query.target = params.target;
+    if (params.targetType) query.targetType = params.targetType;
+    if (params.from) query.from = params.from;
+    if (params.to) query.to = params.to;
+
     const res = await apiRequest<IActivityListResponse>(
-      apiClient.activity.list.url(groupId, page, limit),
+      apiClient.activity.list.url(groupId),
       {
         method: apiClient.activity.list.method,
+        query,
       },
     );
     if (res && "data" in res && res.data != undefined) {
@@ -30,11 +41,15 @@ export async function listActivityAction(
           : Array.isArray((data as { items?: unknown[] })?.items)
             ? (data as { items: unknown[] }).items
             : [];
-      const meta = (res as { meta?: { pagination?: { hasNextPage?: boolean } } })
-        .meta;
+      const meta = (
+        res as { meta?: { pagination?: { hasNextPage?: boolean } } }
+      ).meta;
+      const nextCursor =
+        (data as { nextCursor?: string | null })?.nextCursor ??
+        (meta?.pagination?.hasNextPage ? String((params.page ?? 1) + 1) : null);
       return {
         items: items as IActivityListResponse["items"],
-        nextCursor: meta?.pagination?.hasNextPage ? String(page + 1) : null,
+        nextCursor: nextCursor ?? null,
       };
     }
     return { items: [], nextCursor: null };
@@ -46,4 +61,3 @@ export async function listActivityAction(
 export async function getActivityAction(groupId: string) {
   return listActivityAction(groupId);
 }
-

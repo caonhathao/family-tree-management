@@ -51,4 +51,3 @@ describe("activity page", () => {
     });
   });
 });
-
