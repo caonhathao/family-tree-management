@@ -48,7 +48,7 @@ const SidebarGroupClient = ({
     return avatarColors[charCodeSum % avatarColors.length];
   };
   return (
-    <Sidebar collapsible={"icon"} className={"bg-background"}>
+    <Sidebar collapsible={"icon"} className={"bg-background border-r"}>
       <SidebarHeader className={"flex flex-row justify-between items-center"}>
         <SidebarMenu>
           <DropdownMenu>
@@ -173,4 +173,3 @@ const SidebarGroupClient = ({
   );
 };
 export default SidebarGroupClient;
-

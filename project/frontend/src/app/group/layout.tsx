@@ -18,7 +18,18 @@ const GroupLayout = ({
           {(groups) => <SidebarGroupClient data={groups} />}
         </SidebarGroupServer>
         <SidebarInset className={"overflow-hidden p-0"}>
-          <main className={"h-full max-h-screen overflow-hidden"}>
+          <header
+            className={
+              "flex h-14 items-center gap-3 border-b bg-background px-4"
+            }
+          >
+            <span className={"text-sm font-semibold text-foreground"}>
+              Nhóm
+            </span>
+          </header>
+          <main
+            className={"h-[calc(100vh-3.5rem)] max-h-screen overflow-hidden"}
+          >
             {children}
           </main>
         </SidebarInset>
@@ -27,4 +38,3 @@ const GroupLayout = ({
   );
 };
 export default GroupLayout;
-
