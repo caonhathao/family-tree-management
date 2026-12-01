@@ -23,6 +23,7 @@ import { getInviteGroupInfoAction } from "@/modules/group-family/group-family.ac
 import { Toaster } from "@/components/shared/toast";
 import { EnvConfig } from "@/lib/env/env-config.lib";
 import { AuthBanner } from "@/components/auth/auth-banner";
+import { PasswordStrength } from "@/components/auth/password-strength";
 import { Eye, EyeOff } from "lucide-react";
 import { GoogleOAuthProvider, GoogleLogin } from "@react-oauth/google";
 import { loginGoogleAction } from "@/modules/auth/auth.actions";
@@ -58,6 +59,7 @@ export function SignupForm({
     register,
     handleSubmit,
     setError,
+    watch,
     formState: { errors },
   } = useForm<IRegisterDto>({
     resolver: zodResolver(RegisterSchema),
@@ -250,6 +252,7 @@ export function SignupForm({
                     )}
                   </Button>
                 </div>
+                <PasswordStrength value={watch("password") || ""} />
                 {errors.password ? (
                   <span className={"text-xs text-red-500"}>
                     {errors.password.message}
@@ -279,6 +282,7 @@ export function SignupForm({
               <Field>
                 <Button
                   type={"submit"}
+                  size={"lg"}
                   disabled={isPending || expired}
                   className={
                     "w-full cursor-pointer border border-primary/20 text-sm hover:shadow-md active:scale-[0.98] sm:text-base"
@@ -360,4 +364,3 @@ export function SignupForm({
     </div>
   );
 }
-
