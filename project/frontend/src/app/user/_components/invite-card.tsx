@@ -226,7 +226,7 @@ export function InviteCard(props: InviteCardProps) {
           <div className={"flex flex-col gap-3"}>
             <div className={"flex flex-col gap-1.5"}>
               <span className={"text-muted-foreground text-xs font-medium"}>
-                Đường dẫn mời
+                Mã mời
               </span>
               <div className={"flex items-center gap-2"}>
                 <Input
@@ -270,26 +270,30 @@ export function InviteCard(props: InviteCardProps) {
             }
           >
             <span className={"text-sm font-medium"}>Chưa tạo link</span>
-            <span className={"text-muted-foreground text-xs"}>
-              Bấm &quot;Tạo link mời&quot; để tạo link chia sẻ.
-            </span>
+            {!isViewer ? (
+              <span className={"text-muted-foreground text-xs"}>
+                Bấm &quot;Tạo link mời&quot; để tạo link chia sẻ.
+              </span>
+            ) : null}
           </div>
         )}
 
-        <div
-          className={
-            "bg-muted/40 flex flex-wrap items-center justify-between gap-2 rounded-md px-3 py-2"
-          }
-        >
-          <span className={"text-xs font-medium"}>Hạn dùng</span>
-          <span
-            data-testid={"invite-expiry"}
-            className={"text-muted-foreground text-xs"}
+        {!isViewer ? (
+          <div
+            className={
+              "bg-muted/40 flex flex-wrap items-center justify-between gap-2 rounded-md px-3 py-2"
+            }
           >
-            Link hết hạn sau 7 ngày.
-            {expiresAt ? ` Hết hạn: ${expiresAt}` : ""}
-          </span>
-        </div>
+            <span className={"text-xs font-medium"}>Hạn dùng</span>
+            <span
+              data-testid={"invite-expiry"}
+              className={"text-muted-foreground text-xs"}
+            >
+              Link hết hạn sau 7 ngày.
+              {expiresAt ? ` Hết hạn: ${expiresAt}` : ""}
+            </span>
+          </div>
+        ) : null}
       </CardContent>
     </Card>
   );
