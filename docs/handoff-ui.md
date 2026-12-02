@@ -34,8 +34,8 @@
 
 Chạy trong `project/frontend/`, đúng thứ tự `prettier → lint → typecheck → test`:
 
-- `pnpm exec prettier --check .`: FAIL — 965 file lệch style (pre-existing, không do thay đổi UI). Nguyên nhân: file kết thúc bằng CRLF kèm dòng trống cuối trên Windows, `.prettierrc` không khai báo `endOfLine: "auto"`; danh sách gồm cả output `.next/`. Các file của task (`profile-content.tsx`, `profile-content.test.tsx`, `invite-card.tsx`, `invite-card.test.tsx`) đều pass prettier.
-- `pnpm lint`: FAIL — 168 error, toàn bộ là `Delete ␍⏎` (prettier/prettier) ở cuối file, pre-existing; không có file nào của task trong danh sách lỗi. Kèm 30 warning pre-existing.
+- `pnpm exec prettier --check .`: FAIL — 965 file lệch style (pre-existing, không do thay đổi UI). Nguyên nhân: file kết thúc bằng CRLF kèm dòng trống cuối trên Windows, `.prettierrc` không khai báo `endOfLine: "auto"`; danh sách gồm cả output `.next/`. Chạy đúng phạm vi CI `prettier --check "src/**/*.{ts,tsx}"` vẫn FAIL 168 file. Các file của task (`profile-content.tsx`, `profile-content.test.tsx`, `invite-card.tsx`, `invite-card.test.tsx`) đều pass prettier.
+- `pnpm lint`: FAIL — 168 errors, toàn bộ là `Delete ␍⏎` (prettier/prettier) ở cuối file, pre-existing; không có file nào của task trong danh sách lỗi. Kèm 30 warning pre-existing.
 - `pnpm typecheck`: PASS.
 - `pnpm test`: PASS — 48 file / 270 test (vitest).
 
