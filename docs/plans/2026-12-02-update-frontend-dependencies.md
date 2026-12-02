@@ -15,7 +15,7 @@ Mục tiêu: nâng Next.js lên latest stable và toàn bộ dependency frontend
 | Node CI | 22 | 26 (Lithium LTS) |
 | Các gói còn lại | theo package.json | latest stable |
 
-- pnpm giữ major 10 trong CI; local dùng pnpm 12 vẫn tương thích lockfile.
+- Đồng bộ pnpm 12.25.1 cho local, CI và Dockerfile; pin `packageManager` trong `package.json`.
 - Không đổi backend trừ khi frontend build yêu cầu.
 
 ## 2. Các bước thực hiện
@@ -30,8 +30,10 @@ Mục tiêu: nâng Next.js lên latest stable và toàn bộ dependency frontend
      - `next`, `react`, `react-dom`, `eslint-config-next`, `@types/node`.
    - Chạy `pnpm install` để đồng bộ lockfile.
 
-3. **Cập nhật CI**
-   - `.github/workflows/frontend-ci.yml`: `node-version: 22` → `26`.
+3. **Cập nhật CI + toolchain**
+   - `.github/workflows/frontend-ci.yml`: `node-version: 22` → `26`, pnpm action `10` → `12`.
+   - `package.json`: thêm `packageManager: pnpm@12.25.1` và `engines.node >= 26`.
+   - `dockerfile`: base image Node 26, pnpm 12.25.1, copy thêm `pnpm-workspace.yaml`.
    - Giữ nguyên thứ tự gate hiện tại: prettier → lint → typecheck → test → build.
 
 4. **Chạy gate kiểm tra** (trong `project/frontend/`)
@@ -57,7 +59,7 @@ Mục tiêu: nâng Next.js lên latest stable và toàn bộ dependency frontend
 ## 3. Tiêu chí hoàn thành
 
 - `package.json` và `pnpm-lock.yaml` phản ánh phiên bản mới.
-- CI frontend dùng Node 26.
+- CI frontend dùng Node 26 + pnpm 12; Dockerfile dùng cùng toolchain.
 - Cả 5 gate đều pass: prettier, lint, typecheck, test, build.
 - Không thay đổi hành vi nghiệp vụ ngoài việc tương thích dependency.
 
@@ -89,7 +91,10 @@ Thay đổi code tương thích:
 - `src/hooks/use-mobile.ts`: chuyển sang `useSyncExternalStore`.
 - Thêm eslint-disable có lý do cho các effect mount/hydration bị rule `react-hooks/set-state-in-effect` mới bắt.
 - `vitest.config.mts`: `testTimeout: 15000` để ổn định trên Windows/CI chậm.
-- `.github/workflows/frontend-ci.yml`: Node 26.
+- `.github/workflows/frontend-ci.yml`: Node 26, pnpm 12.
+- `package.json`: pin `packageManager: pnpm@12.25.1`, `engines.node: >=26`.
+- `dockerfile`: Node 26.13.0, pnpm 12.25.1, copy `pnpm-workspace.yaml`, chạy standalone `node server.js`.
+- `src/hooks/use-mobile.ts`: subscribe/getSnapshot đặt ở module scope, dùng chung `matchMedia` query để tránh lệch breakpoint.
 
 Gate đã chạy:
 
@@ -98,6 +103,7 @@ Gate đã chạy:
 - `tsc --noEmit`: pass
 - `vitest run`: 48 files / 270 tests pass
 - `next build`: pass (Next 16.4.6, Turbopack)
+- `pnpm install --frozen-lockfile`: pass
 
 ## 5. Rủi ro & phương án
 
