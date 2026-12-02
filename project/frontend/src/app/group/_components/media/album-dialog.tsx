@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { Images, Eye, EyeOff, Trash2, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -166,11 +167,15 @@ export function AlbumDialog({
                         className={"h-full w-full"}
                         aria-label={"Xem ảnh " + item.id}
                       >
-                        <img
-                          src={item.url || item.imageUrl}
+                        <Image
+                          src={item.url || item.imageUrl || "/img/unknow.webp"}
                           alt={item.id}
+                          fill
+                          sizes={
+                            "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                          }
                           className={
-                            "h-full w-full object-cover transition group-hover:scale-105"
+                            "object-cover transition group-hover:scale-105"
                           }
                         />
                       </button>
@@ -289,10 +294,13 @@ export function AlbumDialog({
             <DialogTitle>{lightbox?.id ?? "Ảnh"}</DialogTitle>
           </DialogHeader>
           {lightbox ? (
-            <img
-              src={lightbox.url || lightbox.imageUrl}
+            <Image
+              src={lightbox.url || lightbox.imageUrl || "/img/unknow.webp"}
               alt={lightbox.id}
-              className={"max-h-[70vh] w-full object-contain"}
+              width={1200}
+              height={800}
+              sizes={"(max-width: 768px) 100vw, 768px"}
+              className={"h-auto max-h-[70vh] w-full object-contain"}
             />
           ) : null}
         </DialogContent>

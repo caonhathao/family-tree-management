@@ -22,7 +22,6 @@ import {
 } from "@/store/family/familySlice";
 import { selectDirty, selectRole } from "@/store/family/familySelectors";
 import { motion, useDragControls } from "framer-motion";
-import isEqual from "lodash.isequal";
 import {
   Dispatch,
   SetStateAction,
@@ -32,8 +31,8 @@ import {
 } from "react";
 import { BiDetail } from "react-icons/bi";
 import { FaPlus, FaRegSave, FaSort } from "react-icons/fa";
-import { IoCreateOutline, IoLink } from "react-icons/io5";
-import { LuLayoutPanelTop, LuGripVertical, LuEraser } from "react-icons/lu";
+import { IoLink } from "react-icons/io5";
+import { LuLayoutPanelTop, LuGripVertical } from "react-icons/lu";
 import { MdOutlineGrid4X4 } from "react-icons/md";
 import { RiDragMoveFill } from "react-icons/ri";
 import { useDispatch, useSelector, useStore } from "react-redux";
@@ -105,11 +104,9 @@ export const PanelEditor = ({
   groupId,
   constraintsRef,
   setOpenFamilyMemberForm = (() => {}) as Dispatch<SetStateAction<boolean>>,
-  setOpenFamilyForm,
   setOpenRelationshipForm,
   showGrid,
   setShowGrid,
-  onLayout,
   nodesDraggable,
   setNodesDraggable,
 }: IPanelEditorProps) => {
@@ -321,4 +318,3 @@ export const PanelEditor = ({
     </motion.div>
   );
 };
-

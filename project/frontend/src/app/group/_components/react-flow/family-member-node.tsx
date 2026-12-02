@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { ITreeMember } from "@/types/tree.types";
 import { Handle, Position } from "@xyflow/react";
 import { mockDb } from "@/mocks/wireframe/db";
@@ -66,9 +67,12 @@ export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
       )}
       <div className={"flex items-center"}>
         {mediaUrl && !imgError ? (
-          <img
+          <Image
             src={mediaUrl}
             alt={data.fullName}
+            width={32}
+            height={32}
+            unoptimized
             className={"rounded-full w-8 h-8 object-cover mr-2"}
             onError={() => setImgError(true)}
           />

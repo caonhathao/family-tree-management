@@ -28,6 +28,11 @@ const eslintConfig = defineConfig([
           endOfLine: "auto",
         },
       ],
+
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+      ],
     },
   },
   prettierConfig, // Quan trọng: Dòng này để tắt các rule ESLint xung đột với Prettier

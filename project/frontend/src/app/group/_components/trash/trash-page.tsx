@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { Trash2, RotateCcw, Images } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -162,10 +163,14 @@ export function TrashPage({ groupId }: TrashPageProps) {
                   "relative aspect-[4/3] w-full overflow-hidden bg-muted"
                 }
               >
-                <img
+                <Image
                   src={media.url}
                   alt={media.id}
-                  className={"h-full w-full object-cover"}
+                  fill
+                  sizes={
+                    "(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                  }
+                  className={"object-cover"}
                 />
                 <Badge
                   variant={"secondary"}
@@ -235,9 +240,11 @@ export function TrashPage({ groupId }: TrashPageProps) {
                 "flex items-center gap-3 rounded-md border bg-muted/40 p-3"
               }
             >
-              <img
+              <Image
                 src={purgeTarget.url}
                 alt={purgeTarget.id}
+                width={48}
+                height={48}
                 className={"h-12 w-12 rounded object-cover"}
               />
               <div className={"flex flex-col"}>

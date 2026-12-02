@@ -5,6 +5,7 @@ if (typeof Element !== "undefined" && !Element.prototype.scrollIntoView) {
 }
 
 import React from "react";
+import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -115,11 +116,15 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
     ? Boolean(props.open ?? props.openState)
     : internalOpen;
 
-  const setOpen = (next: boolean) => {
-    if (props.setOpenState) props.setOpenState(next);
-    if (props.onOpenChange) props.onOpenChange(next);
-    if (!controlled) setInternalOpen(next);
-  };
+  const { setOpenState, onOpenChange } = props;
+  const setOpen = React.useCallback(
+    (next: boolean) => {
+      if (setOpenState) setOpenState(next);
+      if (onOpenChange) onOpenChange(next);
+      if (!controlled) setInternalOpen(next);
+    },
+    [setOpenState, onOpenChange, controlled],
+  );
 
   const members = origin?.members ?? [];
   const p = editing ? parentsOf(editing.id, origin) : null;
@@ -509,9 +514,11 @@ export function MemberFormSheet(props: MemberFormSheetProps) {
                             (selectedMedia === ph.id ? "border-blue-500" : "")
                           }
                         >
-                          <img
+                          <Image
                             src={ph.url}
                             alt={ph.id}
+                            width={160}
+                            height={48}
                             className={"w-full h-12 object-cover"}
                           />
                         </button>

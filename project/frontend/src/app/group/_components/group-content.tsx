@@ -113,7 +113,7 @@ export const GroupContentPage = ({
     () => selectBuildTree({ family: familyState }),
     [familyState],
   );
-  const draft = (origin ?? {}) as any;
+  const draft = useMemo(() => (origin ?? {}) as any, [origin]);
 
   const memberNameMap = useMemo(
     () =>
@@ -148,7 +148,7 @@ export const GroupContentPage = ({
     setTempEdgeId(null);
   }
 
-  const onNodeDoubleClick = (_event: React.MouseEvent, _node: Node) => {
+  const onNodeDoubleClick = () => {
     // Member editing now handled by MemberFormSheet in the tree screen.
   };
 
@@ -278,7 +278,7 @@ export const GroupContentPage = ({
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
     };
-  }, [draft]);
+  }, [draft, origin]);
 
   if (group && "id" in group) {
     return (

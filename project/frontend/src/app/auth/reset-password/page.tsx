@@ -2,7 +2,7 @@
 
 import { useSearchParams, useRouter } from "next/navigation";
 import { useState, useTransition, Suspense } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import {
@@ -38,13 +38,15 @@ function ResetPasswordPage() {
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     formState: { errors, isValid },
   } = useForm<IResetPasswordDto & { confirmPassword: string }>({
     resolver: zodResolver(ResetPasswordSchema),
     defaultValues: { password: "", confirmPassword: "" },
     mode: "onChange",
   });
+
+  const passwordValue = useWatch({ control, name: "password" });
 
   const onSubmit = (values: { password: string; confirmPassword: string }) => {
     if (!ack) return;
@@ -183,7 +185,7 @@ function ResetPasswordPage() {
                   placeholder={"Mật khẩu mới"}
                   {...register("password")}
                 />
-                <PasswordStrength value={watch("password") || ""} />
+                <PasswordStrength value={passwordValue || ""} />
                 {errors.password && (
                   <span className={"text-xs text-red-500"}>
                     {errors.password.message}

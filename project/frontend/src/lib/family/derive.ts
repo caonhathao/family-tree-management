@@ -144,7 +144,6 @@ export function layoutTree(
   const memberMap = new Map(members.map((m) => [m.id, m] as const));
   const generations = computeGenerations(members, relationships);
   const allIds = members.map((m) => m.id);
-  const idSet = new Set(allIds);
 
   const getSpouseOfFn = (id: string) => getSpouseOf(id, relationships);
 
@@ -441,4 +440,3 @@ export function applyIdMap(
     positions: newPositions,
   };
 }
-

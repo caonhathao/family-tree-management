@@ -2,6 +2,7 @@
 
 import { Toaster } from "@/components/shared/toast";
 import unknownImage from "../../../../public/img/unknow.webp";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -129,9 +130,12 @@ export function AccountCard(props: AccountCardProps) {
   return (
     <div className={"flex flex-col gap-4"}>
       <div className={"flex flex-wrap items-center gap-3"}>
-        <img
+        <Image
           src={avatar}
           alt={"avatar"}
+          width={64}
+          height={64}
+          unoptimized
           className={"h-16 w-16 rounded-full object-cover"}
         />
         <div className={"flex-1"}>
@@ -200,4 +204,3 @@ export function AccountCard(props: AccountCardProps) {
 }
 
 export default AccountCard;
-

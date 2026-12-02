@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRouter } from "next/navigation";
 import { useState, useTransition, useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { IRegisterDto } from "@/modules/auth/auth.dto";
 import { RegisterSchema } from "@/modules/auth/auth.client-schemas";
@@ -59,7 +59,7 @@ export function SignupForm({
     register,
     handleSubmit,
     setError,
-    watch,
+    control,
     formState: { errors },
   } = useForm<IRegisterDto>({
     resolver: zodResolver(RegisterSchema),
@@ -70,6 +70,8 @@ export function SignupForm({
       confirmPassword: "",
     },
   });
+
+  const passwordValue = useWatch({ control, name: "password" });
 
   useEffect(() => {
     if (!token) return;
@@ -252,7 +254,7 @@ export function SignupForm({
                     )}
                   </Button>
                 </div>
-                <PasswordStrength value={watch("password") || ""} />
+                <PasswordStrength value={passwordValue || ""} />
                 {errors.password ? (
                   <span className={"text-xs text-red-500"}>
                     {errors.password.message}
