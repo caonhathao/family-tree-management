@@ -147,7 +147,7 @@
     guest: "Khách (link chia sẻ)", anon: "Chưa đăng nhập"
   };
   var PERM = {
-    owner: ["tree.edit", "tree.layout", "member.edit", "member.delete", "activity.view", "trash.restore", "trash.purge", "media.upload", "media.deleteOwn", "album.edit", "event.edit", "share.manage", "invite.create", "profile.manage", "transfer", "import.export"],
+    owner: ["tree.edit", "tree.layout", "member.edit", "member.delete", "activity.view", "trash.restore", "trash.purge", "media.upload", "media.deleteOwn", "album.edit", "event.edit", "invite.create", "profile.manage", "transfer", "import.export"],
     editor: ["tree.edit", "tree.layout", "member.edit", "member.delete", "activity.view", "trash.restore", "media.upload", "media.deleteOwn", "album.edit", "event.edit", "profile.manage", "import.export"],
     viewer: ["media.upload", "media.deleteOwn", "album.edit", "event.edit", "profile.manage"],
     guest: [],
@@ -199,7 +199,6 @@
     ] },
     { label: "Quản trị", items: [
       { label: "Lịch sử thay đổi", icon: "clock", href: "activity.html", key: "activity" },
-      { label: "Chia sẻ & link mời", icon: "share", href: "share.html", key: "share" },
       { label: "Hồ sơ cá nhân", icon: "user", href: "profile.html", key: "profile" }
     ] }
   ];
@@ -207,7 +206,6 @@
     { label: "Cây", icon: "tree", href: "group-tree.html", key: "tree" },
     { label: "Ảnh", icon: "images", href: "albums.html", key: "albums" },
     { label: "Sự kiện", icon: "calendar", href: "events.html", key: "events" },
-    { label: "Chia sẻ", icon: "share", href: "share.html", key: "share" },
     { label: "Hồ sơ", icon: "user", href: "profile.html", key: "profile" }
   ];
 
@@ -237,7 +235,6 @@
           '<div class="dropdown-content">' +
             '<div class="dropdown-label">Nguyễn Văn An · <span data-role-label>Chủ nhóm</span></div>' +
             '<a class="dropdown-item" href="profile.html">' + icon("user") + " Hồ sơ cá nhân</a>" +
-            '<a class="dropdown-item" href="share.html">' + icon("share") + " Chia sẻ & link mời</a>" +
             '<div class="dropdown-separator"></div>' +
             '<a class="dropdown-item" href="index.html">' + icon("grid") + " Danh mục wireframe</a>" +
             '<a class="dropdown-item" href="landing.html">' + icon("logout") + " Đăng xuất</a>" +

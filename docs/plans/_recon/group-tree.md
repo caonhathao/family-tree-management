@@ -11,9 +11,9 @@ Thứ tự trên → dưới của `group-tree.html` (body `data-shell="app"`, `
 2. **Sidebar 3 nhóm** (`assets/ui.js` NAV): `.wf-group-switch` (avatar vuông "N", tên nhóm, "12 thành viên", "4 thế hệ", chevron-down) rồi
    - **Gia phả**: "Cây gia phả" (`nav-count 12`, đang active) · "Thành viên & quan hệ"
    - **Kho lưu trữ**: "Ảnh & album" (`nav-count 3`) · "Sự kiện" (`nav-count 2`) · "Thùng rác"
-   - **Quản trị**: "Lịch sử thay đổi" · "Chia sẻ & link mời" · "Hồ sơ cá nhân"
+   - **Quản trị**: "Lịch sử thay đổi" · "Hồ sơ cá nhân"
    - `.wf-sidebar-foot`: "Danh mục wireframe", "Về trang chủ". Thu gọn icon khi `data-collapsed="true"`; <640px thành off-canvas + `.wf-sidebar-scrim`.
-3. **`.page-head`**: `.eyebrow` "Không gian nhóm · Nhà họ Nguyễn – Trần", `h1.page-title` "Cây gia phả"; `page-actions`: btn outline sm "Chia sẻ" (`data-perm="share.manage"`) + btn default sm "Thêm thành viên" (`data-perm="member.edit"`).
+3. **`.page-head`**: `.eyebrow` "Không gian nhóm · Nhà họ Nguyễn – Trần", `h1.page-title` "Cây gia phả"; `page-actions`: btn default sm "Thêm thành viên" (`data-perm="member.edit"`).
 4. **`.stat-grid`** (4 ô, 2 cột mobile / 4 cột ≥768px): "12 Thành viên", "4 Thế hệ" (tone tertiary), "3 Album ảnh" (tone muted), "2 Sự kiện tháng này" (tone tertiary).
 5. **Canvas card** (`card`, padding 0.5rem, gap 0) chứa:
    - **`.tree-toolbar[data-static="true"]`** — toolbar tĩnh nằm TRONG card, không nổi đè node: "Tìm người" (ghost sm, mở `dlg-search`) · `sep-v` · "Thêm" (link member-form, perm member.edit) · "Quan hệ" (perm tree.edit) · "Sắp xếp" (perm tree.layout) · "Lưới" · `sep-v` · **"Lưu"** (default sm, perm tree.edit).
@@ -28,7 +28,7 @@ Thứ tự trên → dưới của `group-tree.html` (body `data-shell="app"`, `
 8. **Sheet thông tin thành viên** `sheet-node` (phải): header avatar lg + `sheet-title` tên + meta "2004 · Đời 3" + nút X; body `.node-facts`: "Vai trò → Thành viên", "Quan hệ → Con của An & Hoa"; footer btn default sm "Sửa" (perm member.edit) + outline sm "Xoá" (destructive, perm member.delete).
 9. **Dialog sửa quan hệ** `dlg-edge`: title "Sửa quan hệ", description = `data-edge-label` ("An · Hoa"); field select "Loại quan hệ" (Cha mẹ – con / Vợ chồng / Anh chị em / Nhận nuôi / Khác) + textarea "Ghi chú"; footer "Huỷ" / "Lưu" (perm tree.edit).
 10. **Empty state** (từ `landing-component.html` §14): `.empty` icon users, "Chưa có thành viên", "Thêm người đầu tiên để bắt đầu vẽ cây", btn "Thêm thành viên"; biến thể "Không tìm thấy kết quả" (Xoá bộ lọc) và "Không tải được danh sách" + "Thử lại".
-11. **Mobile ≤640px**: sidebar off-canvas + scrim, `.wf-bottomnav` 5 mục (Cây / Ảnh / Sự kiện / Chia sẻ / Hồ sơ, item active tô `--primary` + border-top), `.tree-side` ẩn, toolbar `flex-wrap`.
+11. **Mobile ≤640px**: sidebar off-canvas + scrim, `.wf-bottomnav` 4 mục (Cây / Ảnh / Sự kiện / Hồ sơ, item active tô `--primary` + border-top), `.tree-side` ẩn, toolbar `flex-wrap`.
 
 ## 2. Code hiện tại
 
@@ -58,7 +58,7 @@ Primitives sẵn có: `sidebar`, `sheet`, `drawer`, `dialog`, `alert-dialog`, `d
 |---|---|---|---|---|---|
 | 1 | Shell topbar | topbar: brand + breadcrumb + global search + theme + bell + avatar | không có (layout chỉ sidebar + inset) | Tạo `app-topbar.tsx` dùng `SidebarTrigger`, breadcrumb shadcn, slot phải; mount trong `layout.tsx` | M |
 | 2 | Sidebar nav | 3 nhóm nav + `wf-group-switch` + nav-count + footer | danh sách nhóm phẳng "Danh sách" | Restructure `sidebar-group-client.tsx`: group-switch card trên cùng, 3 `SidebarGroup` theo route, `SidebarMenuBadge`, footer | M |
-| 3 | Page head | eyebrow + h1 "Cây gia phả" + "Chia sẻ"/"Thêm thành viên" | không có | Thêm `page-head` trong `group-content.tsx` (hoặc component riêng) | S |
+| 3 | Page head | eyebrow + h1 "Cây gia phả" + "Thêm thành viên" | không có | Thêm `page-head` trong `group-content.tsx` (hoặc component riêng) | S |
 | 4 | Stat grid | 4 stat (thành viên/thế hệ/album/sự kiện tháng) | không có | Tạo `tree-stats.tsx`; nguồn dữ liệu xem §6 | M |
 | 5 | Toolbar | tĩnh trong card, 6 nút có icon + perm | nổi, kéo được, dropdown 1 nút | Thay `PanelEditor` bằng toolbar tĩnh (Shadcn `Button` ghost sm + `Separator`), bỏ framer-motion | M |
 | 6 | Node card | 156px, viền trái 3px theo giới tính, avatar sm, tên, meta "năm · đời/vai trò", flag badge, ring selected | width auto, viền 2px xanh/hồng, không năm/đời/vai trò/flag, handle 20px lộ | Viết lại `family-member-node.tsx` theo kích thước cố định `w-[9.75rem] min-h-16`; handle ẩn (`opacity-0` + hiện khi hover) | M |
@@ -126,7 +126,7 @@ Cảnh báo chung: nhiều test chọn trigger bằng `getAllByRole("button")[0]
 8. **Panel "Hôm nay" (sinh nhật / giỗ)** — `EventType` có `BIRTHDAY` / `DEATH_ANNIVERSARY` / `WEDDING` nên lấy được qua `getEventsByGroupAction` lọc ngày hôm nay; dòng "Trần Thị Lan · 74 tuổi" cần `dateOfBirth` (có trên `ITreeMember` nhưng nhiều member thiếu), nên tính client và ẩn tuổi khi thiếu ngày.
 9. **Thông báo (bell + notif dot)** — không có module/endpoint notification trong FE. Chỉ dựng UI tĩnh, chưa nối data.
 10. **Global search topbar** ("Tìm thành viên, album, sự kiện…") — không có endpoint search đa tài nguyên; `searchMembersAction` chỉ search member của 1 group. Cần BE hoặc chỉ search member.
-11. **Chia sẻ (`share.manage`) / "Tuỳ chọn gia đình"** — không có route share, không có endpoint (đã ghi ở `docs/plans/00-overview.md`). Ẩn nút hoặc disable + gap log.
+11. Feature share đã bỏ; không còn nút "Chia sẻ"/"Tuỳ chọn gia đình".
 12. **Presence/optimistic lock cho "Lưu cho cả nhóm"** — đã có `generation` + `TreeConflictDialog`; nhưng "3 thay đổi chưa lưu" cần nguồn đếm chuẩn: `buildOperations(origin, dirty).length` (có sẵn) — hiển thị được, chỉ cần chốt định nghĩa "1 thay đổi".
 13. **`hasEventToday`** chỉ có trên `IResponseGroupFamiliesDto` (list nhóm), không có trên group detail ⇒ sidebar group-switch muốn dot sự kiện phải dùng list group hoặc bổ sung BE (chưa xác nhận).
 14. **Node avatar thật** — `FamilyMemberNode` đang đọc `mockDb.media` + fallback `https://media.mock/...`; `ITreeMember.avatarUrl` có sẵn nhưng không dùng. Không phải gap BE, là bug FE cần sửa khi restyle node.

@@ -1,9 +1,9 @@
 # Thiết kế: áp dụng UI profile + invite theo wireframe
 
 ## Mục tiêu
-- Hoàn tất `docs/handoff-ui.md` phần còn lại cho trang `profile` và share/invite UI.
+- Hoàn tất `docs/handoff-ui.md` phần còn lại cho trang `profile` và invite UI.
 - Theo hướng **2**: chỉ restyle `profile` + `InviteCard`, không tạo route `/share`.
-- Dùng `docs/wireframe/profile.html`, `docs/wireframe/share.html`, `docs/wireframe/share-view.html` làm tham chiếu visual.
+- Dùng `docs/wireframe/profile.html` và `docs/wireframe/invite-create.html` làm tham chiếu visual.
 - Tiếng Việt cho mọi text hiển thị.
 - Dùng primitives hiện có (`Button`, `Card`, `Input`, `Tabs`, `Badge`, `Dialog`, `Separator`, toast).
 
@@ -38,14 +38,13 @@
 - Không thêm `Nhóm & vai trò` fake; group UI còn ở `/user/groups` / people table. Nếu cần, link sang trang có sẵn.
 
 ### InviteCard
-- Visual theo wireframe `share.html` phần `Link mời vào nhóm`.
+- Visual theo wireframe `invite-create.html` phần `Link mời vào nhóm`.
 - Title `Mời thành viên`, badge `7 ngày`, link readonly, copy, expiry `Link hết hạn sau 7 ngày`, button `Tạo link mời`.
 - Giữ permission `isViewer`, pending, error toast, `CreateInviteLinkAction`, normalizeResult, preview URL.
 - Không thêm read-only share card / revoke / active links.
 
-### Share wireframe
-- `share.html`, `share-view.html`, `profile.html` không sửa.
-- Read-only share/thu hồi không triển khai vì không có backend.
+### Wireframe đã bỏ
+- Feature share đã bỏ; chỉ còn `profile.html` và `invite-create.html` làm tham chiếu.
 
 ## Verify Playwright full flow
 - Hiện không có `@playwright/test`, `playwright.config.*`, e2e folder trong `project/frontend`.

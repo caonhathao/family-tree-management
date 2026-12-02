@@ -72,8 +72,6 @@ docs/wireframe/
   trash.html              thùng rác ảnh
   albums.html             ảnh & album
   events.html             sự kiện
-  share.html              quản lý link chia sẻ + link mời
-  share-view.html         xem cây qua link (khách, chỉ đọc)
   profile.html            hồ sơ, nhóm, bảo mật, xoá tài khoản
 ```
 

@@ -86,5 +86,5 @@
 
 - [ ] **Step 1: Run full gate** `cd project/frontend && pnpm exec prettier --check . && pnpm lint && pnpm typecheck && pnpm test`.
 - [ ] **Step 2: Check Playwright evidence** verify no `@playwright/test`, no `playwright` CLI, no `playwright.config.*`, no e2e folder; do not install.
-- [ ] **Step 3: Update handoff** mark profile UI applied; mark share UI partially applied only through existing invite-link UI; note no `/share`; note no fake read-only share; note Playwright full flow not runnable in current workspace; update verification numbers honestly; preserve pre-existing dirty files note.
+- [ ] **Step 3: Update handoff** mark profile UI applied; note share feature removed and only invite-link UI remains; note Playwright full flow not runnable in current workspace; update verification numbers honestly; preserve pre-existing dirty files note.
 - [ ] **Step 4: Commit handoff** `git add docs/handoff-ui.md && git commit -m "docs: update UI handoff"`.

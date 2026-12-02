@@ -14,7 +14,6 @@
 - Dựng lại các bề mặt wireframe đề xuất bằng Tailwind v4 + shadcn (không copy CSS wireframe — xem `docs/wireframe/README.md` dòng 96-101).
 
 **Không làm:**
-- `share.html` / `share-view.html`: FE **không có route**, BE **không có endpoint/bảng** share (`api-client.lib.ts` không có `share`, Prisma chỉ có `invite` + `auth.token`). → ghi vào gap log, chờ BE.
 - Thay đổi backend, Prisma schema, API contract.
 - Viết lại logic form/hook/store, đổi tên route.
 
@@ -64,5 +63,4 @@ Module xong = gate xanh + main agent review diff + commit đã có hash. Khi đ�
 ## Gap log (frame thiếu / sai)
 
 `docs/plans/_gaps-wireframe.md` — mỗi module append trong lúc làm. Sau khi toàn bộ module xong, tổng hợp thành danh sách frame cần vẽ mới/sửa lại trong `docs/wireframe/`. Đã biết trước:
-- `share.html`, `share-view.html`: chờ BE (không có API).
 - Chưa có frame cho: màn lỗi 404/500 (`src/app/not-found.tsx`), trạng thái loading toàn trang, xác nhận xoá nhóm (đang là dialog trong `family-setting-drawer.tsx`).

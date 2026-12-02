@@ -27,7 +27,6 @@
 
 ## Chưa làm
 
-- UI share riêng: chưa có trang `/share`, chưa có read-only share view, chưa có share link thu hồi được, chưa có bảng link đang hoạt động, chưa có đổi role/chuyển quyền. Phần "share" hiện chỉ áp dụng một phần qua invite-link UI sẵn có trong trang user, không phải share view mới.
 - Verify Playwright full flow: không chạy được trong workspace hiện tại. Không có `@playwright/test`, không có `playwright` CLI, không có `playwright.config.*`, không có thư mục e2e. Workspace chỉ có Playwright MCP — không phải dependency/CLI/config của Playwright test nên không chạy được full flow.
 
 ## Gate

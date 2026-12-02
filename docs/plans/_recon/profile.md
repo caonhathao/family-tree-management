@@ -9,7 +9,7 @@ Shell: `body[data-shell="app"][data-screen="profile"]` → `ui.js:mountShell()` 
 
 **page-head** (`.page-head` → `.page-head-copy` + `.page-actions`)
 - eyebrow `Tài khoản`; h1 `.page-title` `Hồ sơ cá nhân`
-- action: `.btn[data-variant=outline][data-size=sm]` icon share → `Mời người mới` → `share.html?role=owner`
+- action: `.btn[data-variant=outline][data-size=sm]` icon user-plus → `Mời người mới` → `invite-create.html?role=owner`
 
 **`.grid-side`** = 2 cột: trái `.stack` (2 card), phải 1 card `data-tabs`.
 
@@ -101,7 +101,7 @@ Primitives sẵn có: `tabs`, `card`, `table`, `badge` (variant primary/success/
 |---|---|---|---|---|---|
 | 1 | Toàn trang | 1 trang, 3 tab client-side | 3 route riêng + sidebar dọc | Tab-link (`Tabs` + `Link`) đặt trên 3 route, giữ route (constraint: không đổi route) | M |
 | 2 | Toàn trang | `.page-head` eyebrow `Tài khoản` + h1 | header layout text cứng `Hồ sơ cá nhân` | Component page-head theo route (title map) | S |
-| 3 | page-head | `Mời người mới` → share | không có | Chưa có route/endpoint share → ẩn hoặc trỏ `/user/groups` (quyết định ở plan) | S |
+| 3 | page-head | `Mời người mới` → invite-create | không có | Trỏ `invite-create.html?role=owner` | S |
 | 4 | Cột trái | Card avatar xl + tên + email + badge `Chủ nhóm` + meta Nhóm/Tham gia/Đóng góp | Avatar box vuông rời + form; không badge/meta | Dựng card tóm tắt (data: `groups`, `invites`; vai trò + ngày tham gia **chưa có**) | M |
 | 5 | Cột trái | Nút `Đổi ảnh đại diện` outline sm trong card | Button icon-sm tooltip `Đổi ảnh` góc ảnh | Đổi sang nút chữ trong card, giữ `accept`/validate | S |
 | 6 | Tab Thông tin | Họ tên, Ngày sinh, Email, SĐT, Quê quán, Tiểu sử (textarea) | fullName, dateOfBirth, memorableName, address, bio động 7 chủ đề | Field-row 2 cột; email readonly; SĐT + textarea = **GAP**; quyết định giữ bio động hay textarea | M |
@@ -166,6 +166,6 @@ Không có test cho `profile-content`, `update-user`, `secure-content`, `data-ta
 9. **Vai trò + ngày tham gia của tôi**: `getAllGroupAction` trả `IResponseGroupFamiliesDto` **không** có `role`/`memberCount`; muốn hiện badge `Chủ nhóm` + "Tham gia" phải gọi `getDetailGroupAction` từng nhóm (N+1) hoặc BE thêm field (chưa xác nhận).
 10. **Xoá tài khoản bằng cụm xác nhận**: `deleteAccountAction` nhận `{ password? }`; không có confirm-phrase. Wireframe `Gõ XOÁ TÀI KHOẢN` > khả năng API → giữ password, ghi gap.
 11. **Tab `Nhóm & vai trò` cần "nhóm hiện tại"**: wireframe giả định 1 nhóm đang chọn; code không có khái niệm current group trong `/user/**`. Cần chốt: route `/user/groups/[groupId]`, select nhóm trong tab, hay embed bảng vào từng card. **Chưa xác nhận**.
-12. **`Mời người mới` ở page-head**: `share.html` không có route/endpoint (đã ghi trong `00-overview.md`); `invite` chỉ có `POST /invite` cần `groupId` → nút này không có đích hợp lệ.
+12. **`Mời người mới` ở page-head**: trỏ `invite-create.html?role=owner`; không có route/endpoint share vì feature share đã bỏ.
 13. **Sidebar 5 link chết**: `/user/invite-list`, `/user/storage`, `/user/trash`, `/user/support`, `/user/feadback` không có page (FE gap, không phải BE).
 14. **Rời nhóm**: BE còn `groupMember.deleteGroupMember` (`DELETE /member/:groupId/:memberId`) nhưng FE đã bỏ entry theo F6 → nút hiện tại no-op; không thêm lại nếu chưa có quyết định.
