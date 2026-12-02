@@ -11,11 +11,6 @@ import * as authActions from "@/modules/auth/auth.actions";
 
 const CONFIRM_PHRASE = "XOACUATKHOAN";
 
-interface DeleteAccountCardProps {
-  userId?: string;
-  data?: unknown;
-}
-
 function resolveAction(): ((...args: unknown[]) => unknown) | null {
   const actions = authActions as unknown as Record<
     string,
@@ -52,7 +47,7 @@ function isErrorResult(res: unknown): boolean {
   return false;
 }
 
-export function DeleteAccountCard(_props: DeleteAccountCardProps) {
+export function DeleteAccountCard() {
   const router = useRouter();
   const [confirm, setConfirm] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -160,4 +155,3 @@ export function DeleteAccountCard(_props: DeleteAccountCardProps) {
 }
 
 export default DeleteAccountCard;
-

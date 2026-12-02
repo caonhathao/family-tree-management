@@ -88,19 +88,33 @@ export function LandingTree() {
   return (
     <div
       ref={ref}
-      className={"h-[22rem] w-full rounded-lg bg-muted lg:h-[27rem]"}
+      className={"h-[13rem] w-full rounded-lg bg-muted sm:h-[17rem]"}
     >
       {showFlow ? (
-        <ReactFlow
-          nodes={NODES}
-          edges={EDGES}
-          nodesDraggable={false}
-          nodesConnectable={false}
-          elementsSelectable={false}
-          panOnDrag={false}
-          zoomOnScroll={false}
-          preventScrolling={false}
-        />
+        <>
+          <div className={"hidden h-full sm:block"}>
+            <ReactFlow
+              nodes={NODES}
+              edges={EDGES}
+              nodesDraggable={false}
+              nodesConnectable={false}
+              elementsSelectable={false}
+              panOnDrag={false}
+              zoomOnScroll={false}
+              preventScrolling={false}
+            />
+          </div>
+          <div className={"grid grid-cols-2 gap-2 p-4 text-sm sm:hidden"}>
+            {SAMPLE_NAMES.map((name) => (
+              <div
+                key={name}
+                className={"rounded-md border bg-background px-2 py-1"}
+              >
+                {name}
+              </div>
+            ))}
+          </div>
+        </>
       ) : (
         <div className={"grid grid-cols-2 gap-2 p-4 text-sm sm:grid-cols-3"}>
           {SAMPLE_NAMES.map((name) => (
@@ -116,4 +130,3 @@ export function LandingTree() {
     </div>
   );
 }
-

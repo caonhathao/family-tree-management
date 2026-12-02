@@ -186,4 +186,3 @@ describe("family drawers", () => {
     expect(screen.getByText("(Chủ sở hữu)")).toBeInTheDocument();
   });
 });
-

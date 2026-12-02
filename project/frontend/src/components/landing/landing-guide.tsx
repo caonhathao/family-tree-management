@@ -12,7 +12,11 @@ export function LandingGuide() {
           Đăng ký tài khoản, tạo cây gia phả, thêm thành viên và quan hệ, rồi
           mời người thân cùng dựng — mỗi thế hệ thêm một nhánh.
         </p>
-        <div className={"mx-auto mt-4 flex max-w-md flex-col gap-2"}>
+        <div
+          className={
+            "mx-auto mt-4 grid max-w-md gap-2 sm:grid-cols-2 md:max-w-none md:grid-cols-4"
+          }
+        >
           <div className={"flex items-center gap-3"}>
             <span className={"font-bold"}>1</span>
             <span className={"font-semibold"}>Đăng ký tài khoản</span>
@@ -39,4 +43,3 @@ export function LandingGuide() {
     </section>
   );
 }
-

@@ -261,7 +261,7 @@ export const EventForm = ({
 
   return (
     <Dialog open={openState} onOpenChange={setOpenState}>
-      <DialogContent className={"sm:max-w-lg"}>
+      <DialogContent className={"sm:max-w-lg max-h-[85vh] overflow-y-auto"}>
         <form onSubmit={handleSubmit(onSubmit)}>
           <DialogHeader>
             <DialogTitle className={"text-base sm:text-lg lg:text-xl"}>
@@ -599,7 +599,7 @@ export const EventForm = ({
               </p>
             </>
           )}
-          <DialogFooter className={"pt-2"}>
+          <DialogFooter className={"sticky bottom-0 bg-background pt-2"}>
             <DialogClose asChild>
               <Button
                 type={"button"}
@@ -629,4 +629,3 @@ export const EventForm = ({
     </Dialog>
   );
 };
-

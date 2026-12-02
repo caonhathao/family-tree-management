@@ -2,8 +2,17 @@
 
 import { useState } from "react";
 import { Toaster } from "@/components/shared/toast";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Separator } from "@/components/ui/separator";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import * as inviteActions from "@/modules/invite/invite.actions";
 
@@ -174,75 +183,120 @@ export function InviteCard(props: InviteCardProps) {
   };
 
   return (
-    <div
-      data-testid={"invite-card"}
-      className={"flex flex-col gap-3 rounded-lg border p-4"}
-    >
-      <h3 className={"text-base font-semibold"}>Mời thành viên</h3>
-
-      {!isViewer ? (
-        <Button
-          type={"button"}
-          data-testid={"create-invite-button"}
-          onClick={handleCreate}
-          disabled={isPending}
-        >
-          {isPending ? "Đang tạo..." : "Tạo link mời"}
-        </Button>
-      ) : (
-        <p className={"text-sm text-muted-foreground"}>
-          Bạn không có quyền tạo link mời.
-        </p>
-      )}
-
-      {(token || inviteUrl) && (
-        <div className={"flex flex-col gap-2"}>
-          <div className={"flex items-center gap-2"}>
-            <Input
-              readOnly
-              data-testid={"invite-token"}
-              aria-label={"Mã mời"}
-              value={token}
-              className={"font-mono"}
-            />
-            <code data-testid={"invite-code"} className={"hidden"}>
-              {token}
-            </code>
-            <Button
-              type={"button"}
-              data-testid={"copy-invite-button"}
-              variant={"outline"}
-              size={"sm"}
-              onClick={handleCopy}
+    <Card data-testid={"invite-card"} className={"gap-4"}>
+      <CardHeader className={"gap-1"}>
+        <div className={"flex items-start justify-between gap-3"}>
+          <div className={"flex flex-col gap-0.5"}>
+            <span
+              className={
+                "text-primary text-[0.6875rem] font-semibold tracking-wide uppercase"
+              }
             >
-              Sao chép
-            </Button>
+              Lời mời
+            </span>
+            <CardTitle>Mời thành viên</CardTitle>
           </div>
-
-          {previewUrl ? (
-            <a
-              data-testid={"invite-preview-link"}
-              href={previewUrl}
-              target={"_blank"}
-              rel={"noreferrer"}
-              className={"text-sm text-primary underline"}
-            >
-              Xem trước link mời
-            </a>
-          ) : null}
-
-          <p
-            data-testid={"invite-expiry"}
-            className={"text-xs text-muted-foreground"}
-          >
-            Link hết hạn sau 7 ngày.
-            {expiresAt ? ` Hết hạn: ${expiresAt}` : ""}
-          </p>
+          <Badge variant={"primary"}>7 ngày</Badge>
         </div>
-      )}
-    </div>
+        <CardDescription>
+          Chia sẻ link mời để thêm thành viên mới vào nhóm.
+        </CardDescription>
+      </CardHeader>
+
+      <Separator />
+
+      <CardContent className={"gap-3"}>
+        {!isViewer ? (
+          <Button
+            type={"button"}
+            data-testid={"create-invite-button"}
+            onClick={handleCreate}
+            disabled={isPending}
+            className={"w-fit"}
+          >
+            {isPending ? "Đang tạo..." : "Tạo link mời"}
+          </Button>
+        ) : (
+          <p className={"text-muted-foreground text-sm"}>
+            Bạn không có quyền tạo link mời.
+          </p>
+        )}
+
+        {token || inviteUrl ? (
+          <div className={"flex flex-col gap-3"}>
+            <div className={"flex flex-col gap-1.5"}>
+              <span className={"text-muted-foreground text-xs font-medium"}>
+                Mã mời
+              </span>
+              <div className={"flex items-center gap-2"}>
+                <Input
+                  readOnly
+                  data-testid={"invite-token"}
+                  aria-label={"Mã mời"}
+                  value={token}
+                  className={"font-mono"}
+                />
+                <code data-testid={"invite-code"} className={"hidden"}>
+                  {token}
+                </code>
+                <Button
+                  type={"button"}
+                  data-testid={"copy-invite-button"}
+                  variant={"outline"}
+                  size={"sm"}
+                  onClick={handleCopy}
+                >
+                  Sao chép
+                </Button>
+              </div>
+            </div>
+
+            {previewUrl ? (
+              <a
+                data-testid={"invite-preview-link"}
+                href={previewUrl}
+                target={"_blank"}
+                rel={"noreferrer"}
+                className={"text-primary w-fit text-sm underline"}
+              >
+                Xem trước link mời
+              </a>
+            ) : null}
+          </div>
+        ) : (
+          <div
+            className={
+              "flex flex-col gap-0.5 rounded-md border border-dashed px-3 py-2.5"
+            }
+          >
+            <span className={"text-sm font-medium"}>Chưa tạo link</span>
+            {!isViewer ? (
+              <span className={"text-muted-foreground text-xs"}>
+                Bấm &quot;Tạo link mời&quot; để tạo link chia sẻ.
+              </span>
+            ) : null}
+          </div>
+        )}
+
+        {!isViewer ? (
+          <div
+            className={
+              "bg-muted/40 flex flex-wrap items-center justify-between gap-2 rounded-md px-3 py-2"
+            }
+          >
+            <span className={"text-xs font-medium"}>Hạn dùng</span>
+            <span
+              data-testid={"invite-expiry"}
+              className={"text-muted-foreground text-xs"}
+            >
+              Link hết hạn sau 7 ngày.
+              {expiresAt ? ` Hết hạn: ${expiresAt}` : ""}
+            </span>
+          </div>
+        ) : null}
+      </CardContent>
+    </Card>
   );
 }
 
 export default InviteCard;
-

@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { Loader2, TreePine } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -115,7 +116,7 @@ export function CreateGroup() {
 
   return (
     <div className={"w-full min-h-screen flex justify-center items-center p-4"}>
-      <Card className={"w-full max-w-[34rem]"}>
+      <Card className={"w-full max-w-[36rem]"}>
         <CardHeader>
           <h3 className={"text-lg font-semibold leading-none tracking-tight"}>
             Tạo cây gia phả của bạn
@@ -156,7 +157,23 @@ export function CreateGroup() {
                   disabled={isPending}
                   className={"w-full cursor-pointer"}
                 >
-                  {isPending ? "Đang tạo..." : "Tạo nhóm và vào cây"}
+                  {isPending ? (
+                    <>
+                      <Loader2
+                        className={"mr-2 size-4 animate-spin"}
+                        aria-hidden={"true"}
+                      />
+                      Đang tạo...
+                    </>
+                  ) : (
+                    <>
+                      <TreePine
+                        className={"mr-2 size-4"}
+                        aria-hidden={"true"}
+                      />
+                      Tạo nhóm và vào cây
+                    </>
+                  )}
                 </Button>
               </Field>
             </FieldGroup>
@@ -168,4 +185,3 @@ export function CreateGroup() {
 }
 
 export default CreateGroup;
-

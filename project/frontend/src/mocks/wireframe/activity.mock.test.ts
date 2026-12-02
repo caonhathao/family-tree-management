@@ -101,4 +101,3 @@ describe("activity mock handlers", () => {
     }
   });
 });
-

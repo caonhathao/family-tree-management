@@ -36,4 +36,3 @@ describe("FamilyMemberNode", () => {
     expect(screen.getByText("B")).toBeInTheDocument();
   });
 });
-

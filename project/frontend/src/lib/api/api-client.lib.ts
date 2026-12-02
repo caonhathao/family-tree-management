@@ -151,8 +151,7 @@ const apiClientBase = {
   },
   groupMember: {
     updateRole: {
-      url: (membershipId: string) =>
-        `${API_PREFIX}/member/${membershipId}`,
+      url: (membershipId: string) => `${API_PREFIX}/member/${membershipId}`,
       method: "PATCH" as HttpMethod,
     },
     deleteGroupMember: {
@@ -250,17 +249,23 @@ const apiClientBase = {
     },
     deleteMedia: {
       url: (id?: string, target?: string) =>
-        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}`,
+        target
+          ? `${API_PREFIX}/media/${id ?? ""}/${target}`
+          : `${API_PREFIX}/media/${id ?? ""}`,
       method: "DELETE" as HttpMethod,
     },
     softDeleteMedia: {
       url: (id?: string, target?: string) =>
-        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}`,
+        target
+          ? `${API_PREFIX}/media/${id ?? ""}/${target}`
+          : `${API_PREFIX}/media/${id ?? ""}`,
       method: "DELETE" as HttpMethod,
     },
     delete: {
       url: (id?: string, target?: string) =>
-        `${API_PREFIX}/media/${id ?? ""}/${target ?? ""}`,
+        target
+          ? `${API_PREFIX}/media/${id ?? ""}/${target}`
+          : `${API_PREFIX}/media/${id ?? ""}`,
       method: "DELETE" as HttpMethod,
     },
     restoreMedia: {
@@ -297,28 +302,23 @@ const apiClientBase = {
   },
   activity: {
     getActivity: {
-      url: (groupId: string, page: number = 1, limit: number = 10) =>
-        `${API_PREFIX}/activity/${groupId}/${page}/${limit}`,
+      url: (groupId: string) => `${API_PREFIX}/groups/${groupId}/activity`,
       method: "GET" as HttpMethod,
     },
     getActivities: {
-      url: (groupId: string, page: number = 1, limit: number = 10) =>
-        `${API_PREFIX}/activity/${groupId}/${page}/${limit}`,
+      url: (groupId: string) => `${API_PREFIX}/groups/${groupId}/activity`,
       method: "GET" as HttpMethod,
     },
     listActivity: {
-      url: (groupId: string, page: number = 1, limit: number = 10) =>
-        `${API_PREFIX}/activity/${groupId}/${page}/${limit}`,
+      url: (groupId: string) => `${API_PREFIX}/groups/${groupId}/activity`,
       method: "GET" as HttpMethod,
     },
     list: {
-      url: (groupId: string, page: number = 1, limit: number = 10) =>
-        `${API_PREFIX}/activity/${groupId}/${page}/${limit}`,
+      url: (groupId: string) => `${API_PREFIX}/groups/${groupId}/activity`,
       method: "GET" as HttpMethod,
     },
     getAll: {
-      url: (groupId: string, page: number = 1, limit: number = 10) =>
-        `${API_PREFIX}/activity/${groupId}/${page}/${limit}`,
+      url: (groupId: string) => `${API_PREFIX}/groups/${groupId}/activity`,
       method: "GET" as HttpMethod,
     },
   },
@@ -401,4 +401,3 @@ const _familyAny = apiClient.tree as unknown;
 _apiClientAny.tree = _familyAny;
 _apiClientAny.node = _familyAny;
 _apiClientAny.nodes = _familyAny;
-

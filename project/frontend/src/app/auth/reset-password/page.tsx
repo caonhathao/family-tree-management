@@ -2,7 +2,7 @@
 
 import { useSearchParams, useRouter } from "next/navigation";
 import { useState, useTransition, Suspense } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,6 +21,7 @@ import { ResetPasswordSchema } from "@/modules/auth/auth.client-schemas";
 import { resetPasswordAction } from "@/modules/auth/auth.actions";
 import { Toaster } from "@/components/shared/toast";
 import { AuthBanner } from "@/components/auth/auth-banner";
+import { PasswordStrength } from "@/components/auth/password-strength";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { AlertTriangle } from "lucide-react";
 import { LoaderModule } from "@/components/shared/loader-module";
@@ -37,12 +38,15 @@ function ResetPasswordPage() {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors, isValid },
   } = useForm<IResetPasswordDto & { confirmPassword: string }>({
     resolver: zodResolver(ResetPasswordSchema),
     defaultValues: { password: "", confirmPassword: "" },
     mode: "onChange",
   });
+
+  const passwordValue = useWatch({ control, name: "password" });
 
   const onSubmit = (values: { password: string; confirmPassword: string }) => {
     if (!ack) return;
@@ -181,6 +185,7 @@ function ResetPasswordPage() {
                   placeholder={"Mật khẩu mới"}
                   {...register("password")}
                 />
+                <PasswordStrength value={passwordValue || ""} />
                 {errors.password && (
                   <span className={"text-xs text-red-500"}>
                     {errors.password.message}
@@ -253,4 +258,3 @@ export default function Page() {
     </Suspense>
   );
 }
-

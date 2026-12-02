@@ -1,16 +1,17 @@
-FROM node:24.12.0 AS base
+FROM node:26.13.0 AS base
 WORKDIR /app
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN npm i -g pnpm@10.27.0
+RUN npm i -g pnpm@12.25.1
 
-# Stage 1: install dependencies and build Next.js
+# Stage 1: Install dependencies & build Next.js
 FROM base AS builder
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 COPY . .
+
 ARG SITE_URL
 ARG BACKEND_API_URL
 ARG NEXT_PUBLIC_GOOGLE_CLIENT_ID
@@ -18,17 +19,22 @@ ENV SITE_URL=$SITE_URL
 ENV BACKEND_API_URL=$BACKEND_API_URL
 ENV NEXT_PUBLIC_GOOGLE_CLIENT_ID=$NEXT_PUBLIC_GOOGLE_CLIENT_ID
 
+# Điều chỉnh con số MB phù hợp với RAM thực tế của server Debian
+ENV NODE_OPTIONS="--max-old-space-size=1536"
 RUN pnpm run build
 
-# Stage 2: run Next.js production
-FROM base AS runner
+# Stage 2: Lightweight production runtime (standalone)
+FROM node:26.13.0 AS runner
+WORKDIR /app
 ENV NODE_ENV=production
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
+ENV NEXT_TELEMETRY_DISABLED=1
 
-COPY package.json pnpm-lock.yaml ./
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --prod --frozen-lockfile
+COPY --from=builder --chown=node:node /app/public ./public
+COPY --from=builder --chown=node:node /app/.next/standalone ./
+COPY --from=builder --chown=node:node /app/.next/static ./.next/static
 
-COPY --from=builder /app/.next ./.next
-COPY --from=builder /app/public ./public
-
+USER node
 EXPOSE 3000
-CMD ["pnpm", "run", "start"]
+CMD ["node", "server.js"]

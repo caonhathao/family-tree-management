@@ -13,7 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { FieldGroup, Field } from "@/components/ui/field";
+import { FieldGroup, Field, FieldDescription } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -248,7 +248,7 @@ const RelationshipForm = ({
   return (
     <div className={`absolute z-10`}>
       <Dialog open={openState} onOpenChange={setOpenState}>
-        <DialogContent className={"sm:max-w-sm"}>
+        <DialogContent className={"sm:max-w-md gap-4"}>
           <form onSubmit={handleSubmit(onSubmit)}>
             <DialogHeader>
               <DialogTitle className={"text-base sm:text-lg lg:text-xl"}>
@@ -364,6 +364,9 @@ const RelationshipForm = ({
                     </Select>
                   )}
                 />
+                <FieldDescription>
+                  Chọn loại quan hệ giữa hai thành viên.
+                </FieldDescription>
                 {errors.type && (
                   <span className={"text-xs text-red-500"}>
                     {errors.type.message}
@@ -397,4 +400,3 @@ const RelationshipForm = ({
   );
 };
 export default RelationshipForm;
-

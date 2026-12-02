@@ -14,7 +14,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useRouter } from "next/navigation";
 import { useState, useTransition, useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { IRegisterDto } from "@/modules/auth/auth.dto";
 import { RegisterSchema } from "@/modules/auth/auth.client-schemas";
@@ -23,6 +23,7 @@ import { getInviteGroupInfoAction } from "@/modules/group-family/group-family.ac
 import { Toaster } from "@/components/shared/toast";
 import { EnvConfig } from "@/lib/env/env-config.lib";
 import { AuthBanner } from "@/components/auth/auth-banner";
+import { PasswordStrength } from "@/components/auth/password-strength";
 import { Eye, EyeOff } from "lucide-react";
 import { GoogleOAuthProvider, GoogleLogin } from "@react-oauth/google";
 import { loginGoogleAction } from "@/modules/auth/auth.actions";
@@ -58,6 +59,7 @@ export function SignupForm({
     register,
     handleSubmit,
     setError,
+    control,
     formState: { errors },
   } = useForm<IRegisterDto>({
     resolver: zodResolver(RegisterSchema),
@@ -69,15 +71,15 @@ export function SignupForm({
     },
   });
 
+  const passwordValue = useWatch({ control, name: "password" });
+
   useEffect(() => {
     if (!token) return;
     let cancelled = false;
     (async () => {
       try {
         const res = (await getInviteGroupInfoAction(token)) as
-          | { groupName?: string; name?: string }
-          | null
-          | undefined;
+          { groupName?: string; name?: string } | null | undefined;
         const name = res?.groupName ?? res?.name;
         if (!cancelled && name) {
           setGroupName(name);
@@ -250,6 +252,7 @@ export function SignupForm({
                     )}
                   </Button>
                 </div>
+                <PasswordStrength value={passwordValue || ""} />
                 {errors.password ? (
                   <span className={"text-xs text-red-500"}>
                     {errors.password.message}
@@ -279,6 +282,7 @@ export function SignupForm({
               <Field>
                 <Button
                   type={"submit"}
+                  size={"lg"}
                   disabled={isPending || expired}
                   className={
                     "w-full cursor-pointer border border-primary/20 text-sm hover:shadow-md active:scale-[0.98] sm:text-base"
@@ -360,4 +364,3 @@ export function SignupForm({
     </div>
   );
 }
-

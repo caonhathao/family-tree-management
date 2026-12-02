@@ -21,4 +21,3 @@ export interface ErrorOptions {
   code?: StatusCode;
   errors?: Record<string, string[] | undefined> | null | object;
 }
-

@@ -60,4 +60,3 @@ export const ToggleThemeButton = () => {
     </DropdownMenu>
   );
 };
-

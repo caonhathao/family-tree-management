@@ -142,4 +142,3 @@ export const ChangePasswordForm = () => {
     </form>
   );
 };
-

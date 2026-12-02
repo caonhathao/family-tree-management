@@ -49,7 +49,7 @@ interface FlowCanvasProps {
   onConnect: (connection: Connection) => void;
   onNodeDoubleClick: (event: React.MouseEvent, node: Node) => void;
   onEdgeClick: (event: React.MouseEvent, edge: Edge) => void;
-  onNodeDragStop: (event: React.MouseEvent, node: Node) => void;
+  onNodeDragStop: (event: MouseEvent | TouchEvent, node: Node) => void;
 }
 
 export const FlowCanvas = ({
@@ -69,6 +69,7 @@ export const FlowCanvas = ({
     <ReactFlowProvider>
       <FlowFitView layoutVersion={layoutVersion} nodes={nodes} />
       <ReactFlow
+        className={"bg-background"}
         nodes={nodes}
         edges={edges}
         onNodesChange={onNodesChange}
@@ -88,4 +89,3 @@ export const FlowCanvas = ({
     </ReactFlowProvider>
   );
 };
-

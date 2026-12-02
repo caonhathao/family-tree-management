@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thùng rác ảnh — Gia phả</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+  </head>
+  <body data-shell="app" data-screen="trash" data-title="Thùng rác" data-role="owner">
+    <div id="wf-main-content" class="wf-page">
+      <div class="page-head">
+        <div class="page-head-copy">
+          <span class="eyebrow">Kho lưu trữ</span>
+          <h1 class="page-title">Thùng rác</h1>
+        </div>
+        <div class="page-actions">
+          <button class="btn" data-variant="outline" data-size="sm" data-dialog-open="dlg-purge-all" data-perm="trash.purge"><svg class="ico"><use href="#i-trash"></use></svg> Dọn sạch</button>
+        </div>
+      </div>
+
+      <div class="banner" data-tone="warn">
+        <svg class="ico"><use href="#i-alert"></use></svg>
+        <span>Xoá vĩnh viễn không hoàn tác.</span>
+      </div>
+
+      <div class="card" data-tabs data-tab-default="mine">
+        <div class="card-head-row">
+          <div class="tabs-list">
+            <button class="tabs-trigger" data-tab="mine">Của tôi · 4</button>
+            <button class="tabs-trigger" data-tab="all">Tất cả · 6</button>
+            <button class="tabs-trigger" data-tab="empty">Khi trống</button>
+          </div>
+          <div class="segmented" aria-label="Kiểu hiển thị">
+            <button data-state="active"><svg class="ico"><use href="#i-grid"></use></svg></button>
+            <button data-toast="Chế độ danh sách"><svg class="ico"><use href="#i-list"></use></svg></button>
+          </div>
+        </div>
+
+        <!-- Của tôi -->
+        <div class="tabs-panel" data-panel="mine">
+          <div class="media-grid">
+            <div class="media-card">
+              <div class="thumb" data-tone="2"><svg class="ico"><use href="#i-image"></use></svg></div>
+              <div class="media-info"><span class="media-title">Giỗ ông 2025 (3).jpg</span><span class="media-sub">Xoá bởi bạn · 28/11/2026</span></div>
+              <div class="media-actions"><button class="btn" data-variant="outline" data-size="xs" data-toast="Đã khôi phục ảnh"><svg class="ico"><use href="#i-rotate"></use></svg> Khôi phục</button><button class="btn" data-variant="ghost" data-size="icon-sm" data-dialog-open="dlg-purge" aria-label="Xoá vĩnh viễn"><svg class="ico"><use href="#i-trash"></use></svg></button></div>
+            </div>
+            <div class="media-card">
+              <div class="thumb" data-tone="3"><svg class="ico"><use href="#i-image"></use></svg></div>
+              <div class="media-info"><span class="media-title">Tết 2024 (12).webp</span><span class="media-sub">Xoá bởi bạn · 27/11/2026</span></div>
+              <div class="media-actions"><button class="btn" data-variant="outline" data-size="xs" data-toast="Đã khôi phục ảnh"><svg class="ico"><use href="#i-rotate"></use></svg> Khôi phục</button><button class="btn" data-variant="ghost" data-size="icon-sm" data-dialog-open="dlg-purge" aria-label="Xoá vĩnh viễn"><svg class="ico"><use href="#i-trash"></use></svg></button></div>
+            </div>
+            <div class="media-card">
+              <div class="thumb"><svg class="ico"><use href="#i-image"></use></svg></div>
+              <div class="media-info"><span class="media-title">Ảnh chân dung bà Lan.jpg</span><span class="media-sub">Xoá bởi bạn · 25/11/2026</span></div>
+              <div class="media-actions"><button class="btn" data-variant="outline" data-size="xs" data-toast="Đã khôi phục ảnh"><svg class="ico"><use href="#i-rotate"></use></svg> Khôi phục</button><button class="btn" data-variant="ghost" data-size="icon-sm" data-dialog-open="dlg-purge" aria-label="Xoá vĩnh viễn"><svg class="ico"><use href="#i-trash"></use></svg></button></div>
+            </div>
+            <div class="media-card">
+              <div class="thumb" data-tone="4"><svg class="ico"><use href="#i-image"></use></svg></div>
+              <div class="media-info"><span class="media-title">Nhà cũ Hải Dương.webp</span><span class="media-sub">Xoá bởi bạn · 21/11/2026</span></div>
+              <div class="media-actions"><button class="btn" data-variant="outline" data-size="xs" data-toast="Đã khôi phục ảnh"><svg class="ico"><use href="#i-rotate"></use></svg> Khôi phục</button><button class="btn" data-variant="ghost" data-size="icon-sm" data-dialog-open="dlg-purge" aria-label="Xoá vĩnh viễn"><svg class="ico"><use href="#i-trash"></use></svg></button></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tất cả -->
+        <div class="tabs-panel" data-panel="all">
+          <div class="media-grid">
+            <div class="media-card">
+              <div class="thumb" data-tone="2"><svg class="ico"><use href="#i-image"></use></svg></div>
+              <div class="media-info"><span class="media-title">Giỗ ông 2025 (3).jpg</span><span class="media-sub">Xoá bởi bạn · 28/11</span></div>
+              <div class="media-actions"><button class="btn" data-variant="outline" data-size="xs" data-toast="Đã khôi phục ảnh"><svg class="ico"><use href="#i-rotate"></use></svg> Khôi phục</button><button class="btn" data-variant="ghost" data-size="icon-sm" data-dialog-open="dlg-purge" aria-label="Xoá vĩnh viễn"><svg class="ico"><use href="#i-trash"></use></svg></button></div>
+            </div>
+            <div class="media-card">
+              <div class="thumb"><svg class="ico"><use href="#i-image"></use></svg></div>
+              <div class="media-info"><span class="media-title">Đám cưới Bình &amp; Thu (8).jpg</span><span class="media-sub">Xoá bởi Lê Thị Hoa · 27/11</span></div>
+              <div class="media-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-dialog-open="dlg-purge" aria-label="Xoá vĩnh viễn"><svg class="ico"><use href="#i-trash"></use></svg></button></div>
+            </div>
+            <div class="media-card">
+              <div class="thumb" data-tone="3"><svg class="ico"><use href="#i-image"></use></svg></div>
+              <div class="media-info"><span class="media-title">Tết 2024 (12).webp</span><span class="media-sub">Xoá bởi bạn · 27/11</span></div>
+              <div class="media-actions"><button class="btn" data-variant="outline" data-size="xs" data-toast="Đã khôi phục ảnh"><svg class="ico"><use href="#i-rotate"></use></svg> Khôi phục</button><button class="btn" data-variant="ghost" data-size="icon-sm" data-dialog-open="dlg-purge" aria-label="Xoá vĩnh viễn"><svg class="ico"><use href="#i-trash"></use></svg></button></div>
+            </div>
+            <div class="media-card">
+              <div class="thumb" data-tone="4"><svg class="ico"><use href="#i-image"></use></svg></div>
+              <div class="media-info"><span class="media-title">Ảnh chân dung bà Lan.jpg</span><span class="media-sub">Xoá bởi bạn · 25/11</span></div>
+              <div class="media-actions"><button class="btn" data-variant="outline" data-size="xs" data-toast="Đã khôi phục ảnh"><svg class="ico"><use href="#i-rotate"></use></svg> Khôi phục</button><button class="btn" data-variant="ghost" data-size="icon-sm" data-dialog-open="dlg-purge" aria-label="Xoá vĩnh viễn"><svg class="ico"><use href="#i-trash"></use></svg></button></div>
+            </div>
+            <div class="media-card">
+              <div class="thumb" data-tone="2"><svg class="ico"><use href="#i-image"></use></svg></div>
+              <div class="media-info"><span class="media-title">Album cũ (5).webp</span><span class="media-sub">Xoá bởi Phạm Thu Thuỷ · 23/11</span></div>
+              <div class="media-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-dialog-open="dlg-purge" aria-label="Xoá vĩnh viễn"><svg class="ico"><use href="#i-trash"></use></svg></button></div>
+            </div>
+            <div class="media-card">
+              <div class="thumb"><svg class="ico"><use href="#i-image"></use></svg></div>
+              <div class="media-info"><span class="media-title">Nhà cũ Hải Dương.webp</span><span class="media-sub">Xoá bởi bạn · 21/11</span></div>
+              <div class="media-actions"><button class="btn" data-variant="outline" data-size="xs" data-toast="Đã khôi phục ảnh"><svg class="ico"><use href="#i-rotate"></use></svg> Khôi phục</button><button class="btn" data-variant="ghost" data-size="icon-sm" data-dialog-open="dlg-purge" aria-label="Xoá vĩnh viễn"><svg class="ico"><use href="#i-trash"></use></svg></button></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trống -->
+        <div class="tabs-panel" data-panel="empty">
+          <div class="empty">
+            <span class="empty-icon"><svg class="ico"><use href="#i-trash"></use></svg></span>
+            <span class="empty-title">Thùng rác đang trống</span>
+            <span class="text-sm">Ảnh bạn xoá sẽ hiện ở đây.</span>
+            <a class="btn mt-2" data-variant="outline" data-size="sm" href="albums.html?role=owner"><svg class="ico"><use href="#i-images"></use></svg> Về album ảnh</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Xác nhận xoá vĩnh viễn -->
+    <div class="overlay" data-dialog="dlg-purge"></div>
+    <div class="dialog" data-dialog="dlg-purge" role="dialog" aria-label="Xác nhận xoá vĩnh viễn">
+      <div class="dialog-header">
+        <div class="dialog-title">Xoá vĩnh viễn ảnh này?</div>
+        <p class="dialog-description">Không thể khôi phục.</p>
+        <button class="icon-btn dialog-close" data-dialog-close aria-label="Đóng"><svg class="ico"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="flex items-center gap-3 p-3" style="border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-container-low)">
+        <div class="thumb" data-size="sm" data-tone="2"><svg class="ico"><use href="#i-image"></use></svg></div>
+        <div><div class="text-sm font-semibold">Giỗ ông 2025 (3).jpg</div><div class="text-xs muted">Xoá 28/11/2026 · 1,8 MB</div></div>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn" data-variant="outline" data-dialog-close>Huỷ</button>
+        <button class="btn" data-variant="destructive" data-dialog-close data-toast="Đã xoá vĩnh viễn" data-toast-type="warning"><svg class="ico"><use href="#i-trash"></use></svg> Xoá vĩnh viễn</button>
+      </div>
+    </div>
+
+    <div class="overlay" data-dialog="dlg-purge-all"></div>
+    <div class="dialog" data-dialog="dlg-purge-all" role="dialog" aria-label="Dọn sạch thùng rác">
+      <div class="dialog-header">
+        <div class="dialog-title">Dọn sạch 4 ảnh của bạn?</div>
+        <p class="dialog-description">Thao tác này áp dụng cho toàn bộ ảnh do bạn xoá.</p>
+        <button class="icon-btn dialog-close" data-dialog-close aria-label="Đóng"><svg class="ico"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="banner" data-tone="danger"><svg class="ico"><use href="#i-alert"></use></svg><span>Không thể hoàn tác.</span></div>
+      <div class="dialog-footer">
+        <button class="btn" data-variant="outline" data-dialog-close>Huỷ</button>
+        <button class="btn" data-variant="destructive" data-dialog-close data-toast="Đã dọn sạch thùng rác của bạn" data-toast-type="warning"><svg class="ico"><use href="#i-trash"></use></svg> Dọn sạch</button>
+      </div>
+    </div>
+
+    <script src="assets/ui.js"></script>
+  </body>
+</html>

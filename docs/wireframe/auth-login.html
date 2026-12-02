@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng nhập — Gia phả</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+  </head>
+  <body data-shell="none">
+    <div class="auth-shell">
+      <!-- Cánh thương hiệu -->
+      <aside class="auth-brand">
+        <div class="auth-brand-top">
+          <div class="auth-brand-mark"><svg class="ico"><use href="#i-tree"></use></svg> Gia phả</div>
+        </div>
+        <div class="auth-brand-bottom">
+          <h2>Trở về đúng nhánh của mình.</h2>
+          <div class="auth-mini-tree">
+            <div class="auth-mini-row">
+              <span class="auth-mini-node"><svg class="ico"><use href="#i-user"></use></svg> Ông Cường</span>
+              <span class="auth-mini-node"><svg class="ico"><use href="#i-user"></use></svg> Bà Lan</span>
+            </div>
+            <div class="auth-mini-line"></div>
+            <div class="auth-mini-row">
+              <span class="auth-mini-node"><svg class="ico"><use href="#i-user"></use></svg> An</span>
+              <span class="auth-mini-node"><svg class="ico"><use href="#i-user"></use></svg> Hoa</span>
+              <span class="auth-mini-node"><svg class="ico"><use href="#i-user"></use></svg> Bình</span>
+            </div>
+            <div class="auth-mini-line"></div>
+            <div class="auth-mini-row">
+              <span class="auth-mini-node"><svg class="ico"><use href="#i-sparkles"></use></svg> Thế hệ tiếp theo</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Cánh form -->
+      <section class="auth-panel">
+        <div class="auth-panel-top">
+          <a class="wf-corner" href="landing.html"><svg class="ico"><use href="#i-arrow-left"></use></svg> Về trang chủ</a>
+          <div class="flex items-center gap-2">
+            <button class="icon-btn" data-theme-toggle aria-label="Đổi giao diện sáng/tối"><svg class="ico"><use href="#i-sun"></use></svg></button>
+            <a class="wf-corner" href="index.html"><svg class="ico"><use href="#i-grid"></use></svg> Danh mục</a>
+          </div>
+        </div>
+
+        <div class="auth-panel-body">
+          <div class="auth-card">
+            <div class="auth-card-head">
+              <span class="eyebrow">Chào mừng trở lại</span>
+              <h1>Đăng nhập vào tài khoản</h1>
+            </div>
+
+            <form class="auth-form" data-wireframe-form data-goto="group-tree.html?role=owner">
+              <div class="field">
+                <label class="field-label" for="login-email">Email</label>
+                <div class="input-icon">
+                  <svg class="ico"><use href="#i-mail"></use></svg>
+                  <input class="input" id="login-email" type="email" autocomplete="email" placeholder="Email của bạn" value="an.nguyen@nha-ho.vn" />
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="field-label" for="login-password">Mật khẩu</label>
+                  <a class="btn" data-variant="link" href="auth-forgot.html">Quên mật khẩu?</a>
+                </div>
+                <div class="input-icon">
+                  <svg class="ico"><use href="#i-lock"></use></svg>
+                  <input class="input" id="login-password" type="password" autocomplete="current-password" placeholder="Mật khẩu" value="demo12345" style="padding-right: 2.75rem" />
+                  <span class="input-suffix">
+                    <button class="icon-btn" data-size="sm" type="button" data-password-toggle="#login-password" aria-label="Hiện mật khẩu"><svg class="ico"><use href="#i-eye"></use></svg></button>
+                  </span>
+                </div>
+
+              </div>
+
+              <label class="checkbox-row"><span class="checkbox" data-toggle data-checked="true"></span> Ghi nhớ đăng nhập</label>
+
+              <button class="btn w-full" data-variant="default" data-size="lg" type="submit">
+                Đăng nhập <svg class="ico"><use href="#i-arrow-right"></use></svg>
+              </button>
+            </form>
+
+            <div class="auth-alt">hoặc tiếp tục với</div>
+            <button class="btn w-full" data-variant="outline" data-size="lg" data-toast="Đăng nhập Google">
+              <span style="font-weight: 800; color: var(--primary)">G</span> Tiếp tục với Google
+            </button>
+
+            <div class="auth-foot">
+              Chưa có tài khoản? <a class="btn" data-variant="link" href="auth-register.html">Đăng ký ngay</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-legal">
+          <a href="landing.html">Điều khoản</a><a href="landing.html">Quyền riêng tư</a>
+          <span>© 2026 Gia phả</span>
+        </div>
+      </section>
+    </div>
+
+    <script src="assets/ui.js"></script>
+  </body>
+</html>

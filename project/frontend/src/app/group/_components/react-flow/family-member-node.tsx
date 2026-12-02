@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { ITreeMember } from "@/types/tree.types";
 import { Handle, Position } from "@xyflow/react";
 import { mockDb } from "@/mocks/wireframe/db";
@@ -55,7 +56,7 @@ export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
 
   return (
     <div
-      className={`relative px-4 py-2 shadow-md rounded-md border-2 bg-white transition-shadow hover:shadow-lg ${data.gender === "MALE" ? "border-blue-400" : "border-pink-400"} ${data.highlighted ? "ring-4 ring-amber-400" : ""}`}
+      className={`relative px-4 py-3 shadow-sm rounded-xl border-2 bg-card transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring ${data.gender === "MALE" ? "border-blue-400" : "border-pink-400"} ${data.highlighted ? "ring-4 ring-amber-400" : ""}`}
     >
       {data.isPinned && (
         <div
@@ -66,9 +67,12 @@ export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
       )}
       <div className={"flex items-center"}>
         {mediaUrl && !imgError ? (
-          <img
+          <Image
             src={mediaUrl}
             alt={data.fullName}
+            width={32}
+            height={32}
+            unoptimized
             className={"rounded-full w-8 h-8 object-cover mr-2"}
             onError={() => setImgError(true)}
           />
@@ -128,4 +132,3 @@ export const FamilyMemberNode = ({ data }: FamilyMemberNodeProps) => {
     </div>
   );
 };
-

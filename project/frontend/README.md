@@ -14,7 +14,7 @@ The **standalone frontend** of the Family-Tree Management System, built with Nex
 
 ## Highlights
 
-- Next.js 16.1.6 (App Router, Server Components, Turbopack, React Compiler)
+- Next.js 16.4.6 (App Router, Server Components, Turbopack)
 - Authentication flows (email/password + Google OAuth) with httpOnly cookie handling
 - Family group management: create groups, invite members, and manage roles
 - Interactive family-tree visualization (React Flow + Dagre.js) with drag-and-drop
@@ -110,8 +110,8 @@ The family tree is rendered with **React Flow**, centered around the `group-cont
 
 ### Prerequisites
 
-- Node.js (v20+)
-- pnpm
+- Node.js (v26+)
+- pnpm 12.25.1
 
 ### Installation
 

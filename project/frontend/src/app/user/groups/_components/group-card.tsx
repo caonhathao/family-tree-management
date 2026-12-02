@@ -1,6 +1,5 @@
 "use client";
 
-import { Toaster } from "@/components/shared/toast";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -24,13 +23,11 @@ import { cn } from "@/lib/utils";
 // quitGroup removed (F6): backend endpoint kept, frontend entry gone.
 import { IResponseGroupFamiliesDto } from "@/modules/group-family/group-family.dto";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
 const GroupCard = ({ group }: { group: IResponseGroupFamiliesDto }) => {
-  const router = useRouter();
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [isPending, startTransition] = useTransition();
+  const [isPending] = useTransition();
 
   const handleQuitGroup = () => {
     setDialogOpen(false);
@@ -109,4 +106,3 @@ const GroupCard = ({ group }: { group: IResponseGroupFamiliesDto }) => {
 };
 
 export default GroupCard;
-

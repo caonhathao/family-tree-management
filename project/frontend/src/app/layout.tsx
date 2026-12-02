@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster as SonnerToaster } from "sonner";
 import ReduxProvider from "@/components/providers/redux-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { AppShell } from "@/components/ui/sidebar";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "next-themes";
 import { EnvConfig } from "@/lib/env/env-config.lib";
@@ -64,7 +65,7 @@ export default function RootLayout({
         >
           <ReduxProvider>
             <TooltipProvider>
-              {children}
+              <AppShell>{children}</AppShell>
               <SpeedInsights />
             </TooltipProvider>
           </ReduxProvider>
@@ -75,4 +76,3 @@ export default function RootLayout({
     </html>
   );
 }
-

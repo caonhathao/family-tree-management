@@ -97,4 +97,3 @@ export async function matchMockRequest(
 
   return entry.handler(ctx);
 }
-

@@ -73,7 +73,6 @@ export async function registerAction(
 
     const inviteToken = token ?? data.token;
 
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { token: _inviteToken, ...body } = data;
 
     const res = await apiRequest<
@@ -517,4 +516,3 @@ export async function deleteAccountAction(data: IDeleteAccountDto) {
     return ResponseFactory.handleError(err);
   }
 }
-

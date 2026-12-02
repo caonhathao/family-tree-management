@@ -94,8 +94,8 @@ export const FamilyInfoDrawer = ({
             <MdOutlineInfo />
           </Button>
         </DrawerTrigger>
-        <DrawerContent>
-          <DrawerHeader>
+        <DrawerContent className={"sm:max-w-md"}>
+          <DrawerHeader className={"gap-2"}>
             <div className={"w-full flex flex-col gap-1"}>
               <div className={"relative w-full flex flex-row justify-between"}>
                 <DrawerTitle className={"text-base sm:text-lg lg:text-xl"}>
@@ -294,4 +294,3 @@ export const FamilyInfoDrawer = ({
     </>
   );
 };
-

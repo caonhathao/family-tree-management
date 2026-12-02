@@ -42,8 +42,8 @@ See [Architecture Map](./docs/architecture_map.html) for interactive directory &
 
 ### Prerequisites
 
-- Node.js (v20+)
-- pnpm
+- Node.js (frontend v26+, backend v20+)
+- pnpm (frontend 12.25.1)
 - PostgreSQL
 
 ### Installation

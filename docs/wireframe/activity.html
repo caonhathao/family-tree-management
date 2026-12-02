@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lịch sử thay đổi — Gia phả</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+  </head>
+  <body data-shell="app" data-screen="activity" data-title="Lịch sử thay đổi" data-role="owner">
+    <div id="wf-main-content" class="wf-page">
+      <div class="page-head">
+        <div class="page-head-copy">
+          <span class="eyebrow">Quản trị · Nhà họ Nguyễn – Trần</span>
+          <h1 class="page-title">Lịch sử thay đổi</h1>
+        </div>
+        <div class="page-actions">
+          <button class="btn" data-variant="outline" data-size="sm" data-toast="Đã làm mới"><svg class="ico"><use href="#i-refresh"></use></svg> Làm mới</button>
+          <button class="btn" data-variant="default" data-size="sm" data-toast="Đã xuất lịch sử" data-perm="import.export"><svg class="ico"><use href="#i-download"></use></svg> Xuất lịch sử</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="input-icon"><svg class="ico"><use href="#i-search"></use></svg><input class="input" type="search" placeholder="Tìm theo tên người thực hiện…" /></div>
+        <select class="select" aria-label="Hành động"><option>Tất cả hành động</option><option>Thêm thành viên</option><option>Sửa thành viên</option><option>Xoá thành viên</option><option>Thêm quan hệ</option><option>Đổi sơ đồ</option><option>Đổi vai trò</option></select>
+        <select class="select" aria-label="Đối tượng"><option>Tất cả đối tượng</option><option>Thành viên</option><option>Quan hệ</option><option>Gia đình</option><option>Ảnh</option></select>
+        <input class="input" type="date" value="2026-11-01" style="width: auto" aria-label="Từ ngày" />
+        <input class="input" type="date" value="2026-11-29" style="width: auto" aria-label="Đến ngày" />
+        <button class="btn" data-variant="default" data-size="sm" data-toast="Đã áp dụng bộ lọc"><svg class="ico"><use href="#i-filter"></use></svg> Áp dụng</button>
+        <button class="btn" data-variant="ghost" data-size="sm" data-toast="Đã đặt lại bộ lọc">Đặt lại</button>
+      </div>
+
+      <div class="card" data-tabs data-tab-default="all">
+        <div class="tabs-list">
+          <button class="tabs-trigger" data-tab="all">Tất cả</button>
+          <button class="tabs-trigger" data-tab="tree">Dữ liệu cây</button>
+          <button class="tabs-trigger" data-tab="media">Ảnh &amp; sự kiện</button>
+        </div>
+
+        <div class="tabs-panel" data-panel="all">
+          <div class="timeline">
+            <div class="divider-label">Hôm nay · 29/11/2026</div>
+            <div class="timeline-day">
+              <div class="timeline-rail"><span class="timeline-dot"><svg class="ico"><use href="#i-edit"></use></svg></span><span class="timeline-line"></span></div>
+              <div class="timeline-body">
+                <div class="timeline-item">
+                  <div class="stack">
+                    <div class="timeline-actor"><span class="avatar" data-size="sm" data-color="1">A</span> Nguyễn Văn An <span class="badge" data-tone="primary">Sửa thành viên</span></div>
+                    <div class="timeline-text">Tên: <span class="diff-old">"Nguyễn M. Khôi"</span> → <span class="diff-new">"Nguyễn Minh Khôi"</span></div>
+                  </div>
+                  <span class="text-xs muted">09:12</span>
+                </div>
+                <div class="timeline-item">
+                  <div class="stack">
+                    <div class="timeline-actor"><span class="avatar" data-size="sm" data-color="2">H</span> Lê Thị Hoa <span class="badge" data-tone="tertiary">Ẩn ảnh</span></div>
+                    <div class="timeline-text">Ảnh "Giỗ ông 2025" đã ẩn</div>
+                  </div>
+                  <span class="text-xs muted">08:40</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="divider-label">28/11/2026</div>
+            <div class="timeline-day">
+              <div class="timeline-rail"><span class="timeline-dot"><svg class="ico"><use href="#i-trash"></use></svg></span><span class="timeline-line"></span></div>
+              <div class="timeline-body">
+                <div class="timeline-item">
+                  <div class="stack">
+                    <div class="timeline-actor"><span class="avatar" data-size="sm" data-color="1">A</span> Nguyễn Văn An <span class="badge" data-tone="danger">Xoá thành viên</span></div>
+                    <div class="timeline-text">Đã xoá "Trần Văn Nam" (1981–2019)</div>
+                    <div class="timeline-cascade">↳ Xoá kéo theo 2 quan hệ cha / mẹ và 1 ảnh đã ghim</div>
+                  </div>
+                  <span class="text-xs muted">16:05</span>
+                </div>
+                <div class="timeline-item">
+                  <div class="stack">
+                    <div class="timeline-actor"><span class="avatar" data-size="sm" data-color="4">B</span> Trần Văn Bình <span class="badge" data-tone="primary">Thêm quan hệ</span></div>
+                    <div class="timeline-text">Trần Minh Đức ← cha: Trần Văn Bình</div>
+                  </div>
+                  <span class="text-xs muted">14:22</span>
+                </div>
+                <div class="timeline-item">
+                  <div class="stack">
+                    <div class="timeline-actor"><span class="avatar" data-size="sm" data-color="3">T</span> Phạm Thu Thuỷ <span class="badge" data-tone="tertiary">Thêm sự kiện</span></div>
+                    <div class="timeline-text">"Ngày cưới" · 20/11/2026 · gắn với Trần Văn Bình</div>
+                  </div>
+                  <span class="text-xs muted">11:03</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="btn w-full" data-variant="outline" data-size="sm" data-toast="Đã tải thêm 10 mục"><svg class="ico"><use href="#i-chevron-down"></use></svg> Tải thêm</button>
+        </div>
+
+        <div class="tabs-panel" data-panel="tree">
+          <div class="timeline">
+            <div class="divider-label">28/11/2026</div>
+            <div class="timeline-day">
+              <div class="timeline-rail"><span class="timeline-dot"><svg class="ico"><use href="#i-tree"></use></svg></span><span class="timeline-line"></span></div>
+              <div class="timeline-body">
+                <div class="timeline-item">
+                  <div class="stack">
+                    <div class="timeline-actor"><span class="avatar" data-size="sm" data-color="1">A</span> Nguyễn Văn An <span class="badge" data-tone="primary">Đổi sơ đồ</span></div>
+                    <div class="timeline-text">Sắp xếp lại 12 node theo 4 thế hệ</div>
+                  </div>
+                  <span class="text-xs muted">17:48</span>
+                </div>
+                <div class="timeline-item">
+                  <div class="stack">
+                    <div class="timeline-actor"><span class="avatar" data-size="sm" data-color="1">A</span> Nguyễn Văn An <span class="badge" data-tone="primary">Đổi vai trò</span></div>
+                    <div class="timeline-text">Trần Văn Bình: <span class="diff-old">Người xem</span> → <span class="diff-new">Biên tập viên</span></div>
+                  </div>
+                  <span class="text-xs muted">10:15</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs-panel" data-panel="media">
+          <div class="timeline">
+            <div class="timeline-day">
+              <div class="timeline-rail"><span class="timeline-dot"><svg class="ico"><use href="#i-images"></use></svg></span><span class="timeline-line"></span></div>
+              <div class="timeline-body">
+                <div class="timeline-item">
+                  <div class="stack">
+                    <div class="timeline-actor"><span class="avatar" data-size="sm" data-color="2">H</span> Lê Thị Hoa <span class="badge" data-tone="tertiary">Tải ảnh</span></div>
+                    <div class="timeline-text">6 ảnh mới vào album "Giỗ ông 2025"</div>
+                  </div>
+                  <span class="text-xs muted">Hôm qua</span>
+                </div>
+                <div class="timeline-item">
+                  <div class="stack">
+                    <div class="timeline-actor"><span class="avatar" data-size="sm" data-color="3">T</span> Phạm Thu Thuỷ <span class="badge" data-tone="tertiary">Sửa album</span></div>
+                    <div class="timeline-text">Tên: <span class="diff-old">"Ảnh cũ"</span> → <span class="diff-new">"Ảnh gia đình 2010"</span></div>
+                  </div>
+                  <span class="text-xs muted">26/11</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/ui.js"></script>
+  </body>
+</html>

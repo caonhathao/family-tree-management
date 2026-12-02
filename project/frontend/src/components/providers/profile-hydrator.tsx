@@ -26,8 +26,7 @@ export function ProfileHydrator() {
     (async () => {
       try {
         const res = (await getUserDetailAction("self")) as
-          | IResponseUserDto
-          | ApiResponse<IResponseUserDto, unknown>;
+          IResponseUserDto | ApiResponse<IResponseUserDto, unknown>;
 
         if (cancelled) return;
         if (res && "userProfile" in res) {
@@ -60,4 +59,3 @@ export function ProfileHydrator() {
 
   return null;
 }
-

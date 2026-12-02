@@ -40,7 +40,7 @@ function EventCalendarDayButton({
             {Array.from({ length: Math.min(count, 3) }, (_, index) => (
               <span
                 key={index}
-                className={"size-1 rounded-full bg-destructive"}
+                className={"size-1.5 rounded-full bg-primary"}
               />
             ))}
           </span>
@@ -130,8 +130,12 @@ export const EventCalendar = ({
           <CalendarDays />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className={"w-auto p-0"} align={"end"}>
+      <PopoverContent
+        className={"w-auto overflow-hidden rounded-xl p-0 shadow-lg"}
+        align={"end"}
+      >
         <Calendar
+          className={"bg-card"}
           components={components}
           month={month}
           onMonthChange={setMonth}
@@ -141,4 +145,3 @@ export const EventCalendar = ({
     </Popover>
   );
 };
-

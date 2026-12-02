@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sự kiện — Gia phả</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+  </head>
+  <body data-shell="app" data-screen="events" data-title="Sự kiện" data-role="owner">
+    <div id="wf-main-content" class="wf-page">
+      <div class="page-head">
+        <div class="page-head-copy">
+          <span class="eyebrow">Kho lưu trữ · Nhà họ Nguyễn – Trần</span>
+          <h1 class="page-title">Sự kiện</h1>
+        </div>
+        <div class="page-actions">
+          <button class="btn" data-variant="default" data-size="sm" data-dialog-open="dlg-event" data-perm="event.edit"><svg class="ico"><use href="#i-calendar-plus"></use></svg> Thêm sự kiện</button>
+        </div>
+      </div>
+
+      <div class="card" data-tabs data-tab-default="calendar">
+        <div class="card-head-row">
+          <div class="tabs-list">
+            <button class="tabs-trigger" data-tab="calendar"><svg class="ico"><use href="#i-grid"></use></svg> Lịch tháng</button>
+            <button class="tabs-trigger" data-tab="list"><svg class="ico"><use href="#i-list"></use></svg> Danh sách</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="icon-btn" data-toast="Tháng trước" aria-label="Tháng trước"><svg class="ico"><use href="#i-chevron-left"></use></svg></button>
+            <span class="font-semibold text-sm">Tháng 11 / 2026</span>
+            <button class="icon-btn" data-toast="Tháng sau" aria-label="Tháng sau"><svg class="ico"><use href="#i-chevron-right"></use></svg></button>
+            <button class="btn" data-variant="outline" data-size="sm" data-toast="Đã về hôm nay">Hôm nay</button>
+          </div>
+        </div>
+
+        <!-- Lịch -->
+        <div class="tabs-panel" data-panel="calendar">
+          <div class="grid-side">
+            <div class="calendar">
+              <div class="calendar-grid">
+                <div class="calendar-dow">T2</div><div class="calendar-dow">T3</div><div class="calendar-dow">T4</div><div class="calendar-dow">T5</div><div class="calendar-dow">T6</div><div class="calendar-dow">T7</div><div class="calendar-dow">CN</div>
+                <div class="calendar-cell" data-muted="true">26</div><div class="calendar-cell" data-muted="true">27</div><div class="calendar-cell" data-muted="true">28</div><div class="calendar-cell" data-muted="true">29</div><div class="calendar-cell" data-muted="true">30</div><div class="calendar-cell" data-muted="true">31</div><div class="calendar-cell">1</div>
+                <div class="calendar-cell" data-selected="true">2<span class="calendar-event" data-tone="tertiary">Sinh bà Lan</span></div><div class="calendar-cell">3</div><div class="calendar-cell">4</div><div class="calendar-cell">5</div><div class="calendar-cell">6</div><div class="calendar-cell">7</div><div class="calendar-cell">8</div>
+                <div class="calendar-cell">9</div><div class="calendar-cell">10</div><div class="calendar-cell">11</div><div class="calendar-cell">12<span class="calendar-event">Giỗ ông Cường</span></div><div class="calendar-cell">13</div><div class="calendar-cell">14<span class="calendar-dot"></span></div><div class="calendar-cell">15</div>
+                <div class="calendar-cell">16</div><div class="calendar-cell">17</div><div class="calendar-cell">18</div><div class="calendar-cell">19</div><div class="calendar-cell">20<span class="calendar-event" data-tone="tertiary">Cưới Bình &amp; Thu</span></div><div class="calendar-cell">21</div><div class="calendar-cell">22</div>
+                <div class="calendar-cell">23</div><div class="calendar-cell">24</div><div class="calendar-cell">25</div><div class="calendar-cell">26</div><div class="calendar-cell">27</div><div class="calendar-cell">28</div><div class="calendar-cell" data-today="true">29<span class="calendar-event">Họp mặt nhà mình</span></div>
+                <div class="calendar-cell">30</div><div class="calendar-cell" data-muted="true">1</div><div class="calendar-cell" data-muted="true">2</div><div class="calendar-cell" data-muted="true">3</div><div class="calendar-cell" data-muted="true">4</div><div class="calendar-cell" data-muted="true">5</div><div class="calendar-cell" data-muted="true">6</div>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="card" data-variant="flat">
+                <div class="card-header"><div class="card-title">Sắp tới</div><p class="card-description">Trong 30 ngày tới</p></div>
+                <div class="card-content">
+                  <div class="flex items-start gap-3"><span class="badge" data-tone="tertiary">02/12</span><div class="min-w-0"><div class="text-sm font-semibold">Sinh nhật bà Lan · 74 tuổi</div><div class="text-xs muted">Gắn: Trần Thị Lan</div></div></div>
+                  <div class="sep-h"></div>
+                  <div class="flex items-start gap-3"><span class="badge" data-tone="primary">12/12</span><div class="min-w-0"><div class="text-sm font-semibold">Giỗ ông Nguyễn Văn Cường</div><div class="text-xs muted">Sự kiện chung của cả nhà</div></div></div>
+                  <div class="sep-h"></div>
+                  <div class="flex items-start gap-3"><span class="badge" data-tone="tertiary">20/12</span><div class="min-w-0"><div class="text-sm font-semibold">Ngày cưới Bình &amp; Thu</div><div class="text-xs muted">Gắn: Trần Văn Bình · 8 khách mời</div></div></div>
+                </div>
+              </div>
+              <div class="card" data-variant="flat">
+                <div class="card-title">Chú giải</div>
+                <div class="stack">
+                  <div class="flex items-center gap-2 text-xs"><span class="calendar-event">Sinh / Giỗ</span> Thành viên</div>
+                  <div class="flex items-center gap-2 text-xs"><span class="calendar-event" data-tone="tertiary">Kỷ niệm</span> Chung</div>
+                  <div class="flex items-center gap-2 text-xs"><span class="calendar-dot" style="position: static"></span> Có sự kiện</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danh sách -->
+        <div class="tabs-panel" data-panel="list">
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Sự kiện</th><th>Ngày</th><th>Loại</th><th>Gắn với</th><th>Người tạo</th><th></th></tr></thead>
+              <tbody>
+                <tr><td class="cell-strong">Họp mặt nhà mình</td><td>29/11/2026</td><td><span class="badge" data-tone="primary">Khác</span></td><td>Cả nhà</td><td>Nguyễn Văn An</td><td class="table-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Sửa sự kiện" aria-label="Sửa"><svg class="ico"><use href="#i-edit"></use></svg></button><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Chuyển sự kiện vào thùng rác" aria-label="Xoá"><svg class="ico"><use href="#i-trash"></use></svg></button></td></tr>
+                <tr><td class="cell-strong">Ngày cưới Bình &amp; Thu</td><td>20/11/2026</td><td><span class="badge" data-tone="tertiary">Kỷ niệm</span></td><td>Trần Văn Bình</td><td>Phạm Thu Thuỷ</td><td class="table-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Sửa sự kiện" aria-label="Sửa"><svg class="ico"><use href="#i-edit"></use></svg></button></td></tr>
+                <tr><td class="cell-strong">Giỗ ông Nguyễn Văn Cường</td><td>12/11/2026</td><td><span class="badge" data-tone="primary">Giỗ</span></td><td>Cả nhà</td><td>Nguyễn Văn An</td><td class="table-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Sửa sự kiện" aria-label="Sửa"><svg class="ico"><use href="#i-edit"></use></svg></button><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Chuyển sự kiện vào thùng rác" aria-label="Xoá"><svg class="ico"><use href="#i-trash"></use></svg></button></td></tr>
+                <tr><td class="cell-strong">Sinh nhật bà Lan</td><td>02/12/2026</td><td><span class="badge" data-tone="tertiary">Sinh</span></td><td>Trần Thị Lan</td><td>Nguyễn Văn An</td><td class="table-actions"><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Sửa sự kiện" aria-label="Sửa"><svg class="ico"><use href="#i-edit"></use></svg></button><button class="btn" data-variant="ghost" data-size="icon-sm" data-toast="Chuyển sự kiện vào thùng rác" aria-label="Xoá"><svg class="ico"><use href="#i-trash"></use></svg></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thêm sự kiện -->
+    <div class="overlay" data-dialog="dlg-event"></div>
+    <div class="dialog" data-dialog="dlg-event" data-wide="true" role="dialog" aria-label="Thêm sự kiện">
+      <div class="dialog-header">
+        <div class="dialog-title">Thêm sự kiện</div>
+        <p class="dialog-description">Để trống nếu là sự kiện chung.</p>
+        <button class="icon-btn dialog-close" data-dialog-close aria-label="Đóng"><svg class="ico"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="stack">
+        <div class="field-row">
+          <div class="field"><label class="field-label" for="ev-name">Tên sự kiện <span class="req">*</span></label><input class="input" id="ev-name" placeholder="Ví dụ: Giỗ ông Nguyễn Văn Cường" /></div>
+          <div class="field"><label class="field-label" for="ev-type">Loại</label><select class="select" id="ev-type"><option>Sinh nhật</option><option>Ngày giỗ</option><option>Kỷ niệm</option><option>Khác</option></select></div>
+        </div>
+        <div class="field-row-3">
+          <div class="field"><label class="field-label" for="ev-date">Ngày <span class="req">*</span></label><input class="input" id="ev-date" type="date" value="2026-12-02" /></div>
+          <div class="field"><label class="field-label" for="ev-member">Gắn với thành viên</label><div class="select-search"><svg class="ico"><use href="#i-search"></use></svg><select class="select" id="ev-member"><option>Không gắn (sự kiện chung)</option><option>Trần Thị Lan</option><option>Nguyễn Văn An</option><option>Trần Văn Bình</option></select></div></div>
+          <div class="field"><label class="field-label" for="ev-repeat">Lặp lại</label><select class="select" id="ev-repeat"><option>Hằng năm</option><option>Không lặp</option></select></div>
+        </div>
+        <div class="field"><label class="field-label" for="ev-guests">Khách mời</label><input class="input" id="ev-guests" placeholder="Gõ tên rồi Enter để thêm" /></div>
+        <div class="field"><label class="field-label" for="ev-note">Ghi chú</label><textarea class="textarea" id="ev-note" placeholder="Địa điểm, giờ, chuẩn bị…"></textarea></div>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn" data-variant="outline" data-dialog-close>Huỷ</button>
+        <button class="btn" data-variant="default" data-dialog-close data-toast="Đã thêm sự kiện"><svg class="ico"><use href="#i-check"></use></svg> Lưu sự kiện</button>
+      </div>
+    </div>
+
+    <script src="assets/ui.js"></script>
+  </body>
+</html>

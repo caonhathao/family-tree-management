@@ -35,4 +35,3 @@ const AuthContent = ({ hideGoogle = false }: { hideGoogle?: boolean }) => {
 };
 
 export default AuthContent;
-

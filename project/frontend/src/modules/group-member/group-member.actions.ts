@@ -50,4 +50,3 @@ export async function RemoveFromGroupAction(groupId: string, memberId: string) {
     revalidatePath(`/group/${groupId}`);
   }
 }
-

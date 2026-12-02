@@ -60,4 +60,3 @@ describe("mock db seeds", () => {
     expect(user.groupName).toBeNull();
   });
 });
-

@@ -3,11 +3,7 @@ export type EventType = "DEATH_ANNIVERSARY" | "BIRTHDAY" | "WEDDING" | "OTHER";
 export type RecurrenceFrequency = "DAILY" | "WEEKLY" | "MONTHLY";
 
 export type EventInstanceStatus =
-  | "SCHEDULED"
-  | "ONGOING"
-  | "COMPLETED"
-  | "CANCELLED"
-  | "SKIPPED";
+  "SCHEDULED" | "ONGOING" | "COMPLETED" | "CANCELLED" | "SKIPPED";
 
 export interface IResponseEventRecurrenceDto {
   id: string;
@@ -82,4 +78,3 @@ export interface IUpdateEventDto {
   isRecurring?: boolean;
   recurrence?: ICreateRecurrenceDto;
 }
-

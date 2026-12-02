@@ -399,5 +399,3 @@ export function registerMediaMocks(): void {
     return ok(null);
   });
 }
-
-

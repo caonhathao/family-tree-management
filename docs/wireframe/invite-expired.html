@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Link mời không còn hiệu lực — Gia phả</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+  </head>
+  <body data-shell="none">
+    <div class="center-screen">
+      <div style="width: 100%; max-width: 30rem; display: flex; flex-direction: column; gap: 14px">
+        <div class="flex items-center justify-between gap-2">
+          <a class="wf-corner" href="landing.html"><svg class="ico"><use href="#i-arrow-left"></use></svg> Về trang chủ</a>
+          <div class="flex items-center gap-2">
+            <button class="icon-btn" data-theme-toggle aria-label="Đổi giao diện sáng/tối"><svg class="ico"><use href="#i-sun"></use></svg></button>
+            <a class="wf-corner" href="index.html"><svg class="ico"><use href="#i-grid"></use></svg> Danh mục</a>
+          </div>
+        </div>
+
+        <div class="card center-card" data-pad="lg">
+          <div class="card-content">
+            <div class="empty" style="padding: 1rem 0 0.5rem">
+              <span class="empty-icon" style="background: var(--muted)"><svg class="ico"><use href="#i-hourglass"></use></svg></span>
+              <span class="empty-title text-lg">Link mời không còn hiệu lực</span>
+              <span class="text-sm muted">Link này không còn dùng được.</span>
+            </div>
+
+            <div class="stack">
+              <div class="confirm-box">
+                <div class="flex items-start gap-2">
+                  <svg class="ico mt-1"><use href="#i-clock"></use></svg>
+                  <div><div class="font-semibold text-sm">Hết hạn</div><div class="text-xs muted">Đã quá hạn 7 ngày.</div></div>
+                </div>
+              </div>
+              <div class="confirm-box">
+                <div class="flex items-start gap-2">
+                  <svg class="ico mt-1"><use href="#i-link"></use></svg>
+                  <div><div class="font-semibold text-sm">Không tồn tại</div><div class="text-xs muted">Link đã bị thu hồi hoặc sai.</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <a class="btn w-full" data-variant="default" data-size="lg" href="landing.html">
+                <svg class="ico"><use href="#i-home"></use></svg> Về trang chủ
+              </a>
+              <button class="btn w-full" data-variant="outline" data-toast="Đã sao chép lời nhắn gợi ý">
+                <svg class="ico"><use href="#i-copy"></use></svg> Nhờ chủ nhóm gửi lại link
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-center text-xs muted">
+          Bạn là chủ nhóm và muốn cấp lại link? <a class="btn" data-variant="link" href="invite-create.html?role=owner">Mở quản lý link mời</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="assets/ui.js"></script>
+  </body>
+</html>

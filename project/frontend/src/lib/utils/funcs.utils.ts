@@ -7,4 +7,3 @@ export const safeJsonParse = (value: string | null) => {
     return null;
   }
 };
-

@@ -145,4 +145,3 @@ export class ResponseFactory {
     return NextResponse.json(response, { status: response.code });
   }
 }
-

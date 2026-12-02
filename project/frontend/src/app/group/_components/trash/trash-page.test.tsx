@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import React from "react";
 
@@ -45,9 +51,12 @@ describe("trash page", () => {
     render(<TrashPage groupId={"grp_demo"} />);
     await waitFor(() => expect(screen.getByText("ph_3")).toBeInTheDocument());
     fireEvent.click(screen.getByRole("button", { name: "Xoá vĩnh viễn" }));
+    const dialog = await waitFor(() => screen.getByRole("alertdialog"));
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: "Xoá vĩnh viễn" }),
+    );
     await waitFor(() => {
       expect(screen.queryByText("ph_3")).not.toBeInTheDocument();
     });
   });
 });
-

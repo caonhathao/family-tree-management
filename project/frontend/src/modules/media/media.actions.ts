@@ -135,8 +135,7 @@ export async function getTrashAction(groupId?: string, deleter?: string) {
     );
     if (res && "data" in res && res.data != undefined) {
       const d = res.data as
-        | IMediaDto[]
-        | { items?: IMediaDto[]; data?: IMediaDto[] };
+        IMediaDto[] | { items?: IMediaDto[]; data?: IMediaDto[] };
       if (Array.isArray(d)) return d;
       if (Array.isArray(d?.items)) return d.items ?? [];
       if (Array.isArray(d?.data)) return d.data ?? [];
@@ -174,4 +173,3 @@ export async function permanentDeleteTrashAction(id: string) {
     return ResponseFactory.handleError(err);
   }
 }
-

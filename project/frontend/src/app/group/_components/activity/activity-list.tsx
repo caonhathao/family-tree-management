@@ -1,5 +1,9 @@
 import React from "react";
+import { format, parseISO } from "date-fns";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import type { IActivityDto } from "@/modules/activity/activity.dto";
+import { actionLabel, actionBadgeVariant } from "./activity-labels";
 
 export interface ActivityListProps {
   items: IActivityDto[];
@@ -9,33 +13,48 @@ export function ActivityList({ items }: ActivityListProps) {
   return (
     <ul
       data-testid={"activity-list"}
-      className={"flex flex-col gap-2"}
+      className={"flex flex-col gap-1"}
       aria-label={"Danh sách hoạt động"}
     >
       {items.map((item) => (
         <li
           key={item.id}
           data-testid={"activity-item"}
-          className={"rounded-md border p-3 text-sm"}
+          className={
+            "flex items-start gap-3 rounded-md border bg-card p-3 text-sm"
+          }
         >
-          <div className={"flex items-center justify-between gap-2"}>
-            <span className={"font-medium"}>{item.actorName}</span>
-            <time className={"text-xs text-muted-foreground"}>
-              {item.createdAt}
-            </time>
+          <Avatar size={"sm"}>
+            <AvatarFallback>
+              {(item.actorName || "?").charAt(0).toUpperCase()}
+            </AvatarFallback>
+          </Avatar>
+          <div className={"flex min-w-0 flex-1 flex-col gap-1"}>
+            <div className={"flex flex-wrap items-center gap-2"}>
+              <span className={"font-medium"}>{item.actorName}</span>
+              <Badge variant={actionBadgeVariant(item.action)}>
+                {actionLabel(item.action)}
+              </Badge>
+            </div>
+            <div className={"text-muted-foreground"}>
+              {item.targetLabel || item.content || item.targetType}
+            </div>
           </div>
-          <div className={"mt-1 flex flex-wrap items-center gap-2"}>
-            <span className={"font-mono text-xs"}>{item.action}</span>
-            <span className={"text-xs text-muted-foreground"}>
-              {item.target ?? item.targetType}
-            </span>
-            <span>{item.targetLabel}</span>
-          </div>
+          <time className={"shrink-0 text-xs text-muted-foreground"}>
+            {formatSafe(item.createdAt)}
+          </time>
         </li>
       ))}
     </ul>
   );
 }
 
-export default ActivityList;
+function formatSafe(value: string): string {
+  try {
+    return format(parseISO(value), "HH:mm");
+  } catch {
+    return value;
+  }
+}
 
+export default ActivityList;

@@ -5,6 +5,7 @@ import { Hourglass } from "lucide-react";
 import { format, parseISO } from "date-fns";
 
 import { Card, CardContent } from "@/components/ui/card";
+import { Empty, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { AuthBanner } from "@/components/auth/auth-banner";
 import { getCurrentUserAction } from "@/modules/auth/auth.actions";
 import { getInviteGroupInfoAction } from "@/modules/group-family/group-family.actions";
@@ -51,9 +52,7 @@ export default async function InvitePage({
 
     if (existingGroupId) {
       return (
-        <div
-          className={"w-full min-h-screen flex justify-center items-center p-4"}
-        >
+        <div className={"w-full flex justify-center p-4"}>
           <Card className={"w-full max-w-[34rem]"}>
             <CardContent className={"flex flex-col gap-4 p-6"}>
               <h3 className={"text-lg font-semibold"}>Bạn đã có một cây rồi</h3>
@@ -89,22 +88,24 @@ export default async function InvitePage({
 
   if (!isValid) {
     return (
-      <div
-        className={"w-full min-h-screen flex justify-center items-center p-4"}
-      >
+      <div className={"w-full flex justify-center p-4"}>
         <Card className={"w-full max-w-sm text-center"}>
-          <CardContent className={"flex flex-col items-center gap-3 p-6"}>
-            <Hourglass className={"size-8"} aria-hidden={"true"} />
-            <div className={"font-semibold"}>Link mời không còn hiệu lực</div>
-            <p className={"text-sm text-muted-foreground text-center"}>
-              Link này đã <strong>hết hạn</strong> hoặc{" "}
-              <strong>không tồn tại</strong> (bị thu hồi). Nhờ chủ nhóm tạo link
-              mới để vào nhóm.
-            </p>
+          <CardContent className={"flex flex-col items-center gap-4 p-6"}>
+            <Empty className={"py-2"}>
+              <EmptyMedia className={"bg-muted"}>
+                <Hourglass className={"size-6"} aria-hidden={"true"} />
+              </EmptyMedia>
+              <EmptyTitle>Link mời không còn hiệu lực</EmptyTitle>
+              <p className={"text-sm text-muted-foreground text-center"}>
+                Link này đã <strong>hết hạn</strong> hoặc{" "}
+                <strong>không tồn tại</strong> (bị thu hồi). Nhờ chủ nhóm tạo
+                link mới để vào nhóm.
+              </p>
+            </Empty>
             <Link
               href={"/"}
               className={
-                "inline-flex h-10 items-center justify-center rounded-md border border-[var(--border)] px-4 text-sm font-medium"
+                "inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"
               }
             >
               Về trang chủ
@@ -120,7 +121,7 @@ export default async function InvitePage({
     : "";
 
   return (
-    <div className={"w-full min-h-screen flex justify-center items-center p-4"}>
+    <div className={"w-full flex justify-center p-4"}>
       <Card className={"w-full max-w-sm"}>
         <CardContent className={"flex flex-col gap-4 p-6"}>
           <div className={"flex items-center gap-3"}>
@@ -197,4 +198,3 @@ export default async function InvitePage({
     </div>
   );
 }
-

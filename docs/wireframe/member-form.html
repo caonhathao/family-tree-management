@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thêm / sửa thành viên — Gia phả</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+  </head>
+  <body data-shell="app" data-screen="member-form" data-title="Thành viên &amp; quan hệ" data-role="owner">
+    <div id="wf-main-content" class="wf-page">
+      <div class="page-head">
+        <div class="page-head-copy">
+          <span class="eyebrow">Soạn cây</span>
+          <h1 class="page-title">Thêm / sửa thành viên</h1>
+        </div>
+        <div class="page-actions">
+          <a class="btn" data-variant="outline" data-size="sm" href="group-tree.html"><svg class="ico"><use href="#i-arrow-left"></use></svg> Quay lại cây</a>
+          <button class="btn" data-variant="default" data-size="sm" data-dialog-open="sheet-member"><svg class="ico"><use href="#i-edit"></use></svg> Mở form thành viên</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="gap: 0; padding: 0.5rem">
+          <div class="tree-scroll dot-grid" style="min-height: 22rem">
+            <div class="tree-canvas" style="width: 620px; height: 300px">
+              <svg class="tree-edges" viewBox="0 0 620 300" width="620" height="300" aria-hidden="true">
+                <path d="M150 94 V130 M80 130 H330 M80 130 V170 M330 130 V170" />
+                <path data-kind="spouse" d="M236 202 H260" />
+                <path d="M80 234 V270 M260 234 V270 M100 270 H340 M188 270 V280" />
+              </svg>
+              <div class="tree-node" style="left: 72px; top: 30px"><span class="avatar" data-size="sm" data-color="1">A</span><span class="tree-node-info"><span class="tree-node-name">Nguyễn Văn An</span><span class="tree-node-meta">1975</span></span></div>
+              <div class="tree-node" data-gender="female" style="left: 252px; top: 30px"><span class="avatar" data-size="sm" data-color="2">L</span><span class="tree-node-info"><span class="tree-node-name">Trần Thị Lan</span><span class="tree-node-meta">1952</span></span></div>
+              <div class="tree-node" style="left: 20px; top: 170px"><span class="avatar" data-size="sm" data-color="4">A</span><span class="tree-node-info"><span class="tree-node-name">Nguyễn Văn An</span><span class="tree-node-meta">1975 · Cha</span></span></div>
+              <div class="tree-node" data-gender="female" style="left: 260px; top: 170px"><span class="avatar" data-size="sm" data-color="5">H</span><span class="tree-node-info"><span class="tree-node-name">Lê Thị Hoa</span><span class="tree-node-meta">1978 · Mẹ</span></span></div>
+              <div class="tree-node" data-selected="true" style="left: 110px; top: 280px"><span class="avatar" data-size="sm" data-color="1">K</span><span class="tree-node-info"><span class="tree-node-name">Nguyễn Minh Khôi</span><span class="tree-node-meta">2004 · Đang sửa</span></span></div>
+            </div>
+            <div class="tree-legend"><span class="legend-key"><span class="legend-swatch"></span> Nam</span><span class="legend-key"><span class="legend-swatch" data-tone="tertiary"></span> Nữ</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Sheet thêm / sửa thành viên (mở sẵn) -->
+    <div class="sheet-overlay" data-dialog="sheet-member" data-open="true"></div>
+    <section class="sheet" data-dialog="sheet-member" data-open="true" role="dialog" aria-label="Form thành viên">
+      <div class="sheet-header">
+        <div>
+          <div class="sheet-title">Sửa thành viên</div>
+          <p class="card-description">Nguyễn Minh Khôi · Đời 3 · cập nhật lần cuối 28/11/2026</p>
+        </div>
+        <button class="icon-btn" data-dialog-close aria-label="Đóng form"><svg class="ico"><use href="#i-x"></use></svg></button>
+      </div>
+
+      <div class="sheet-body">
+        <div class="flex items-center gap-3 p-3" style="border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-container-low)">
+          <span class="avatar" data-size="lg" data-color="1">K</span>
+          <div class="min-w-0 flex-1">
+            <div class="font-semibold text-sm">Nguyễn Minh Khôi</div>
+          </div>
+          <span class="badge" data-tone="primary"><svg class="ico"><use href="#i-pin"></use></svg> Đã ghim</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="mf-name">Họ và tên <span class="req">*</span></label>
+            <input class="input" id="mf-name" value="Nguyễn Minh Khôi" />
+
+          </div>
+          <div class="field">
+            <label class="field-label" for="mf-gender">Giới tính</label>
+            <select class="select" id="mf-gender"><option>Nam</option><option>Nữ</option><option>Khác</option></select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="mf-dob">Ngày sinh</label>
+            <input class="input" id="mf-dob" type="date" value="2004-06-12" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="mf-dod">Ngày mất</label>
+            <input class="input" id="mf-dod" type="date" placeholder="Để trống nếu còn sống" />
+          </div>
+        </div>
+
+        <label class="checkbox-row"><span class="switch" data-toggle data-checked="true"></span> <span>Còn sống</span></label>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="mf-father">Cha</label>
+            <div class="select-search">
+              <svg class="ico"><use href="#i-search"></use></svg>
+              <select class="select" id="mf-father"><option>Nguyễn Văn An</option><option>Trần Văn Bình</option><option>Chưa rõ</option></select>
+            </div>
+
+          </div>
+          <div class="field">
+            <label class="field-label" for="mf-mother">Mẹ</label>
+            <div class="select-search">
+              <svg class="ico"><use href="#i-search"></use></svg>
+              <select class="select" id="mf-mother"><option>Lê Thị Hoa</option><option>Phạm Thu Thuỷ</option><option>Chưa rõ</option></select>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Ảnh đại diện</span>
+          <div class="dropzone">
+            <svg class="ico"><use href="#i-image-plus"></use></svg>
+            <div class="text-sm font-medium">Kéo ảnh vào đây hoặc bấm để chọn</div>
+            <div class="text-xs">JPG / WEBP · tối đa 2 MB</div>
+          </div>
+          <button class="btn" data-variant="outline" data-size="sm" data-toast="Đã gắn ảnh của tôi vào node này"><svg class="ico"><use href="#i-pin"></use></svg> Gắn ảnh của tôi vào node này</button>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="mf-bio">Tiểu sử</label>
+          <textarea class="textarea" id="mf-bio" placeholder="Chuyện đời, quê quán, nghề nghiệp…">Sinh tại Hải Dương, hiện đang học Đại học Bách Khoa Hà Nội.</textarea>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="mf-note">Ghi chú</label>
+          <textarea class="textarea" id="mf-note" placeholder="Ghi chú cho lần cập nhật này"></textarea>
+
+        </div>
+
+        <div class="banner" data-tone="danger">
+          <svg class="ico"><use href="#i-alert"></use></svg>
+          <span>Xoá thành viên là xoá hẳn, kéo theo cả cây con. Không thể hoàn tác.</span>
+        </div>
+        <button class="btn" data-variant="outline" data-size="sm" data-dialog-open="dlg-delete" data-perm="member.delete"><svg class="ico"><use href="#i-trash"></use></svg> Xoá thành viên này</button>
+      </div>
+
+      <div class="sheet-footer">
+        <button class="btn" data-variant="ghost" data-dialog-close>Huỷ</button>
+        <button class="btn" data-variant="default" data-toast="Đã cập nhật thành viên" data-perm="member.edit"><svg class="ico"><use href="#i-check"></use></svg> Cập nhật</button>
+      </div>
+    </section>
+
+    <!-- Xác nhận xoá -->
+    <div class="overlay" data-dialog="dlg-delete"></div>
+    <div class="dialog" data-dialog="dlg-delete" role="dialog" aria-label="Xác nhận xoá thành viên">
+      <div class="dialog-header">
+        <div class="dialog-title">Xoá Nguyễn Minh Khôi?</div>
+        <p class="dialog-description">Thao tác này không hoàn tác. Hãy gõ đúng tên để xác nhận.</p>
+        <button class="icon-btn dialog-close" data-dialog-close aria-label="Đóng"><svg class="ico"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="banner" data-tone="danger">
+        <svg class="ico"><use href="#i-alert"></use></svg>
+        <span><strong>3 thành viên</strong> sẽ mất theo cây con.</span>
+      </div>
+      <div class="field">
+        <label class="field-label" for="del-confirm">Gõ <strong>Nguyễn Minh Khôi</strong> để tiếp tục</label>
+        <input class="input" id="del-confirm" placeholder="Gõ đúng tên" />
+      </div>
+      <div class="dialog-footer">
+        <button class="btn" data-variant="outline" data-dialog-close>Huỷ</button>
+        <button class="btn" data-variant="destructive" data-toast="Đã xoá thành viên" data-toast-type="warning"><svg class="ico"><use href="#i-trash"></use></svg> Xoá vĩnh viễn</button>
+      </div>
+    </div>
+
+    <script src="assets/ui.js"></script>
+  </body>
+</html>

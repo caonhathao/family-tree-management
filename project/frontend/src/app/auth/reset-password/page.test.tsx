@@ -160,4 +160,3 @@ describe("ResetPasswordPage", () => {
     ).not.toBeInTheDocument();
   });
 });
-

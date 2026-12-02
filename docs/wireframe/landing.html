@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trang chủ — Gia phả</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+    <style>
+      .landing-tree-mini svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .landing-tree-mini svg.edges path { fill: none; stroke: var(--outline-variant); stroke-width: 1.5; }
+      @media (max-width: 640px) {
+        .landing-tree-mini { height: 13rem; }
+        .landing-tree-mini .tree-node { width: 6.5rem; padding: 6px; gap: 5px; }
+        .landing-tree-mini .avatar { width: 1.5rem; height: 1.5rem; font-size: 0.625rem; }
+        .landing-tree-mini .tree-node-name { font-size: 0.6875rem; }
+        .landing-tree-mini .tree-node-meta { display: none; }
+      }
+    </style>
+  </head>
+  <body data-shell="none">
+    <header class="landing-header">
+      <div class="landing-inner">
+        <a class="landing-logo" href="landing.html">
+          <span class="wf-brand-mark"><svg class="ico"><use href="#i-tree"></use></svg></span>
+          Gia phả
+        </a>
+        <nav class="landing-nav">
+          <a href="#tinh-nang">Tính năng</a>
+          <a href="#huong-dan">Hướng dẫn</a>
+          <a href="index.html">Danh mục wireframe</a>
+          <a href="index.html">Danh mục wireframe</a>
+        </nav>
+        <div class="landing-nav-actions">
+          <button class="icon-btn" data-theme-toggle aria-label="Đổi giao diện sáng/tối"><svg class="ico"><use href="#i-sun"></use></svg></button>
+          <a class="btn" data-variant="ghost" data-size="sm" href="auth-login.html">Đăng nhập</a>
+          <a class="btn" data-variant="default" data-size="sm" href="auth-register.html">Bắt đầu miễn phí</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="landing-section landing-hero">
+        <div class="landing-hero-copy">
+          <span class="badge" data-tone="primary"><svg class="ico"><use href="#i-sparkles"></use></svg> Gìn giữ hồn cốt gia đình</span>
+          <h1>Nối dài <em>sợi dây huyết thống</em><br />qua từng thế hệ</h1>
+          <p class="landing-hero-lead">Dựng cây gia phả, gắn ảnh và kỷ niệm, rồi mời người thân cùng viết tiếp.</p>
+          <div class="landing-hero-cta">
+            <a class="btn" data-variant="default" data-size="lg" href="auth-register.html">
+              Tạo cây của nhà bạn <svg class="ico"><use href="#i-arrow-right"></use></svg>
+            </a>
+            <a class="btn" data-variant="outline" data-size="lg" href="invite-join.html">
+              <svg class="ico"><use href="#i-gift"></use></svg> Mình có link mời
+            </a>
+          </div>
+          <div class="landing-trust">
+            <span class="flex items-center gap-2"><svg class="ico"><use href="#i-shield-check"></use></svg> Dữ liệu của riêng gia đình bạn</span>
+            <span class="flex items-center gap-2"><svg class="ico"><use href="#i-check-circle"></use></svg> Không cần cài đặt</span>
+            <span class="flex items-center gap-2"><svg class="ico"><use href="#i-lock"></use></svg> Phân quyền rõ ràng</span>
+          </div>
+        </div>
+
+        <div class="landing-preview dot-grid">
+          <div class="landing-preview-bar">
+            <span class="landing-preview-dot"></span><span class="landing-preview-dot"></span><span class="landing-preview-dot"></span>
+            <span class="landing-preview-title">Nhà họ Nguyễn – Trần · 4 thế hệ</span>
+          </div>
+          <div class="landing-tree-mini">
+            <svg class="edges" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M25 22 V46 M25 46 H60 M60 22 V46 M42 46 V76" />
+            </svg>
+            <div class="tree-node" style="left: 4%; top: 4%">
+              <span class="avatar" data-size="sm" data-color="1">C</span>
+              <span class="tree-node-info"><span class="tree-node-name">Nguyễn Văn Cường</span><span class="tree-node-meta">1948 · Đời 1</span></span>
+            </div>
+            <div class="tree-node" data-gender="female" style="left: 46%; top: 4%">
+              <span class="avatar" data-size="sm" data-color="2">L</span>
+              <span class="tree-node-info"><span class="tree-node-name">Trần Thị Lan</span><span class="tree-node-meta">1952 · Đời 1</span></span>
+            </div>
+            <div class="tree-node" style="left: 4%; top: 42%">
+              <span class="avatar" data-size="sm" data-color="4">A</span>
+              <span class="tree-node-info"><span class="tree-node-name">Nguyễn Văn An</span><span class="tree-node-meta">1975 · Đời 2</span></span>
+            </div>
+            <div class="tree-node" data-gender="female" style="left: 46%; top: 42%">
+              <span class="avatar" data-size="sm" data-color="5">H</span>
+              <span class="tree-node-info"><span class="tree-node-name">Lê Thị Hoa</span><span class="tree-node-meta">1978 · Đời 2</span></span>
+            </div>
+            <div class="tree-node" data-selected="true" style="left: 25%; top: 78%">
+              <span class="avatar" data-size="sm" data-color="1">K</span>
+              <span class="tree-node-info"><span class="tree-node-name">Nguyễn Minh Khôi</span><span class="tree-node-meta">2004 · Đời 3</span></span>
+              <span class="tree-node-flag"><svg class="ico"><use href="#i-gift"></use></svg></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tính năng -->
+      <section class="landing-section landing-features" id="tinh-nang">
+        <div class="landing-section-head">
+          <span class="eyebrow">Một nơi cho tất cả</span>
+          <h2>Từ sơ đồ đến kỷ niệm, đều có chỗ</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="feature-icon"><svg class="ico"><use href="#i-tree"></use></svg></div>
+            <div class="card-header">
+              <div class="card-title" data-size="lg">Cây gia phả trực quan</div>
+              <p class="card-description">Kéo thả, nối cha mẹ, sắp xếp theo thế hệ.</p>
+            </div>
+            <div class="card-content">
+              <div class="flex items-center gap-2 text-sm"><svg class="ico"><use href="#i-check-circle"></use></svg> Tìm người theo tên, năm sinh</div>
+              <div class="flex items-center gap-2 text-sm"><svg class="ico"><use href="#i-check-circle"></use></svg> Node hiện ngày sinh / ngày mất</div>
+              <div class="flex items-center gap-2 text-sm"><svg class="ico"><use href="#i-check-circle"></use></svg> Cảnh báo khi hai người cùng sửa</div>
+            </div>
+            <div class="card-footer"><a class="btn" data-variant="link" href="group-tree.html?role=owner">Xem màn cây <svg class="ico"><use href="#i-arrow-right"></use></svg></a></div>
+          </div>
+          <div class="card">
+            <div class="feature-icon" data-tone="tertiary"><svg class="ico"><use href="#i-images"></use></svg></div>
+            <div class="card-header">
+              <div class="card-title" data-size="lg">Ảnh, album &amp; sự kiện</div>
+              <p class="card-description">Ảnh, ngày giỗ, ngày cưới — gắn đúng người, đúng ngày.</p>
+            </div>
+            <div class="card-content">
+              <div class="flex items-center gap-2 text-sm"><svg class="ico"><use href="#i-check-circle"></use></svg> Album theo người tải lên</div>
+              <div class="flex items-center gap-2 text-sm"><svg class="ico"><use href="#i-check-circle"></use></svg> Lịch tháng có chấm sự kiện</div>
+              <div class="flex items-center gap-2 text-sm"><svg class="ico"><use href="#i-check-circle"></use></svg> Thùng rác ảnh, khôi phục được</div>
+            </div>
+            <div class="card-footer"><a class="btn" data-variant="link" href="albums.html?role=owner">Xem album <svg class="ico"><use href="#i-arrow-right"></use></svg></a></div>
+          </div>
+          <div class="card">
+            <div class="feature-icon"><svg class="ico"><use href="#i-user-plus"></use></svg></div>
+            <div class="card-header">
+              <div class="card-title" data-size="lg">Mời người thân</div>
+              <p class="card-description">Link mời vào nhóm, quản lý theo nhóm.</p>
+            </div>
+            <div class="card-content">
+              <div class="flex items-center gap-2 text-sm"><svg class="ico"><use href="#i-check-circle"></use></svg> Link mời: vào nhóm, dùng chung</div>
+              <div class="flex items-center gap-2 text-sm"><svg class="ico"><use href="#i-check-circle"></use></svg> Chủ nhóm quản lý link mời</div>
+            </div>
+            <div class="card-footer"><a class="btn" data-variant="link" href="invite-create.html?role=owner">Xem mời <svg class="ico"><use href="#i-arrow-right"></use></svg></a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hướng dẫn -->
+      <section class="landing-section landing-guide" id="huong-dan">
+        <div class="guide-card">
+          <div class="flex items-start justify-between gap-4 flex-wrap">
+            <div class="flex flex-col gap-2">
+              <span class="eyebrow">Bắt đầu trong 5 phút</span>
+              <h2 class="text-2xl font-extrabold">Xây cây của nhà bạn trong 4 bước</h2>
+            </div>
+          </div>
+          <div class="guide-steps">
+            <a class="guide-step" href="auth-register.html">
+              <span class="guide-step-num">1</span>
+              <h3>Đăng ký tài khoản</h3>
+              <p>Email hoặc Google. Chưa cần quyết định gì về cây.</p>
+            </a>
+            <a class="guide-step" href="invite-create.html">
+              <span class="guide-step-num">2</span>
+              <h3>Đặt tên nhóm / cây</h3>
+              <p>Một tên dùng chung cho cả nhóm lẫn cây gia phả.</p>
+            </a>
+            <a class="guide-step" href="member-form.html?role=owner">
+              <span class="guide-step-num">3</span>
+              <h3>Thêm người &amp; quan hệ</h3>
+              <p>Bắt đầu từ ông bà, nối dần xuống. Trùng tên là chuyện bình thường.</p>
+            </a>
+            <a class="guide-step" href="invite-create.html?role=owner">
+              <span class="guide-step-num">4</span>
+              <h3>Mời người thân cùng viết</h3>
+              <p>Gửi link qua Zalo, Messenger. Muốn sửa thì chủ nhóm nâng vai trò.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="landing-section mb-6">
+        <div class="landing-cta">
+          <div class="flex flex-col gap-2">
+            <h2>Mỗi thế hệ thêm một nhánh</h2>
+            <p>Bắt đầu từ những cái tên bạn còn nhớ. Phần còn lại, người thân sẽ điền tiếp cùng bạn.</p>
+          </div>
+          <a class="btn" data-variant="secondary" data-size="lg" href="auth-register.html">
+            Tạo cây miễn phí <svg class="ico"><use href="#i-arrow-right"></use></svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="landing-footer">
+      <div class="landing-footer-inner">
+        <div>
+          <a class="landing-logo" href="landing.html"><span class="wf-brand-mark"><svg class="ico"><use href="#i-tree"></use></svg></span> Gia phả</a>
+          <p>Một nơi lưu giữ cây gia phả, ảnh và kỷ niệm của gia đình bạn.</p>
+        </div>
+        <div class="flex gap-8 flex-wrap text-sm">
+          <div class="flex flex-col gap-2">
+            <span class="font-semibold">Sản phẩm</span>
+            <a class="muted" href="group-tree.html?role=owner">Cây gia phả</a>
+            <a class="muted" href="albums.html?role=owner">Ảnh &amp; album</a>
+            <a class="muted" href="events.html?role=owner">Sự kiện</a>
+          </div>
+          <div class="flex flex-col gap-2">
+            <span class="font-semibold">Bắt đầu</span>
+            <a class="muted" href="auth-register.html">Đăng ký</a>
+            <a class="muted" href="invite-join.html">Có link mời</a>
+            <a class="muted" href="index.html">Danh mục wireframe</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/ui.js"></script>
+  </body>
+</html>

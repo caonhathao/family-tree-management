@@ -12,7 +12,6 @@ vi.mock("@/components/shared/toast", () => ({
 }));
 
 import {
-  getUserDetailAction,
   UpdateUserInfoAction,
   updateUserAction,
 } from "@/modules/user/user.actions";
@@ -106,4 +105,3 @@ describe("AccountCard", () => {
     ).toBeInTheDocument();
   });
 });
-

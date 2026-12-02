@@ -1,6 +1,7 @@
 import { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   experimental: {
     optimizePackageImports: [
       "react-icons",
@@ -45,8 +46,8 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  reactCompiler: true,
-  serverExternalPackages: ["pg", "bcrypt"],
+  reactCompiler: false,
+  // serverExternalPackages: ["pg", "bcrypt"],
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2592000,

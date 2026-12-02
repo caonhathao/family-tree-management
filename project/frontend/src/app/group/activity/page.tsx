@@ -45,4 +45,3 @@ export default async function GroupActivityPage({
 
   return <ActivityPage groupId={groupId} />;
 }
-

@@ -402,7 +402,7 @@ const familySlice = createSlice({
     },
 
     // legacy compat reducers (no-op-ish) for gradual migration
-    setDraft: (state, action: PayloadAction<unknown>) => {
+    setDraft: (_state, _action: PayloadAction<unknown>) => {
       // keep as no-op to avoid breaking old forms during migration
     },
     setOrigin: (state, action: PayloadAction<unknown>) => {
@@ -414,7 +414,7 @@ const familySlice = createSlice({
         state.conflict = null;
       }
     },
-    updateMemberInDraft: (state, _action: PayloadAction<unknown>) => {},
+    updateMemberInDraft: (_state, _action: PayloadAction<unknown>) => {},
     deleteAll: (state) => {
       state.origin = null;
       state.dirty = cloneEmptyDirty();
@@ -452,4 +452,3 @@ export const {
 } = familySlice.actions;
 
 export default familySlice.reducer;
-

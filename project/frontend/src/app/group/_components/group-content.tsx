@@ -76,8 +76,7 @@ export const GroupContentPage = ({
   family,
 }: {
   group:
-    | IResponseGroupFamilyDetailDto
-    | ApiResponse<IResponseGroupFamilyDetailDto>;
+    IResponseGroupFamilyDetailDto | ApiResponse<IResponseGroupFamilyDetailDto>;
   family: IDraftFamilyData | ApiResponse<IDraftFamilyData, unknown>;
 }) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -113,7 +112,7 @@ export const GroupContentPage = ({
     () => selectBuildTree({ family: familyState }),
     [familyState],
   );
-  const draft = (origin ?? {}) as any;
+  const draft = useMemo(() => (origin ?? {}) as any, [origin]);
 
   const memberNameMap = useMemo(
     () =>
@@ -148,7 +147,7 @@ export const GroupContentPage = ({
     setTempEdgeId(null);
   }
 
-  const onNodeDoubleClick = (_event: React.MouseEvent, _node: Node) => {
+  const onNodeDoubleClick = () => {
     // Member editing now handled by MemberFormSheet in the tree screen.
   };
 
@@ -244,7 +243,7 @@ export const GroupContentPage = ({
     //console.log("Sơ đồ đã được cập nhật tọa độ vào Draft!");
   };
 
-  const onNodeDragStop = (event: React.MouseEvent, node: Node) => {
+  const onNodeDragStop = (_event: MouseEvent | TouchEvent, node: Node) => {
     dispatch(layoutMoved(node.id, node.position.x, node.position.y));
   };
 
@@ -278,7 +277,7 @@ export const GroupContentPage = ({
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
     };
-  }, [draft]);
+  }, [draft, origin]);
 
   if (group && "id" in group) {
     return (
@@ -355,7 +354,17 @@ export const GroupContentPage = ({
             }
           }}
         />
-        <div className={"w-full h-full border bg-slate-50"}>
+        <div className={"relative w-full h-full border bg-background"}>
+          <div
+            className={
+              "pointer-events-none absolute bottom-3 right-3 z-10 rounded-md border bg-background/80 p-2 text-xs text-foreground"
+            }
+          >
+            <div className={"flex items-center gap-2"}>
+              <span className={"size-2 rounded-full bg-primary"} />
+              <span>Thành viên</span>
+            </div>
+          </div>
           <ReactFlowProvider>
             <FlowBridge flowRef={flowRef} />
             <FlowFitView layoutVersion={layoutVersion} nodes={nodes} />
@@ -380,6 +389,35 @@ export const GroupContentPage = ({
             </ReactFlow>
           </ReactFlowProvider>
         </div>
+        {nodes.length === 0 && (
+          <div
+            className={
+              "absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 text-center"
+            }
+          >
+            <div className={"text-lg font-semibold"}>Chưa có thành viên</div>
+            <button
+              type={"button"}
+              className={
+                "rounded-md bg-primary px-3 py-1 text-sm text-primary-foreground"
+              }
+              onClick={() => setOpenMemberForm(true)}
+            >
+              Thêm thành viên
+            </button>
+          </div>
+        )}
+        <nav
+          className={
+            "md:hidden fixed bottom-0 left-0 right-0 z-50 flex justify-around border-t bg-background p-2 text-xs"
+          }
+        >
+          <span>Cây</span>
+          <span>Media</span>
+          <span>Sự kiện</span>
+          <span>Hoạt động</span>
+          <span>Thùng rác</span>
+        </nav>
         {saveState === "conflict" ? (
           <TreeConflictDialog
             groupId={group && "id" in group ? group.id : undefined}
@@ -389,4 +427,3 @@ export const GroupContentPage = ({
     );
   }
 };
-

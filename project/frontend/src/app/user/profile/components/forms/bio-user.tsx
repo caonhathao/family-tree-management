@@ -143,4 +143,3 @@ const BioUserGroup = ({ bio, setBio }: IBioProps) => {
   );
 };
 export default BioUserGroup;
-

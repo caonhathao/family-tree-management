@@ -34,4 +34,3 @@ export interface dataProps {
     url: string;
   }[];
 }
-

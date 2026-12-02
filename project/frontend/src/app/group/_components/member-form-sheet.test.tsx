@@ -6,7 +6,6 @@ import { configureStore } from "@reduxjs/toolkit";
 import familyReducer from "@/store/family/familySlice";
 import { MemberFormSheet } from "./member-form-sheet";
 import { pinSelfAction } from "@/modules/group-family/group-family.actions";
-import { assignMediaAction } from "@/modules/family/tree.actions";
 
 vi.mock("@/modules/group-family/group-family.actions", () => ({
   pinSelfAction: vi.fn().mockResolvedValue({ success: true }),
@@ -211,4 +210,3 @@ describe("MemberFormSheet", () => {
     });
   });
 });
-

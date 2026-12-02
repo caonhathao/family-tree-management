@@ -228,4 +228,3 @@ const NewGroupForm = ({ className }: { className?: string }) => {
   );
 };
 export default NewGroupForm;
-

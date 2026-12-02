@@ -1,6 +1,7 @@
 "use client";
 
 import { Toaster } from "@/components/shared/toast";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DeleteEventDialog } from "./forms/delete-event-dialog";
 import { EventForm } from "./forms/event-form";
@@ -48,8 +49,7 @@ export const FamilyEventsList = ({
       const to = addDays(new Date(), 30);
 
       const res:
-        | IResponseEventDto[]
-        | ApiResponse<IResponseEventDto[], unknown> =
+        IResponseEventDto[] | ApiResponse<IResponseEventDto[], unknown> =
         await getEventsByGroupAction({
           groupId,
           from: from.toISOString(),
@@ -84,9 +84,16 @@ export const FamilyEventsList = ({
 
   if (events.length === 0) {
     return (
-      <p className={"w-full text-sm italic text-muted-foreground sm:text-base"}>
-        Chưa có sự kiện sắp tới
-      </p>
+      <div
+        className={
+          "flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed p-6 text-center"
+        }
+      >
+        <p className={"text-sm font-medium"}>Chưa có sự kiện sắp tới</p>
+        <p className={"text-xs text-muted-foreground"}>
+          Các sự kiện trong 30 ngày tới sẽ hiển thị ở đây.
+        </p>
+      </div>
     );
   }
 
@@ -99,24 +106,38 @@ export const FamilyEventsList = ({
           <div
             key={event.id}
             className={
-              "w-full flex flex-col gap-1 rounded-lg border p-3 shadow-sm"
+              "flex w-full flex-col gap-2 rounded-lg border bg-card p-3 shadow-sm transition-shadow hover:shadow-md"
             }
           >
-            <div
-              className={
-                "w-full flex flex-row justify-between items-center gap-2"
-              }
-            >
-              <div className={"flex items-center gap-2"}>
-                <p className={"text-sm font-medium sm:text-base"}>
-                  {event.title}
-                </p>
-                {event.isRecurring ? (
-                  <FaRepeat className={"text-muted-foreground"} />
-                ) : null}
+            <div className={"flex items-start justify-between gap-2"}>
+              <div className={"flex min-w-0 items-start gap-3"}>
+                <Badge variant={"secondary"} className={"shrink-0"}>
+                  {isToday(startDate) ? "Hôm nay" : format(startDate, "dd/MM")}
+                </Badge>
+                <div className={"min-w-0"}>
+                  <div className={"flex items-center gap-2"}>
+                    <p
+                      className={"truncate text-sm font-semibold sm:text-base"}
+                    >
+                      {event.title}
+                    </p>
+                    {event.isRecurring ? (
+                      <FaRepeat className={"shrink-0 text-muted-foreground"} />
+                    ) : null}
+                  </div>
+                  {event.description ? (
+                    <p
+                      className={
+                        "mt-0.5 line-clamp-2 text-xs text-muted-foreground"
+                      }
+                    >
+                      {event.description}
+                    </p>
+                  ) : null}
+                </div>
               </div>
               {canManage ? (
-                <div className={"flex items-center gap-1"}>
+                <div className={"flex shrink-0 items-center gap-1"}>
                   <Button
                     type={"button"}
                     variant={"ghost"}
@@ -145,7 +166,7 @@ export const FamilyEventsList = ({
             </div>
             <div
               className={
-                "w-full flex flex-row justify-between items-center text-xs text-muted-foreground sm:text-sm"
+                "flex items-center justify-between text-xs text-muted-foreground"
               }
             >
               <span>{EVENT_TYPE_LABEL[event.type]}</span>
@@ -178,4 +199,3 @@ export const FamilyEventsList = ({
     </div>
   );
 };
-

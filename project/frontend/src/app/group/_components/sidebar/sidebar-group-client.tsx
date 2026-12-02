@@ -48,7 +48,7 @@ const SidebarGroupClient = ({
     return avatarColors[charCodeSum % avatarColors.length];
   };
   return (
-    <Sidebar collapsible={"icon"} className={"bg-background"}>
+    <Sidebar collapsible={"icon"} className={"bg-background border-r"}>
       <SidebarHeader className={"flex flex-row justify-between items-center"}>
         <SidebarMenu>
           <DropdownMenu>
@@ -106,8 +106,10 @@ const SidebarGroupClient = ({
         </SidebarMenu>
       </SidebarHeader>
       <SidebarGroup>
-        <SidebarGroupLabel className={"text-xs sm:text-base lg:text-lg"}>
-          Danh sách
+        <SidebarGroupLabel
+          className={"text-xs font-semibold uppercase tracking-wide sm:text-sm"}
+        >
+          Danh sách nhóm
         </SidebarGroupLabel>
         <SidebarContent>
           {data && data.length === 0 ? (
@@ -173,4 +175,3 @@ const SidebarGroupClient = ({
   );
 };
 export default SidebarGroupClient;
-

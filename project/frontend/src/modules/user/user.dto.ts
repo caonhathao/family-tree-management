@@ -88,4 +88,3 @@ export interface IUserList {
   } | null;
   createdAt: Date | string;
 }
-
