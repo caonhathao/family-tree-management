@@ -160,8 +160,7 @@ describe("proxy middleware", () => {
 
       expect(apiRequest).not.toHaveBeenCalled();
       const last = vi.mocked(NextResponse.next).mock.calls.at(-1)?.[0] as
-        | { request: { headers: Headers } }
-        | undefined;
+        { request: { headers: Headers } } | undefined;
       expect(last?.request.headers.get("x-user-id")).toBe("u1");
       expect(last?.request.headers.get("x-user-role")).toBeNull();
     });

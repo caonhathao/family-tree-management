@@ -28,7 +28,7 @@ jobs:
           version: 10
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 26
           cache: pnpm
           cache-dependency-path: project/frontend/pnpm-lock.yaml
       - name: Install dependencies

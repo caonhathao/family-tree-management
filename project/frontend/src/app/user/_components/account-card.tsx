@@ -13,10 +13,7 @@ import { useEffect, useState } from "react";
 import { useTransition } from "react";
 
 type AccountData =
-  | IResponseUserDto
-  | ApiResponse<IResponseUserDto, unknown>
-  | null
-  | undefined;
+  IResponseUserDto | ApiResponse<IResponseUserDto, unknown> | null | undefined;
 
 export interface AccountCardProps {
   data?: AccountData;

@@ -12,14 +12,13 @@ import {
 import { getAllAuthLogs } from "@/modules/user/user.actions";
 import { IResponseAuthLog } from "@/modules/user/user.dto";
 import { IPaginationBase } from "@/types/base.types";
+import { flexRender, ColumnVisibilityState } from "@tanstack/react-table";
 import {
-  ColumnDef,
-  flexRender,
+  LegacyColumnDef,
   getCoreRowModel,
   getPaginationRowModel,
-  useReactTable,
-  VisibilityState,
-} from "@tanstack/react-table";
+  useLegacyTable,
+} from "@tanstack/react-table/legacy";
 import { useState } from "react";
 import {
   DropdownMenu,
@@ -54,11 +53,12 @@ export function DataTable() {
   const [data, setData] =
     useState<IPaginationBase<IResponseAuthLog[] | null>>();
   const [rows, setRows] = useState<number>(10);
-  const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
+  const [columnVisibility, setColumnVisibility] =
+    useState<ColumnVisibilityState>({});
 
   const handleCopy = useCopyToClipboard();
 
-  const columns: ColumnDef<IResponseAuthLog>[] = [
+  const columns: LegacyColumnDef<IResponseAuthLog>[] = [
     {
       id: "actions",
       cell: ({ row }) => {
@@ -128,8 +128,7 @@ export function DataTable() {
     },
   ];
 
-  // eslint-disable-next-line react-hooks/incompatible-library
-  const table = useReactTable({
+  const table = useLegacyTable({
     data: data?.data || [],
     columns,
     state: {

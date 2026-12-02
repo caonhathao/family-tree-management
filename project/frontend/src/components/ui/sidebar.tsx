@@ -628,6 +628,7 @@ function SidebarMenuSkeleton({
   // Random width between 50 to 90%.
   const [width, setWidth] = React.useState("75%"); // stable SSR value
   React.useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- client-only random width, avoids hydration mismatch
     setWidth(`${Math.floor(Math.random() * 40) + 50}%`);
   }, []);
 
@@ -724,6 +725,7 @@ function AppShell({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration guard for theme-dependent UI
     setMounted(true);
   }, []);
 

@@ -49,6 +49,7 @@ export function MemberSearchDialog(props: MemberSearchDialogProps) {
 
   React.useEffect(() => {
     if (!openValue) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- reset dialog state on close
       setQuery("");
       setResults([]);
     }
@@ -58,6 +59,7 @@ export function MemberSearchDialog(props: MemberSearchDialogProps) {
     if (!openValue) return;
     const trimmed = query.trim();
     if (!trimmed) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- clear search results when query is empty
       setResults([]);
       return;
     }

@@ -49,8 +49,7 @@ export const FamilyEventsList = ({
       const to = addDays(new Date(), 30);
 
       const res:
-        | IResponseEventDto[]
-        | ApiResponse<IResponseEventDto[], unknown> =
+        IResponseEventDto[] | ApiResponse<IResponseEventDto[], unknown> =
         await getEventsByGroupAction({
           groupId,
           from: from.toISOString(),

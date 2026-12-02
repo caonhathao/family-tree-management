@@ -79,9 +79,7 @@ export function SignupForm({
     (async () => {
       try {
         const res = (await getInviteGroupInfoAction(token)) as
-          | { groupName?: string; name?: string }
-          | null
-          | undefined;
+          { groupName?: string; name?: string } | null | undefined;
         const name = res?.groupName ?? res?.name;
         if (!cancelled && name) {
           setGroupName(name);

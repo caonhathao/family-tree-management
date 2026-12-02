@@ -9,6 +9,7 @@ dist/
 out/
 build/
 coverage/
+.vitest/
 .vercel/
 
 .env

@@ -54,8 +54,7 @@ export const DayEventsDialog = ({
     (async () => {
       setLoading(true);
       const res:
-        | IResponseEventDto[]
-        | ApiResponse<IResponseEventDto[], unknown> =
+        IResponseEventDto[] | ApiResponse<IResponseEventDto[], unknown> =
         await getEventsByGroupAction({
           groupId,
           from: startOfDay(date).toISOString(),

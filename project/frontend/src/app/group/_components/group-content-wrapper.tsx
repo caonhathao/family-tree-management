@@ -7,8 +7,7 @@ import { IDraftFamilyData } from "@/types/draft.types";
 
 export async function GroupContentWrapper({ groupId }: { groupId: string }) {
   const dataGroup:
-    | IResponseGroupFamilyDetailDto
-    | ApiResponse<IResponseGroupFamilyDetailDto> =
+    IResponseGroupFamilyDetailDto | ApiResponse<IResponseGroupFamilyDetailDto> =
     await getDetailGroupAction(groupId);
   const familyData: IDraftFamilyData | ApiResponse<IDraftFamilyData, unknown> =
     await GetFamilyData(groupId);

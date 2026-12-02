@@ -76,8 +76,7 @@ export const GroupContentPage = ({
   family,
 }: {
   group:
-    | IResponseGroupFamilyDetailDto
-    | ApiResponse<IResponseGroupFamilyDetailDto>;
+    IResponseGroupFamilyDetailDto | ApiResponse<IResponseGroupFamilyDetailDto>;
   family: IDraftFamilyData | ApiResponse<IDraftFamilyData, unknown>;
 }) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -244,7 +243,7 @@ export const GroupContentPage = ({
     //console.log("Sơ đồ đã được cập nhật tọa độ vào Draft!");
   };
 
-  const onNodeDragStop = (event: React.MouseEvent, node: Node) => {
+  const onNodeDragStop = (_event: MouseEvent | TouchEvent, node: Node) => {
     dispatch(layoutMoved(node.id, node.position.x, node.position.y));
   };
 
