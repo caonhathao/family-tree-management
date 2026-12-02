@@ -40,4 +40,3 @@ export async function GroupContentWrapper({ groupId }: { groupId: string }) {
 
   return <GroupContentPage group={dataGroup} family={familyData} />;
 }
-

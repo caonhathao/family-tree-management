@@ -17,4 +17,3 @@ export function installWireframeMocks(): void {
   registerEventMocks();
   registerUserMocks();
 }
-

@@ -274,4 +274,3 @@ export async function pinSelfAction(
     return ResponseFactory.handleError(err);
   }
 }
-

@@ -1059,4 +1059,3 @@ export function mockUserIdFromToken(
   if (!id) return null;
   return mockDb.users.some((u) => u.id === id) ? id : null;
 }
-

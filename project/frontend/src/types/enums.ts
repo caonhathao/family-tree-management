@@ -71,4 +71,3 @@ export enum NOTIFICATION_TYPE {
   DELETE = "DELETE",
   OTHER = "OTHER",
 }
-

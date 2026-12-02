@@ -88,4 +88,3 @@ describe("PeopleTable", () => {
     await waitFor(() => expect(transferOwnershipAction).toHaveBeenCalled());
   });
 });
-

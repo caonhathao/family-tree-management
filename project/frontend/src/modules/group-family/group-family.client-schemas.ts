@@ -16,4 +16,3 @@ export const UpdateGroupFamilySchema = z.object({
   name: z.string().nonempty("Vui lòng nhập tên nhóm."),
   description: z.string().optional(),
 });
-

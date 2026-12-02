@@ -31,4 +31,3 @@ describe("GroupCard", () => {
     expect(screen.getByTestId("group-member-count")).toHaveTextContent("3");
   });
 });
-

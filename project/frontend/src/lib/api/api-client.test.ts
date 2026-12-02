@@ -68,4 +68,3 @@ describe("apiClient", () => {
     expect(apiClient.invite.create.method).toBe("POST");
   });
 });
-

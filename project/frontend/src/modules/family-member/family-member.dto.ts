@@ -52,4 +52,3 @@ export type INodeUpdateDto = IUpdateFamilyMemberDto;
 export type INodeCreateResponseDto = ResponseCreateFamilyMemberDto;
 export type INodeUpdateResponseDto = ResponseUpdateFamilyMemberDto;
 export type INode = IFamilyMemberDto;
-

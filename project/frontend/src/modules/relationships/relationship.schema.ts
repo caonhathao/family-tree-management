@@ -11,4 +11,3 @@ export const RelationshipSchema = z
     message: "Không được tạo mối quan hệ tự thân.",
     path: ["toMemberId"],
   });
-

@@ -27,4 +27,3 @@ export const handleLogOut = ({
     window.location.href = "/auth?mode=login";
   });
 };
-

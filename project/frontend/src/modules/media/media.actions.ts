@@ -174,4 +174,3 @@ export async function permanentDeleteTrashAction(id: string) {
     return ResponseFactory.handleError(err);
   }
 }
-

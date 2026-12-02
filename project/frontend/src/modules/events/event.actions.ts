@@ -110,4 +110,3 @@ export async function deleteEventAction(eventId: string) {
     return ResponseFactory.handleError(err);
   }
 }
-

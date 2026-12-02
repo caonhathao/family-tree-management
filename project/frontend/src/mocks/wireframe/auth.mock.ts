@@ -422,4 +422,3 @@ export function registerAuthMocks(): void {
     };
   });
 }
-

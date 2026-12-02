@@ -173,4 +173,3 @@ describe("media/album mock handlers", () => {
     expect(media.pinnedMemberId).toBe("m3");
   });
 });
-

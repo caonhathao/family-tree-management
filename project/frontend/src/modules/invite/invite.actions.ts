@@ -44,4 +44,3 @@ export async function CreateInviteLinkAction(
     return ResponseFactory.handleError(err);
   }
 }
-

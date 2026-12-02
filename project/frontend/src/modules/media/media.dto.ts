@@ -72,4 +72,3 @@ export interface IUploadMediaDto {
 export interface IAssignMediaDto {
   memberId: string;
 }
-

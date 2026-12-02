@@ -22,4 +22,3 @@ export interface ResponseRelationshipDto {
 // Back-compat aliases (Relationship).
 export type IRelationship = IRelationshipDto;
 export type RelationshipDto = IRelationshipDto;
-

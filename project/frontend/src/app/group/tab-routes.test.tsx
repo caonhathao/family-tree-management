@@ -109,4 +109,3 @@ describe("group tab routes", () => {
     expect(screen.getByText(new RegExp(GROUP_ID))).toBeInTheDocument();
   });
 });
-

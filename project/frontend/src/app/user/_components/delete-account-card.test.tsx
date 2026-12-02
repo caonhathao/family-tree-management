@@ -63,4 +63,3 @@ describe("DeleteAccountCard", () => {
     await waitFor(() => expect(push).toHaveBeenCalledWith("/"));
   });
 });
-

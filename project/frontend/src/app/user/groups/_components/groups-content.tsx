@@ -33,4 +33,3 @@ const GroupsContent = ({ groups }: { groups: IResponseGroupFamiliesDto[] }) => {
 };
 
 export default GroupsContent;
-

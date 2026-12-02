@@ -47,4 +47,3 @@ export const NodeDtoSchema = FamilyMemberDtoSchema;
 export type IRelationshipDto = z.infer<typeof RelationshipDtoSchema>;
 export type IFamilyDto = z.infer<typeof FamilyDtoSchema>;
 export type IBiographyContent = z.infer<typeof BiographyContentSchema>;
-

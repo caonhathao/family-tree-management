@@ -287,4 +287,3 @@ export function registerGroupMocks(): void {
     },
   );
 }
-

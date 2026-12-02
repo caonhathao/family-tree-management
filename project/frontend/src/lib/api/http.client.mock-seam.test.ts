@@ -69,4 +69,3 @@ describe("http.client mock seam (lazy install)", () => {
     expect(new ServiceError("x").data).toBeUndefined();
   });
 });
-
