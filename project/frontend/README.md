@@ -110,8 +110,8 @@ The family tree is rendered with **React Flow**, centered around the `group-cont
 
 ### Prerequisites
 
-- Node.js (v20+)
-- pnpm
+- Node.js (v26+)
+- pnpm 12.25.1
 
 ### Installation
 
