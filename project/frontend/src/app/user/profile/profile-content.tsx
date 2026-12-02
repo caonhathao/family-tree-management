@@ -287,7 +287,7 @@ const ProfileContent = ({
               <TabsTrigger value={"invites"}>Lời mời</TabsTrigger>
             </TabsList>
 
-            <TabsContent value={"info"}>
+            <TabsContent value={"info"} forceMount>
               <Card>
                 <CardHeader>
                   <CardTitle>Thông tin chung</CardTitle>
