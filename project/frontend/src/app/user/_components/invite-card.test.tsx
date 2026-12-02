@@ -25,6 +25,28 @@ describe("InviteCard", () => {
     ).toBeInTheDocument();
   });
 
+  it("renders active invite card with Vietnamese copy and preserved test ids", () => {
+    render(<InviteCard groupId={"g1"} role={"EDITOR"} />);
+
+    expect(screen.getByTestId("invite-card")).toBeInTheDocument();
+    expect(screen.getByTestId("create-invite-button")).toBeInTheDocument();
+    expect(screen.getByText("Lời mời")).toBeInTheDocument();
+    expect(screen.getByText("Mời thành viên")).toBeInTheDocument();
+    expect(screen.getByText("Chưa tạo link")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /tạo link mời/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Hạn dùng")).toBeInTheDocument();
+    expect(screen.getByText("7 ngày")).toBeInTheDocument();
+    expect(screen.getByTestId("invite-expiry")).toHaveTextContent(
+      /link hết hạn sau 7 ngày/i,
+    );
+    expect(screen.queryByText(/read-only/i)).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /thu hồi|revoke/i }),
+    ).not.toBeInTheDocument();
+  });
+
   it("does not render create button for viewer", () => {
     render(<InviteCard groupId={"g1"} role={"VIEWER"} />);
     expect(
@@ -66,4 +88,3 @@ describe("InviteCard", () => {
     );
   });
 });
-
