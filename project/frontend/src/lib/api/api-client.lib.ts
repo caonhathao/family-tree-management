@@ -65,15 +65,15 @@ const apiClientBase = {
   },
   tree: {
     getFamily: {
-      url: (groupId: string) => `${API_PREFIX}/family/${groupId}`,
+      url: (groupId: string) => `${API_PREFIX}/tree/${groupId}`,
       method: "GET" as HttpMethod,
     },
     updateFamily: {
-      url: (groupId: string) => `${API_PREFIX}/family/${groupId}`,
+      url: (groupId: string) => `${API_PREFIX}/tree/${groupId}`,
       method: "PUT" as HttpMethod,
     },
     applyChanges: {
-      url: (groupId: string) => `${API_PREFIX}/family/${groupId}/changes`,
+      url: (groupId: string) => `${API_PREFIX}/tree/${groupId}/changes`,
       method: "POST" as HttpMethod,
     },
   },

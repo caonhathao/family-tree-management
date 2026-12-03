@@ -24,7 +24,7 @@ describe("family mock handlers", () => {
   it("reads family with generation 1 and ACTIVE members without localId", async () => {
     const res = (await matchMockRequest(
       "GET",
-      `${API_PREFIX}/family/grp_demo?__mockToken=mock.u1`,
+      `${API_PREFIX}/tree/grp_demo?__mockToken=mock.u1`,
       null,
     )) as Envelope;
     expect(res.success).toBe(true);
@@ -100,7 +100,7 @@ describe("family mock handlers", () => {
     expect(res.success).toBe(true);
     const treeRes = (await matchMockRequest(
       "GET",
-      `${API_PREFIX}/family/grp_demo?__mockToken=mock.u1`,
+      `${API_PREFIX}/tree/grp_demo?__mockToken=mock.u1`,
       null,
     )) as any;
     const m1 = treeRes.data.members.find((m: any) => m.id === "m1");

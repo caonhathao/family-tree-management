@@ -10,10 +10,10 @@ _(khong co API can build)_
 ### 2.1 Tree
 | FE endpoint | Method | Muc dich | BE tuong duong | BE status |
 |---|---|---|---|---|
-| `/family/:groupId/changes` | POST | Dong bo thay doi cay (them/sua/xoa node, quan he, layout) | `POST /family/sync-data/:groupId` | BE da co API sync; FE can align payload/endpoint |
-| `/family/:groupId` | PUT | Cap nhat thong tin cay | `PUT /family/:groupId` | Da co |
+| `/tree/:groupId/changes` | POST | Dong bo thay doi cay (them/sua/xoa node, quan he, layout) | `POST /tree/sync-data/:groupId` | BE da co API sync; FE can align payload/endpoint |
+| `/tree/:groupId` | PUT | Cap nhat thong tin cay | `PUT /tree/:groupId` | Da co |
 
-Ghi chu: Table cu ghi `POST /tree/:groupId/changes` la thieu, nhung BE da co `POST /family/sync-data/:groupId` (TreeController.syncFamilyData) va `PUT /family/:groupId` (TreeController.updateFamilyInfo). Phan con lai la FE can doi path/payload sang API sync hien co.
+Ghi chu: BE da doi prefix `family` -> `tree`. BE da co `POST /tree/sync-data/:groupId` (TreeController.syncFamilyData) va `PUT /tree/:groupId` (TreeController.updateFamilyInfo). FE da doi prefix sang `/tree`; phan con lai la FE can doi path/payload `applyChanges` sang API sync hien co.
 
 ### 2.2 Node (chuyen tu Tree)
 | FE endpoint | Method | Muc dich | BE status |
@@ -96,6 +96,6 @@ _(BE da co `/activity/:id/:page/:limit`; FE da align)_
 _(BE da co `/trash` (GET), `/media/:id/restore` (POST), `/media/:id/:target/permanent` (DELETE); FE da/duoc align tuong ung)_
 
 ## Tong ket
-- Tree: `POST /family/sync-data/:groupId` va `PUT /family/:groupId` da co o BE. FE can align `applyChanges` sang API sync hien co.
+- Tree: BE da doi prefix `family` -> `tree`; `POST /tree/sync-data/:groupId` va `PUT /tree/:groupId` da co. FE da doi prefix sang `/tree`, can align tiep `applyChanges` sang API sync hien co.
 - Node (chuyen tu Tree): can build `GET /node/:groupId/members` (search node) va `PATCH /node/:groupId/members/:memberId/photo` (update node image). Response FE mong muon ghi o muc 2.2.
 - Các mục khác (Auth, GroupFamily transfer-ownership, Albums, Media, Activity, Trash, GroupMember, User) BE đã có hoặc FE đã align — không cần build thêm.

@@ -134,7 +134,7 @@ describe("group mock handler", () => {
     expect(res.code).toBe(200);
     const treeRes = (await matchMockRequest(
       "GET",
-      `${API_PREFIX}/family/grp_demo?__mockToken=mock.u1`,
+      `${API_PREFIX}/tree/grp_demo?__mockToken=mock.u1`,
       null,
     )) as any;
     const m6 = treeRes.data.members.find((m: any) => m.id === "m6");
@@ -163,7 +163,7 @@ describe("group mock handler", () => {
     if (before) before.url = "https://media.mock/changed.png";
     const treeRes = (await matchMockRequest(
       "GET",
-      `${API_PREFIX}/family/grp_demo?__mockToken=mock.u1`,
+      `${API_PREFIX}/tree/grp_demo?__mockToken=mock.u1`,
       null,
     )) as any;
     const m6 = treeRes.data.members.find((m: any) => m.id === "m6");

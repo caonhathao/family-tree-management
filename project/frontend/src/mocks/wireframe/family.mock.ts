@@ -51,40 +51,36 @@ function emptyTree() {
 }
 
 export function registerFamilyMocks(): void {
-  // GET /api/family/:groupId
-  registerMock(
-    "GET",
-    `${API_PREFIX}/family/:groupId`,
-    (ctx: MockRequestCtx) => {
-      const groupId = ctx.params.groupId;
-      let tree = mockDb.families[groupId];
-      if (!tree) {
-        tree = emptyTree();
-        mockDb.families[groupId] = tree;
-      }
-      const members = (tree.members ?? []).map((m: any) => ({
-        ...m,
-        generation: m.generation ?? tree.generation ?? 1,
-        position: (tree.positions ?? {})[m.id] ?? m.position ?? null,
-        mediaId: m.mediaId ?? null,
-      }));
-      return {
-        success: true,
-        code: 200,
-        message: "OK",
-        data: {
-          id: `fam_${groupId}`,
-          groupId,
-          members,
-          nodes: members,
-          relationships: tree.relationships,
-          generation: tree.generation,
-          positions: tree.positions,
-          media: mockDb.media,
-        },
-      };
-    },
-  );
+  // GET /api/tree/:groupId
+  registerMock("GET", `${API_PREFIX}/tree/:groupId`, (ctx: MockRequestCtx) => {
+    const groupId = ctx.params.groupId;
+    let tree = mockDb.families[groupId];
+    if (!tree) {
+      tree = emptyTree();
+      mockDb.families[groupId] = tree;
+    }
+    const members = (tree.members ?? []).map((m: any) => ({
+      ...m,
+      generation: m.generation ?? tree.generation ?? 1,
+      position: (tree.positions ?? {})[m.id] ?? m.position ?? null,
+      mediaId: m.mediaId ?? null,
+    }));
+    return {
+      success: true,
+      code: 200,
+      message: "OK",
+      data: {
+        id: `fam_${groupId}`,
+        groupId,
+        members,
+        nodes: members,
+        relationships: tree.relationships,
+        generation: tree.generation,
+        positions: tree.positions,
+        media: mockDb.media,
+      },
+    };
+  });
 
   // GET /api/node/:groupId/members?q=
   registerMock(
@@ -227,10 +223,10 @@ export function registerFamilyMocks(): void {
     },
   );
 
-  // POST /api/family/:groupId/changes
+  // POST /api/tree/:groupId/changes
   registerMock(
     "POST",
-    `${API_PREFIX}/family/:groupId/changes`,
+    `${API_PREFIX}/tree/:groupId/changes`,
     (ctx: MockRequestCtx) => {
       const groupId = ctx.params.groupId;
       let tree = mockDb.families[groupId];
