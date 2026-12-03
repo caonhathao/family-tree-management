@@ -33,7 +33,7 @@ export interface ITreeSyncData {
   nodes: INodeData[];
   relationships: ITreeRelationData[];
 }
-export interface ITreeMapInfo {
+interface ITreeMapInfo {
   id?: string;
   localId: string;
   name: string;
