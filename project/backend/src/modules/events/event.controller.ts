@@ -60,7 +60,7 @@ export class EventController {
     @GetCurrentUserId() userId: string,
     @Query() query: QueryEventsDto,
   ) {
-    const result = await this.eventService.findAll(userId, query);
+    const result = await this.eventService.getAll(userId, query);
     return ResponseFactory.paginated({
       data: result.data,
       page: result.page,
@@ -101,7 +101,7 @@ export class EventController {
     @Param('id') eventId: string,
     @Query() query: QueryEventsDto,
   ) {
-    const result = await this.eventService.listInstances(
+    const result = await this.eventService.getListInstances(
       userId,
       eventId,
       query,
