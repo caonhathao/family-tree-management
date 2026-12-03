@@ -76,13 +76,15 @@ const apiClientBase = {
       url: (groupId: string) => `${API_PREFIX}/family/${groupId}/changes`,
       method: "POST" as HttpMethod,
     },
+  },
+  node: {
     searchMembers: {
-      url: (groupId: string) => `${API_PREFIX}/family/${groupId}/members`,
+      url: (groupId: string) => `${API_PREFIX}/node/${groupId}/members`,
       method: "GET" as HttpMethod,
     },
-    assignMedia: {
+    updatePhoto: {
       url: (groupId: string, memberId: string) =>
-        `${API_PREFIX}/family/${groupId}/members/${memberId}/media`,
+        `${API_PREFIX}/node/${groupId}/members/${memberId}/photo`,
       method: "PATCH" as HttpMethod,
     },
   },
@@ -388,16 +390,6 @@ const apiClientBase = {
   },
 } as const;
 
-export type ApiClient = typeof apiClientBase & {
-  tree: (typeof apiClientBase)["tree"];
-  node: (typeof apiClientBase)["tree"];
-  nodes: (typeof apiClientBase)["tree"];
-};
+export type ApiClient = typeof apiClientBase;
 
-export const apiClient: ApiClient = apiClientBase as ApiClient;
-
-const _apiClientAny = apiClient as Record<string, unknown>;
-const _familyAny = apiClient.tree as unknown;
-_apiClientAny.tree = _familyAny;
-_apiClientAny.node = _familyAny;
-_apiClientAny.nodes = _familyAny;
+export const apiClient: ApiClient = apiClientBase;

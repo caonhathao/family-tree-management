@@ -130,9 +130,9 @@ export async function searchMembersAction(
 ): Promise<ITreeMember[]> {
   try {
     const res = await apiRequest<ITreeMember[]>(
-      apiClient.tree.searchMembers.url(groupId),
+      apiClient.node.searchMembers.url(groupId),
       {
-        method: apiClient.tree.searchMembers.method,
+        method: apiClient.node.searchMembers.method,
         query: { q },
       },
     );
@@ -221,13 +221,14 @@ export async function assignMediaAction(
   mediaId: string,
 ) {
   try {
-    const res = await apiRequest<{ memberId: string; mediaId: string }>(
-      apiClient.tree.assignMedia.url(groupId, memberId),
-      {
-        method: apiClient.tree.assignMedia.method,
-        body: { mediaId },
-      },
-    );
+    const res = await apiRequest<{
+      memberId: string;
+      mediaId: string;
+      avatarUrl?: string | null;
+    }>(apiClient.node.updatePhoto.url(groupId, memberId), {
+      method: apiClient.node.updatePhoto.method,
+      body: { mediaId },
+    });
 
     if (res && "data" in res && res.data != undefined) {
       return { success: true, message: res.message, data: res.data } as const;

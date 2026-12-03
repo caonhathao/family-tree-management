@@ -5,12 +5,72 @@ Muc dich: liet ke API FE goi ma BE chua co hoac khac path/method, kem muc dich s
 ## 1. Auth
 _(khong co API can build)_
 
-## 2. Tree
+## 2. Tree / Node
+
+### 2.1 Tree
+| FE endpoint | Method | Muc dich | BE tuong duong | BE status |
+|---|---|---|---|---|
+| `/family/:groupId/changes` | POST | Dong bo thay doi cay (them/sua/xoa node, quan he, layout) | `POST /family/sync-data/:groupId` | BE da co API sync; FE can align payload/endpoint |
+| `/family/:groupId` | PUT | Cap nhat thong tin cay | `PUT /family/:groupId` | Da co |
+
+Ghi chu: Table cu ghi `POST /tree/:groupId/changes` la thieu, nhung BE da co `POST /family/sync-data/:groupId` (TreeController.syncFamilyData) va `PUT /family/:groupId` (TreeController.updateFamilyInfo). Phan con lai la FE can doi path/payload sang API sync hien co.
+
+### 2.2 Node (chuyen tu Tree)
 | FE endpoint | Method | Muc dich | BE status |
 |---|---|---|---|
-| `/tree/:groupId/members` | GET | Tim kiem node thanh vien trong cay | Thieu |
-| `/tree/:groupId/changes` | POST | Dong bo thay doi cay (them/sua/xoa node, quan he, layout) | Thieu |
-| `/tree/:groupId/members/:memberId/photo` | PATCH | Gan anh dai dien cho node | Thieu |
+| `/node/:groupId/members` | GET | Tim kiem node thanh vien trong cay | Chuyen sang Node module - can build |
+| `/node/:groupId/members/:memberId/photo` | PATCH | Gan anh dai dien cho node | Chuyen sang Node module - can build |
+
+#### Response FE mong muon
+
+**`GET /node/:groupId/members?q=<q>`**
+
+`data` la `ITreeMember[]`.
+
+```ts
+type NodeSearchItem = {
+  id: string;
+  treeId?: string;
+  userId?: string | null;
+  fullName: string;
+  gender: string;
+  status: "ACTIVE" | "UNKNOWN"; // bat buoc: UI loc/an node UNKNOWN
+  dateOfBirth?: string;
+  dateOfDeath?: string;
+  isAlive?: boolean;
+  biography?: string;
+  avatarUrl?: string;
+  mediaId?: string | null;
+  generation?: number;
+  position?: { x: number; y: number } | null;
+  parentId?: string;
+  spouseId?: string;
+  createdAt?: string;
+  updatedAt?: string;
+};
+```
+
+Toi thieu UI dang dung: `id`, `fullName`, `status`. Cac field con lai de giu contract `ITreeMember` cho man tree.
+
+**`PATCH /node/:groupId/members/:memberId/photo`**
+
+Request body:
+
+```ts
+{ mediaId: string } // UUID cua media
+```
+
+`data` FE mong muon:
+
+```ts
+{
+  memberId: string;
+  mediaId: string;
+  avatarUrl?: string | null;
+}
+```
+
+FE chi can `memberId` + `mediaId` de cap nhat node; `avatarUrl` neu BE tra san de tranh goi them API media. Loi: `403` khi caller khong co quyen, `404` khi node/media khong ton tai.
 
 ## 3. Group Family / Members (transfer ownership)
 _(BE da co `/group-family/:groupId/transfer-ownership`)_
@@ -36,5 +96,6 @@ _(BE da co `/activity/:id/:page/:limit`; FE da align)_
 _(BE da co `/trash` (GET), `/media/:id/restore` (POST), `/media/:id/:target/permanent` (DELETE); FE da/duoc align tuong ung)_
 
 ## Tong ket
-- BE chua co (can build): Tree — `/tree/:groupId/members` (GET), `/tree/:groupId/changes` (POST), `/tree/:groupId/members/:memberId/photo` (PATCH).
+- Tree: `POST /family/sync-data/:groupId` va `PUT /family/:groupId` da co o BE. FE can align `applyChanges` sang API sync hien co.
+- Node (chuyen tu Tree): can build `GET /node/:groupId/members` (search node) va `PATCH /node/:groupId/members/:memberId/photo` (update node image). Response FE mong muon ghi o muc 2.2.
 - Các mục khác (Auth, GroupFamily transfer-ownership, Albums, Media, Activity, Trash, GroupMember, User) BE đã có hoặc FE đã align — không cần build thêm.

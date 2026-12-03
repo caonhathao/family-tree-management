@@ -93,7 +93,7 @@ describe("family mock handlers", () => {
   it("assigns media to member for EDITOR/OWNER", async () => {
     const res = (await matchMockRequest(
       "PATCH",
-      `${API_PREFIX}/family/grp_demo/members/m1/media`,
+      `${API_PREFIX}/node/grp_demo/members/m1/photo`,
       { mediaId: "ph_2" },
       { "x-user-id": "u1" },
     )) as any;
@@ -110,7 +110,7 @@ describe("family mock handlers", () => {
   it("assign media returns 403 for VIEWER", async () => {
     const res = (await matchMockRequest(
       "PATCH",
-      `${API_PREFIX}/family/grp_demo/members/m1/media`,
+      `${API_PREFIX}/node/grp_demo/members/m1/photo`,
       { mediaId: "ph_2" },
       { Authorization: "Bearer mock.demo" },
     )) as any;

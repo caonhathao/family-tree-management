@@ -13,7 +13,11 @@ vi.mock("next/headers", () => ({
 }));
 
 import { apiRequest } from "@/lib/api/http.client";
-import { getFamilyTreeAction, searchMembersAction } from "./tree.actions";
+import {
+  assignMediaAction,
+  getFamilyTreeAction,
+  searchMembersAction,
+} from "./tree.actions";
 
 describe("tree actions", () => {
   beforeEach(() => {
@@ -134,12 +138,32 @@ describe("tree actions", () => {
     } as never);
     const members = await searchMembersAction("grp_demo", "A");
     expect(apiRequest).toHaveBeenCalledWith(
-      apiClient.tree.searchMembers.url("grp_demo"),
+      apiClient.node.searchMembers.url("grp_demo"),
       expect.objectContaining({
-        method: apiClient.tree.searchMembers.method,
+        method: apiClient.node.searchMembers.method,
         query: { q: "A" },
       }),
     );
     expect(members).toHaveLength(1);
+  });
+
+  it("assignMediaAction calls node photo endpoint", async () => {
+    vi.mocked(apiRequest).mockResolvedValue({
+      success: true,
+      code: 200,
+      message: "OK",
+      data: { memberId: "m1", mediaId: "ph_1" },
+    } as never);
+
+    const res = await assignMediaAction("grp_demo", "m1", "ph_1");
+
+    expect(apiRequest).toHaveBeenCalledWith(
+      apiClient.node.updatePhoto.url("grp_demo", "m1"),
+      expect.objectContaining({
+        method: apiClient.node.updatePhoto.method,
+        body: { mediaId: "ph_1" },
+      }),
+    );
+    expect(res).toMatchObject({ success: true });
   });
 });

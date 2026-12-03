@@ -86,10 +86,10 @@ export function registerFamilyMocks(): void {
     },
   );
 
-  // GET /api/family/:groupId/members?q=
+  // GET /api/node/:groupId/members?q=
   registerMock(
     "GET",
-    `${API_PREFIX}/family/:groupId/members`,
+    `${API_PREFIX}/node/:groupId/members`,
     (ctx: MockRequestCtx) => {
       const groupId = ctx.params.groupId;
       let tree = mockDb.families[groupId];
@@ -119,10 +119,10 @@ export function registerFamilyMocks(): void {
     },
   );
 
-  // PATCH /api/family/:groupId/members/:memberId/media
+  // PATCH /api/node/:groupId/members/:memberId/photo
   registerMock(
     "PATCH",
-    `${API_PREFIX}/family/:groupId/members/:memberId/media`,
+    `${API_PREFIX}/node/:groupId/members/:memberId/photo`,
     (ctx: MockRequestCtx) => {
       const groupId = ctx.params.groupId;
       const memberId = ctx.params.memberId;
